@@ -315,7 +315,6 @@ class Attach extends Component<AttachProps> {
         params={prop}
         buttons={[]}
         needMargin={false}
-        focusable={false}
       >
         <Message>
           <div>
