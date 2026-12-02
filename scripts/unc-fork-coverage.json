@@ -1,7 +1,7 @@
 {
-  "mergeBase": "f4f013e1855b71b0cbd37fc79d55b0cbe51c2371",
+  "mergeBase": "8e9e420e853e1570ec0b77ee4f260728d38e6d6f",
   "forkRef": "master",
-  "upstreamTag": "v3.18.0",
+  "upstreamTag": "v3.22.0-rc.1",
   "behaviours": [
     {
       "key": "cip-descriptors",
@@ -18,6 +18,7 @@
       "key": "contracted-abbreviation-anchor",
       "summary": "Draw a contracted abbreviation at its group centre (MAT-77406).",
       "verdict": "reapply",
+      "verdictNote": "upstream converged at the v3.19.0-rc.1 merge: #5857 (21a558872) makes getContractedPosition return the group centre for every contracted group, and ReBond draws a bond to a contracted group from that position. The fork's sgroup.ts change is gone, because upstream's centre covers the standalone case MAT-77406 fixed. The test's two bonded cases now assert the centre, which is where the bond ends. reatom.ts keeps only the null guard that replaces upstream's sgroup! assertion.",
       "covered": "jest __tests__/unc-regression/contracted-abbreviation-anchor.test.ts",
       "commits": ["9f488c2d0", "7ac136ed9", "1edf96074", "1fa3d4cb4"],
       "files": [
@@ -57,18 +58,18 @@
         "packages/ketcher-core/src/domain/serializers/ket/toKet/moleculeToKet.ts",
         "packages/ketcher-core/src/domain/serializers/mol/molfile.ts",
         "packages/ketcher-react/src/script/ui/data/schema/struct-schema.ts",
-        "packages/ketcher-react/src/script/ui/state/constants.ts"
+        "packages/ketcher-react/src/script/ui/state/constants.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/types.ts"
       ]
     },
     {
       "key": "ket-rgroup-refs",
       "summary": "Keep R-group references through a KET round trip.",
-      "verdict": "reapply",
+      "verdict": "drop",
       "covered": "jest __tests__/unc-regression/ket-rgroup-refs.test.ts",
       "commits": ["270480fe0"],
-      "files": [
-        "packages/ketcher-core/src/domain/serializers/ket/fromKet/moleculeToStruct.ts"
-      ]
+      "files": [],
+      "verdictNote": "dropped at the v3.22.0-rc.1 merge: upstream now reads (source.$refs ?? []) in rglabelToStruct, so the merge takes upstream's line. moleculeToStruct.ts still differs from upstream through sgroup-com-mix-mon. Measured, not assumed: jest __tests__/unc-regression/ket-rgroup-refs.test.ts passes with upstream's line."
     },
     {
       "key": "indigo-hydrogen-label-default",
@@ -76,7 +77,10 @@
       "verdict": "reapply",
       "covered": "jest __tests__/unc-regression/indigo-hydrogen-label-default.test.ts",
       "commits": ["446e1cf11", "b9a5d436d"],
-      "files": ["packages/ketcher-core/src/infrastructure/services/helpers.ts"]
+      "files": [
+        "packages/ketcher-core/src/infrastructure/services/helpers.ts",
+        "packages/ketcher-core/src/infrastructure/services/__tests__/helpers.test.ts"
+      ]
     },
     {
       "key": "data-sgroup-bracket-pos",
@@ -94,9 +98,10 @@
       "covered": "jest __tests__/unc-regression/server-format-routing.test.ts",
       "commits": ["6576cd745", "52fc7376a", "b53ffb290"],
       "files": [
-        "packages/ketcher-core/src/application/formatters/formatterFactory.ts"
+        "packages/ketcher-core/src/application/formatters/formatterFactory.ts",
+        "packages/ketcher-core/src/application/formatters/formatProperties.ts"
       ],
-      "verdictNote": "reapply: measured 0/9 on vanilla v3.18.0. Vanilla converts MOL in the browser."
+      "verdictNote": "reapply: measured 0/9 on vanilla v3.18.0. Vanilla converts MOL in the browser. At the v3.20.0-rc.1 merge, upstream (#6142) sends a MOL structure above the V2000 limit to Indigo in auto mode. The fork keeps that rule and sends every other MOL request to Indigo as plain V2000. Upstream's two tests that expect the JS formatter for a structure within the limit now expect the server conversion, with a comment that names this behaviour. At the v3.22.0-rc.1 merge upstream checks the V2000 limit before the query-property and dearomatize-on-load delegation, so an oversized structure with query properties also goes to Indigo in auto mode. The fork follows that order, which leaves the delegation flags unused, so the fork drops them and keeps the query-property parameter as _hasQueryProperties. Upstream #6533 (v3.22.0-rc.1) also gives the mol format a fixed molfile-saving-mode of 2000. The fork leaves that mode off for mol, so Indigo still picks the version and V3000-only content such as haptic bonds survives a save; rxn, rdf, and sdf take upstream's fixed V2000 mode."
     },
     {
       "key": "external-zoom-scale",
@@ -119,9 +124,10 @@
       "files": [
         "packages/ketcher-core/src/application/editor/actions/action.ts",
         "packages/ketcher-core/src/application/editor/operations/CanvasLoad.ts",
-        "packages/ketcher-core/src/application/editor/operations/BaseOperation.ts"
+        "packages/ketcher-core/src/application/editor/operations/BaseOperation.ts",
+        "packages/ketcher-react/src/script/editor/Editor.history.test.ts"
       ],
-      "verdictNote": "reapply: the suite cannot load on vanilla because upstream moved operations/base.ts, so this verdict is from source inspection - isInvertible appears nowhere in v3.18.0."
+      "verdictNote": "reapply: the suite cannot load on vanilla because upstream moved operations/base.ts, so this verdict is from source inspection - isInvertible appears nowhere in v3.18.0. At v3.21.0-rc.1 upstream's mode-history test seeds the molecule with a canvas load, which the fork keeps off the undo stack, so the fork's copy of that test adds the atom as an edit."
     },
     {
       "key": "indigo-stereo-style",
@@ -216,8 +222,8 @@
       "covered": "playwright tests/specs/unc-regression/settings-state.spec.ts",
       "commits": ["4e21564a4", "8799f4afc", "6304e0cc4", "5b2e28010"],
       "files": [
-        "packages/ketcher-react/src/script/ui/state/options/index.js",
-        "packages/ketcher-react/src/script/ui/state/index.js"
+        "packages/ketcher-react/src/script/ui/state/options/index.ts",
+        "packages/ketcher-react/src/script/ui/state/index.ts"
       ]
     },
     {
@@ -328,17 +334,11 @@
         "54064df25"
       ],
       "files": [
-        "packages/ketcher-core/src/application/render/util.ts",
-        "packages/ketcher-core/src/application/render/restruct/reImage.ts",
         "packages/ketcher-core/src/application/render/restruct/rebond.ts",
-        "packages/ketcher-core/src/application/render/restruct/restruct.ts",
         "packages/ketcher-core/src/application/render/restruct/retext.ts",
-        "packages/ketcher-core/src/application/render/restruct/reatom.ts",
-        "packages/ketcher-react/src/script/editor/tool/arrow/commonArrow.ts",
-        "packages/ketcher-react/src/script/editor/tool/image.ts",
-        "packages/ketcher-react/src/script/editor/tool/reactionplus.ts"
+        "packages/ketcher-core/src/application/render/restruct/reatom.ts"
       ],
-      "verdictNote": "shrank at the v3.17.0 merge: upstream's typing now covers render.paper.canvas at the handleMovingPosibilityCursor call, so select.ts needs no @ts-ignore. Measured, not assumed: the pair was left out of the merge and npm run test:types passes."
+      "verdictNote": "shrank at the v3.17.0 merge: upstream's typing now covers render.paper.canvas at the handleMovingPosibilityCursor call, so select.ts needs no @ts-ignore. Measured, not assumed: the pair was left out of the merge and npm run test:types passes. Shrank again at the v3.21.0-rc.1 merge: upstream's raphael typing covers util.ts, restruct.ts, reImage.ts, commonArrow.ts, image.ts, and reactionplus.ts, so the merge takes upstream's files, and reatom.ts needs no @ts-ignore; npm run test:types passes. Shrank again at the v3.22.0-rc.1 merge: upstream now writes the stereo label colour through aamPath.node.firstChild, so reatom.ts takes upstream's lines there and keeps only the string font-weight."
     },
     {
       "key": "lodash-fp-entrypoints",
@@ -352,20 +352,20 @@
         "packages/ketcher-react/src/script/editor/Editor.ts",
         "packages/ketcher-react/src/script/editor/tool/select/select.helpers.ts",
         "packages/ketcher-react/src/script/editor/tool/sgroup.ts",
-        "packages/ketcher-react/src/script/ui/action/zoom.js",
+        "packages/ketcher-react/src/script/ui/action/zoom.ts",
         "packages/ketcher-react/src/script/ui/component/form/buttonlist.tsx",
         "packages/ketcher-react/src/script/ui/data/convert/structconv.ts",
         "packages/ketcher-react/src/script/ui/data/schema/struct-schema.ts",
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
         "packages/ketcher-react/src/script/ui/dialog/toolbox/labeledit.tsx",
         "packages/ketcher-react/src/script/ui/state/action/index.ts",
-        "packages/ketcher-react/src/script/ui/state/editor/index.js",
+        "packages/ketcher-react/src/script/ui/state/editor/index.ts",
         "packages/ketcher-react/src/script/ui/state/hotkeys.ts",
-        "packages/ketcher-react/src/script/ui/state/index.js",
-        "packages/ketcher-react/src/script/ui/state/options/index.js",
-        "packages/ketcher-react/src/script/ui/state/server/index.js",
+        "packages/ketcher-react/src/script/ui/state/index.ts",
+        "packages/ketcher-react/src/script/ui/state/options/index.ts",
+        "packages/ketcher-react/src/script/ui/state/server/index.ts",
         "packages/ketcher-react/src/script/ui/state/templates/index.ts",
-        "packages/ketcher-react/src/script/ui/state/toolbar/index.js",
+        "packages/ketcher-react/src/script/ui/state/toolbar/index.ts",
         "packages/ketcher-react/src/script/ui/utils/index.ts",
         "packages/ketcher-react/src/script/ui/views/components/StructEditor/StructEditor.tsx",
         "packages/ketcher-react/src/script/ui/views/modal/Modal.container.ts",
@@ -396,8 +396,7 @@
         "336054dcd"
       ],
       "files": [
-        "packages/ketcher-react/src/Editor.tsx",
-        "packages/ketcher-react/src/script/ui/state/editor/index.js",
+        "packages/ketcher-react/src/script/ui/state/editor/index.ts",
         "packages/ketcher-react/src/script/ui/views/components/StructEditor/StructEditor.tsx"
       ]
     },
@@ -468,13 +467,21 @@
       "key": "no-valence-mode-server-option",
       "summary": "Stop sending the valence-mode option on server conversions, and hide the Settings selector that sets it.",
       "verdict": "reapply",
-      "verdictNote": "interim, and removable on a known condition. Upstream added valence-mode at v3.18.0 (application/settings/schema.ts) and pickStandardServerOptions puts it in every convert request. The indigo-service deployed against this fork reports indigo 1.34.0 and answers that option with 500 {\"error\": \"'NoneType' object has no attribute 'loadMonomerLibrary'\"}, which fails every server-side conversion: getSmiles, every export, and the drawer's To Experiment path. The error names the monomer library and that is a red herring; monomerLibrary is sent by v3.10.0 too and removing it does not help. Measured by replaying the real 1.5MB request against the service and dropping one option at a time: struct alone returns 200, valence-mode alone reproduces the 500, and the full request with only valence-mode removed returns 200. REMOVE THIS DELTA once the deployed indigo-service reaches 1.45.0 or newer. valence-mode was added to indigo in 1.45.0: the option string is absent from the indigo-ketcher wasm at 1.38.0, 1.42.0 and 1.44.0, and present at 1.45.0, 1.45.1 and 1.46.0, which is the version ketcher v3.18.0 itself pins. Verify with the saved request before restoring the line. The Settings selector that sets this option was removed while the option is dropped, because a user could change it and nothing happened; restore the selector and the request line together.",
+      "verdictNote": "interim, and removable on a known condition. Upstream added valence-mode at v3.18.0 (application/settings/schema.ts) and pickStandardServerOptions puts it in every convert request. The indigo-service deployed against this fork reports indigo 1.34.0 and answers that option with 500 {\"error\": \"'NoneType' object has no attribute 'loadMonomerLibrary'\"}, which fails every server-side conversion: getSmiles, every export, and the drawer's To Experiment path. The error names the monomer library and that is a red herring; monomerLibrary is sent by v3.10.0 too and removing it does not help. Measured by replaying the real 1.5MB request against the service and dropping one option at a time: struct alone returns 200, valence-mode alone reproduces the 500, and the full request with only valence-mode removed returns 200. REMOVE THIS DELTA once the deployed indigo-service reaches 1.45.0 or newer. valence-mode was added to indigo in 1.45.0: the option string is absent from the indigo-ketcher wasm at 1.38.0, 1.42.0 and 1.44.0, and present at 1.45.0, 1.45.1 and 1.46.0, which is the version ketcher v3.18.0 itself pins. Verify with the saved request before restoring the line. The Settings selector that sets this option was removed while the option is dropped, because a user could change it and nothing happened; restore the selector and the request line together. At the v3.22.0-rc.1 merge upstream removed the valence-mode selector from the Settings dialog itself, so Settings.tsx is byte-identical to upstream and the claim keeps only remoteStructService.ts.",
       "covered": "none: proving this needs a live indigo-service, which neither the fork suite nor main's vitest talks to; replay a captured convert request against the running service instead",
       "commits": [],
       "files": [
-        "packages/ketcher-core/src/infrastructure/services/struct/remoteStructService.ts",
-        "packages/ketcher-react/src/script/ui/views/modal/components/meta/Settings/Settings.tsx"
+        "packages/ketcher-core/src/infrastructure/services/struct/remoteStructService.ts"
       ]
+    },
+    {
+      "key": "release-branch-dragctx-fix",
+      "summary": "Keep upstream's v3.18.0 release-branch fix for the Reaction Plus tool console errors (#11335).",
+      "verdict": "drop",
+      "verdictNote": "not a fork behaviour: upstream fixed #11335 on the v3.18.0 release branch after v3.19.0-rc.1 was cut, so the v3.19.0-rc.1 merge kept the release-branch form of both files. Dropped at the v3.20.0-rc.1 merge: upstream master carries the same fix, so bond.ts and reactionmap.ts are now byte-identical to upstream.",
+      "covered": "none: an upstream fix, which upstream's own tests cover",
+      "commits": ["16fd54cf4"],
+      "files": []
     },
     {
       "key": "repeat-unit-notation",
