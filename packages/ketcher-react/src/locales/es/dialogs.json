@@ -430,7 +430,10 @@
       "attachSchema": {
         "name": {
           "title": "Nombre de la molécula",
-          "invalidMessage": "La plantilla debe tener un nombre único no vacío y no superar los 128 símbolos"
+          "invalidMessage": "La plantilla debe tener un nombre único no vacío y no superar los 128 símbolos",
+          "emptyMessage": "El nombre de la plantilla no puede estar vacío",
+          "tooLongMessage": "El nombre de la plantilla no puede superar los 128 caracteres",
+          "duplicateMessage": "Ya existe una plantilla llamada '{{name}}'"
         }
       }
     },
