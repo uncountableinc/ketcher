@@ -77,12 +77,14 @@
     "yarn": "YARN IS NO LONGER USED, PLEASE USE NPM\nConversion instructions can be found in DEVNOTES.md"
   },
   "overrides": {
+    "cross-spawn": "^7.1.0",
     "nth-check": "^2.1.1",
     "handlebars": "4.7.9",
     "eslint": "10.9.0",
     "react-scripts": {
       "eslint": "10.9.0"
-    }
+    },
+    "websocket-driver": "^0.8.1"
   },
   "dependencies": {
     "@playwright/test": "^1.65.0",
