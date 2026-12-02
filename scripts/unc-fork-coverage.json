@@ -482,6 +482,53 @@
       "covered": "none: an upstream fix, which upstream's own tests cover",
       "commits": ["16fd54cf4"],
       "files": []
+    },
+    {
+      "key": "resin-bead-render",
+      "summary": "Draw a Resin pseudo atom as a shaded bead with a round selection contour.",
+      "verdict": "reapply",
+      "verdictNote": "Restored from the platform's ketcher-core 3.18.0-unc68 patch (main #281467), which the 3.22.0-unc70 release did not carry. The platform's Resin Bead import adds a Resin pseudo atom, and saved structures hold them, so without this each one draws as a text label.",
+      "covered": "none: SVG drawing with no model or serializer output, and no fork test exists yet",
+      "commits": ["42365b002"],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/reatom.ts"
+      ]
+    },
+    {
+      "key": "template-name-messages",
+      "summary": "Name the failed rule in the template name message: empty, longer than 128 characters, or a duplicate User Templates name.",
+      "verdict": "reapply",
+      "verdictNote": "Restored from the platform's ketcher-react 3.18.0-unc68 patch (main #198413, MAT-91454), which the 3.22.0-unc70 release did not carry.",
+      "covered": "none: no fork test exists yet",
+      "commits": ["42365b002"],
+      "files": [
+        "packages/ketcher-react/src/script/ui/data/schema/struct-schema.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/template-attach.tsx",
+        "packages/ketcher-react/src/locales/en/dialogs.json",
+        "packages/ketcher-react/src/locales/es/dialogs.json",
+        "packages/ketcher-react/src/locales/zh-CN/dialogs.json"
+      ]
+    },
+    {
+      "key": "load-fragment-commit",
+      "summary": "Commit a loaded fragment that is not a paste at the canvas centre, and dispatch the change event after every load that is not a fragment.",
+      "verdict": "reapply",
+      "verdictNote": "Restored from the platform's ketcher-react 3.18.0-unc68 patch (main #270447, MAT-98529), which the 3.22.0-unc70 release did not carry. Upstream starts the paste tool for every fragment, so the platform's addFragment import waits for a canvas click. The change event extends indigo-transform-persist from Indigo functions to every load that is not a fragment, so the host saves a structure that setMolecule loads.",
+      "covered": "playwright tests/specs/unc-regression/indigo-transform-change-event.spec.ts for the Indigo-function change event; the fragment placement has no fork test yet",
+      "commits": ["42365b002"],
+      "files": ["packages/ketcher-react/src/script/ui/state/shared.ts"]
+    },
+    {
+      "key": "dialog-key-target-and-text-focus",
+      "summary": "Close a dialog on Escape or Enter when the key event starts inside it, and keep focus in the Text Editor field when its dialog opens.",
+      "verdict": "reapply",
+      "verdictNote": "Restored from the platform's ketcher-react 3.18.0-unc68 patch (main #271382), which the 3.22.0-unc70 release did not carry. Lexical blurs the Text Editor on Escape before the dialog keydown handler runs, so a check of document.activeElement saw focus outside the dialog. The dialog also focused itself after Lexical's AutoFocusPlugin focused the field, so typed text did not land; the Text Editor opts out of dialog focus as the atom label edit dialog does.",
+      "covered": "none: both depend on browser focus order between Lexical and the dialog open timeout, which jest does not model, and no ketcher-autotests spec exists yet",
+      "commits": ["42365b002"],
+      "files": [
+        "packages/ketcher-react/src/components/Dialog/Dialog.tsx",
+        "packages/ketcher-react/src/script/ui/views/modal/components/Text/Text.tsx"
+      ]
     }
   ]
 }

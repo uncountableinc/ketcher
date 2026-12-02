@@ -638,18 +638,58 @@ export const textSchema: StructSchema = {
   },
 };
 
-export const attachSchema: StructSchema = {
-  title: 'Template edit',
-  type: 'object',
-  required: ['name'],
-  properties: {
-    name: {
-      title: 'dialogs:toolbox.structSchema.attachSchema.name.title',
-      type: 'string',
-      minLength: 1,
-      maxLength: 128,
-      invalidMessage: () =>
-        i18n.t('dialogs:toolbox.structSchema.attachSchema.name.invalidMessage'),
+const MAX_TEMPLATE_NAME_LENGTH = 128;
+
+interface TemplateLibraryEntry {
+  struct: { name: string };
+  props: { group?: string };
+}
+
+export function getTemplateNameValidationMessage(
+  name: unknown,
+  templateLib: ReadonlyArray<TemplateLibraryEntry>,
+) {
+  if (typeof name !== 'string' || name.trim().length === 0) {
+    return i18n.t(
+      'dialogs:toolbox.structSchema.attachSchema.name.emptyMessage',
+    );
+  }
+  if (name.length > MAX_TEMPLATE_NAME_LENGTH) {
+    return i18n.t(
+      'dialogs:toolbox.structSchema.attachSchema.name.tooLongMessage',
+    );
+  }
+  if (
+    templateLib.some(
+      (template) =>
+        template.struct.name === name &&
+        template.props.group === 'User Templates',
+    )
+  ) {
+    return i18n.t(
+      'dialogs:toolbox.structSchema.attachSchema.name.duplicateMessage',
+      { name },
+    );
+  }
+  return '';
+}
+
+export function getAttachSchema(
+  templateLib: ReadonlyArray<TemplateLibraryEntry>,
+): StructSchema {
+  return {
+    title: 'Template edit',
+    type: 'object',
+    required: ['name'],
+    properties: {
+      name: {
+        title: 'dialogs:toolbox.structSchema.attachSchema.name.title',
+        type: 'string',
+        minLength: 1,
+        maxLength: MAX_TEMPLATE_NAME_LENGTH,
+        invalidMessage: (name) =>
+          getTemplateNameValidationMessage(name, templateLib),
+      },
     },
-  },
-};
+  };
+}
