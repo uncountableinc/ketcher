@@ -433,7 +433,7 @@
           "invalidMessage": "模板名称必须唯一、非空，且长度不超过 128 个字符",
           "emptyMessage": "模板名称不能为空",
           "tooLongMessage": "模板名称不能超过 128 个字符",
-          "duplicateMessage": "名为“{{name}}”的模板已存在"
+          "duplicateMessage": "名为“{name}”的模板已存在"
         }
       }
     },

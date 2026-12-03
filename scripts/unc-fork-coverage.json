@@ -514,11 +514,12 @@
       "summary": "Name the failed rule in the template name message: empty, longer than 128 characters, or a duplicate User Templates name.",
       "verdict": "reapply",
       "verdictNote": "Restored from the platform's ketcher-react 3.18.0-unc68 patch (main #198413, MAT-91454), which the 3.22.0-unc70 release did not carry.",
-      "covered": "none: no fork test exists yet",
+      "covered": "jest packages/ketcher-react/src/script/ui/data/schema/struct-schema.test.ts",
       "commits": ["42365b002"],
       "files": [
         "packages/ketcher-react/src/script/ui/data/schema/struct-schema.ts",
         "packages/ketcher-react/src/script/ui/dialog/template/template-attach.tsx",
+        "packages/ketcher-react/src/script/ui/data/schema/struct-schema.test.ts",
         "packages/ketcher-react/src/locales/en/dialogs.json",
         "packages/ketcher-react/src/locales/es/dialogs.json",
         "packages/ketcher-react/src/locales/zh-CN/dialogs.json"
