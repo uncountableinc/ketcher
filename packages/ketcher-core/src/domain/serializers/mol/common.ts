@@ -19,6 +19,7 @@ import { Pile } from 'domain/entities/pile';
 import { SGroup } from 'domain/entities/sgroup';
 import type { Atom } from 'domain/entities/atom';
 import type { Struct } from 'domain/entities/struct';
+import { getDatPositionContribution } from 'domain/helpers/datPositionContributions';
 
 import type { Mapping } from './mol.types';
 import utils from './utils';
@@ -352,10 +353,14 @@ function saveDatToMolfile(
   const idstr = (sgMap[sgroup.id] + '').padStart(3);
 
   const data = sgroup.data;
-  if (!sgroup.pp) {
+  const getDatPosition = getDatPositionContribution(data.fieldName);
+  const datPosition = getDatPosition
+    ? getDatPosition(mol, sgroup.atoms[0])
+    : sgroup.pp;
+  if (!datPosition) {
     throw new Error('SGroup pp is not set');
   }
-  let pp = sgroup.pp;
+  let pp = datPosition;
   if (!data.absolute) pp = pp.sub(SGroup.getMassCentre(mol, sgroup.atoms));
   let lines: string[] = [];
   lines = [...lines, ...makeAtomBondLines('SAL', idstr, sgroup.atoms, atomMap)];
