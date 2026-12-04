@@ -91,6 +91,7 @@ import {
   LayerMap,
   Visel,
   paperPathFromSVGElement,
+  pickHostRenderOptions,
   fromFragmentDeletion,
   assert,
 } from 'ketcher-core';
@@ -547,6 +548,7 @@ class Editor implements KetcherEditor {
       microModeScale: SCALE,
       ...this.render.userOptions,
       ...(value ?? {}),
+      ...pickHostRenderOptions(this.render.options),
     });
     this.updateToolAfterOptionsChange(wasViewOnlyEnabled);
     this.render.setMolecule(struct);

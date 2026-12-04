@@ -16,6 +16,7 @@
 
 import { FunctionalGroup } from 'domain/entities/functionalGroup';
 import { SGroup, SUPERATOM_CLASS } from 'domain/entities/sgroup';
+import { Pile } from 'domain/entities/pile';
 import { MonomerMicromolecule } from 'domain/entities/monomerMicromolecule';
 import { Box2Abs } from 'domain/entities/box2Abs';
 import { Vec2 } from 'domain/entities/vec2';
@@ -35,7 +36,7 @@ import type {
   RaphaelPaper,
   RaphaelSet,
 } from 'raphael';
-import type { RenderOptions } from '../render.types';
+import type { RenderOptions, RepeatUnitNotation } from '../render.types';
 import { uniteHoverPaths } from './hoverPath';
 export { paperPathFromSVGElement } from './hoverPath';
 interface SGroupdrawBracketsOptions {
@@ -99,7 +100,11 @@ class ReSGroup extends ReObject {
           const connectivity: string = sgroup.data.connectivity || 'eu';
           const subscript = sgroup.data.subscript || 'n';
           SGroupdrawBracketsOptions.lowerIndexText = subscript;
-          SGroupdrawBracketsOptions.upperIndexText = connectivity.toUpperCase();
+          SGroupdrawBracketsOptions.upperIndexText =
+            getRepeatUnitConnectivityLabel(
+              connectivity,
+              this.render.options.repeatUnitNotation,
+            );
           break;
         }
         case 'COP': {
@@ -349,9 +354,52 @@ class ReSGroup extends ReObject {
   }
 }
 
+function getRepeatUnitConnectivityLabel(
+  connectivity: string,
+  repeatUnitNotation?: RepeatUnitNotation,
+): string | null {
+  if (repeatUnitNotation !== 'standard') {
+    return connectivity.toUpperCase();
+  }
+  const label = connectivity.toLowerCase();
+  return label === 'ht' ? null : label;
+}
+
+function getRepeatUnitCrossBondBrackets(
+  render: Render,
+  sgroup: SGroup,
+  bracketBox: Box2Abs,
+): BracketParams[] | null {
+  if (
+    render.options.repeatUnitNotation !== 'standard' ||
+    sgroup.type !== 'SRU'
+  ) {
+    return null;
+  }
+  const molecule = render.ctab.molecule;
+  const atomSet = new Pile<number>(sgroup.atoms);
+  const crossBondsPerAtom = SGroup.getCrossBonds(molecule, atomSet);
+  const crossBondAtomCount = Object.keys(crossBondsPerAtom).length;
+  const crossBondCount = Object.values(crossBondsPerAtom).flat().length;
+  if (crossBondAtomCount !== 2 || crossBondCount !== 2) {
+    return null;
+  }
+  return SGroup.getBracketParameters(
+    molecule,
+    crossBondsPerAtom,
+    atomSet,
+    bracketBox,
+    sgroup.bracketDirection,
+    sgroup.bracketDirection.rotateSC(1, 0),
+  ).map(
+    (bracket) => new BracketParams(bracket.c, bracket.d, bracket.w, bracket.h),
+  );
+}
+
 function SGroupdrawBrackets({
   set,
   render,
+  sgroup,
   bracketBox,
   direction,
   lowerIndexText,
@@ -359,7 +407,9 @@ function SGroupdrawBrackets({
   indexAttribute,
   superatomClass,
 }: SGroupdrawBracketsOptions): void {
-  const brackets = getBracketParameters(bracketBox, direction);
+  const brackets =
+    getRepeatUnitCrossBondBrackets(render, sgroup, bracketBox) ??
+    getBracketParameters(bracketBox, direction);
   let rightBracketIndex = -1;
 
   for (let i = 0; i < brackets.length; ++i) {
