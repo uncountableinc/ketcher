@@ -4,7 +4,7 @@ while ! git merge-base origin/master HEAD > /dev/null 2>&1; do
     echo "pre-push: origin/master and HEAD have no merge base. Fetch more history of both refs, then push again." >&2
     exit 1
   fi
-  git fetch --quiet --no-tags --deepen=100 origin master || exit 1
+  git fetch --quiet --no-tags --deepen=100 origin master $(git rev-list --max-parents=0 HEAD) || exit 1
   deepen_fetches=$((deepen_fetches + 1))
 done
 
