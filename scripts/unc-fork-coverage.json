@@ -130,6 +130,17 @@
       "verdictNote": "reapply: the suite cannot load on vanilla because upstream moved operations/base.ts, so this verdict is from source inspection - isInvertible appears nowhere in v3.18.0. At v3.21.0-rc.1 upstream's mode-history test seeds the molecule with a canvas load, which the fork keeps off the undo stack, so the fork's copy of that test adds the atom as an edit."
     },
     {
+      "key": "reaction-undo-stereo-parity",
+      "summary": "Preserve the source presence of KET stereo parity through reaction bond undo.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/editor/Editor.history.test.ts",
+      "commits": ["8318783ba"],
+      "files": [
+        "packages/ketcher-core/src/domain/entities/atom.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/fromKet/atomBondToStruct.ts"
+      ]
+    },
+    {
       "key": "indigo-stereo-style",
       "summary": "Send render-stereo-style to Indigo image rendering.",
       "verdict": "reapply",
