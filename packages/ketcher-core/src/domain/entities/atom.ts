@@ -73,6 +73,7 @@ export interface AtomQueryProperties {
 
 export interface AtomAttributes {
   stereoParity?: number;
+  stereoParityIsExplicit?: boolean;
   stereoLabel?: string | null;
   exactChangeFlag?: number;
   rxnFragmentType?: number;
@@ -210,6 +211,7 @@ export class Atom extends BaseMicromoleculeEntity implements BondEndpoint {
   rxnFragmentType: number;
   stereoLabel?: string | null;
   stereoParity: number;
+  stereoParityIsExplicit: boolean;
   hasImplicitH?: boolean;
   pseudo!: string;
 
@@ -292,6 +294,10 @@ export class Atom extends BaseMicromoleculeEntity implements BondEndpoint {
     this.stereoParity = getValueOrDefault(
       attributes.stereoParity,
       Atom.attrlist.stereoParity,
+    );
+    this.stereoParityIsExplicit = getValueOrDefault(
+      attributes.stereoParityIsExplicit,
+      true,
     );
 
     this.atomList = attributes.atomList

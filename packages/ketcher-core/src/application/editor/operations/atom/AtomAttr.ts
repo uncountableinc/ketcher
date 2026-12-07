@@ -21,6 +21,7 @@ import type { ReStruct } from '../../../render';
 type Data = {
   aid?: number;
   attribute?: string;
+  stereoParityIsExplicit?: boolean;
   value?: unknown;
 };
 
@@ -46,8 +47,15 @@ export class AtomAttr extends BaseOperation {
       this.data2 ??= {
         aid,
         attribute,
+        ...(attribute === 'stereoParity'
+          ? { stereoParityIsExplicit: atom.stereoParityIsExplicit }
+          : {}),
         value: Reflect.get(atom, attribute),
       };
+
+      if (attribute === 'stereoParity') {
+        atom.stereoParityIsExplicit = this.data.stereoParityIsExplicit ?? true;
+      }
 
       Reflect.set(atom, attribute, value);
       BaseOperation.invalidateAtom(restruct, aid);

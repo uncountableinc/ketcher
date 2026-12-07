@@ -132,7 +132,9 @@ function atomToKet(source: Atom, monomer?: BaseMonomer): KetAtomNode {
   ifDef(result, 'selected', source.getInitiallySelected());
   // stereo
   ifDef(result, 'stereoLabel', source.stereoLabel, null);
-  ifDef(result, 'stereoParity', source.stereoParity, 0);
+  if (source.stereoParityIsExplicit) {
+    ifDef(result, 'stereoParity', source.stereoParity, 0);
+  }
   // query
   ifDef(result, 'ringBondCount', source.ringBondCount, 0);
   ifDef(result, 'substitutionCount', source.substitutionCount, 0);

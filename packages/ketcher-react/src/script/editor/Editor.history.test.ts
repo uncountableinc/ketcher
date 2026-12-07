@@ -1,15 +1,18 @@
 import {
   Action,
+  Bond,
   Command,
   CoreEditor,
   EditorHistory,
   EditorType,
   FlexMode,
+  KetSerializer,
   KetMonomerClass,
   RenderersManager,
   Vec2,
   assert,
   fromAtomAddition,
+  bondChangingAction,
   ketcherProvider,
 } from 'ketcher-core';
 import Editor from './Editor';
@@ -17,6 +20,38 @@ import {
   initKeydownListener,
   removeKeydownListener,
 } from '../ui/state/hotkeys';
+
+const REACTION_KET = JSON.stringify({
+  root: {
+    nodes: [
+      { $ref: 'mol0' },
+      {
+        type: 'arrow',
+        data: {
+          mode: 'open-angle',
+          pos: [
+            { x: 4, y: 0, z: 0 },
+            { x: 5, y: 0, z: 0 },
+          ],
+        },
+      },
+    ],
+  },
+  mol0: {
+    type: 'molecule',
+    atoms: [
+      { label: 'C', location: [-4.371138828673793e-8, -1, 0] },
+      { label: 'C', location: [0, 0, 0], stereoLabel: 'abs', cip: 'R' },
+      { label: 'N', location: [-0.866025447845459, 0.4999999403953552, 0] },
+      { label: 'O', location: [0.8660253882408142, 0.5, 0] },
+    ],
+    bonds: [
+      { type: 1, atoms: [1, 0], stereo: 6 },
+      { type: 1, atoms: [1, 2] },
+      { type: 1, atoms: [1, 3] },
+    ],
+  },
+});
 
 describe('History across molecule and macromolecule modes', () => {
   let micro: Editor;
@@ -279,5 +314,23 @@ describe('History across molecule and macromolecule modes', () => {
     expect(micro.historyStack.every((entry) => entry instanceof Action)).toBe(
       true,
     );
+  });
+
+  it('restores the original reaction KET after undoing a bond flip', () => {
+    micro.struct(new KetSerializer().deserialize(REACTION_KET));
+    micro.clearHistory();
+
+    const bond = micro.struct().bonds.get(0);
+    assert(bond);
+    micro.update(
+      bondChangingAction(micro.render.ctab, 0, bond, {
+        type: Bond.PATTERN.TYPE.SINGLE,
+        stereo: Bond.PATTERN.STEREO.UP,
+      }),
+    );
+    micro.undo();
+
+    const savedKet = JSON.parse(new KetSerializer().serialize(micro.struct()));
+    expect(savedKet.mol0.atoms[1]).not.toHaveProperty('stereoParity');
   });
 });

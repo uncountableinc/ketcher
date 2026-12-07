@@ -107,6 +107,7 @@ export function atomToStruct(source) {
   ifDef(params, 'implicitHCount', source.implicitHCount);
 
   const newAtom = new Atom(params as AtomAttributes);
+  newAtom.stereoParityIsExplicit = Object.hasOwn(source, 'stereoParity');
   newAtom.setInitiallySelected(source.selected);
   return newAtom;
 }
