@@ -7,11 +7,21 @@ jest.mock('application/render/raphaelRender', () => ({
   })),
 }));
 
+import fs from 'fs';
+import path from 'path';
 import { Struct } from 'domain/entities/struct';
+import { KetSerializer } from 'domain/serializers';
 import { RenderStruct } from 'application/render/renderStruct';
 import { Render } from 'application/render/raphaelRender';
 
 const renderMock = jest.mocked(Render);
+const connectedMonomersKet = fs.readFileSync(
+  path.join(
+    __dirname,
+    '../../../../../ketcher-autotests/tests/test-data/KET/two-monomers-connected-with-each-other.ket',
+  ),
+  'utf8',
+);
 
 describe('RenderStruct', () => {
   const originalPolymerMode = globalThis.isPolymerEditorTurnedOn;
@@ -35,6 +45,25 @@ describe('RenderStruct', () => {
       width: 98,
       height: 98,
     });
+  });
+
+  it('renders and caches two connected monomers loaded from KET', () => {
+    const struct = new KetSerializer().deserialize(connectedMonomersKet);
+    const firstWrapper = document.createElement('div');
+    const secondWrapper = document.createElement('div');
+
+    RenderStruct.render(firstWrapper, struct, {
+      cachePrefix: 'connected-monomers',
+    });
+    RenderStruct.render(secondWrapper, struct, {
+      cachePrefix: 'connected-monomers',
+    });
+
+    expect(renderMock).toHaveBeenCalledTimes(1);
+    expect(renderMock.mock.results[0].value.setMolecule).toHaveBeenCalledTimes(
+      1,
+    );
+    expect(secondWrapper.innerHTML).toBe('<svg></svg>');
   });
 
   it('keeps cache entries isolated by options and polymer mode', () => {

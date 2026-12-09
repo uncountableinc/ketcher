@@ -119,14 +119,17 @@ export class RenderStruct {
             }
           : {}),
       };
-      const cacheKey = getRenderCacheKey(
-        struct,
-        cachePrefix,
-        defaultOptions(extendedOptions),
-      );
-      const cachedSvg = shouldCache ? renderCache.get(cacheKey) : undefined;
+      const cacheKey = shouldCache
+        ? getRenderCacheKey(
+            struct,
+            cachePrefix,
+            defaultOptions(extendedOptions),
+          )
+        : undefined;
+      const cachedSvg =
+        cacheKey === undefined ? undefined : renderCache.get(cacheKey);
 
-      if (shouldCache && cachedSvg !== undefined) {
+      if (cachedSvg !== undefined) {
         wrapperElement.innerHTML = cachedSvg;
         return;
       }
@@ -191,7 +194,7 @@ export class RenderStruct {
 
       this.removeSmallAttachmentPointLabelsInModal(rnd, options);
 
-      if (shouldCache) {
+      if (cacheKey !== undefined) {
         renderCache.set(cacheKey, rnd.clientArea.innerHTML);
       }
     }

@@ -562,7 +562,7 @@
     },
     {
       "key": "render-cache-key-and-lru",
-      "summary": "Key rendered structures by their fields and options, and evict old entries from the bounded cache.",
+      "summary": "Key rendered structures by an explicit list of their fields and their options, and evict old entries from the bounded cache.",
       "verdict": "reapply",
       "covered": "jest packages/ketcher-core/__tests__/application/render/renderCacheKey.test.ts packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
       "commits": [],
