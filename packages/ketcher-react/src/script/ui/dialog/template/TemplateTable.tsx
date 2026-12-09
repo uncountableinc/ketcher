@@ -52,7 +52,6 @@ interface TemplateTableProps {
 }
 
 const COLUMN_COUNT = 4;
-const TEMPLATE_TILE_SIZE = 100;
 const TWO_ROW_TITLE_HEIGHT = 147;
 const ONE_ROW_TITLE_HEIGHT = 134;
 const ROW_WINDOW_MARGIN = 2;
@@ -270,17 +269,6 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
     visibleRowsForRender,
   ]);
 
-  const optimizedRenderOptions = useMemo(
-    () => ({
-      ...renderOptions,
-      wrapperDimensions: {
-        width: TEMPLATE_TILE_SIZE,
-        height: TEMPLATE_TILE_SIZE,
-      },
-    }),
-    [renderOptions],
-  );
-
   return (
     <div
       className={clsx(classes.tableContent, {
@@ -320,7 +308,7 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
                       shouldRenderPreview={previewedTemplateIndexesForRender.has(
                         templateIndex,
                       )}
-                      renderOptions={optimizedRenderOptions}
+                      renderOptions={renderOptions}
                       onSelect={onSelect}
                       onDelete={onDelete}
                       onAttach={onAttach}

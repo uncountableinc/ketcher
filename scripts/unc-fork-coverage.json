@@ -557,6 +557,29 @@
         "packages/ketcher-core/src/application/render/restruct/reloop.ts",
         "packages/ketcher-core/src/application/render/restruct/ringMarkerEllipse.ts"
       ]
+    },
+    {
+      "key": "bundled-library-preview-artifact",
+      "summary": "Generate deterministic previews for all bundled structure library records.",
+      "verdict": "reapply",
+      "covered": "scripts/codemods/generate-library-previews.mjs",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/templates/generated-library-previews.ts"
+      ]
+    },
+    {
+      "key": "template-tile-contract",
+      "summary": "Use one fixed 98x98 render contract for template previews.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/templateRenderOptions.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx"
+      ]
     }
   ]
 }
