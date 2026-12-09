@@ -511,6 +511,22 @@
       ]
     },
     {
+      "key": "template-library-virtual-window",
+      "summary": "Render only template rows near the scroll viewport and queue one preview per idle tick.",
+      "verdict": "reapply",
+      "verdictNote": "The platform keeps User Templates in browser local storage, so the complete collection remains available for search while the dialog mounts only rows near the viewport.",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx and Playwright ketcher-autotests/tests/specs/Templates/Custom-Templates/custom-templates.spec.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/useSaltsAndSolvets.ts"
+      ]
+    },
+    {
       "key": "load-fragment-commit",
       "summary": "Commit a loaded fragment that is not a paste at the canvas centre, and dispatch the change event after every load that is not a fragment.",
       "verdict": "reapply",
@@ -529,27 +545,6 @@
       "files": [
         "packages/ketcher-react/src/components/Dialog/Dialog.tsx",
         "packages/ketcher-react/src/script/ui/views/modal/components/Text/Text.tsx"
-      ]
-    },
-    {
-      "key": "template-row-window",
-      "summary": "Keep fixed-height rows and viewport-windowed template previews.",
-      "verdict": "reapply",
-      "covered": "playwright ketcher-autotests/tests/specs/Templates/Template-Library/template-library.spec.ts",
-      "commits": ["7def39236"],
-      "files": [
-        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less"
-      ]
-    },
-    {
-      "key": "template-dialog-filter-path",
-      "summary": "Filter salts and solvents in the template dialog in one render pass.",
-      "verdict": "reapply",
-      "covered": "none: the fork has no dedicated regression test for the salts and solvents filter path",
-      "commits": ["e318f42f0"],
-      "files": [
-        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
-        "packages/ketcher-react/src/script/ui/dialog/template/useSaltsAndSolvets.ts"
       ]
     },
     {
