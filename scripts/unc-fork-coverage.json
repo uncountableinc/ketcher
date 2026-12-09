@@ -530,6 +530,19 @@
         "packages/ketcher-react/src/components/Dialog/Dialog.tsx",
         "packages/ketcher-react/src/script/ui/views/modal/components/Text/Text.tsx"
       ]
+    },
+    {
+      "key": "template-tile-contract",
+      "summary": "Use one fixed 98x98 render contract for template previews.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/templateRenderOptions.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx"
+      ]
     }
   ]
 }

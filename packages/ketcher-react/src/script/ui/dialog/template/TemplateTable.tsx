@@ -14,14 +14,7 @@
  * limitations under the License.
  ***************************************************************************/
 
-import {
-  type FC,
-  useState,
-  useEffect,
-  useRef,
-  useTransition,
-  useLayoutEffect,
-} from 'react';
+import { type FC, useState, useEffect, useTransition } from 'react';
 import type { Struct } from 'ketcher-core';
 import type { IStructRenderProps } from 'components';
 import clsx from 'clsx';
@@ -75,45 +68,11 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
     getInitialPreviewCount(templates.length),
   );
   const [, startTransition] = useTransition();
-  const [containerSize, setContainerSize] = useState<{
-    width: number;
-    height: number;
-  } | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   if (templates !== prevTemplates) {
     setPrevTemplates(templates);
     setPreviewRenderedCount(getInitialPreviewCount(templates.length));
   }
-
-  // Calculate container size once to avoid getBoundingClientRect() calls during rendering
-  // This prevents forced reflows when rendering multiple items in a batch
-  useLayoutEffect(() => {
-    if (!containerRef.current) {
-      return;
-    }
-
-    const updateContainerSize = (width: number, height: number) => {
-      setContainerSize((previousSize) => {
-        if (previousSize?.width === width && previousSize.height === height) {
-          return previousSize;
-        }
-
-        return { width, height };
-      });
-    };
-
-    const container = containerRef.current;
-    const initialRect = container.getBoundingClientRect();
-    updateContainerSize(initialRect.width, initialRect.height);
-
-    const resizeObserver = new ResizeObserver(([entry]) => {
-      updateContainerSize(entry.contentRect.width, entry.contentRect.height);
-    });
-    resizeObserver.observe(container);
-
-    return () => resizeObserver.disconnect();
-  }, []);
 
   useEffect(() => {
     if (previewRenderedCount >= templates.length) {
@@ -147,13 +106,6 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
     return () => globalThis.cancelAnimationFrame(frameId);
   }, [previewRenderedCount, templates.length, startTransition]);
 
-  // Pass container size to StructRender to avoid getBoundingClientRect() calls
-  // This eliminates forced reflows during rendering batches
-  const optimizedRenderOptions = {
-    ...renderOptions,
-    ...(containerSize && { wrapperDimensions: containerSize }),
-  };
-
   return (
     <div
       className={clsx(classes.tableContent, {
@@ -161,7 +113,6 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
         [classes.twoRowsTitleTable]: titleRows !== 1,
       })}
       data-testid="templates-modal"
-      ref={containerRef}
     >
       {templates.map((tmpl, i) => (
         <TemplateItem
@@ -170,7 +121,7 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
           index={i}
           isSelected={selected?.struct === tmpl.struct}
           shouldRenderPreview={i < previewRenderedCount}
-          renderOptions={optimizedRenderOptions}
+          renderOptions={renderOptions}
           onSelect={onSelect}
           onDelete={onDelete}
           onAttach={onAttach}
