@@ -530,6 +530,17 @@
         "packages/ketcher-react/src/components/Dialog/Dialog.tsx",
         "packages/ketcher-react/src/script/ui/views/modal/components/Text/Text.tsx"
       ]
+    },
+    {
+      "key": "aromatic-ring-ellipse",
+      "summary": "Fit aromatic ring markers to flattened ring geometry while keeping the existing circle for regular rings.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/aromatic-ring-ellipse.test.ts",
+      "commits": ["48588fa77b"],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/reloop.ts",
+        "packages/ketcher-core/src/application/render/restruct/ringMarkerEllipse.ts"
+      ]
     }
   ]
 }
