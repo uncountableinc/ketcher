@@ -1,8 +1,32 @@
+import fs from 'fs';
+import path from 'path';
+import { Atom } from 'domain/entities/atom';
 import { Struct } from 'domain/entities/struct';
-import { getRenderCacheKey } from 'application/render/renderCacheKey';
+import { Vec2 } from 'domain/entities/vec2';
+import { KetSerializer } from 'domain/serializers';
+import {
+  getRenderCacheKey,
+  STRUCT_KEY_FIELDS,
+} from 'application/render/renderCacheKey';
 import defaultOptions from 'application/render/options';
 
 const renderOptions = defaultOptions({});
+const excludedStructFields = [
+  'name',
+  'abbreviation',
+  'nextArrowId',
+  'halfBonds',
+  'loops',
+  'sGroupForest',
+  'functionalGroups',
+];
+const connectedMonomersKet = fs.readFileSync(
+  path.join(
+    __dirname,
+    '../../../../../ketcher-autotests/tests/test-data/KET/two-monomers-connected-with-each-other.ket',
+  ),
+  'utf8',
+);
 
 describe('getRenderCacheKey', () => {
   const originalPolymerMode = globalThis.isPolymerEditorTurnedOn;
@@ -11,29 +35,44 @@ describe('getRenderCacheKey', () => {
     globalThis.isPolymerEditorTurnedOn = originalPolymerMode;
   });
 
-  it('includes every serializable Struct field except the excluded fields', () => {
+  it('keys or excludes every Struct field', () => {
+    expect(Object.keys(new Struct()).sort()).toEqual(
+      [...Object.keys(STRUCT_KEY_FIELDS), ...excludedStructFields].sort(),
+    );
+  });
+
+  it('changes when an atom changes', () => {
     const struct = new Struct();
+    const atomId = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(0, 0) }),
+    );
     const initialKey = getRenderCacheKey(struct, 'templates', renderOptions);
-    const excludedFields = new Set([
-      'name',
-      'abbreviation',
-      'nextArrowId',
-      'halfBonds',
-      'sGroupForest',
-    ]);
 
-    for (const field of Object.keys(struct)) {
-      if (excludedFields.has(field)) {
-        continue;
-      }
+    struct.atoms.set(atomId, new Atom({ label: 'N', pp: new Vec2(0, 0) }));
 
-      const originalValue = Reflect.get(struct, field);
-      Reflect.set(struct, field, { changed: field });
-      expect(getRenderCacheKey(struct, 'templates', renderOptions)).not.toBe(
-        initialKey,
-      );
-      Reflect.set(struct, field, originalValue);
-    }
+    expect(getRenderCacheKey(struct, 'templates', renderOptions)).not.toBe(
+      initialKey,
+    );
+  });
+
+  it('keys connected monomers without walking the monomer graph', () => {
+    const serializer = new KetSerializer();
+    const initialKey = getRenderCacheKey(
+      serializer.deserialize(connectedMonomersKet),
+      'templates',
+      renderOptions,
+    );
+
+    expect(
+      getRenderCacheKey(
+        serializer.deserialize(connectedMonomersKet),
+        'templates',
+        renderOptions,
+      ),
+    ).toBe(initialKey);
+    expect(
+      getRenderCacheKey(new Struct(), 'templates', renderOptions),
+    ).not.toBe(initialKey);
   });
 
   it('does not use the structure name in the key', () => {
@@ -51,12 +90,7 @@ describe('getRenderCacheKey', () => {
     const struct = new Struct();
     const initialKey = getRenderCacheKey(struct, 'templates', renderOptions);
 
-    for (const field of [
-      'abbreviation',
-      'nextArrowId',
-      'halfBonds',
-      'sGroupForest',
-    ]) {
+    for (const field of excludedStructFields) {
       const originalValue = Reflect.get(struct, field);
       Reflect.set(struct, field, { changed: field });
       expect(getRenderCacheKey(struct, 'templates', renderOptions)).toBe(
@@ -71,12 +105,16 @@ describe('getRenderCacheKey', () => {
     const initialKey = getRenderCacheKey(struct, 'templates', renderOptions);
     const changedOptions = { ...renderOptions, autoScaleMargin: 10 };
 
-    globalThis.isPolymerEditorTurnedOn = !originalPolymerMode;
-
     expect(getRenderCacheKey(struct, 'templates', changedOptions)).not.toBe(
       initialKey,
     );
     expect(getRenderCacheKey(struct, 'other', renderOptions)).not.toBe(
+      initialKey,
+    );
+
+    globalThis.isPolymerEditorTurnedOn = !originalPolymerMode;
+
+    expect(getRenderCacheKey(struct, 'templates', renderOptions)).not.toBe(
       initialKey,
     );
   });
