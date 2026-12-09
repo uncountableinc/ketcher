@@ -2,6 +2,20 @@ name: Generate Bundled Library Previews
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - master
+      - 'release/**'
+    paths:
+      - '.github/workflows/generate-library-previews.yml'
+      - 'scripts/codemods/generate-library-previews.mjs'
+      - 'packages/ketcher-react/src/templates/*.sdf'
+      - 'packages/ketcher-react/src/templates/generated-library-previews.ts'
+      - 'packages/ketcher-react/src/script/ui/data/schema/options-schema.ts'
+      - 'packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less'
+      - 'packages/ketcher-react/src/style/**'
+      - 'packages/ketcher-core/src/**'
+      - 'package-lock.json'
 
 permissions:
   contents: read
@@ -19,13 +33,15 @@ jobs:
         run: npm ci
       - name: Build core
         run: npm run build:core
+      - name: Keep committed artifact
+        run: cp packages/ketcher-react/src/templates/generated-library-previews.ts "$RUNNER_TEMP/committed-library-previews.ts"
       - name: Generate previews
         run: npm run generate:library-previews
-      - name: Verify generated artifact
-        run: npm run check:library-previews
       - name: Upload generated artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: generated-library-previews
           path: packages/ketcher-react/src/templates/generated-library-previews.ts
           retention-days: 5
+      - name: Compare committed artifact
+        run: cmp "$RUNNER_TEMP/committed-library-previews.ts" packages/ketcher-react/src/templates/generated-library-previews.ts

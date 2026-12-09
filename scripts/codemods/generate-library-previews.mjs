@@ -19,8 +19,14 @@ const PREVIEW_MODULE = join(
   REPO_ROOT,
   'packages/ketcher-react/src/templates/generated-library-previews.ts',
 );
-const PREVIEW_WIDTH = 100;
-const PREVIEW_HEIGHT = 100;
+const DEFAULT_SETTINGS_MODULE = join(
+  REPO_ROOT,
+  'packages/ketcher-react/src/script/ui/data/schema/options-schema.ts',
+);
+const TEMPLATE_TILE_STYLES = join(
+  REPO_ROOT,
+  'packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less',
+);
 const RAW_BYTE_LIMIT = 13_000_000;
 const GZIP_BYTE_LIMIT = 700_000;
 const EXPECTED_RECORD_COUNTS = {
@@ -42,15 +48,63 @@ const SOURCES = [
     path: 'packages/ketcher-react/src/templates/salts-and-solvents.sdf',
   },
 ];
-const RENDER_OPTIONS = {
-  autoScaleMargin: 10,
-  downScale: true,
-  height: PREVIEW_HEIGHT,
-  offset: { x: 0, y: 0, z: 0 },
-  width: PREVIEW_WIDTH,
-  wrapperDimensions: { width: PREVIEW_WIDTH, height: PREVIEW_HEIGHT },
-  zoom: 1,
-};
+const RENDER_SIGNATURE_KEYS = [
+  'bondSpacing',
+  'bondLength',
+  'bondLengthUnit',
+  'stereoBondWidth',
+  'stereoBondWidthUnit',
+  'bondThickness',
+  'bondThicknessUnit',
+  'downScale',
+  'rescaleAmount',
+  'radiusScaleFactor',
+  'showStereoFlags',
+  'absFlagLabel',
+  'andFlagLabel',
+  'mixedFlagLabel',
+  'orFlagLabel',
+  'disableQueryElements',
+  'showAtomIds',
+  'showBondIds',
+  'showHalfBondIds',
+  'showLoopIds',
+  'showValenceWarnings',
+  'autoScale',
+  'autoScaleMargin',
+  'maxBondLength',
+  'atomColoring',
+  'hideImplicitHydrogen',
+  'hideTerminalLabels',
+  'carbonExplicitly',
+  'showCharge',
+  'showHydrogenLabels',
+  'showValence',
+  'aromaticCircle',
+  'microModeScale',
+  'macroModeScale',
+  'lineWidth',
+  'bondSpace',
+  'stereoBond',
+  'subFontSize',
+  'font',
+  'fontsz',
+  'fontszUnit',
+  'fontszsubUnit',
+  'fontszsub',
+  'fontRLabel',
+  'fontRLogic',
+  'hashSpacing',
+  'hashSpacingUnit',
+  'stereoLabelStyle',
+  'colorStereogenicCenters',
+  'colorOfAbsoluteCenters',
+  'colorOfAndCenters',
+  'colorOfOrCenters',
+  'autoFadeOfStereoLabels',
+  'previewOpacity',
+  'labelInPreview',
+];
 const require = createRequire(import.meta.url);
 const RAPHAEL_MODULE = require.resolve('raphael');
 
@@ -76,10 +130,31 @@ async function loadSources() {
 function createBrowserEntry(sources) {
   const browserSources = sources.map(({ key, raw }) => ({ key, raw }));
   return `import Raphael from 'raphael';
+import templateTableClasses from ${JSON.stringify(`/@fs${TEMPLATE_TILE_STYLES}`)};
 globalThis.require = () => Raphael;
-const { RenderStruct, SdfSerializer } = await import('ketcher-core');
+const { provideEditorSettings, Render, RenderStruct, SdfSerializer } =
+  await import('ketcher-core');
+const { getDefaultOptions } = await import(
+  ${JSON.stringify(`/@fs${DEFAULT_SETTINGS_MODULE}`)}
+);
 const sources = ${JSON.stringify(browserSources)};
-const renderOptions = ${JSON.stringify(RENDER_OPTIONS)};
+const renderSignatureKeys = ${JSON.stringify(RENDER_SIGNATURE_KEYS)};
+const createTileRenderOptions = () => {
+  const editorArea = document.createElement('div');
+  document.body.append(editorArea);
+  const editorRender = new Render(editorArea, {
+    microModeScale: provideEditorSettings().microModeScale,
+    ...getDefaultOptions(),
+  });
+  editorArea.remove();
+  const { offset, externalZoomScale, ...editorOptions } = editorRender.options;
+  return {
+    ...editorOptions,
+    autoScaleMargin: 10,
+    downScale: true,
+    zoom: 1,
+  };
+};
 const normalizeSvg = (svg) => {
   const objectIds = new Map();
   return svg.replace(/-obj[a-z0-9]+/g, (objectId) => {
@@ -93,16 +168,24 @@ const normalizeSvg = (svg) => {
 window.generateLibraryPreviews = async () => {
   await document.fonts.ready;
   const container = document.createElement('div');
-  container.style.height = '${PREVIEW_HEIGHT}px';
-  container.style.width = '${PREVIEW_WIDTH}px';
+  container.className = templateTableClasses.struct;
   document.body.append(container);
+  const tileClientSize = {
+    width: container.clientWidth,
+    height: container.clientHeight,
+  };
+  const tileRenderOptions = createTileRenderOptions();
+  const renderSignature = Object.fromEntries(
+    renderSignatureKeys.map((key) => [key, tileRenderOptions[key] ?? null]),
+  );
   const previews = {};
   for (const source of sources) {
     const items = new SdfSerializer().deserialize(source.raw);
     previews[source.key] = items.map((item, index) => {
       container.innerHTML = '';
       RenderStruct.render(container, item.struct, {
-        ...renderOptions,
+        ...tileRenderOptions,
+        wrapperDimensions: tileClientSize,
         cachePrefix: 'library-preview',
         needCache: false,
       });
@@ -125,7 +208,7 @@ window.generateLibraryPreviews = async () => {
     });
   }
   container.remove();
-  return previews;
+  return { previews, renderSignature, tileClientSize };
 };
 `;
 }
@@ -189,22 +272,19 @@ async function renderPreviews(sources) {
   }
 }
 
-function createMetadata(sources, previews, rawByteLength, gzipByteLength) {
+function createMetadata(sources, rendered) {
   return {
     sourceHashes: Object.fromEntries(
       sources.map((source) => [source.key, source.sourceHash]),
     ),
     recordCounts: Object.fromEntries(
-      sources.map((source) => [source.key, previews[source.key].length]),
+      sources.map((source) => [
+        source.key,
+        rendered.previews[source.key].length,
+      ]),
     ),
-    renderSignature: {
-      height: PREVIEW_HEIGHT,
-      offset: { x: 0, y: 0, z: 0 },
-      width: PREVIEW_WIDTH,
-      zoom: 1,
-    },
-    rawByteLength,
-    gzipByteLength,
+    tileClientSize: rendered.tileClientSize,
+    renderSignature: rendered.renderSignature,
   };
 }
 
@@ -218,27 +298,15 @@ function formatPreviewModule(previews, metadata) {
   ].join('');
 }
 
-function createGeneratedModule(sources, previews) {
-  let metadata = createMetadata(sources, previews, 0, 0);
-  for (let iteration = 0; iteration < 5; iteration += 1) {
-    const moduleText = formatPreviewModule(previews, metadata);
-    const rawByteLength = Buffer.byteLength(moduleText);
-    const gzipByteLength = gzipSync(moduleText).byteLength;
-    const nextMetadata = createMetadata(
-      sources,
-      previews,
-      rawByteLength,
-      gzipByteLength,
-    );
-    if (
-      nextMetadata.rawByteLength === metadata.rawByteLength &&
-      nextMetadata.gzipByteLength === metadata.gzipByteLength
-    ) {
-      return { metadata, moduleText };
-    }
-    metadata = nextMetadata;
-  }
-  throw new Error('The preview module size metadata did not stabilize');
+function createGeneratedModule(sources, rendered) {
+  const metadata = createMetadata(sources, rendered);
+  const moduleText = formatPreviewModule(rendered.previews, metadata);
+  return {
+    metadata,
+    moduleText,
+    rawByteLength: Buffer.byteLength(moduleText),
+    gzipByteLength: gzipSync(moduleText).byteLength,
+  };
 }
 
 function readGeneratedMetadata(moduleText) {
@@ -254,14 +322,6 @@ function readGeneratedMetadata(moduleText) {
 function checkMetadata(sources, moduleText, metadata) {
   const actualRawByteLength = Buffer.byteLength(moduleText);
   const actualGzipByteLength = gzipSync(moduleText).byteLength;
-  assertCondition(
-    metadata.rawByteLength === actualRawByteLength,
-    `The generated preview raw-byte count is ${metadata.rawByteLength}, expected ${actualRawByteLength}`,
-  );
-  assertCondition(
-    metadata.gzipByteLength === actualGzipByteLength,
-    `The generated preview gzip-byte count is ${metadata.gzipByteLength}, expected ${actualGzipByteLength}`,
-  );
   assertCondition(
     actualRawByteLength <= RAW_BYTE_LIMIT,
     `The generated preview module exceeds the ${RAW_BYTE_LIMIT}-byte raw budget`,
@@ -289,14 +349,15 @@ async function main() {
     `Unsupported mode ${mode}. Use --write or --check.`,
   );
   const sources = await loadSources();
-  const previews = await renderPreviews(sources);
+  const rendered = await renderPreviews(sources);
   for (const source of sources) {
+    const recordCount = rendered.previews[source.key].length;
     assertCondition(
-      previews[source.key].length === EXPECTED_RECORD_COUNTS[source.key],
-      `${source.path} has ${previews[source.key].length} records, expected ${EXPECTED_RECORD_COUNTS[source.key]}`,
+      recordCount === EXPECTED_RECORD_COUNTS[source.key],
+      `${source.path} has ${recordCount} records, expected ${EXPECTED_RECORD_COUNTS[source.key]}`,
     );
   }
-  const generated = createGeneratedModule(sources, previews);
+  const generated = createGeneratedModule(sources, rendered);
   checkMetadata(sources, generated.moduleText, generated.metadata);
 
   if (mode === '--write') {
@@ -305,7 +366,7 @@ async function main() {
       `Generated ${Object.values(generated.metadata.recordCounts).reduce((total, count) => total + count, 0)} previews in ${PREVIEW_MODULE}`,
     );
     console.log(
-      `Preview artifact size: ${generated.metadata.rawByteLength} raw bytes, ${generated.metadata.gzipByteLength} gzip bytes`,
+      `Preview artifact size: ${generated.rawByteLength} raw bytes, ${generated.gzipByteLength} gzip bytes`,
     );
     return;
   }
