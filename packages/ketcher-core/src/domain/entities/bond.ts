@@ -26,11 +26,14 @@ import type { SGroup } from 'domain/entities/sgroup';
 import type { BondCIP } from 'domain/entities/types';
 import { HAPTIC_BOND_TYPE } from 'domain/constants/bonds';
 
+export type BondDisplay = 'bold';
+
 export interface BondAttributes {
   reactingCenterStatus?: number | null;
   topology?: number | null;
   customQuery?: string | null;
   stereo?: number;
+  display?: BondDisplay;
   xxx?: string;
   type: number;
   end: number;
@@ -100,6 +103,7 @@ export class Bond extends BaseMicromoleculeEntity {
     reactingCenterStatus: Bond.PATTERN.REACTING_CENTER.UNMARKED,
     cip: null,
     customQuery: null,
+    display: undefined,
   };
 
   begin: number;
@@ -107,6 +111,7 @@ export class Bond extends BaseMicromoleculeEntity {
   readonly type: number;
   readonly xxx: string;
   stereo: number;
+  display?: BondDisplay;
   readonly topology: number | null;
   readonly reactingCenterStatus: number | null;
   customQuery: string | null;
@@ -131,6 +136,7 @@ export class Bond extends BaseMicromoleculeEntity {
     this.type = attributes.type;
     this.xxx = attributes.xxx ?? '';
     this.stereo = Bond.PATTERN.STEREO.NONE;
+    this.display = attributes.display;
     this.topology = Bond.PATTERN.TOPOLOGY.EITHER;
     this.customQuery = null;
     this.reactingCenterStatus = 0;

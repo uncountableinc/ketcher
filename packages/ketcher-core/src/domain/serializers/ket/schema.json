@@ -290,6 +290,10 @@
         "cip": {
           "type": "string",
           "enum": ["Z", "E", "M", "P"]
+        },
+        "display": {
+          "type": "string",
+          "enum": ["bold"]
         }
       },
       "oneOf": [
@@ -319,6 +323,24 @@
           "properties": {
             "customQuery": {
               "type": "string"
+            }
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": ["display"]
+          },
+          "then": {
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "enum": [1, 2, 3, 4]
+              },
+              "stereo": {
+                "enum": [0]
+              }
             }
           }
         }

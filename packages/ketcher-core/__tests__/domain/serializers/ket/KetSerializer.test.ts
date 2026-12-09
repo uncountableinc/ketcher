@@ -61,6 +61,20 @@ type KetMoleculeForTest = {
   atoms?: Array<{ label?: string }>;
 };
 
+function ketWithBond(bond: Record<string, unknown>): string {
+  return JSON.stringify({
+    root: { nodes: [{ $ref: 'mol0' }] },
+    mol0: {
+      type: 'molecule',
+      atoms: [
+        { label: 'C', location: [0, 0, 0] },
+        { label: 'C', location: [1, 0, 0] },
+      ],
+      bonds: [bond],
+    },
+  });
+}
+
 const hapticAtomAtomKet = JSON.stringify({
   ket_version: '2.0.0',
   root: {
@@ -510,6 +524,39 @@ describe('deserialize (ToStruct)', () => {
       'Cannot deserialize input JSON.',
     );
     expect(spy.mock.results[1].value).toBeFalsy();
+  });
+  it('round trips bold display on a normal bond', () => {
+    const struct = new Struct();
+    const begin = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(0, 0) }),
+    );
+    const end = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(1, 0) }));
+    struct.bonds.add(
+      new Bond({
+        begin,
+        end,
+        type: Bond.PATTERN.TYPE.SINGLE,
+        display: 'bold',
+      }),
+    );
+
+    const molecule = moleculeToKet.moleculeToKet(struct);
+    expect(molecule.bonds?.[0].display).toBe('bold');
+
+    const roundTripped = ket.deserializeMicromolecules(
+      JSON.stringify({ root: { nodes: [{ $ref: 'mol0' }] }, mol0: molecule }),
+    );
+    expect(roundTripped.bonds.get(0)?.display).toBe('bold');
+  });
+  it.each([
+    { type: 1, atoms: [0, 1], display: 'italic' },
+    { type: 5, atoms: [0, 1], display: 'bold' },
+    { type: 1, atoms: [0, 1], stereo: 1, display: 'bold' },
+    { atoms: [0, 1], customQuery: '-', display: 'bold' },
+  ])('rejects unsupported bond display combinations', (bond) => {
+    expect(() => ket.deserializeMicromolecules(ketWithBond(bond))).toThrow(
+      'Cannot deserialize input JSON.',
+    );
   });
   it('parses typed haptic molecules with standard molecule fields', () => {
     const node: KetMolecule = {

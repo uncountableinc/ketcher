@@ -26,6 +26,12 @@ describe('Bond', () => {
 
       expect(Bond.getAttrHash(bond)).toStrictEqual(attrs);
     });
+
+    it('should include display', () => {
+      const bond = new Bond({ ...bondParams, display: 'bold' });
+
+      expect(Bond.getAttrHash(bond).display).toBe('bold');
+    });
   });
 
   describe('attrGetDefault static function', () => {
@@ -34,6 +40,7 @@ describe('Bond', () => {
       expect(Bond.attrGetDefault('topology')).toBe(0);
       expect(Bond.attrGetDefault('type')).toBe(1);
       expect(Bond.attrGetDefault('reactingCenterStatus')).toBe(0);
+      expect(Bond.attrGetDefault('display')).toBeUndefined();
     });
   });
 
@@ -118,6 +125,12 @@ describe('Bond', () => {
       });
 
       expect(bond.clone(aidMap)).toStrictEqual(bondCopy);
+    });
+
+    it('should preserve display', () => {
+      const bond = new Bond({ ...bondParams, display: 'bold' });
+
+      expect(bond.clone().display).toBe('bold');
     });
   });
 });

@@ -8,7 +8,11 @@ import { Struct } from 'domain/entities/struct';
 import { Vec2 } from 'domain/entities/vec2';
 import { ReAtom, ReBond } from 'application/render';
 
-function buildRestruct(stereo: number, stereoLabel: string | null = null) {
+function buildRestruct(
+  stereo: number,
+  stereoLabel: string | null = null,
+  display: 'bold' | undefined = undefined,
+) {
   const struct = new Struct();
 
   const resolvedLabel = stereoLabel ?? (stereo ? 'abs' : null);
@@ -43,6 +47,7 @@ function buildRestruct(stereo: number, stereoLabel: string | null = null) {
     end: endId,
     type: Bond.PATTERN.TYPE.SINGLE,
     stereo,
+    display,
   });
   const extraBond = new Bond({
     begin: beginId,
@@ -160,5 +165,20 @@ describe('fromBondFlipping', () => {
       (b) => b.begin === endId && b.end === beginId,
     );
     expect(newBond).toBeDefined();
+  });
+
+  it('preserves display after flip', () => {
+    const { restruct, bondId, beginId, endId } = buildRestruct(
+      Bond.PATTERN.STEREO.NONE,
+      null,
+      'bold',
+    );
+
+    fromBondFlipping(restruct as never, bondId);
+
+    const flippedBond = Array.from(restruct.molecule.bonds.values()).find(
+      (bond) => bond.begin === endId && bond.end === beginId,
+    );
+    expect(flippedBond?.display).toBe('bold');
   });
 });
