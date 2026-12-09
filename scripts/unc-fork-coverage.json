@@ -559,6 +559,18 @@
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx"
       ]
+    },
+    {
+      "key": "bond-crossing-value",
+      "summary": "Persist manual Front and Back crossing values in KET and expose them in Bond Properties.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-value.test.ts",
+      "commits": ["7b5f446fc5"],
+      "files": [
+        "packages/ketcher-core/src/domain/entities/bond.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/fromKet/atomBondToStruct.ts",
+        "packages/ketcher-react/src/script/ui/views/modal/components/toolbox/Bond/Bond.tsx"
+      ]
     }
   ]
 }
