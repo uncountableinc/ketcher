@@ -77,7 +77,7 @@ describe('TemplateTable', () => {
     }
   });
 
-  it('schedules the next preview batch after the current batch commits', () => {
+  it('renders one mounted preview per idle tick', () => {
     render(
       <TemplateTable
         templates={createTemplates(10)}
@@ -86,18 +86,7 @@ describe('TemplateTable', () => {
       />,
     );
 
-    expect(getPreviewStates()).toEqual([
-      'true',
-      'true',
-      'true',
-      'true',
-      'false',
-      'false',
-      'false',
-      'false',
-      'false',
-      'false',
-    ]);
+    expect(getPreviewStates()).toEqual(Array(10).fill('false'));
     expect(requestIdleCallback).toHaveBeenCalledWith(expect.any(Function), {
       timeout: 100,
     });
@@ -107,23 +96,14 @@ describe('TemplateTable', () => {
       expect(idleCallbacks).toHaveLength(0);
     });
 
-    expect(getPreviewStates().slice(0, 8)).toEqual([
-      'true',
-      'true',
-      'true',
-      'true',
-      'true',
-      'true',
-      'true',
-      'true',
-    ]);
+    expect(getPreviewStates().slice(0, 2)).toEqual(['true', 'false']);
     expect(requestIdleCallback).toHaveBeenCalledTimes(2);
 
     act(() => {
       idleCallbacks.shift()?.();
     });
 
-    expect(getPreviewStates()).toEqual(Array(10).fill('true'));
-    expect(requestIdleCallback).toHaveBeenCalledTimes(2);
+    expect(getPreviewStates().slice(0, 3)).toEqual(['true', 'true', 'false']);
+    expect(requestIdleCallback).toHaveBeenCalledTimes(3);
   });
 });

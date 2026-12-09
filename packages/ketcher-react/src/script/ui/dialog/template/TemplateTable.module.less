@@ -18,7 +18,13 @@
 @import '../../../../style/variables';
 
 .tableContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.tableRow {
   display: grid;
+  flex: none;
   gap: 0 8px;
   grid-template-columns: repeat(4, 100px);
 }
@@ -37,11 +43,15 @@
 }
 
 .twoRowsTitleTable {
-  grid-auto-rows: 147px;
+  .tableRow {
+    height: 147px;
+  }
 }
 
 .oneRowTitleTable {
-  grid-auto-rows: 134px;
+  .tableRow {
+    height: 134px;
+  }
 
   .structTitle {
     max-height: 16px;
