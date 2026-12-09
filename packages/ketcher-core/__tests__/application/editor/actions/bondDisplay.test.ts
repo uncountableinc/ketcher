@@ -1,5 +1,8 @@
 import { fromAtomMerge } from 'application/editor/actions/atomMerge';
-import { fromBondFlipping } from 'application/editor/actions/bond';
+import {
+  fromBondFlipping,
+  fromBondsAttrs,
+} from 'application/editor/actions/bond';
 import { fromPaste } from 'application/editor/actions/paste';
 import { BondAdd } from 'application/editor/operations/bond/BondAdd';
 import { BondAttr } from 'application/editor/operations/bond/BondAttr';
@@ -14,6 +17,7 @@ import {
   Struct,
   Vec2,
 } from 'domain/entities';
+import { KetSerializer } from 'domain/serializers';
 
 function createReStruct(struct: Struct) {
   struct.initHalfBonds();
@@ -114,5 +118,50 @@ describe('bond display lifecycle', () => {
         (bond) => bond.begin === destination || bond.end === destination,
       )?.display,
     ).toBe(BondDisplay.BOLD);
+  });
+});
+
+describe('bond display attribute edits', () => {
+  function createBoldBondReStruct() {
+    const struct = new Struct();
+    const begin = addAtom(struct, 0, 0);
+    const end = addAtom(struct, 1, 0);
+    const bondId = addBoldBond(struct, begin, end);
+    const restruct = createReStruct(struct);
+    return { struct, restruct, bondId };
+  }
+
+  it('clears display when a bold bond gets a wedge and restores it on undo', () => {
+    const { struct, restruct, bondId } = createBoldBondReStruct();
+
+    const inverse = fromBondsAttrs(restruct, bondId, {
+      stereo: Bond.PATTERN.STEREO.UP,
+    });
+
+    expect(struct.bonds.get(bondId)?.display).toBeUndefined();
+    expect(() => new KetSerializer().serialize(struct)).not.toThrow();
+
+    inverse.perform(restruct);
+
+    expect(struct.bonds.get(bondId)?.stereo).toBe(Bond.PATTERN.STEREO.NONE);
+    expect(struct.bonds.get(bondId)?.display).toBe(BondDisplay.BOLD);
+  });
+
+  it('clears display when a bold bond gets a query type', () => {
+    const { struct, restruct, bondId } = createBoldBondReStruct();
+
+    fromBondsAttrs(restruct, bondId, { type: Bond.PATTERN.TYPE.ANY });
+
+    expect(struct.bonds.get(bondId)?.display).toBeUndefined();
+    expect(() => new KetSerializer().serialize(struct)).not.toThrow();
+  });
+
+  it('keeps display when a bold bond becomes a double bond', () => {
+    const { struct, restruct, bondId } = createBoldBondReStruct();
+
+    fromBondsAttrs(restruct, bondId, { type: Bond.PATTERN.TYPE.DOUBLE });
+
+    expect(struct.bonds.get(bondId)?.type).toBe(Bond.PATTERN.TYPE.DOUBLE);
+    expect(struct.bonds.get(bondId)?.display).toBe(BondDisplay.BOLD);
   });
 });

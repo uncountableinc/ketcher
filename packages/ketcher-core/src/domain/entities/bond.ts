@@ -298,6 +298,21 @@ export class Bond extends BaseMicromoleculeEntity {
     }
   }
 
+  static isBoldDisplayAllowed(
+    bond: Pick<Bond, 'type' | 'stereo' | 'customQuery'>,
+  ): boolean {
+    return (
+      !bond.customQuery &&
+      bond.stereo === Bond.PATTERN.STEREO.NONE &&
+      [
+        Bond.PATTERN.TYPE.SINGLE,
+        Bond.PATTERN.TYPE.DOUBLE,
+        Bond.PATTERN.TYPE.TRIPLE,
+        Bond.PATTERN.TYPE.AROMATIC,
+      ].includes(bond.type)
+    );
+  }
+
   isQuery(): boolean {
     const TYPES = Bond.PATTERN.TYPE;
     const QUERY_BOND_TYPES = [

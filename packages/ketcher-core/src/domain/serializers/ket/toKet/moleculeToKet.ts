@@ -36,13 +36,6 @@ import type {
 
 import { ifDef } from 'utilities';
 
-const BOLD_DISPLAYABLE_BOND_TYPES = new Set([
-  Bond.PATTERN.TYPE.SINGLE,
-  Bond.PATTERN.TYPE.DOUBLE,
-  Bond.PATTERN.TYPE.TRIPLE,
-  Bond.PATTERN.TYPE.AROMATIC,
-]);
-
 function assertCustomQueryLength(customQuery: string, context: string): void {
   if (customQuery.length > CUSTOM_QUERY_MAX_LENGTH) {
     throw new Error(
@@ -187,10 +180,7 @@ function bondToKet(source: Bond): KetBondNode {
   const result: KetBondNode = {};
   if (
     source.display !== undefined &&
-    (source.display !== BondDisplay.BOLD ||
-      source.customQuery !== null ||
-      source.stereo !== Bond.PATTERN.STEREO.NONE ||
-      !BOLD_DISPLAYABLE_BOND_TYPES.has(source.type))
+    (source.display !== BondDisplay.BOLD || !Bond.isBoldDisplayAllowed(source))
   ) {
     throw new Error(
       'Bold bond display requires a single, double, triple, or aromatic bond without stereo',
