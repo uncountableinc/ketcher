@@ -16,11 +16,12 @@
 
 import {
   type FC,
-  useState,
+  useCallback,
   useEffect,
+  useMemo,
   useRef,
+  useState,
   useTransition,
-  useLayoutEffect,
 } from 'react';
 import type { Struct } from 'ketcher-core';
 import type { IStructRenderProps } from 'components';
@@ -50,14 +51,52 @@ interface TemplateTableProps {
   renderOptions?: IStructRenderProps['options'];
 }
 
-// Render all tiles immediately to keep accordion height stable,
-// then progressively mount heavy SVG previews with low-priority updates.
-const INITIAL_PREVIEW_COUNT = 4;
-const PREVIEW_BATCH_SIZE = 4;
-const PREVIEW_IDLE_TIMEOUT_MS = 100;
+const COLUMN_COUNT = 4;
+const TEMPLATE_TILE_SIZE = 100;
+const TWO_ROW_TITLE_HEIGHT = 147;
+const ONE_ROW_TITLE_HEIGHT = 134;
+const ROW_WINDOW_MARGIN = 2;
+const INITIAL_VISIBLE_ROW_COUNT = 6;
 
-const getInitialPreviewCount = (templateCount: number) =>
-  Math.min(INITIAL_PREVIEW_COUNT, templateCount);
+const getRowHeight = (titleRows: 1 | 2): number =>
+  titleRows === 1 ? ONE_ROW_TITLE_HEIGHT : TWO_ROW_TITLE_HEIGHT;
+
+const getRowCount = (templateCount: number): number =>
+  Math.ceil(templateCount / COLUMN_COUNT);
+
+const getInitialVisibleRows = (rowCount: number): Set<number> =>
+  new Set(
+    Array.from(
+      { length: Math.min(rowCount, INITIAL_VISIBLE_ROW_COUNT) },
+      (_, rowIndex) => rowIndex,
+    ),
+  );
+
+const getMountedTemplateIndexes = (
+  templateCount: number,
+  rowCount: number,
+  visibleRows: Set<number> | null,
+): number[] => {
+  const mountedIndexes: number[] = [];
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
+    if (visibleRows !== null && !visibleRows.has(rowIndex)) {
+      continue;
+    }
+    const firstTemplateIndex = rowIndex * COLUMN_COUNT;
+    const lastTemplateIndex = Math.min(
+      firstTemplateIndex + COLUMN_COUNT,
+      templateCount,
+    );
+    for (
+      let templateIndex = firstTemplateIndex;
+      templateIndex < lastTemplateIndex;
+      templateIndex += 1
+    ) {
+      mountedIndexes.push(templateIndex);
+    }
+  }
+  return mountedIndexes;
+};
 
 const TemplateTable: FC<TemplateTableProps> = (props) => {
   const {
@@ -69,90 +108,178 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
     titleRows = 2,
     renderOptions,
   } = props;
-
-  const [prevTemplates, setPrevTemplates] = useState(templates);
-  const [previewRenderedCount, setPreviewRenderedCount] = useState(() =>
-    getInitialPreviewCount(templates.length),
+  const rowHeight = getRowHeight(titleRows);
+  const rowCount = getRowCount(templates.length);
+  const [previousTemplates, setPreviousTemplates] = useState(templates);
+  const [visibleRows, setVisibleRows] = useState<Set<number> | null>(() =>
+    typeof globalThis.IntersectionObserver === 'function'
+      ? getInitialVisibleRows(rowCount)
+      : null,
   );
+  const [previewedTemplateIndexes, setPreviewedTemplateIndexes] = useState<
+    Set<number>
+  >(() => new Set());
   const [, startTransition] = useTransition();
-  const [containerSize, setContainerSize] = useState<{
-    width: number;
-    height: number;
-  } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const rowRefs = useRef(new Map<number, HTMLDivElement>());
+  const visibleRowsRef = useRef<Set<number> | null>(visibleRows);
+  const previewQueueRef = useRef<number[]>([]);
+  const previewQueueTemplatesRef = useRef<readonly Template[] | null>(null);
+  const templatesChanged = templates !== previousTemplates;
+  const visibleRowsForRender = useMemo(
+    () =>
+      templatesChanged
+        ? typeof globalThis.IntersectionObserver === 'function'
+          ? getInitialVisibleRows(rowCount)
+          : null
+        : visibleRows,
+    [rowCount, templatesChanged, visibleRows],
+  );
+  const previewedTemplateIndexesForRender = useMemo(
+    () => (templatesChanged ? new Set<number>() : previewedTemplateIndexes),
+    [previewedTemplateIndexes, templatesChanged],
+  );
 
-  if (templates !== prevTemplates) {
-    setPrevTemplates(templates);
-    setPreviewRenderedCount(getInitialPreviewCount(templates.length));
+  if (templatesChanged) {
+    setPreviousTemplates(templates);
+    setVisibleRows(visibleRowsForRender);
+    setPreviewedTemplateIndexes(new Set());
   }
 
-  // Calculate container size once to avoid getBoundingClientRect() calls during rendering
-  // This prevents forced reflows when rendering multiple items in a batch
-  useLayoutEffect(() => {
-    if (!containerRef.current) {
+  const setRowRef = useCallback(
+    (rowIndex: number, element: HTMLDivElement | null) => {
+      if (element) {
+        rowRefs.current.set(rowIndex, element);
+      } else {
+        rowRefs.current.delete(rowIndex);
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    visibleRowsRef.current =
+      typeof globalThis.IntersectionObserver === 'function'
+        ? getInitialVisibleRows(rowCount)
+        : null;
+    if (typeof globalThis.IntersectionObserver !== 'function') {
       return;
     }
 
-    const updateContainerSize = (width: number, height: number) => {
-      setContainerSize((previousSize) => {
-        if (previousSize?.width === width && previousSize.height === height) {
-          return previousSize;
-        }
+    const scrollRoot = containerRef.current?.closest<HTMLElement>(
+      '[data-template-scroll-root]',
+    );
+    if (!scrollRoot) {
+      return;
+    }
 
-        return { width, height };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const currentVisibleRows = visibleRowsRef.current ?? new Set<number>();
+        const nextVisibleRows = new Set(currentVisibleRows);
+        let changed = false;
+
+        entries.forEach((entry) => {
+          const rowIndex = Number(
+            entry.target.getAttribute('data-template-row'),
+          );
+          const rowWasVisible = nextVisibleRows.has(rowIndex);
+          if (entry.isIntersecting && !rowWasVisible) {
+            nextVisibleRows.add(rowIndex);
+            changed = true;
+          } else if (!entry.isIntersecting && rowWasVisible) {
+            nextVisibleRows.delete(rowIndex);
+            changed = true;
+          }
+        });
+
+        if (changed) {
+          visibleRowsRef.current = nextVisibleRows;
+          startTransition(() => setVisibleRows(nextVisibleRows));
+        }
+      },
+      {
+        root: scrollRoot,
+        rootMargin: `${rowHeight * ROW_WINDOW_MARGIN}px 0px`,
+      },
+    );
+
+    rowRefs.current.forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
+  }, [rowCount, rowHeight, startTransition, templates]);
+
+  useEffect(() => {
+    if (previewQueueTemplatesRef.current !== templates) {
+      previewQueueRef.current = [];
+      previewQueueTemplatesRef.current = templates;
+    }
+
+    const mountedIndexes = getMountedTemplateIndexes(
+      templates.length,
+      rowCount,
+      visibleRowsForRender,
+    );
+    const mountedIndexSet = new Set(mountedIndexes);
+    previewQueueRef.current = previewQueueRef.current.filter(
+      (templateIndex) =>
+        mountedIndexSet.has(templateIndex) &&
+        !previewedTemplateIndexesForRender.has(templateIndex),
+    );
+
+    mountedIndexes.forEach((templateIndex) => {
+      if (
+        !previewedTemplateIndexesForRender.has(templateIndex) &&
+        !previewQueueRef.current.includes(templateIndex)
+      ) {
+        previewQueueRef.current.push(templateIndex);
+      }
+    });
+
+    if (previewQueueRef.current.length === 0) {
+      return;
+    }
+
+    const renderNextPreview = () => {
+      const templateIndex = previewQueueRef.current.shift();
+      if (templateIndex === undefined) {
+        return;
+      }
+      startTransition(() => {
+        setPreviewedTemplateIndexes((previousIndexes) => {
+          const nextIndexes = new Set(previousIndexes);
+          nextIndexes.add(templateIndex);
+          return nextIndexes;
+        });
       });
     };
 
-    const container = containerRef.current;
-    const initialRect = container.getBoundingClientRect();
-    updateContainerSize(initialRect.width, initialRect.height);
-
-    const resizeObserver = new ResizeObserver(([entry]) => {
-      updateContainerSize(entry.contentRect.width, entry.contentRect.height);
-    });
-    resizeObserver.observe(container);
-
-    return () => resizeObserver.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (previewRenderedCount >= templates.length) {
-      return;
-    }
-
     const requestIdle = globalThis.requestIdleCallback;
     if (typeof requestIdle === 'function') {
-      const callback = requestIdle(
-        () => {
-          startTransition(() => {
-            setPreviewRenderedCount((prev) =>
-              Math.min(prev + PREVIEW_BATCH_SIZE, templates.length),
-            );
-          });
-        },
-        { timeout: PREVIEW_IDLE_TIMEOUT_MS },
-      );
-      return () => {
-        globalThis.cancelIdleCallback?.(callback);
-      };
+      const callbackId = requestIdle(renderNextPreview);
+      return () => globalThis.cancelIdleCallback?.(callbackId);
     }
 
-    const frameId = globalThis.requestAnimationFrame(() => {
-      startTransition(() => {
-        setPreviewRenderedCount((prev) =>
-          Math.min(prev + PREVIEW_BATCH_SIZE, templates.length),
-        );
-      });
-    });
+    const frameId = globalThis.requestAnimationFrame(renderNextPreview);
     return () => globalThis.cancelAnimationFrame(frameId);
-  }, [previewRenderedCount, templates.length, startTransition]);
+  }, [
+    previewedTemplateIndexesForRender,
+    rowCount,
+    startTransition,
+    templates,
+    templates.length,
+    visibleRowsForRender,
+  ]);
 
-  // Pass container size to StructRender to avoid getBoundingClientRect() calls
-  // This eliminates forced reflows during rendering batches
-  const optimizedRenderOptions = {
-    ...renderOptions,
-    ...(containerSize && { wrapperDimensions: containerSize }),
-  };
+  const optimizedRenderOptions = useMemo(
+    () => ({
+      ...renderOptions,
+      wrapperDimensions: {
+        width: TEMPLATE_TILE_SIZE,
+        height: TEMPLATE_TILE_SIZE,
+      },
+    }),
+    [renderOptions],
+  );
 
   return (
     <div
@@ -163,19 +290,46 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
       data-testid="templates-modal"
       ref={containerRef}
     >
-      {templates.map((tmpl, i) => (
-        <TemplateItem
-          key={`${tmpl.struct.name}_${i}`}
-          tmpl={tmpl}
-          index={i}
-          isSelected={selected?.struct === tmpl.struct}
-          shouldRenderPreview={i < previewRenderedCount}
-          renderOptions={optimizedRenderOptions}
-          onSelect={onSelect}
-          onDelete={onDelete}
-          onAttach={onAttach}
-        />
-      ))}
+      {Array.from({ length: rowCount }, (_, rowIndex) => {
+        const firstTemplateIndex = rowIndex * COLUMN_COUNT;
+        const lastTemplateIndex = Math.min(
+          firstTemplateIndex + COLUMN_COUNT,
+          templates.length,
+        );
+        const rowIsVisible =
+          visibleRowsForRender === null || visibleRowsForRender.has(rowIndex);
+
+        return (
+          <div
+            className={classes.tableRow}
+            data-template-row={rowIndex}
+            key={rowIndex}
+            ref={(element) => setRowRef(rowIndex, element)}
+          >
+            {rowIsVisible &&
+              templates
+                .slice(firstTemplateIndex, lastTemplateIndex)
+                .map((tmpl, offset) => {
+                  const templateIndex = firstTemplateIndex + offset;
+                  return (
+                    <TemplateItem
+                      key={`${tmpl.struct.name}_${templateIndex}`}
+                      tmpl={tmpl}
+                      index={templateIndex}
+                      isSelected={selected?.struct === tmpl.struct}
+                      shouldRenderPreview={previewedTemplateIndexesForRender.has(
+                        templateIndex,
+                      )}
+                      renderOptions={optimizedRenderOptions}
+                      onSelect={onSelect}
+                      onDelete={onDelete}
+                      onAttach={onAttach}
+                    />
+                  );
+                })}
+          </div>
+        );
+      })}
     </div>
   );
 };
