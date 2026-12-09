@@ -28,6 +28,7 @@ import type { IStructRenderProps } from 'components';
 import clsx from 'clsx';
 import classes from './TemplateTable.module.less';
 import TemplateItem from './TemplateItem';
+import type { LibraryPreviewsState } from './libraryPreviews';
 
 export interface Template {
   struct: Struct;
@@ -49,6 +50,7 @@ interface TemplateTableProps {
   onAttach?: (tmpl: Template) => void;
   titleRows?: 1 | 2;
   renderOptions?: IStructRenderProps['options'];
+  libraryPreviews?: LibraryPreviewsState;
 }
 
 const COLUMN_COUNT = 4;
@@ -106,6 +108,7 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
     onAttach,
     titleRows = 2,
     renderOptions,
+    libraryPreviews,
   } = props;
   const rowHeight = getRowHeight(titleRows);
   const rowCount = getRowCount(templates.length);
@@ -309,6 +312,7 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
                         templateIndex,
                       )}
                       renderOptions={renderOptions}
+                      libraryPreviews={libraryPreviews}
                       onSelect={onSelect}
                       onDelete={onDelete}
                       onAttach={onAttach}

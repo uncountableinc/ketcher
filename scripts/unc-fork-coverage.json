@@ -583,6 +583,22 @@
         "packages/ketcher-react/src/script/ui/state/functionalGroups/index.ts",
         "packages/ketcher-react/src/script/ui/state/saltsAndSolvents/index.ts"
       ]
+    },
+    {
+      "key": "template-image-previews",
+      "summary": "Show the generated library preview as a tile image when the dialog loaded the preview module and the render signature matches, and keep the structure render for every other case.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less"
+      ]
     }
   ]
 }

@@ -25,6 +25,10 @@ import {
 } from 'components';
 import type { Template } from './TemplateTable';
 import { getTemplateRenderOptions } from './templateRenderOptions';
+import {
+  type LibraryPreviewsState,
+  getLibraryPreviewSource,
+} from './libraryPreviews';
 
 const isSaltOrSolventTemplate = (template: Template) =>
   template.props.group === 'Salts and Solvents';
@@ -52,6 +56,21 @@ function tmplName(tmpl: Template, i: number): string {
   );
 }
 
+function getPreviewImageSource(
+  tmpl: Template,
+  libraryPreviews: LibraryPreviewsState | undefined,
+  renderOptions: IStructRenderProps['options'],
+): string | undefined {
+  if (libraryPreviews?.status !== 'loaded') {
+    return undefined;
+  }
+  return getLibraryPreviewSource(
+    libraryPreviews.libraryPreviews,
+    tmpl,
+    renderOptions,
+  );
+}
+
 function createKeyDownHandler(callback: () => void) {
   return (e: KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -72,6 +91,7 @@ export interface TemplateItemProps {
   isSelected: boolean;
   shouldRenderPreview: boolean;
   renderOptions?: IStructRenderProps['options'];
+  libraryPreviews?: LibraryPreviewsState;
   onSelect: (tmpl: Template) => void;
   onDelete?: (tmpl: Template) => void;
   onAttach?: (tmpl: Template) => void;
@@ -84,10 +104,17 @@ const TemplateItem: FC<TemplateItemProps> = memo(
     isSelected,
     shouldRenderPreview,
     renderOptions,
+    libraryPreviews,
     onSelect,
     onDelete,
     onAttach,
   }) => {
+    const previewImageSource = shouldRenderPreview
+      ? getPreviewImageSource(tmpl, libraryPreviews, renderOptions)
+      : undefined;
+    const previewPending =
+      !shouldRenderPreview || libraryPreviews?.status === 'loading';
+
     return (
       <div className={clsx(classes.td, { [classes.selected]: isSelected })}>
         <button
@@ -98,17 +125,27 @@ const TemplateItem: FC<TemplateItemProps> = memo(
           onClick={() => onSelect(tmpl)}
         >
           <div className={classes.structSlot}>
-            {shouldRenderPreview ? (
-              <div className={clsx(classes.structFade, classes.structVisible)}>
-                <MemoizedStructRender
-                  struct={tmpl.struct}
-                  className={classes.struct}
-                  fullsize={true}
-                  options={getTemplateRenderOptions(renderOptions)}
-                />
-              </div>
-            ) : (
+            {previewPending ? (
               <div className={classes.structPlaceholder} />
+            ) : (
+              <div className={clsx(classes.structFade, classes.structVisible)}>
+                {previewImageSource ? (
+                  <div className={classes.struct}>
+                    <img
+                      className={classes.structImage}
+                      src={previewImageSource}
+                      alt=""
+                    />
+                  </div>
+                ) : (
+                  <MemoizedStructRender
+                    struct={tmpl.struct}
+                    className={classes.struct}
+                    fullsize={true}
+                    options={getTemplateRenderOptions(renderOptions)}
+                  />
+                )}
+              </div>
             )}
           </div>
           <div
@@ -157,6 +194,7 @@ const TemplateItem: FC<TemplateItemProps> = memo(
       prevProps.shouldRenderPreview === nextProps.shouldRenderPreview &&
       prevProps.tmpl === nextProps.tmpl &&
       prevProps.renderOptions === nextProps.renderOptions &&
+      prevProps.libraryPreviews === nextProps.libraryPreviews &&
       prevProps.onSelect === nextProps.onSelect &&
       prevProps.onDelete === nextProps.onDelete &&
       prevProps.onAttach === nextProps.onAttach
