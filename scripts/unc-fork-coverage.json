@@ -569,6 +569,20 @@
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx"
       ]
+    },
+    {
+      "key": "library-preview-identity",
+      "summary": "Register bundled library items by family and source ordinal, and resolve their generated preview when the tile render signature matches.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.test.ts",
+        "packages/ketcher-react/src/script/ui/state/templates/init-lib.ts",
+        "packages/ketcher-react/src/script/ui/state/functionalGroups/index.ts",
+        "packages/ketcher-react/src/script/ui/state/saltsAndSolvents/index.ts"
+      ]
     }
   ]
 }
