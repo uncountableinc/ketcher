@@ -532,6 +532,27 @@
       ]
     },
     {
+      "key": "template-row-window",
+      "summary": "Keep fixed-height rows and viewport-windowed template previews.",
+      "verdict": "reapply",
+      "covered": "playwright ketcher-autotests/tests/specs/Templates/Template-Library/template-library.spec.ts",
+      "commits": ["7def39236"],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less"
+      ]
+    },
+    {
+      "key": "template-dialog-filter-path",
+      "summary": "Filter salts and solvents in the template dialog in one render pass.",
+      "verdict": "reapply",
+      "covered": "none: the fork has no dedicated regression test for the salts and solvents filter path",
+      "commits": ["e318f42f0"],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/useSaltsAndSolvets.ts"
+      ]
+    },
+    {
       "key": "template-tile-contract",
       "summary": "Use one fixed 98x98 render contract for template previews.",
       "verdict": "reapply",
