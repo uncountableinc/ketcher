@@ -571,6 +571,17 @@
       ]
     },
     {
+      "key": "render-cache-key-and-lru",
+      "summary": "Key rendered structures by an explicit list of their fields and their options, and evict old entries from the bounded cache.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderCacheKey.test.ts packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderCacheKey.ts",
+        "packages/ketcher-core/src/application/render/renderStruct.ts"
+      ]
+    },
+    {
       "key": "library-preview-identity",
       "summary": "Register bundled library items by family and source ordinal, and resolve their generated preview when the tile render signature matches.",
       "verdict": "reapply",

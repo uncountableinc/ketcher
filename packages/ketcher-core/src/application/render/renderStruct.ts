@@ -1,8 +1,9 @@
 import type { Struct } from 'domain/entities/struct';
 import { Vec2 } from 'domain/entities/vec2';
-import { isEqual } from 'lodash';
 import { getOrThrow } from '../../utilities';
+import defaultOptions from './options';
 import { Render } from './raphaelRender';
+import { getRenderCacheKey } from './renderCacheKey';
 import type { RenderOptions } from './render.types';
 import type ReAtom from './restruct/reatom';
 import { Coordinates } from 'application/editor/shared/coordinates';
@@ -17,10 +18,38 @@ export type RenderStructOptions = Partial<RenderOptions> & {
   wrapperDimensions?: Pick<DOMRectReadOnly, 'width' | 'height'>;
 };
 
-const renderCache = new Map<string, string>();
-let previousOptions: RenderStructOptions | undefined;
+const RENDER_CACHE_LIMIT = 2000;
 const MIN_ATTACHMENT_POINT_SIZE = 8;
 const attachmentPointRegExp = /^R[1-8]$/;
+
+class RenderCache {
+  private readonly entries = new Map<string, string>();
+
+  get(key: string): string | undefined {
+    const value = this.entries.get(key);
+    if (value === undefined) {
+      return undefined;
+    }
+
+    this.entries.delete(key);
+    this.entries.set(key, value);
+    return value;
+  }
+
+  set(key: string, value: string): void {
+    this.entries.delete(key);
+    this.entries.set(key, value);
+
+    if (this.entries.size > RENDER_CACHE_LIMIT) {
+      const oldestKey = this.entries.keys().next().value;
+      if (oldestKey !== undefined) {
+        this.entries.delete(oldestKey);
+      }
+    }
+  }
+}
+
+const renderCache = new RenderCache();
 
 export class RenderStruct {
   /**
@@ -79,16 +108,28 @@ export class RenderStruct {
         wrapperDimensions,
         ...renderOptions
       } = options;
-      const cacheKey = `${cachePrefix}${struct.name}`;
 
-      if (!isEqual(previousOptions, options)) {
-        renderCache.clear();
-        previousOptions = options;
-      }
+      const extendedOptions: Partial<RenderOptions> = {
+        autoScale: true,
+        ...renderOptions,
+        ...(!globalThis.isPolymerEditorTurnedOn && wrapperDimensions
+          ? {
+              width: wrapperDimensions.width,
+              height: wrapperDimensions.height,
+            }
+          : {}),
+      };
+      const cacheKey = shouldCache
+        ? getRenderCacheKey(
+            struct,
+            cachePrefix,
+            defaultOptions(extendedOptions),
+          )
+        : undefined;
+      const cachedSvg =
+        cacheKey === undefined ? undefined : renderCache.get(cacheKey);
 
-      const cachedSvg = renderCache.get(cacheKey);
-
-      if (shouldCache && cachedSvg !== undefined) {
+      if (cachedSvg !== undefined) {
         wrapperElement.innerHTML = cachedSvg;
         return;
       }
@@ -128,11 +169,6 @@ export class RenderStruct {
             wrapperElementBoundingRect.height,
           )
         : undefined;
-      const extendedOptions: Partial<RenderOptions> = {
-        autoScale: true,
-        ...renderOptions,
-      };
-
       if (globalThis.isPolymerEditorTurnedOn) {
         extendedOptions.fontsz = 30;
         extendedOptions.fontszsub = 20;
@@ -158,7 +194,7 @@ export class RenderStruct {
 
       this.removeSmallAttachmentPointLabelsInModal(rnd, options);
 
-      if (shouldCache) {
+      if (cacheKey !== undefined) {
         renderCache.set(cacheKey, rnd.clientArea.innerHTML);
       }
     }
