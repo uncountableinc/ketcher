@@ -1,5 +1,6 @@
 import replace from '@rollup/plugin-replace';
 import react from '@vitejs/plugin-react';
+import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { createLogger, defineConfig, loadEnv } from 'vite';
 import { createHtmlPlugin } from 'vite-plugin-html';
@@ -118,6 +119,20 @@ const PackageScopedAliasesPlugin = () => {
       });
 
       return resolved || { id: updatedId };
+    },
+  };
+};
+
+const CompileKetSchemaPlugin = () => {
+  return {
+    name: 'ketcher-compile-ket-schema',
+    buildStart() {
+      execFileSync(process.execPath, [
+        resolve(
+          PACKAGE_DIRECTORIES['ketcher-core'],
+          'scripts/compile-ket-schema.cjs',
+        ),
+      ]);
     },
   };
 };
@@ -249,6 +264,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    CompileKetSchemaPlugin(),
     PackageScopedAliasesPlugin(),
     react(),
     svgr({
