@@ -26,6 +26,11 @@ import type { SGroup } from 'domain/entities/sgroup';
 import type { BondCIP } from 'domain/entities/types';
 import { HAPTIC_BOND_TYPE } from 'domain/constants/bonds';
 
+export enum BondCrossing {
+  FRONT = 'front',
+  BACK = 'back',
+}
+
 export interface BondAttributes {
   reactingCenterStatus?: number | null;
   topology?: number | null;
@@ -36,6 +41,7 @@ export interface BondAttributes {
   end: number;
   begin: number;
   cip?: BondCIP | null;
+  crossing?: BondCrossing | null;
   isPreview?: boolean;
   initiallySelected?: initiallySelectedType;
   beginSuperatomAttachmentPointNumber?: number;
@@ -100,6 +106,7 @@ export class Bond extends BaseMicromoleculeEntity {
     reactingCenterStatus: Bond.PATTERN.REACTING_CENTER.UNMARKED,
     cip: null,
     customQuery: null,
+    crossing: null,
   };
 
   begin: number;
@@ -114,6 +121,7 @@ export class Bond extends BaseMicromoleculeEntity {
   sb: number;
   sa: number;
   cip?: BondCIP | null;
+  crossing: BondCrossing | null;
   hb1?: number;
   hb2?: number;
   angle: number;
@@ -135,6 +143,7 @@ export class Bond extends BaseMicromoleculeEntity {
     this.customQuery = null;
     this.reactingCenterStatus = 0;
     this.cip = attributes.cip ?? null;
+    this.crossing = attributes.crossing ?? null;
     this.len = 0;
     this.sb = 0;
     this.sa = 0;

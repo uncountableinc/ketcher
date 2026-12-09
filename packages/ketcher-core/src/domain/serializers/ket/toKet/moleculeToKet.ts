@@ -190,6 +190,7 @@ function bondToKet(source: Bond): KetBondNode {
     ifDef(result, 'center', source.reactingCenterStatus, 0);
     ifDef(result, 'cip', source.cip, '');
   }
+  ifDef(result, 'crossing', source.crossing);
   ifDef(result, 'selected', source.getInitiallySelected());
   return result;
 }
