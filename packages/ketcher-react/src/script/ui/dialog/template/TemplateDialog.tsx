@@ -346,7 +346,11 @@ export const TemplateDialog: FC<Props> = (props) => {
           {...a11yProps(TemplateTabs.SaltsAndSolvents)}
         />
       </Tabs>
-      <div className={classes.tabsContent}>
+      <div
+        className={classes.tabsContent}
+        data-template-scroll-root="true"
+        data-testid="template-scroll-root"
+      >
         <TabPanel value={activeTab} index={TemplateTabs.TemplateLibrary}>
           <div>
             {groupNames.length ? (
