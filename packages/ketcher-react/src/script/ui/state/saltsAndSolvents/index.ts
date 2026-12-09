@@ -25,6 +25,7 @@ import {
 } from 'ketcher-core';
 import templatesRawData from '../../../../templates/salts-and-solvents.sdf';
 import { MODES } from 'src/constants';
+import { registerLibraryPreviewIdentities } from '../../dialog/template/libraryPreviews';
 
 export interface SaltsAndSolventsState {
   lib: [];
@@ -55,6 +56,7 @@ export function initSaltsAndSolventsTemplates() {
     const functionalGroupsProvider = FunctionalGroupsProvider.getInstance();
     const sdfSerializer = new SdfSerializer();
     const templates = sdfSerializer.deserialize(templatesRawData);
+    registerLibraryPreviewIdentities(templates, 'saltsAndSolvents');
     const saltsAndSolvents = templates.reduce(
       (acc: Struct[], { struct, props }) => {
         struct.abbreviation = String(props.abbreviation);

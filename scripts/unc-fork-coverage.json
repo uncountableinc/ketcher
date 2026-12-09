@@ -548,6 +548,16 @@
       ]
     },
     {
+      "key": "bundled-library-preview-artifact",
+      "summary": "Generate deterministic previews for all bundled structure library records.",
+      "verdict": "reapply",
+      "covered": "scripts/codemods/generate-library-previews.mjs",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/templates/generated-library-previews.ts"
+      ]
+    },
+    {
       "key": "template-tile-contract",
       "summary": "Use one fixed 98x98 render contract for template previews.",
       "verdict": "reapply",
@@ -570,6 +580,31 @@
         "packages/ketcher-core/src/domain/entities/bond.ts",
         "packages/ketcher-core/src/domain/serializers/ket/fromKet/atomBondToStruct.ts",
         "packages/ketcher-react/src/script/ui/views/modal/components/toolbox/Bond/Bond.tsx"
+      ]
+    },
+    {
+      "key": "render-cache-key-and-lru",
+      "summary": "Key rendered structures by an explicit list of their fields and their options, and evict old entries from the bounded cache.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderCacheKey.test.ts packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderCacheKey.ts",
+        "packages/ketcher-core/src/application/render/renderStruct.ts"
+      ]
+    },
+    {
+      "key": "library-preview-identity",
+      "summary": "Register bundled library items by family and source ordinal, and resolve their generated preview when the tile render signature matches.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.test.ts",
+        "packages/ketcher-react/src/script/ui/state/templates/init-lib.ts",
+        "packages/ketcher-react/src/script/ui/state/functionalGroups/index.ts",
+        "packages/ketcher-react/src/script/ui/state/saltsAndSolvents/index.ts"
       ]
     }
   ]
