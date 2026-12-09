@@ -1,90 +1,135 @@
 import packageJson from '../../../package.json';
+import { Atom } from 'domain/entities/atom';
+import { Bond } from 'domain/entities/bond';
+import { MonomerMicromolecule } from 'domain/entities/monomerMicromolecule';
+import type { Pool } from 'domain/entities/pool';
+import type { SGroup } from 'domain/entities/sgroup';
 import type { Struct } from 'domain/entities/struct';
+import type { Vec2 } from 'domain/entities/vec2';
 import type { RenderOptions } from './render.types';
 
-const CACHE_KEY_SCHEMA = '1';
-const EXCLUDED_STRUCT_FIELDS = new Set([
-  'name',
-  'abbreviation',
-  'nextArrowId',
-  'halfBonds',
-  'sGroupForest',
-]);
+const CACHE_KEY_SCHEMA = '2';
 
-function serialize(value: unknown, seen: WeakSet<object>): string {
-  if (value === null) {
-    return 'null';
-  }
-
-  switch (typeof value) {
-    case 'undefined':
-      return 'undefined';
-    case 'boolean':
-      return `boolean:${value}`;
-    case 'number':
-      if (Number.isNaN(value)) return 'number:NaN';
-      if (value === Infinity) return 'number:Infinity';
-      if (value === -Infinity) return 'number:-Infinity';
-      if (Object.is(value, -0)) return 'number:-0';
-      return `number:${value}`;
-    case 'bigint':
-      return `bigint:${value}`;
-    case 'string':
-      return `string:${JSON.stringify(value)}`;
-    case 'symbol':
-      return `symbol:${String(value)}`;
-    case 'function':
-      throw new Error('Cannot serialize a function into a render cache key');
-    case 'object':
-      return serializeObject(value, seen);
-    default:
-      throw new Error(
-        'Cannot serialize an unsupported value into a render cache key',
-      );
-  }
+function point(value: Vec2 | null | undefined) {
+  return value ? [value.x, value.y, value.z] : null;
 }
 
-function serializeObject(value: object, seen: WeakSet<object>): string {
-  if (seen.has(value)) {
-    throw new Error('Cannot serialize a cyclic value into a render cache key');
+function poolEntries<T>(pool: Pool<T>, toKeyValue: (item: T) => unknown) {
+  return Array.from(pool.entries(), ([id, item]) => [id, toKeyValue(item)]);
+}
+
+function sgroupKeyValue(sgroup: SGroup) {
+  return {
+    type: sgroup.type,
+    atoms: sgroup.atoms,
+    pp: point(sgroup.pp),
+    data: Object.entries(sgroup.data)
+      .filter(([, value]) => value === null || typeof value !== 'object')
+      .sort(([left], [right]) => left.localeCompare(right)),
+    attachmentPoints: sgroup
+      .getAttachmentPoints()
+      .map((attachmentPoint) => [
+        attachmentPoint.atomId,
+        attachmentPoint.leaveAtomId,
+        attachmentPoint.attachmentId,
+        attachmentPoint.attachmentPointNumber,
+      ]),
+    monomer:
+      sgroup instanceof MonomerMicromolecule
+        ? {
+            expanded: sgroup.isExpanded(),
+            caps: sgroup.monomer.monomerItem.props.MonomerCaps,
+          }
+        : null,
+  };
+}
+
+export const STRUCT_KEY_FIELDS = {
+  atoms: (struct: Struct) =>
+    poolEntries(struct.atoms, (atom) => ({
+      ...Atom.getAttrHash(atom),
+      pp: point(atom.pp),
+    })),
+  attachmentGroups: (struct: Struct) =>
+    poolEntries(struct.attachmentGroups, (attachmentGroup) => [
+      attachmentGroup.atomIds,
+      point(attachmentGroup.pp),
+    ]),
+  bonds: (struct: Struct) =>
+    poolEntries(struct.bonds, (bond) => ({
+      ...Bond.getAttrHash(bond),
+      begin: bond.begin,
+      end: bond.end,
+    })),
+  sgroups: (struct: Struct) => poolEntries(struct.sgroups, sgroupKeyValue),
+  isReaction: (struct: Struct) => struct.isReaction,
+  rxnArrows: (struct: Struct) =>
+    poolEntries(struct.rxnArrows, (arrow) => [
+      arrow.mode,
+      arrow.pos.map(point),
+      arrow.height,
+    ]),
+  rxnPluses: (struct: Struct) =>
+    poolEntries(struct.rxnPluses, (plus) => point(plus.pp)),
+  frags: (struct: Struct) =>
+    poolEntries(struct.frags, (fragment) =>
+      fragment
+        ? [
+            fragment.stereoAtoms,
+            fragment.enhancedStereoFlag,
+            point(fragment.stereoFlagPosition),
+            fragment.properties,
+          ]
+        : null,
+    ),
+  rgroups: (struct: Struct) =>
+    poolEntries(struct.rgroups, (rgroup) => [
+      Array.from(rgroup.frags),
+      rgroup.resth,
+      rgroup.range,
+      rgroup.ifthen,
+      rgroup.index,
+    ]),
+  rgroupAttachmentPoints: (struct: Struct) =>
+    poolEntries(struct.rgroupAttachmentPoints, (attachmentPoint) => [
+      attachmentPoint.atomId,
+      attachmentPoint.type,
+    ]),
+  simpleObjects: (struct: Struct) =>
+    poolEntries(struct.simpleObjects, (simpleObject) => [
+      simpleObject.mode,
+      simpleObject.pos.map(point),
+    ]),
+  texts: (struct: Struct) =>
+    poolEntries(struct.texts, (text) => [
+      text.content,
+      point(text.position),
+      text.pos.map(point),
+    ]),
+  highlights: (struct: Struct) =>
+    poolEntries(struct.highlights, (highlight) => [
+      highlight.atoms,
+      highlight.bonds,
+      highlight.rgroupAttachmentPoints,
+      highlight.color,
+      highlight.outline,
+    ]),
+  images: (struct: Struct) =>
+    poolEntries(struct.images, (image) => image.toKetNode()),
+  multitailArrows: (struct: Struct) =>
+    poolEntries(struct.multitailArrows, (multitailArrow) =>
+      multitailArrow.toKetNode(),
+    ),
+};
+
+function sortObjectKeys(_key: string, value: unknown) {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+    return value;
   }
 
-  seen.add(value);
-  let serialized: string;
-
-  if (Array.isArray(value)) {
-    serialized = `[${value.map((item) => serialize(item, seen)).join(',')}]`;
-  } else if (value instanceof Map) {
-    const entries = Array.from(value.entries())
-      .map(([key, entryValue]) => ({
-        key: serialize(key, seen),
-        value: serialize(entryValue, seen),
-      }))
-      .sort((left, right) => {
-        const keyOrder = left.key.localeCompare(right.key);
-        return keyOrder === 0
-          ? left.value.localeCompare(right.value)
-          : keyOrder;
-      });
-    serialized = `map:[${entries
-      .map((entry) => `${entry.key}:${entry.value}`)
-      .join(',')}]`;
-  } else if (value instanceof Set) {
-    serialized = `set:[${Array.from(value, (item) => serialize(item, seen))
-      .sort()
-      .join(',')}]`;
-  } else {
-    serialized = `object:{${Object.keys(value)
-      .sort()
-      .map(
-        (key) =>
-          `${JSON.stringify(key)}:${serialize(Reflect.get(value, key), seen)}`,
-      )
-      .join(',')}}`;
-  }
-
-  seen.delete(value);
-  return serialized;
+  return Object.fromEntries(
+    Object.entries(value).sort(([left], [right]) => left.localeCompare(right)),
+  );
 }
 
 function hash(serializedValue: string): string {
@@ -98,27 +143,20 @@ function hash(serializedValue: string): string {
   return (hashValue >>> 0).toString(16).padStart(8, '0');
 }
 
-function serializeStruct(struct: Struct): string {
-  const seen = new WeakSet<object>();
-  seen.add(struct);
-
-  return Object.keys(struct)
-    .filter((field) => !EXCLUDED_STRUCT_FIELDS.has(field))
-    .sort()
-    .map(
-      (field) =>
-        `${JSON.stringify(field)}:${serialize(Reflect.get(struct, field), seen)}`,
-    )
-    .join(',');
-}
-
 export function getRenderCacheKey(
   struct: Struct,
   cachePrefix: string,
   renderOptions: RenderOptions,
 ): string {
-  const optionsHash = hash(serialize(renderOptions, new WeakSet()));
-  const structHash = hash(serializeStruct(struct));
+  const optionsHash = hash(JSON.stringify(renderOptions, sortObjectKeys));
+  const structHash = hash(
+    JSON.stringify(
+      Object.entries(STRUCT_KEY_FIELDS).map(([field, toKeyValue]) => [
+        field,
+        toKeyValue(struct),
+      ]),
+    ),
+  );
   const polymerMode = globalThis.isPolymerEditorTurnedOn ? '1' : '0';
 
   return `v${CACHE_KEY_SCHEMA}|${packageJson.version}|${cachePrefix}|${polymerMode}|${optionsHash}|${structHash}`;
