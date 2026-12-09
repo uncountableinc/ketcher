@@ -51,6 +51,11 @@ import { onAction } from '../../state';
 import { functionalGroupsSelector } from '../../state/functionalGroups/selectors';
 import { saltsAndSolventsSelector } from '../../state/saltsAndSolvents/selectors';
 import EmptySearchResult from '../../../ui/dialog/template/EmptySearchResult';
+import {
+  type LibraryPreviewsState,
+  getLoadedLibraryPreviews,
+  loadLibraryPreviews,
+} from './libraryPreviews';
 import { showSnackbarNotification } from '../../state/notifications';
 import type { AppDispatch } from '../../state/hooks';
 
@@ -197,6 +202,13 @@ const FooterContent = ({
 
 const EMPTY_TEMPLATES: ReadonlyArray<Template> = [];
 
+const getInitialLibraryPreviewsState = (): LibraryPreviewsState => {
+  const libraryPreviews = getLoadedLibraryPreviews();
+  return libraryPreviews
+    ? { status: 'loaded', libraryPreviews }
+    : { status: 'loading' };
+};
+
 export const TemplateDialog: FC<Props> = (props) => {
   const {
     filter,
@@ -219,6 +231,35 @@ export const TemplateDialog: FC<Props> = (props) => {
   const [expandedAccordions, setExpandedAccordions] = useState<string[]>([
     props.group,
   ]);
+  const [libraryPreviewsState, setLibraryPreviewsState] =
+    useState<LibraryPreviewsState>(getInitialLibraryPreviewsState);
+  const libraryPreviewsLoading = libraryPreviewsState.status === 'loading';
+
+  useEffect(() => {
+    if (!libraryPreviewsLoading) {
+      return;
+    }
+    let isMounted = true;
+    loadLibraryPreviews().then(
+      (libraryPreviews) => {
+        if (isMounted) {
+          setLibraryPreviewsState({ status: 'loaded', libraryPreviews });
+        }
+      },
+      (error: unknown) => {
+        KetcherLogger.error(
+          'TemplateDialog.tsx::TemplateDialog::loadLibraryPreviews',
+          error,
+        );
+        if (isMounted) {
+          setLibraryPreviewsState({ status: 'unavailable' });
+        }
+      },
+    );
+    return () => {
+      isMounted = false;
+    };
+  }, [libraryPreviewsLoading]);
   const filteredSaltsAndSolvents = useMemo(
     () => filterFGLib(saltsAndSolvents, filter)[SALTS_AND_SOLVENTS] ?? [],
     [saltsAndSolvents, filter],
@@ -395,6 +436,7 @@ export const TemplateDialog: FC<Props> = (props) => {
                         onDelete={props.onDelete}
                         onAttach={props.onAttach}
                         renderOptions={props.renderOptions}
+                        libraryPreviews={libraryPreviewsState}
                       />
                     </AccordionDetails>
                   </Accordion>
@@ -418,6 +460,7 @@ export const TemplateDialog: FC<Props> = (props) => {
                 onSelect={select}
                 selected={props.selected}
                 renderOptions={props.renderOptions}
+                libraryPreviews={libraryPreviewsState}
               />
             </div>
           ) : (
@@ -437,6 +480,7 @@ export const TemplateDialog: FC<Props> = (props) => {
                 onSelect={select}
                 selected={props.selected}
                 renderOptions={props.renderOptions}
+                libraryPreviews={libraryPreviewsState}
               />
             </div>
           ) : (

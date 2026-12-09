@@ -548,6 +548,17 @@
       ]
     },
     {
+      "key": "aromatic-ring-ellipse",
+      "summary": "Fit aromatic ring markers to flattened ring geometry while keeping the existing circle for regular rings.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/aromatic-ring-ellipse.test.ts",
+      "commits": ["48588fa77b"],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/reloop.ts",
+        "packages/ketcher-core/src/application/render/restruct/ringMarkerEllipse.ts"
+      ]
+    },
+    {
       "key": "bundled-library-preview-artifact",
       "summary": "Generate deterministic previews for all bundled structure library records.",
       "verdict": "reapply",
@@ -605,6 +616,22 @@
         "packages/ketcher-react/src/script/ui/state/templates/init-lib.ts",
         "packages/ketcher-react/src/script/ui/state/functionalGroups/index.ts",
         "packages/ketcher-react/src/script/ui/state/saltsAndSolvents/index.ts"
+      ]
+    },
+    {
+      "key": "template-image-previews",
+      "summary": "Show the generated library preview as a tile image when the dialog loaded the preview module and the render signature matches, and keep the structure render for every other case.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less"
       ]
     }
   ]
