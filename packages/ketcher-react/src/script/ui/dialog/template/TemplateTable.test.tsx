@@ -106,9 +106,7 @@ describe('TemplateTable', () => {
     );
 
     expect(getPreviewStates()).toEqual(Array(10).fill('false'));
-    expect(requestIdleCallback).toHaveBeenCalledWith(expect.any(Function), {
-      timeout: 100,
-    });
+    expect(requestIdleCallback).toHaveBeenCalledWith(expect.any(Function));
 
     act(() => {
       idleCallbacks.shift()?.();
