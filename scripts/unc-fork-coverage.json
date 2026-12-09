@@ -523,9 +523,7 @@
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
-        "packages/ketcher-react/src/script/ui/dialog/template/useSaltsAndSolvets.ts",
-        "ketcher-autotests/tests/pages/molecules/canvas/StructureLibraryDialog.ts",
-        "ketcher-autotests/tests/specs/Templates/Custom-Templates/custom-templates.spec.ts"
+        "packages/ketcher-react/src/script/ui/dialog/template/useSaltsAndSolvets.ts"
       ]
     },
     {
