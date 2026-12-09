@@ -548,20 +548,6 @@
       ]
     },
     {
-      "key": "template-library-virtualized-previews",
-      "summary": "Render template previews incrementally in a row-based template table and remove the obsolete salts batching hook.",
-      "verdict": "reapply",
-      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
-      "commits": ["22533ad0a1", "1f483991fe"],
-      "files": [
-        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
-        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less",
-        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
-        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
-        "packages/ketcher-react/src/script/ui/dialog/template/useSaltsAndSolvets.ts"
-      ]
-    },
-    {
       "key": "aromatic-ring-ellipse",
       "summary": "Fit aromatic ring markers to flattened ring geometry while keeping the existing circle for regular rings.",
       "verdict": "reapply",
