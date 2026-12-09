@@ -48,7 +48,6 @@ jest.mock('../../component/view/savebutton', () => ({
 
 jest.mock('./TemplateTable', () => () => null);
 jest.mock('components', () => ({ Icon: () => null }));
-jest.mock('./useSaltsAndSolvets', () => () => []);
 
 const defaultProps = {
   filter: '',
