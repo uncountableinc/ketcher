@@ -22,6 +22,21 @@ export interface TextMetricSpec {
   textRendering: string;
 }
 
+export interface TextMetricStyle {
+  font?: string;
+  fontFamily?: string;
+  fontSize?: number | string;
+  fontStyle?: string;
+  fontWeight?: number | string;
+  textAnchor?: string;
+  textRendering?: string;
+}
+
+export const RAPHAEL_DEFAULT_TEXT_STYLE: TextMetricStyle = {
+  fontFamily: DEFAULT_FONT_FAMILY,
+  fontSize: DEFAULT_FONT_SIZE,
+};
+
 export interface TextMetric {
   x: number;
   y: number;
@@ -60,6 +75,33 @@ export function normalizeFontFamily(
 export function normalizeFontSize(value: number | string | undefined): number {
   const parsed = value === undefined ? NaN : Number.parseInt(String(value), 10);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_FONT_SIZE;
+}
+
+export function createTextMetricSpec(
+  text: string,
+  style: TextMetricStyle,
+): TextMetricSpec {
+  const rawStyle = style.fontStyle ?? '';
+  const rawWeight = style.fontWeight;
+  return {
+    text,
+    fontFamily: style.font
+      ? normalizeFontFamily(style.font, true)
+      : normalizeFontFamily(style.fontFamily),
+    fontSize: normalizeFontSize(style.fontSize),
+    fontStyle:
+      !rawStyle || rawStyle === DEFAULT_FONT_STYLE
+        ? DEFAULT_FONT_STYLE
+        : rawStyle.toLowerCase(),
+    fontWeight:
+      rawWeight === 'bold'
+        ? '700'
+        : !rawWeight || rawWeight === 'normal'
+          ? DEFAULT_FONT_WEIGHT
+          : String(rawWeight),
+    textAnchor: style.textAnchor || DEFAULT_TEXT_ANCHOR,
+    textRendering: style.textRendering ?? '',
+  };
 }
 
 export function getTextMetricKey(spec: TextMetricSpec): string {
@@ -158,37 +200,20 @@ export function getBatchedTextElementBBox(
   element: RaphaelTextElementLike,
 ): TextMetric | undefined {
   const { attrs, node } = element;
-  const rawStyle = String(
-    attrs?.['font-style'] || node?.style?.fontStyle || '',
-  );
-  const rawWeight = attrs?.['font-weight'] ?? node?.style?.fontWeight;
-  const spec: TextMetricSpec = {
-    text: String(attrs?.text ?? ''),
-    fontFamily: attrs?.font
-      ? normalizeFontFamily(String(attrs.font), true)
-      : normalizeFontFamily(
-          attrs?.['font-family'] !== undefined
-            ? String(attrs['font-family'])
-            : undefined,
-        ),
-    fontSize: normalizeFontSize(node?.style?.fontSize || attrs?.['font-size']),
-    fontStyle:
-      !rawStyle || rawStyle === DEFAULT_FONT_STYLE
-        ? DEFAULT_FONT_STYLE
-        : rawStyle.toLowerCase(),
-    fontWeight:
-      rawWeight === 'bold'
-        ? '700'
-        : !rawWeight || rawWeight === 'normal'
-          ? DEFAULT_FONT_WEIGHT
-          : String(rawWeight),
+  const spec = createTextMetricSpec(String(attrs?.text ?? ''), {
+    font: attrs?.font ? String(attrs.font) : undefined,
+    fontFamily:
+      attrs?.['font-family'] !== undefined
+        ? String(attrs['font-family'])
+        : undefined,
+    fontSize: node?.style?.fontSize || attrs?.['font-size'],
+    fontStyle: String(attrs?.['font-style'] || node?.style?.fontStyle || ''),
+    fontWeight: attrs?.['font-weight'] ?? node?.style?.fontWeight,
     textAnchor: String(
-      attrs?.['text-anchor'] ||
-        node?.getAttribute('text-anchor') ||
-        DEFAULT_TEXT_ANCHOR,
+      attrs?.['text-anchor'] || node?.getAttribute('text-anchor') || '',
     ),
     textRendering: node?.getAttribute('text-rendering') || '',
-  };
+  });
 
   const key = getTextMetricKey(spec);
   let metric = sessionTextMetricCache.get(key);
