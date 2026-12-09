@@ -564,6 +564,17 @@
       ]
     },
     {
+      "key": "bond-display-render",
+      "summary": "Draw an explicit bold single, double, or aromatic bond with the stereo-bold bar geometry, without stereo.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/bond-display-render.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/boldBondGeometry.ts",
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts"
+      ]
+    },
+    {
       "key": "bundled-library-preview-artifact",
       "summary": "Generate deterministic previews for all bundled structure library records.",
       "verdict": "reapply",
