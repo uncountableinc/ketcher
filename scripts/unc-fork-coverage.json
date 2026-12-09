@@ -532,6 +532,29 @@
       ]
     },
     {
+      "key": "template-library-row-window",
+      "summary": "Mount structure library rows near the viewport and queue previews in idle batches.",
+      "verdict": "reapply",
+      "covered": "playwright ketcher-autotests/tests/specs/Templates/Template-Library/template-library.spec.ts",
+      "commits": ["a42aec6c79"],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx"
+      ]
+    },
+    {
+      "key": "salts-and-solvents-filtering",
+      "summary": "Filter salts and solvents in the template dialog render path.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+      "commits": ["a66874323f"],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/useSaltsAndSolvets.ts"
+      ]
+    },
+    {
       "key": "bundled-library-preview-artifact",
       "summary": "Generate deterministic previews for all bundled structure library records.",
       "verdict": "reapply",
