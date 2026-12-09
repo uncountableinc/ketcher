@@ -549,11 +549,12 @@
     },
     {
       "key": "bond-display",
-      "summary": "Store a display-only bold value on normal bonds, round-trip it through KET as display: bold, and clear it when a bond edit adds stereo or an unsupported type.",
+      "summary": "Store a display-only bold value on normal bonds, round-trip it through KET as display: bold, and clear it when a bond edit or an atom merge bond replacement adds stereo or an unsupported type.",
       "verdict": "reapply",
       "covered": "jest packages/ketcher-core/src/domain/serializers/ket/__tests__/bondDisplay.test.ts and packages/ketcher-core/__tests__/application/editor/actions/bondDisplay.test.ts",
       "commits": [],
       "files": [
+        "packages/ketcher-core/src/application/editor/actions/atomMerge.ts",
         "packages/ketcher-core/src/application/editor/actions/bond.ts",
         "packages/ketcher-core/src/domain/entities/bond.ts",
         "packages/ketcher-core/src/domain/serializers/ket/__tests__/bondDisplay.test.ts",
