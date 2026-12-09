@@ -29,6 +29,7 @@ import {
   TOOLTIP_DELAY,
 } from '../../../editor/utils/functionalGroupsTooltip';
 import { MODES } from 'src/constants';
+import { registerLibraryPreviewIdentities } from '../../dialog/template/libraryPreviews';
 
 export type FunctionalGroupInfo =
   | InfoPanelData
@@ -85,6 +86,7 @@ export function initFGTemplates() {
     const provider = FunctionalGroupsProvider.getInstance();
     const sdfSerializer = new SdfSerializer();
     const templates = sdfSerializer.deserialize(templatesRawData);
+    registerLibraryPreviewIdentities(templates, 'functionalGroups');
     const functionalGroups = templates.reduce(
       (acc: Struct[], { struct }) => [...acc, struct],
       [],
