@@ -57,7 +57,6 @@ const TWO_ROW_TITLE_HEIGHT = 147;
 const ONE_ROW_TITLE_HEIGHT = 134;
 const ROW_WINDOW_MARGIN = 2;
 const INITIAL_VISIBLE_ROW_COUNT = 6;
-const PREVIEW_IDLE_TIMEOUT_MS = 100;
 
 const getRowHeight = (titleRows: 1 | 2): number =>
   titleRows === 1 ? ONE_ROW_TITLE_HEIGHT : TWO_ROW_TITLE_HEIGHT;
@@ -196,7 +195,7 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
 
         if (changed) {
           visibleRowsRef.current = nextVisibleRows;
-          setVisibleRows(nextVisibleRows);
+          startTransition(() => setVisibleRows(nextVisibleRows));
         }
       },
       {
@@ -207,7 +206,7 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
 
     rowRefs.current.forEach((row) => observer.observe(row));
     return () => observer.disconnect();
-  }, [rowCount, rowHeight, templates]);
+  }, [rowCount, rowHeight, startTransition, templates]);
 
   useEffect(() => {
     if (previewQueueTemplatesRef.current !== templates) {
@@ -256,9 +255,7 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
 
     const requestIdle = globalThis.requestIdleCallback;
     if (typeof requestIdle === 'function') {
-      const callbackId = requestIdle(renderNextPreview, {
-        timeout: PREVIEW_IDLE_TIMEOUT_MS,
-      });
+      const callbackId = requestIdle(renderNextPreview);
       return () => globalThis.cancelIdleCallback?.(callbackId);
     }
 
