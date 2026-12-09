@@ -1,5 +1,5 @@
 {
-  "!(*generated-library-previews).{js,jsx,ts,tsx,mjs,cjs}": [
+  "*.{js,jsx,ts,tsx,mjs,cjs}": [
     "prettier --write",
     "eslint --quiet --no-warn-ignored"
   ],
