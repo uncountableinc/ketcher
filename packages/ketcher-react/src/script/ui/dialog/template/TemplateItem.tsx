@@ -24,6 +24,7 @@ import {
   type IStructRenderProps,
 } from 'components';
 import type { Template } from './TemplateTable';
+import { getTemplateRenderOptions } from './templateRenderOptions';
 
 const isSaltOrSolventTemplate = (template: Template) =>
   template.props.group === 'Salts and Solvents';
@@ -103,12 +104,7 @@ const TemplateItem: FC<TemplateItemProps> = memo(
                   struct={tmpl.struct}
                   className={classes.struct}
                   fullsize={true}
-                  options={{
-                    ...renderOptions,
-                    autoScaleMargin: 10,
-                    cachePrefix: 'templates',
-                    downScale: true,
-                  }}
+                  options={getTemplateRenderOptions(renderOptions)}
                 />
               </div>
             ) : (
