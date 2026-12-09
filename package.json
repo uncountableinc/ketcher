@@ -27,7 +27,7 @@
     "test:types": "npm run test:types --workspaces",
     "check:autotests": "cd ketcher-autotests && npm run check:code",
     "check:unc-fork-coverage": "node scripts/check-unc-fork-coverage.mjs",
-    "generate:library-previews": "node scripts/codemods/generate-library-previews.mjs --write",
+    "generate:library-previews": "scripts/codemods/generate-library-previews.mjs",
     "check:library-previews": "node scripts/codemods/generate-library-previews.mjs --check",
     "lint": "eslint packages scripts",
     "serve:remote": "cd example && npm run serve:remote",

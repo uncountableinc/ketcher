@@ -535,7 +535,7 @@
       "key": "bundled-library-preview-artifact",
       "summary": "Generate deterministic previews for all bundled structure library records.",
       "verdict": "reapply",
-      "covered": "node scripts/codemods/generate-library-previews.mjs --check",
+      "covered": "Run 'scripts/codemods/generate-library-previews.mjs' with --check",
       "commits": [],
       "files": [
         "packages/ketcher-react/src/templates/generated-library-previews.ts"

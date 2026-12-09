@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
