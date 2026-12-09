@@ -210,9 +210,9 @@ function createMetadata(sources, previews, rawByteLength, gzipByteLength) {
 
 function formatPreviewModule(previews, metadata) {
   return [
-    'export const generatedLibraryPreviews = ',
+    "export const generatedLibraryPreviews: Readonly<Record<'templateLibrary' | 'functionalGroups' | 'saltsAndSolvents', readonly string[]>> = ",
     JSON.stringify(previews, null, 2),
-    ' as const;\n\nexport const generatedLibraryPreviewMetadata = ',
+    ';\n\nexport const generatedLibraryPreviewMetadata = ',
     JSON.stringify(metadata, null, 2),
     ' as const;\n',
   ].join('');
