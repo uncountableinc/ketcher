@@ -24,6 +24,7 @@ import {
 
 import { appUpdate } from '../options/actions';
 import { storage } from '../../storage-ext';
+import { registerLibraryPreviewIdentities } from '../../dialog/template/libraryPreviews';
 import templatesRawData from '../../../../templates/library.sdf';
 import type { AnyAction, Dispatch } from 'redux';
 
@@ -53,6 +54,9 @@ const deserializeSdfTemplates = (
 
   const sdfSerializer = new SdfSerializer(options);
   const tmpls = sdfSerializer.deserialize(templatesRawData);
+  if (!options.ignoreChiralFlag) {
+    registerLibraryPreviewIdentities(tmpls, 'templateLibrary');
+  }
   const prefetch = prefetchRender(tmpls, baseUrl + '/templates/', cacheEl);
 
   return prefetch.then((cachedFiles) =>
