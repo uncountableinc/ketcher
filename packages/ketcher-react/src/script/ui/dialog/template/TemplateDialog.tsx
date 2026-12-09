@@ -56,7 +56,6 @@ import type { AppDispatch } from '../../state/hooks';
 
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
-import useSaltsAndSolvents from './useSaltsAndSolvets';
 import { Icon } from 'components';
 import clsx from 'clsx';
 
@@ -133,6 +132,7 @@ const filterLibSelector = createSelector(
 );
 
 const FUNCTIONAL_GROUPS = 'Functional Groups';
+const SALTS_AND_SOLVENTS = 'Salts and Solvents';
 
 const HeaderContent = () => {
   const { t } = useTranslation('dialogs');
@@ -219,9 +219,9 @@ export const TemplateDialog: FC<Props> = (props) => {
   const [expandedAccordions, setExpandedAccordions] = useState<string[]>([
     props.group,
   ]);
-  const filteredSaltsAndSolvents = useSaltsAndSolvents(
-    saltsAndSolvents,
-    filter,
+  const filteredSaltsAndSolvents = useMemo(
+    () => filterFGLib(saltsAndSolvents, filter)[SALTS_AND_SOLVENTS] ?? [],
+    [saltsAndSolvents, filter],
   );
   const filteredFG = useMemo(
     () => filterFGLib(functionalGroups, filter)[FUNCTIONAL_GROUPS],
@@ -346,7 +346,11 @@ export const TemplateDialog: FC<Props> = (props) => {
           {...a11yProps(TemplateTabs.SaltsAndSolvents)}
         />
       </Tabs>
-      <div className={classes.tabsContent}>
+      <div
+        className={classes.tabsContent}
+        data-template-scroll-root="true"
+        data-testid="template-scroll-root"
+      >
         <TabPanel value={activeTab} index={TemplateTabs.TemplateLibrary}>
           <div>
             {groupNames.length ? (

@@ -511,6 +511,24 @@
       ]
     },
     {
+      "key": "template-library-virtual-window",
+      "summary": "Render only template rows near the scroll viewport and queue one preview per idle tick.",
+      "verdict": "reapply",
+      "verdictNote": "The platform keeps User Templates in browser local storage, so the complete collection remains available for search while the dialog mounts only rows near the viewport.",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx and Playwright ketcher-autotests/tests/specs/Templates/Custom-Templates/custom-templates.spec.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/useSaltsAndSolvets.ts",
+        "ketcher-autotests/tests/pages/molecules/canvas/StructureLibraryDialog.ts",
+        "ketcher-autotests/tests/specs/Templates/Custom-Templates/custom-templates.spec.ts"
+      ]
+    },
+    {
       "key": "load-fragment-commit",
       "summary": "Commit a loaded fragment that is not a paste at the canvas centre, and dispatch the change event after every load that is not a fragment.",
       "verdict": "reapply",
