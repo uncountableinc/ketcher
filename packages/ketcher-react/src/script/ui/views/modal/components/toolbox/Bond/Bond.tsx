@@ -30,7 +30,11 @@ import {
 import classes from './Bond.module.less';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bond as CoreBond, SettingsManager } from 'ketcher-core';
+import {
+  Bond as CoreBond,
+  SettingsManager,
+  type BondCrossing,
+} from 'ketcher-core';
 import { MONOMER_WIZARD_DISALLOWED_BOND_TYPES } from '../../../../components/ContextMenu/utils';
 
 interface BondSettings {
@@ -38,6 +42,7 @@ interface BondSettings {
   topology: number | null;
   center: number | null;
   customQuery: string;
+  crossing: BondCrossing | null | '';
 }
 interface BondProps extends BaseProps, BondSettings {}
 
@@ -56,6 +61,7 @@ const Bond = (props: Props) => {
     topology: 0,
     center: 0,
     customQuery: '',
+    crossing: null,
   });
   const bondTypeOptions = useMemo(
     () =>
@@ -89,12 +95,13 @@ const Bond = (props: Props) => {
     setIsCustomQuery(isCustomQueryEnabled);
     if (isCustomQueryEnabled) {
       const bondFormState = formState as unknown as BondSettings;
-      const { type, topology, center, customQuery } = bondFormState;
+      const { type, topology, center, customQuery, crossing } = bondFormState;
       previousSettings.current = {
         type,
         topology,
         center,
         customQuery,
+        crossing,
       };
     }
     updateFormState(
@@ -152,6 +159,15 @@ const Bond = (props: Props) => {
           formName="bond-properties"
           data-testid="reacting-center"
         />
+        {rest.type !== 'haptic' && (
+          <Field
+            name="crossing"
+            component={Select}
+            options={getSelectOptionsFromSchema(bondProps.crossing, t)}
+            formName="bond-properties"
+            data-testid="crossing"
+          />
+        )}
         {!SettingsManager.disableCustomQuery && (
           <div
             className={classes.customQueryWrapper}

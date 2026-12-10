@@ -294,13 +294,25 @@
         "display": {
           "type": "string",
           "const": "bold"
+        },
+        "crossing": {
+          "type": "string",
+          "enum": ["front", "back"]
         }
       },
       "oneOf": [
         {
           "required": ["type"],
           "not": {
-            "required": ["display"]
+            "anyOf": [
+              { "required": ["display"] },
+              {
+                "allOf": [
+                  { "required": ["crossing"] },
+                  { "properties": { "type": { "enum": [11] } } }
+                ]
+              }
+            ]
           },
           "properties": {
             "type": {
