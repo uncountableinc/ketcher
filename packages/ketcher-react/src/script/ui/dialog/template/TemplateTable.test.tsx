@@ -1,6 +1,25 @@
 import { act, render, screen } from '@testing-library/react';
-import { Struct, Vec2 } from 'ketcher-core';
+import { Component, type ReactNode } from 'react';
+import {
+  RenderStruct,
+  Struct,
+  Vec2,
+  type RenderBatchRequest,
+  type RenderBatchResult,
+} from 'ketcher-core';
 import TemplateTable, { type Template } from './TemplateTable';
+import {
+  getLibraryPreviewSource,
+  type LibraryPreviews,
+} from './libraryPreviews';
+import { getTemplateRenderOptions } from './templateRenderOptions';
+
+jest.mock('./libraryPreviews', () => ({
+  ...jest.requireActual<typeof import('./libraryPreviews')>(
+    './libraryPreviews',
+  ),
+  getLibraryPreviewSource: jest.fn(),
+}));
 
 jest.mock('./TemplateItem', () => ({
   __esModule: true,
@@ -34,9 +53,6 @@ jest.mock('./TemplateItem', () => ({
   },
 }));
 
-const originalRequestIdleCallback = globalThis.requestIdleCallback;
-const originalCancelIdleCallback = globalThis.cancelIdleCallback;
-
 const createTemplates = (count: number): Template[] =>
   Array.from({ length: count }, (_, index) => {
     const struct = new Struct();
@@ -58,73 +74,165 @@ const getPreviewStates = () =>
     .getAllByTestId('template-item')
     .map((item) => item.getAttribute('data-preview'));
 
+class TestErrorBoundary extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? (
+      <div data-testid="render-error" />
+    ) : (
+      this.props.children
+    );
+  }
+}
+
 describe('TemplateTable', () => {
-  let idleCallbacks: Array<() => void>;
-  let requestIdleCallback: jest.Mock;
+  let batchRequests: RenderBatchRequest[];
+  let rejectBatch: (error: unknown) => void;
 
   beforeEach(() => {
-    idleCallbacks = [];
-    requestIdleCallback = jest.fn((callback: () => void) => {
-      idleCallbacks.push(callback);
-      return idleCallbacks.length;
+    batchRequests = [];
+    jest.spyOn(RenderStruct, 'renderBatch').mockImplementation((request) => {
+      batchRequests.push(request);
+      return new Promise<RenderBatchResult>((_resolve, reject) => {
+        rejectBatch = reject;
+      });
     });
-
-    Object.defineProperty(globalThis, 'requestIdleCallback', {
-      configurable: true,
-      value: requestIdleCallback,
-    });
-    Object.defineProperty(globalThis, 'cancelIdleCallback', {
-      configurable: true,
-      value: jest.fn(),
-    });
+    jest.mocked(getLibraryPreviewSource).mockReturnValue(undefined);
   });
 
   afterEach(() => {
-    if (originalRequestIdleCallback) {
-      Object.defineProperty(globalThis, 'requestIdleCallback', {
-        configurable: true,
-        value: originalRequestIdleCallback,
-      });
-    } else {
-      Reflect.deleteProperty(globalThis, 'requestIdleCallback');
-    }
-
-    if (originalCancelIdleCallback) {
-      Object.defineProperty(globalThis, 'cancelIdleCallback', {
-        configurable: true,
-        value: originalCancelIdleCallback,
-      });
-    } else {
-      Reflect.deleteProperty(globalThis, 'cancelIdleCallback');
-    }
+    jest.restoreAllMocks();
   });
 
-  it('renders one mounted preview per idle tick', () => {
+  it('mounts previews only from the chunks that the batch reports ready', () => {
+    const templates = createTemplates(10);
     render(
       <TemplateTable
-        templates={createTemplates(10)}
+        templates={templates}
         selected={null}
         onSelect={jest.fn()}
       />,
     );
 
     expect(getPreviewStates()).toEqual(Array(10).fill('false'));
-    expect(requestIdleCallback).toHaveBeenCalledWith(expect.any(Function));
-
-    act(() => {
-      idleCallbacks.shift()?.();
-      expect(idleCallbacks).toHaveLength(0);
+    expect(batchRequests).toHaveLength(1);
+    expect(batchRequests[0]).toMatchObject({
+      chunkSize: 24,
+      options: getTemplateRenderOptions(undefined),
+      structs: templates.map((template) => template.struct),
     });
 
-    expect(getPreviewStates().slice(0, 2)).toEqual(['true', 'false']);
-    expect(requestIdleCallback).toHaveBeenCalledTimes(2);
+    act(() => batchRequests[0].onChunk({ readyCount: 4 }));
 
-    act(() => {
-      idleCallbacks.shift()?.();
-    });
+    expect(getPreviewStates()).toEqual([
+      ...Array(4).fill('true'),
+      ...Array(6).fill('false'),
+    ]);
+  });
 
-    expect(getPreviewStates().slice(0, 3)).toEqual(['true', 'true', 'false']);
-    expect(requestIdleCallback).toHaveBeenCalledTimes(3);
+  it('shows generated previews without sending them to the batch', () => {
+    const templates = createTemplates(3);
+    jest
+      .mocked(getLibraryPreviewSource)
+      .mockImplementation((_libraryPreviews, item) =>
+        item === templates[1] ? 'data:image/svg+xml,' : undefined,
+      );
+
+    render(
+      <TemplateTable
+        templates={templates}
+        selected={null}
+        onSelect={jest.fn()}
+        libraryPreviews={{
+          status: 'loaded',
+          libraryPreviews: {} as LibraryPreviews,
+        }}
+      />,
+    );
+
+    expect(getPreviewStates()).toEqual(['false', 'true', 'false']);
+    expect(batchRequests[0].structs).toEqual([
+      templates[0].struct,
+      templates[2].struct,
+    ]);
+  });
+
+  it('starts the batch for every template once the previews are unavailable', () => {
+    const templates = createTemplates(2);
+    const view = render(
+      <TemplateTable
+        templates={templates}
+        selected={null}
+        onSelect={jest.fn()}
+        libraryPreviews={{ status: 'loading' }}
+      />,
+    );
+
+    expect(batchRequests).toHaveLength(0);
+
+    view.rerender(
+      <TemplateTable
+        templates={templates}
+        selected={null}
+        onSelect={jest.fn()}
+        libraryPreviews={{ status: 'unavailable' }}
+      />,
+    );
+
+    expect(batchRequests).toHaveLength(1);
+    expect(batchRequests[0].structs).toEqual(
+      templates.map((template) => template.struct),
+    );
+  });
+
+  it('aborts the batch when the templates change or the table unmounts', () => {
+    const view = render(
+      <TemplateTable
+        templates={createTemplates(2)}
+        selected={null}
+        onSelect={jest.fn()}
+      />,
+    );
+    view.rerender(
+      <TemplateTable
+        templates={createTemplates(3)}
+        selected={null}
+        onSelect={jest.fn()}
+      />,
+    );
+
+    expect(batchRequests[0].signal.aborted).toBe(true);
+    act(() => batchRequests[0].onChunk({ readyCount: 2 }));
+    expect(getPreviewStates()).toEqual(Array(3).fill('false'));
+
+    view.unmount();
+
+    expect(batchRequests[1].signal.aborted).toBe(true);
+  });
+
+  it('passes a batch render error to the error boundary', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    render(
+      <TestErrorBoundary>
+        <TemplateTable
+          templates={createTemplates(1)}
+          selected={null}
+          onSelect={jest.fn()}
+        />
+      </TestErrorBoundary>,
+    );
+
+    await act(async () => rejectBatch(new Error('render failed')));
+
+    expect(screen.getByTestId('render-error')).toBeInTheDocument();
   });
 
   it('passes the library preview state to each template item', () => {
