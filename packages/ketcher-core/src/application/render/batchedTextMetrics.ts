@@ -56,7 +56,45 @@ export interface RaphaelTextElementLike {
   };
 }
 
-const sessionTextMetricCache = new Map<string, TextMetric>();
+export const TEXT_METRIC_CACHE_LIMIT = 5000;
+
+class TextMetricCache {
+  private readonly entries = new Map<string, TextMetric>();
+
+  has(key: string): boolean {
+    return this.entries.has(key);
+  }
+
+  get(key: string): TextMetric | undefined {
+    const metric = this.entries.get(key);
+    if (metric === undefined) {
+      return undefined;
+    }
+
+    this.entries.delete(key);
+    this.entries.set(key, metric);
+    return metric;
+  }
+
+  set(key: string, metric: TextMetric): void {
+    this.entries.delete(key);
+    this.entries.set(key, metric);
+
+    while (this.entries.size > TEXT_METRIC_CACHE_LIMIT) {
+      const oldestKey = this.entries.keys().next().value;
+      if (oldestKey === undefined) {
+        return;
+      }
+      this.entries.delete(oldestKey);
+    }
+  }
+
+  clear(): void {
+    this.entries.clear();
+  }
+}
+
+const sessionTextMetricCache = new TextMetricCache();
 const batchedTextMetricsPapers = new WeakSet<RaphaelPaper>();
 
 export function normalizeFontFamily(
