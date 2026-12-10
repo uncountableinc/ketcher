@@ -17,11 +17,13 @@ jest.mock('application/render/batchedTextMetrics', () => ({
 
 const getManyMock = jest.fn();
 const touchManyMock = jest.fn();
+const putManyMock = jest.fn();
 
 jest.mock('application/render/persistentRenderCache', () => ({
   PersistentRenderCache: jest.fn().mockImplementation(() => ({
     getMany: getManyMock,
     touchMany: touchManyMock,
+    putMany: putManyMock,
   })),
 }));
 
@@ -77,6 +79,7 @@ describe('RenderStruct', () => {
     renderMock.mockClear();
     enableBatchedTextMetricsMock.mockClear();
     measureUncachedTextSpecsMock.mockClear();
+    putManyMock.mockReset().mockResolvedValue({ kind: 'ok', value: undefined });
     globalThis.isPolymerEditorTurnedOn = false;
   });
 
@@ -217,6 +220,7 @@ describe('RenderStruct', () => {
     await RenderStruct.renderBatch(createBatchRequest(structs, 'batch-hits'));
     renderMock.mockClear();
     measureUncachedTextSpecsMock.mockClear();
+    putManyMock.mockClear();
 
     const request = createBatchRequest(structs, 'batch-hits');
     await RenderStruct.renderBatch(request);
@@ -225,6 +229,7 @@ describe('RenderStruct', () => {
 
     expect(renderMock).not.toHaveBeenCalled();
     expect(measureUncachedTextSpecsMock).not.toHaveBeenCalled();
+    expect(putManyMock).not.toHaveBeenCalled();
     expect(jest.mocked(request.onChunk)).toHaveBeenCalledTimes(2);
     expect(wrapper.innerHTML).toBe('<svg></svg>');
   });
@@ -243,6 +248,8 @@ describe('RenderStruct', () => {
     });
     expect(onChunk).toHaveBeenCalledTimes(1);
     expect(renderMock).toHaveBeenCalledTimes(2);
+    expect(putManyMock).toHaveBeenCalledTimes(1);
+    expect(putManyMock.mock.calls[0][0]).toHaveLength(2);
   });
 
   it('does no work for a signal that is already aborted', async () => {
@@ -272,6 +279,42 @@ describe('RenderStruct', () => {
         createBatchRequest(createStructs(1), 'batch-error'),
       ),
     ).rejects.toBe(error);
+  });
+
+  it('writes the new SVGs of each finished chunk in one IndexedDB call', async () => {
+    await RenderStruct.renderBatch(
+      createBatchRequest(createStructs(5), 'batch-persist'),
+    );
+
+    const writes: { key: string; svg: string }[][] = putManyMock.mock.calls.map(
+      ([entries]) => entries,
+    );
+    expect(writes.map((entries) => entries.length)).toEqual([2, 2, 1]);
+    expect(new Set(writes.flat().map(({ key }) => key)).size).toBe(5);
+    writes.flat().forEach(({ svg }) => expect(svg).toBe('<svg />'));
+  });
+
+  it('completes a batch when the IndexedDB write is disabled', async () => {
+    putManyMock.mockResolvedValue({
+      kind: 'disabled',
+      reason: 'operational-error',
+    });
+
+    await expect(
+      RenderStruct.renderBatch(
+        createBatchRequest(createStructs(3), 'batch-persist-disabled'),
+      ),
+    ).resolves.toEqual({ kind: 'completed', readyCount: 3 });
+    expect(putManyMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps a default render out of IndexedDB', () => {
+    RenderStruct.render(document.createElement('div'), new Struct(), {
+      cachePrefix: 'render-memory-only',
+    });
+
+    expect(renderMock).toHaveBeenCalledTimes(1);
+    expect(putManyMock).not.toHaveBeenCalled();
   });
 
   describe('hydrateCache', () => {
