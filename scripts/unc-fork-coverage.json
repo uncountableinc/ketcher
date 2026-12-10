@@ -621,6 +621,18 @@
       ]
     },
     {
+      "key": "render-batch-contract",
+      "summary": "Expose the typed request, progress, and result contract for batched structure rendering.",
+      "verdict": "reapply",
+      "covered": "none: the type-only contract has no runtime behavior; package type validation and test:circ are the checks",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderStruct.types.ts",
+        "packages/ketcher-core/src/application/render/index.ts",
+        "packages/ketcher-core/src/index.ts"
+      ]
+    },
+    {
       "key": "library-preview-identity",
       "summary": "Register bundled library items by family and source ordinal, and resolve their generated preview when the tile render signature matches.",
       "verdict": "reapply",
