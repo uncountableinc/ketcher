@@ -21,11 +21,14 @@ import { toFixed } from 'utilities';
 
 import { LayerMap } from './generalEnumTypes';
 import ReObject from './reobject';
+import { getRingMarkerGeometry } from './ringMarkerEllipse';
 
 import type { Loop } from 'domain/entities/loop';
 import type { Struct } from 'domain/entities/struct';
 import type ReStruct from './restruct';
 import type { RenderOptions, RenderPath } from '../render.types';
+
+const AROMATIC_RING_MARKER_SCALE = 0.7;
 
 class ReLoop extends ReObject {
   loop: Loop;
@@ -49,6 +52,7 @@ class ReLoop extends ReObject {
     const { loop } = this;
     const halfBondIds = loop.hbs;
 
+    const ringPositions: Vec2[] = [];
     this.centre = new Vec2();
     for (const halfBondId of halfBondIds) {
       const halfBond = molecule.halfBonds.get(halfBondId);
@@ -67,7 +71,7 @@ class ReLoop extends ReObject {
       if (bond.b.type !== Bond.PATTERN.TYPE.AROMATIC) {
         loop.aromatic = false;
       }
-      this.centre = this.centre.add(beginPosition);
+      ringPositions.push(beginPosition);
     }
 
     loop.convex = true;
@@ -88,28 +92,12 @@ class ReLoop extends ReObject {
       }
     }
 
-    this.centre = this.centre.scaled(1 / halfBondIds.length);
-    this.radius = -1;
-    for (const halfBondId of halfBondIds) {
-      const halfBond = molecule.halfBonds.get(halfBondId);
-      if (!halfBond) {
-        return;
-      }
-      const beginAtom = restruct.getBondEndpoint(halfBond.begin);
-      const endAtom = restruct.getBondEndpoint(halfBond.end);
-      if (!beginAtom || !endAtom) {
-        return;
-      }
-      const beginPosition = Scale.modelToCanvas(beginAtom.a.pp, options);
-      const endPosition = Scale.modelToCanvas(endAtom.a.pp, options);
-      const normal = Vec2.diff(endPosition, beginPosition)
-        .rotateSC(1, 0)
-        .normalized();
-      const distance = Vec2.dot(Vec2.diff(beginPosition, this.centre), normal);
-      this.radius =
-        this.radius < 0 ? distance : Math.min(this.radius, distance);
-    }
-    this.radius *= 0.7;
+    const ringGeometry = getRingMarkerGeometry(
+      ringPositions,
+      AROMATIC_RING_MARKER_SCALE,
+    );
+    this.centre = ringGeometry.centre;
+    this.radius = ringGeometry.radius;
     if (!loop.aromatic) {
       return;
     }
@@ -143,10 +131,29 @@ class ReLoop extends ReObject {
 
     let path: RenderPath;
     if (loop.convex && options.aromaticCircle) {
-      path = paper.circle(this.centre.x, this.centre.y, this.radius).attr({
-        stroke: '#000',
-        'stroke-width': options.lineattr['stroke-width'],
-      });
+      if (ringGeometry.ellipse) {
+        path = paper
+          .ellipse(
+            this.centre.x,
+            this.centre.y,
+            ringGeometry.ellipse.radiusX,
+            ringGeometry.ellipse.radiusY,
+          )
+          .attr({
+            stroke: '#000',
+            'stroke-width': options.lineattr['stroke-width'],
+          });
+        path.rotate(
+          Vec2.radiansToDegrees(ringGeometry.ellipse.rotation),
+          this.centre.x,
+          this.centre.y,
+        );
+      } else {
+        path = paper.circle(this.centre.x, this.centre.y, this.radius).attr({
+          stroke: '#000',
+          'stroke-width': options.lineattr['stroke-width'],
+        });
+      }
     } else {
       let pathString = '';
       for (let index = 0; index < halfBondIds.length; ++index) {

@@ -63,7 +63,7 @@ const config = {
         include: includePattern,
       },
     ),
-    json({ include: includePattern }),
+    json({ include: [includePattern, 'package.json'] }),
     typescript({
       tsconfig: './tsconfig.json',
       rootDir: 'src',
