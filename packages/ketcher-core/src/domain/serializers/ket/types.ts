@@ -19,7 +19,7 @@ import type {
   AttachmentPoints,
 } from 'domain/entities/atom';
 import type { AtomCIP, BondCIP } from 'domain/entities/types';
-import type { BondDisplay } from 'domain/entities/bond';
+import type { BondCrossing, BondDisplay } from 'domain/entities/bond';
 import type { RxnArrowAttributes } from 'domain/entities/rxnArrow';
 import type { StructProperty } from 'domain/entities/struct';
 import type { SimpleObjectAttributes } from 'domain/entities/simpleObject';
@@ -73,6 +73,7 @@ export interface KetBondNode {
   cip?: BondCIP | null;
   display?: BondDisplay;
   customQuery?: string | null;
+  crossing?: BondCrossing;
   selected?: boolean;
 }
 

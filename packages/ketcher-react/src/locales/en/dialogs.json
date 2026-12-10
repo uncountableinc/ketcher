@@ -365,6 +365,11 @@
           "enumRing": "Ring",
           "enumChain": "Chain"
         },
+        "crossing": {
+          "title": "Crossing",
+          "enumFront": "Front",
+          "enumBack": "Back"
+        },
         "center": {
           "title": "Reacting Center",
           "enumUnmarked": "Unmarked",

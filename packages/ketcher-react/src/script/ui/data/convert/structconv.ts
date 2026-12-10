@@ -19,6 +19,7 @@ import {
   type AttachmentPoints,
   AtomList,
   Bond,
+  type BondCrossing,
   Elements,
   StereoLabel,
   getAtomType,
@@ -449,16 +450,25 @@ export function fromBond(sbond?: Bond) {
     topology: sbond.topology,
     center: sbond.reactingCenterStatus,
     customQuery: isCustomQuery ? (sbond.customQuery?.toString() ?? '') : '',
+    crossing: sbond.crossing,
   };
 }
 
-export function toBond(bond: ReturnType<typeof fromBond>) {
+type BondFormData = Omit<
+  NonNullable<ReturnType<typeof fromBond>>,
+  'crossing'
+> & {
+  crossing: BondCrossing | null | '';
+};
+
+export function toBond(bond: BondFormData | null) {
   if (!bond) return null;
   const isCustomQuery = bond.customQuery !== '';
   return {
     topology: bond.topology,
     reactingCenterStatus: bond.center,
     customQuery: isCustomQuery ? bond.customQuery : null,
+    ...(bond.crossing === '' ? {} : { crossing: bond.crossing }),
     ...toBondType(isCustomQuery ? 'any' : bond.type),
   };
 }
