@@ -30,6 +30,8 @@ import type { AnyAction, Dispatch } from 'redux';
 
 let cachedInitData: [Dispatch<AnyAction>, string, Element];
 let shouldReinitializeTemplateLibrary = false;
+const USER_TEMPLATE_BATCH_SIZE = 32;
+const USER_TEMPLATE_YIELD_TIMEOUT_MS = 100;
 
 interface TemplateLibrary {
   type: string;
@@ -79,15 +81,17 @@ export default async function initTmplLib(
 
   const fileName = 'library.sdf';
 
-  return deserializeSdfTemplates(baseUrl, cacheEl, fileName).then((res) => {
-    const lib = [...res, ...userTmpls()];
-    dispatch(initLib(lib));
-    dispatch(appUpdate({ templates: true }) as unknown as AnyAction);
-    if (shouldReinitializeTemplateLibrary) {
-      reinitializeTemplateLibrary();
-      shouldReinitializeTemplateLibrary = false;
-    }
-  });
+  return deserializeSdfTemplates(baseUrl, cacheEl, fileName).then(
+    async (res) => {
+      const lib = [...res, ...(await userTmpls())];
+      dispatch(initLib(lib));
+      dispatch(appUpdate({ templates: true }) as unknown as AnyAction);
+      if (shouldReinitializeTemplateLibrary) {
+        reinitializeTemplateLibrary();
+        shouldReinitializeTemplateLibrary = false;
+      }
+    },
+  );
 }
 
 export function reinitializeTemplateLibrary(): void {
@@ -99,26 +103,53 @@ export function reinitializeTemplateLibrary(): void {
   initTmplLib(...cachedInitData);
 }
 
-function userTmpls(): SdfItem[] {
+async function userTmpls(): Promise<SdfItem[]> {
   const userLib = storage.getItem('ketcher-tmpls');
   if (!Array.isArray(userLib) || userLib.length === 0) return [];
   const ketSerializer = new KetSerializer();
-  return userLib
-    .map((tmpl) => {
+  const templates: SdfItem[] = [];
+
+  for (
+    let batchStart = 0;
+    batchStart < userLib.length;
+    batchStart += USER_TEMPLATE_BATCH_SIZE
+  ) {
+    const batchEnd = Math.min(
+      batchStart + USER_TEMPLATE_BATCH_SIZE,
+      userLib.length,
+    );
+    for (let index = batchStart; index < batchEnd; index += 1) {
+      const tmpl = userLib[index];
       try {
         if (tmpl.props === '') tmpl.props = {};
         tmpl.props.group = 'User Templates';
 
-        return {
+        templates.push({
           struct: ketSerializer.deserialize(tmpl.struct),
           props: tmpl.props,
-        };
+        });
       } catch (error) {
         KetcherLogger.error('init-lib.ts::userTmpls', error);
-        return null;
       }
-    })
-    .filter((tmpl): tmpl is SdfItem => tmpl !== null);
+    }
+    if (batchEnd < userLib.length) {
+      await yieldToBrowser();
+    }
+  }
+
+  return templates;
+}
+
+function yieldToBrowser(): Promise<void> {
+  if (typeof globalThis.requestIdleCallback === 'function') {
+    return new Promise((resolve) => {
+      globalThis.requestIdleCallback(() => resolve(), {
+        timeout: USER_TEMPLATE_YIELD_TIMEOUT_MS,
+      });
+    });
+  }
+
+  return new Promise((resolve) => globalThis.setTimeout(resolve, 0));
 }
 
 export function prefetchStatic(url: string): Promise<string> {

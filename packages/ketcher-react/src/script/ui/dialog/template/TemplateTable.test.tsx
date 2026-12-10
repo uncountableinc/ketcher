@@ -127,6 +127,23 @@ describe('TemplateTable', () => {
     expect(requestIdleCallback).toHaveBeenCalledTimes(3);
   });
 
+  it('mounts rows within the scroll window', () => {
+    render(
+      <div data-template-scroll-root="true">
+        <TemplateTable
+          templates={createTemplates(100)}
+          selected={null}
+          onSelect={jest.fn()}
+        />
+      </div>,
+    );
+
+    expect(screen.getAllByTestId('template-item')).toHaveLength(12);
+    expect(screen.getByTestId('templates-modal')).toHaveStyle({
+      height: '3675px',
+    });
+  });
+
   it('passes the library preview state to each template item', () => {
     render(
       <TemplateTable
