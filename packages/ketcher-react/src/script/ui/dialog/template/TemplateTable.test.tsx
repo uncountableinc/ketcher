@@ -239,7 +239,7 @@ describe('TemplateTable', () => {
       resizeCallbacks[0]?.([], {} as ResizeObserver);
     });
 
-    expect(screen.getAllByTestId('template-item')).toHaveLength(4);
+    expect(screen.queryAllByTestId('template-item')).toHaveLength(0);
   });
 
   it('resets preview scheduling when the template collection changes', () => {

@@ -82,6 +82,11 @@ const getVisibleRows = (
 ): Set<number> => {
   const tableStart = scrollRoot.scrollTop - tableOffset;
   const tableEnd = tableStart + scrollRoot.clientHeight;
+  const tableHeight = rowCount * rowHeight;
+  const marginHeight = ROW_WINDOW_MARGIN * rowHeight;
+  if (tableEnd + marginHeight < 0 || tableStart - marginHeight > tableHeight) {
+    return new Set();
+  }
   const firstVisibleRow = Math.min(
     Math.max(0, Math.floor(tableStart / rowHeight) - ROW_WINDOW_MARGIN),
     Math.max(0, rowCount - 1),
