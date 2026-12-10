@@ -564,10 +564,7 @@
       "verdict": "reapply",
       "covered": "jest packages/ketcher-core/__tests__/unc-regression/bond-bold-tool.test.ts",
       "commits": [],
-      "files": [
-        "packages/ketcher-core/__tests__/unc-regression/bond-bold-tool.test.ts",
-        "packages/ketcher-core/src/application/editor/actions/bond.ts"
-      ]
+      "files": ["packages/ketcher-core/src/application/editor/actions/bond.ts"]
     },
     {
       "key": "bond-display",
