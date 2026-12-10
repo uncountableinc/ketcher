@@ -274,6 +274,10 @@ export function fromBondsAttrs(
       }
     });
 
+    if (bond.display !== undefined && !Bond.isBoldDisplayAllowed(bond)) {
+      action.addOp(new BondAttr(bid, 'display', undefined).perform(restruct));
+    }
+
     if (shouldRecalculateImplicitH) {
       action.addOp(new CalcImplicitH([bond.begin, bond.end]).perform(restruct));
     }
