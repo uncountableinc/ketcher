@@ -1,10 +1,10 @@
-import type { RenderStructOptions } from 'ketcher-core';
+import type { RenderBatchOptions, RenderStructOptions } from 'ketcher-core';
 
 const TEMPLATE_TILE_DIMENSIONS = { width: 98, height: 98 };
 
 export function getTemplateRenderOptions(
   renderOptions?: RenderStructOptions,
-): RenderStructOptions {
+): RenderBatchOptions {
   const {
     offset: _offset,
     externalZoomScale: _externalZoomScale,
