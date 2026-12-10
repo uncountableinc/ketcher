@@ -1,6 +1,7 @@
 import {
   PERSISTENT_RENDER_CACHE_LIMITS,
   PersistentRenderCache,
+  PersistentRenderCacheLimits,
 } from 'application/render/persistentRenderCache';
 
 type FakeRecord = { [field: string]: unknown; lastAccessed?: number };
@@ -10,6 +11,8 @@ type FakeStore = { keyPath: string; records: Map<unknown, FakeRecord> };
 function createFakeFactory({
   failTransactions = false,
   hangOpen = false,
+  openDelayMs = 0,
+  hangTransactionMode = '',
 } = {}) {
   const stores = new Map<string, FakeStore>();
   const log = { opens: 0, transactions: [] as string[] };
@@ -33,8 +36,11 @@ function createFakeFactory({
       });
       return request;
     };
-    const finish = () =>
-      failTransactions ? transaction.onerror?.() : transaction.oncomplete?.();
+    const finish = () => {
+      if (mode === hangTransactionMode) return;
+      if (failTransactions) transaction.onerror?.();
+      else transaction.oncomplete?.();
+    };
     const request = (run: () => unknown) =>
       settle({ result: undefined, onsuccess: null }, run);
     const storeApi = ({ keyPath, records }: FakeStore) => ({
@@ -83,12 +89,13 @@ function createFakeFactory({
         onupgradeneeded: null as (() => void) | null,
         onsuccess: null as (() => void) | null,
       };
-      if (!hangOpen) {
-        queueMicrotask(() => {
-          if (stores.size === 0) openRequest.onupgradeneeded?.();
-          openRequest.onsuccess?.();
-        });
-      }
+      const succeed = () => {
+        if (stores.size === 0) openRequest.onupgradeneeded?.();
+        openRequest.onsuccess?.();
+      };
+      if (hangOpen) return openRequest;
+      if (openDelayMs > 0) setTimeout(succeed, openDelayMs);
+      else queueMicrotask(succeed);
       return openRequest;
     },
   };
@@ -97,14 +104,22 @@ function createFakeFactory({
 
 function createCache(
   factory: IDBFactory | undefined,
-  { version = 'v1', maxEntries = 2000 } = {},
+  {
+    version = 'v1',
+    maxEntries = 2000,
+    timeouts = {},
+  }: {
+    version?: string;
+    maxEntries?: number;
+    timeouts?: Partial<PersistentRenderCacheLimits>;
+  } = {},
 ) {
   let clock = 0;
   return new PersistentRenderCache({
     factory,
     version,
     now: () => (clock += 1),
-    limits: { ...PERSISTENT_RENDER_CACHE_LIMITS, maxEntries },
+    limits: { ...PERSISTENT_RENDER_CACHE_LIMITS, maxEntries, ...timeouts },
   });
 }
 
@@ -173,13 +188,13 @@ describe('PersistentRenderCache', () => {
     });
   });
 
-  it('disables the session after a timeout without opening again', async () => {
+  it('disables the session after an open timeout without opening again', async () => {
     jest.useFakeTimers();
     const { factory, log } = createFakeFactory({ hangOpen: true });
     const cache = createCache(factory);
 
     const pending = cache.getMany(['a']);
-    jest.advanceTimersByTime(PERSISTENT_RENDER_CACHE_LIMITS.timeoutMs);
+    jest.advanceTimersByTime(PERSISTENT_RENDER_CACHE_LIMITS.openTimeoutMs);
     await expect(pending).resolves.toEqual({
       kind: 'disabled',
       reason: 'timeout',
@@ -190,6 +205,38 @@ describe('PersistentRenderCache', () => {
     });
     expect(log.opens).toBe(1);
     jest.useRealTimers();
+  });
+
+  it('keeps the session enabled when the open outlasts the transaction timeout', async () => {
+    const { factory } = createFakeFactory({ openDelayMs: 20 });
+    const cache = createCache(factory, {
+      timeouts: { transactionTimeoutMs: 5 },
+    });
+
+    await expect(cache.getMany(['a'])).resolves.toEqual({
+      kind: 'ok',
+      value: new Map(),
+    });
+    await expect(cache.touchMany(['a'])).resolves.toEqual({
+      kind: 'ok',
+      value: undefined,
+    });
+  });
+
+  it('disables the session after a transaction timeout', async () => {
+    const { factory } = createFakeFactory({ hangTransactionMode: 'readonly' });
+    const cache = createCache(factory, {
+      timeouts: { transactionTimeoutMs: 5 },
+    });
+
+    await expect(cache.getMany(['a'])).resolves.toEqual({
+      kind: 'disabled',
+      reason: 'timeout',
+    });
+    await expect(cache.touchMany(['a'])).resolves.toEqual({
+      kind: 'disabled',
+      reason: 'timeout',
+    });
   });
 
   it('disables the session after a transaction error', async () => {
