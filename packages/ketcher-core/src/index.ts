@@ -25,7 +25,6 @@ export * from './infrastructure/services';
 
 export * from './application/formatters';
 export * from './application/render';
-export * from './application/render/renderStruct.types';
 export * from './application/editor';
 export * from './application/ketcher';
 export * from './application/ketcher.types';

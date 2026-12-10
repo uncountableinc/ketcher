@@ -628,8 +628,7 @@
       "commits": [],
       "files": [
         "packages/ketcher-core/src/application/render/renderStruct.types.ts",
-        "packages/ketcher-core/src/application/render/index.ts",
-        "packages/ketcher-core/src/index.ts"
+        "packages/ketcher-core/src/application/render/index.ts"
       ]
     },
     {
