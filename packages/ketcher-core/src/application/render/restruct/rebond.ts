@@ -27,6 +27,7 @@ import {
   StereoColoringType,
 } from './generalEnumTypes';
 import { getColorFromStereoLabel } from './reatom';
+import { getBoldBarEndCorners, isExplicitBoldBond } from './boldBondGeometry';
 
 import ReObject from './reobject';
 import type ReStruct from './restruct';
@@ -872,6 +873,18 @@ function getBondPath(
           );
           break;
         default:
+          if (isExplicitBoldBond(bond.b)) {
+            findIncomingUpBonds(hb1.bid, bond, restruct);
+            path = getBondSingleStereoBoldPath(
+              render,
+              hb1,
+              hb2,
+              bond,
+              struct,
+              isSnapping,
+            );
+            break;
+          }
           path = draw.bondSingle(
             render.paper,
             hb1,
@@ -886,10 +899,11 @@ function getBondPath(
     case Bond.PATTERN.TYPE.DOUBLE:
       findIncomingUpBonds(hb1.bid, bond, restruct);
       if (
-        bond.b.stereo === Bond.PATTERN.STEREO.NONE &&
-        bond.boldStereo &&
-        bond.neihbid1 >= 0 &&
-        bond.neihbid2 >= 0
+        isExplicitBoldBond(bond.b) ||
+        (bond.b.stereo === Bond.PATTERN.STEREO.NONE &&
+          bond.boldStereo &&
+          bond.neihbid1 >= 0 &&
+          bond.neihbid2 >= 0)
       ) {
         path = getBondDoubleStereoBoldPath(
           render,
@@ -925,6 +939,29 @@ function getBondPath(
       const isInAromaticLoop =
         (hb1.loop >= 0 && struct.loops.get(hb1.loop)?.aromatic) ||
         (hb2.loop >= 0 && struct.loops.get(hb2.loop)?.aromatic);
+      if (isExplicitBoldBond(bond.b)) {
+        findIncomingUpBonds(hb1.bid, bond, restruct);
+        path = isInAromaticLoop
+          ? getBondSingleStereoBoldPath(
+              render,
+              hb1,
+              hb2,
+              bond,
+              struct,
+              isSnapping,
+            )
+          : getBondDoubleStereoBoldPath(
+              render,
+              hb1,
+              hb2,
+              bond,
+              struct,
+              shouldShiftA,
+              shouldShiftB,
+              isSnapping,
+            );
+        break;
+      }
       path = isInAromaticLoop
         ? draw.bondSingle(render.paper, hb1, hb2, render.options, isSnapping)
         : getBondAromaticPath(
@@ -1154,7 +1191,7 @@ function getBondDoubleStereoBoldPath(
   const a = hb1.p;
   const b = hb2.p;
   const n = hb1.norm;
-  const shift = bond.doubleBondShift;
+  const shift = bond.doubleBondShift || (isExplicitBoldBond(bond.b) ? 1 : 0);
   const bsp = 1.5 * render.options.stereoBond;
   let b1 = a.addScaled(n, bsp * shift);
   let b2 = b.addScaled(n, bsp * shift);
@@ -1215,24 +1252,7 @@ function stereoUpBondGetCoordinates(
   bondSpace: number,
   struct: Struct,
 ): [Vec2, Vec2] {
-  const neihb = struct.halfBonds.get(neihbid);
-  if (!neihb) return [hb.p, hb.p];
-  const cos = Vec2.dot(hb.dir, neihb.dir);
-  const sin = Vec2.cross(hb.dir, neihb.dir);
-  const cosHalf = Math.sqrt(0.5 * (1 - cos));
-  const biss = neihb.dir.rotateSC(
-    (sin >= 0 ? -1 : 1) * cosHalf,
-    Math.sqrt(0.5 * (1 + cos)),
-  );
-
-  const denomAdd = 0.3;
-  const scale = 0.7;
-  const a1 = hb.p.addScaled(biss, (scale * bondSpace) / (cosHalf + denomAdd));
-  const a2 = hb.p.addScaled(
-    biss.negated(),
-    (scale * bondSpace) / (cosHalf + denomAdd),
-  );
-  return sin > 0 ? [a1, a2] : [a2, a1];
+  return getBoldBarEndCorners(hb, struct.halfBonds.get(neihbid), bondSpace);
 }
 
 function calculateLines(length: number, lineWidth: number, interval: number) {
