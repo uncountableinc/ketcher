@@ -458,6 +458,24 @@ export function bondChangingAction(
   return fromBondsAttrs(restruct, newItemId, bondProps).mergeWith(action);
 }
 
+export function fromBondsBoldToggle(
+  restruct: ReStruct,
+  bondIds: Array<number>,
+): Action {
+  const action = new Action();
+  bondIds.forEach((bondId) => {
+    const bond = restruct.molecule.bonds.get(bondId);
+    if (bond) {
+      action.mergeWith(
+        bondChangingAction(restruct, bondId, bond, {
+          display: BondDisplay.BOLD,
+        }),
+      );
+    }
+  });
+  return action;
+}
+
 function fromBondBoldToggle(
   restruct: ReStruct,
   itemID: number,
