@@ -16,7 +16,7 @@ A single atom in a 2D chemical structure. It carries an element symbol, charge, 
 
 ### Bond (micromolecules)
 
-A connection between two atoms. It has a bond type (single, double, triple, aromatic, and others), a stereo direction (up, down, either), and optional query flags.
+A connection between two atoms. It has a bond type (single, double, triple, aromatic, and others), a stereo direction (up, down, either), optional query flags, and an optional KET-only crossing override.
 
 ### Struct
 

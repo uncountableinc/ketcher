@@ -44,6 +44,22 @@ The system SHALL ensure that the bond's direction is reversed.
 - **WHEN** the user clicks an existing stereo or dative bond
 - **THEN** the bond's direction is reversed
 
+### Requirement: Choosing a crossing bond
+
+The system SHALL let the user set a bond's Crossing value to Automatic, Front, or Back.
+The system SHALL omit the Crossing value for haptic bonds.
+
+#### Scenario: Set the crossing value
+
+- **WHEN** the user opens Bond Properties for a non-haptic bond
+- **THEN** the dialog shows Automatic, Front, and Back values, and saves the selected value with the bond
+
+#### Scenario: Preserve the crossing value in KET
+
+- **WHEN** the user saves and reopens a KET structure with a Front or Back crossing value
+- **THEN** the bond retains that value
+- **AND** other structure formats omit the crossing value
+
 ## User interaction
 
 - **Bond tool** — open the _Bond tool_ drop-down to pick a bond type, then click empty canvas to draw a standalone bond, or click an atom to attach a bond at a 120° angle.
@@ -51,7 +67,7 @@ The system SHALL ensure that the bond's direction is reversed.
 - **Chain tool** — the _Chain tool_ draws consecutive single bonds (a zig-zag chain) by dragging.
 - **Change type** — click an existing bond to change it to the currently selected type; clicking with the _Single Bond_ or _Chain_ tool cycles Single → Double → Triple → Single.
 - **Direction** — clicking a drawn stereo or dative bond flips its direction.
-- **Bond Properties dialog** — double-click a bond (or press `/`) to edit type, topology, and reacting-center properties.
+- **Bond Properties dialog** — double-click a bond (or press `/`) to edit type, topology, reacting-center, and crossing properties.
 
 ## Guarantees
 

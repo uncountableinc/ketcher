@@ -30,6 +30,11 @@ export enum BondDisplay {
   BOLD = 'bold',
 }
 
+export enum BondCrossing {
+  FRONT = 'front',
+  BACK = 'back',
+}
+
 export interface BondAttributes {
   reactingCenterStatus?: number | null;
   topology?: number | null;
@@ -41,6 +46,7 @@ export interface BondAttributes {
   begin: number;
   cip?: BondCIP | null;
   display?: BondDisplay;
+  crossing?: BondCrossing | null;
   isPreview?: boolean;
   initiallySelected?: initiallySelectedType;
   beginSuperatomAttachmentPointNumber?: number;
@@ -108,6 +114,7 @@ export class Bond extends BaseMicromoleculeEntity {
     cip: null,
     customQuery: null,
     display: undefined,
+    crossing: null,
   };
 
   begin: number;
@@ -123,6 +130,7 @@ export class Bond extends BaseMicromoleculeEntity {
   sa: number;
   cip?: BondCIP | null;
   display?: BondDisplay;
+  crossing: BondCrossing | null;
   hb1?: number;
   hb2?: number;
   angle: number;
@@ -145,6 +153,7 @@ export class Bond extends BaseMicromoleculeEntity {
     this.reactingCenterStatus = 0;
     this.cip = attributes.cip ?? null;
     this.display = attributes.display;
+    this.crossing = attributes.crossing ?? null;
     this.len = 0;
     this.sb = 0;
     this.sa = 0;
