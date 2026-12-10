@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
-import { Component, type ReactNode } from 'react';
 import {
+  KetcherLogger,
   RenderStruct,
   Struct,
   Vec2,
@@ -73,25 +73,6 @@ const getPreviewStates = () =>
   screen
     .getAllByTestId('template-item')
     .map((item) => item.getAttribute('data-preview'));
-
-class TestErrorBoundary extends Component<
-  { children: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  render() {
-    return this.state.failed ? (
-      <div data-testid="render-error" />
-    ) : (
-      this.props.children
-    );
-  }
-}
 
 describe('TemplateTable', () => {
   let batchRequests: RenderBatchRequest[];
@@ -218,21 +199,26 @@ describe('TemplateTable', () => {
     expect(batchRequests[1].signal.aborted).toBe(true);
   });
 
-  it('passes a batch render error to the error boundary', async () => {
-    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+  it('logs a batch render error and falls back to per-tile rendering', async () => {
+    const logError = jest
+      .spyOn(KetcherLogger, 'error')
+      .mockImplementation(() => undefined);
     render(
-      <TestErrorBoundary>
-        <TemplateTable
-          templates={createTemplates(1)}
-          selected={null}
-          onSelect={jest.fn()}
-        />
-      </TestErrorBoundary>,
+      <TemplateTable
+        templates={createTemplates(1)}
+        selected={null}
+        onSelect={jest.fn()}
+      />,
     );
+    const renderError = new Error('render failed');
 
-    await act(async () => rejectBatch(new Error('render failed')));
+    await act(async () => rejectBatch(renderError));
 
-    expect(screen.getByTestId('render-error')).toBeInTheDocument();
+    expect(logError).toHaveBeenCalledWith(
+      'TemplateTable.tsx::renderBatch',
+      renderError,
+    );
+    expect(getPreviewStates()).toEqual(['true']);
   });
 
   it('passes the library preview state to each template item', () => {

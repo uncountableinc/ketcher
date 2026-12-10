@@ -23,7 +23,7 @@ import {
   useState,
   useTransition,
 } from 'react';
-import { RenderStruct, type Struct } from 'ketcher-core';
+import { KetcherLogger, RenderStruct, type Struct } from 'ketcher-core';
 import type { IStructRenderProps } from 'components';
 import clsx from 'clsx';
 import classes from './TemplateTable.module.less';
@@ -126,9 +126,6 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
   const [previewedTemplateIndexes, setPreviewedTemplateIndexes] = useState<
     Set<number>
   >(() => new Set());
-  const [renderError, setRenderError] = useState<{ error: unknown } | null>(
-    null,
-  );
   const [, startTransition] = useTransition();
   const containerRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef(new Map<number, HTMLDivElement>());
@@ -279,7 +276,8 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
       },
     }).catch((error: unknown) => {
       if (!controller.signal.aborted) {
-        setRenderError({ error });
+        KetcherLogger.error('TemplateTable.tsx::renderBatch', error);
+        markPreviewed(dynamicIndexes);
       }
     });
     return () => controller.abort();
@@ -291,10 +289,6 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
     templates,
     visibleRowsForRender,
   ]);
-
-  if (renderError) {
-    throw renderError.error;
-  }
 
   return (
     <div
