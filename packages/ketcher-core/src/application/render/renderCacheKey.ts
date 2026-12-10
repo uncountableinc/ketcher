@@ -10,6 +10,8 @@ import type { RenderOptions } from './render.types';
 
 const CACHE_KEY_SCHEMA = '2';
 
+export const RENDER_CACHE_VERSION = `v${CACHE_KEY_SCHEMA}|${packageJson.version}`;
+
 function point(value: Vec2 | null | undefined) {
   return value ? [value.x, value.y, value.z] : null;
 }
@@ -159,5 +161,5 @@ export function getRenderCacheKey(
   );
   const polymerMode = globalThis.isPolymerEditorTurnedOn ? '1' : '0';
 
-  return `v${CACHE_KEY_SCHEMA}|${packageJson.version}|${cachePrefix}|${polymerMode}|${optionsHash}|${structHash}`;
+  return `${RENDER_CACHE_VERSION}|${cachePrefix}|${polymerMode}|${optionsHash}|${structHash}`;
 }

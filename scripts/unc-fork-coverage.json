@@ -663,6 +663,17 @@
       ]
     },
     {
+      "key": "render-cache-hydration",
+      "summary": "Hydrate the in-memory render cache from the IndexedDB render cache in one read per request, touch the hits, and drop a late read after an abort.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderStruct.ts",
+        "packages/ketcher-core/src/application/render/renderCacheKey.ts"
+      ]
+    },
+    {
       "key": "render-batch-contract",
       "summary": "Expose the typed request, progress, and result contracts for batched structure rendering and render cache hydration.",
       "verdict": "reapply",
