@@ -294,6 +294,7 @@ All fields from description of "atom" type except label.
 | • center | no | integer | possible values: 0, -1, 1, 2, 4, 5, 8, 9, 12, 13 | reaction center: 0 - unmarked (default), -1 - not a reacting center, 1 - generic reacting center, 2 - no change, 4 - bond made or broken, 8 - bond order changes, 12 - bond made or broken and change ( 4 + 8 ); the following combinations are also possible: 5 - (4 + 1), 9 - (8 + 1), 13 - (12 + 1) | `"center":"13"` |
 | • stereobox | no | integer | 0 or 1 | 0 - ignore the configuration of this double bond, 1 - consider the stereo configuration of this double bond | `"stereobox":"1"` |
 | • cip | no | string | Z, E | atom cip configuration | `"cip": "Z"` |
+| • crossing | no | string | front, back | manual crossing override for the bond. Omit the field for automatic crossing order. | `"crossing": "front"` |
 | stereoFlagPosition | no | coordinates | | position of the label that defines stereochemistry flag: ABS, AND, OR, MIXED. | `"stereoFlagPosition": { "x": 19.0, "y": 16.0, "z": 0 }` |
 
 ### sgroups

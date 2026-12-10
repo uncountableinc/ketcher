@@ -559,6 +559,14 @@
       ]
     },
     {
+      "key": "bond-bold-tool",
+      "summary": "Toggle the bold display from the bond bold tool: set bold with no stereo and keep a type 1 to 4, or clear bold on a bold bond.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/unc-regression/bond-bold-tool.test.ts",
+      "commits": [],
+      "files": ["packages/ketcher-core/src/application/editor/actions/bond.ts"]
+    },
+    {
       "key": "bond-display",
       "summary": "Store a display-only bold value on normal bonds, round-trip it through KET as display: bold, and clear it when a bond edit or an atom merge bond replacement adds stereo or an unsupported type.",
       "verdict": "reapply",
@@ -610,6 +618,18 @@
       ]
     },
     {
+      "key": "bond-crossing-value",
+      "summary": "Persist manual Front and Back crossing values in KET and expose them in Bond Properties.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-value.test.ts",
+      "commits": ["7b5f446fc5"],
+      "files": [
+        "packages/ketcher-core/src/domain/entities/bond.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/fromKet/atomBondToStruct.ts",
+        "packages/ketcher-react/src/script/ui/views/modal/components/toolbox/Bond/Bond.tsx"
+      ]
+    },
+    {
       "key": "render-cache-key-and-lru",
       "summary": "Key rendered structures by an explicit list of their fields and their options, and evict old entries from the bounded cache.",
       "verdict": "reapply",
@@ -630,6 +650,16 @@
         "packages/ketcher-core/src/application/render/batchedTextMetrics.ts",
         "packages/ketcher-core/src/application/render/collectStructTextSpecs.ts",
         "packages/ketcher-core/src/application/render/raphael-ext.ts"
+      ]
+    },
+    {
+      "key": "persistent-render-cache",
+      "summary": "Store rendered preview SVGs in a bounded IndexedDB cache with atomic writes, eviction by last access, version clear, and a disabled session on any storage failure.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/persistentRenderCache.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/persistentRenderCache.ts"
       ]
     },
     {

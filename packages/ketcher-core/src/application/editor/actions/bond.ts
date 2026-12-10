@@ -15,7 +15,7 @@
  ***************************************************************************/
 
 import type { AtomAttributes } from 'domain/entities/atom';
-import { type BondAttributes, Bond } from 'domain/entities/bond';
+import { type BondAttributes, Bond, BondDisplay } from 'domain/entities/bond';
 import type { Vec2 } from 'domain/entities/vec2';
 import { FunctionalGroup } from 'domain/entities/functionalGroup';
 import {
@@ -423,6 +423,10 @@ export function bondChangingAction(
   bond: Bond,
   bondProps: Partial<BondAttributes>,
 ): Action {
+  if (bondProps.display === BondDisplay.BOLD) {
+    return fromBondBoldToggle(restruct, itemID, bond);
+  }
+
   const action = new Action();
   let newItemId = itemID;
   if (
@@ -452,6 +456,30 @@ export function bondChangingAction(
   }
 
   return fromBondsAttrs(restruct, newItemId, bondProps).mergeWith(action);
+}
+
+function fromBondBoldToggle(
+  restruct: ReStruct,
+  itemID: number,
+  bond: Bond,
+): Action {
+  if (bond.display === BondDisplay.BOLD) {
+    return fromBondsAttrs(restruct, itemID, { display: undefined });
+  }
+
+  const type = Bond.isBoldDisplayAllowed({
+    type: bond.type,
+    stereo: Bond.PATTERN.STEREO.NONE,
+    customQuery: null,
+  })
+    ? bond.type
+    : Bond.PATTERN.TYPE.SINGLE;
+  return fromBondsAttrs(restruct, itemID, {
+    type,
+    stereo: Bond.PATTERN.STEREO.NONE,
+    customQuery: null,
+    display: BondDisplay.BOLD,
+  });
 }
 
 function addAttachmentPointToSuperatom(

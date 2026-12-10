@@ -412,6 +412,16 @@ export const bond: StructSchema = {
       ], // "Order changes" x 3
       default: 0,
     },
+    crossing: {
+      title: 'dialogs:toolbox.structSchema.bond.crossing.title',
+      enum: [null, 'front', 'back'],
+      enumNames: [
+        '',
+        'dialogs:toolbox.structSchema.bond.crossing.enumFront',
+        'dialogs:toolbox.structSchema.bond.crossing.enumBack',
+      ],
+      default: null,
+    },
     cip: {
       title: 'dialogs:toolbox.structSchema.cip.title',
       type: 'string',
