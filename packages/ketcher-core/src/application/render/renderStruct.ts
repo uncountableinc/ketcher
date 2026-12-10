@@ -5,8 +5,18 @@ import defaultOptions from './options';
 import { Render } from './raphaelRender';
 import { getRenderCacheKey } from './renderCacheKey';
 import type { RenderOptions } from './render.types';
+import type {
+  RenderBatchRequest,
+  RenderBatchResult,
+} from './renderStruct.types';
 import type ReAtom from './restruct/reatom';
 import { Coordinates } from 'application/editor/shared/coordinates';
+import {
+  enableBatchedTextMetrics,
+  measureUncachedTextSpecs,
+  type TextMetricSpec,
+} from './batchedTextMetrics';
+import { collectStructTextSpecs } from './collectStructTextSpecs';
 
 /**
  * Is used to improve search and opening tab performance in Template Dialog
@@ -143,8 +153,88 @@ export class RenderStruct {
         prepared,
         settings.cacheKey,
         options,
+        false,
       );
     }
+  }
+
+  static async renderBatch(
+    request: RenderBatchRequest,
+  ): Promise<RenderBatchResult> {
+    const { structs, options, chunkSize, signal, onChunk } = request;
+    if (!Number.isInteger(chunkSize) || chunkSize < 1) {
+      throw new RangeError(`Invalid render batch chunk size: ${chunkSize}`);
+    }
+    if (signal.aborted) {
+      return { kind: 'aborted', readyCount: 0 };
+    }
+
+    const settingsList = structs.map((struct) =>
+      this.getRenderSettings(struct, options),
+    );
+    const preparedByIndex = new Map<number, PreparedRender>();
+    const preparedKeys = new Set<string>();
+    settingsList.forEach(({ cacheKey, extendedOptions }, index) => {
+      if (cacheKey !== undefined) {
+        if (
+          preparedKeys.has(cacheKey) ||
+          renderCache.get(cacheKey) !== undefined
+        ) {
+          return;
+        }
+        preparedKeys.add(cacheKey);
+      }
+      const prepared = this.prepareRender(
+        structs[index],
+        extendedOptions,
+        options.wrapperDimensions,
+      );
+      prepared.drawOptions.width ??= options.wrapperDimensions.width;
+      prepared.drawOptions.height ??= options.wrapperDimensions.height;
+      preparedByIndex.set(index, prepared);
+    });
+
+    if (preparedByIndex.size > 0) {
+      const specs: TextMetricSpec[] = [];
+      preparedByIndex.forEach(({ struct, drawOptions }) => {
+        specs.push(
+          ...collectStructTextSpecs(struct, defaultOptions(drawOptions)),
+        );
+      });
+      measureUncachedTextSpecs(specs);
+    }
+
+    let readyCount = 0;
+    while (readyCount < structs.length) {
+      if (readyCount > 0) {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+      if (signal.aborted) {
+        return { kind: 'aborted', readyCount };
+      }
+      const chunkEnd = Math.min(readyCount + chunkSize, structs.length);
+      for (let index = readyCount; index < chunkEnd; index += 1) {
+        const prepared = preparedByIndex.get(index);
+        const { cacheKey } = settingsList[index];
+        if (
+          prepared === undefined ||
+          (cacheKey !== undefined && renderCache.get(cacheKey) !== undefined)
+        ) {
+          continue;
+        }
+        this.drawPreparedRender(
+          document.createElement('div'),
+          prepared,
+          cacheKey,
+          options,
+          true,
+        );
+      }
+      readyCount = chunkEnd;
+      onChunk({ readyCount });
+    }
+
+    return { kind: 'completed', readyCount };
   }
 
   private static getRenderSettings(
@@ -223,8 +313,12 @@ export class RenderStruct {
     { struct, drawOptions }: PreparedRender,
     cacheKey: string | undefined,
     options: RenderStructOptions,
+    useBatchedTextMetrics: boolean,
   ) {
     const rnd = new Render(wrapperElement, drawOptions);
+    if (useBatchedTextMetrics) {
+      enableBatchedTextMetrics(rnd.paper);
+    }
 
     if (!globalThis.isPolymerEditorTurnedOn) {
       struct.rescale();

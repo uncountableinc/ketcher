@@ -675,6 +675,14 @@
       ]
     },
     {
+      "key": "render-batch-offscreen",
+      "summary": "Render the mounted template previews that have no generated image through one batched off-screen render with one label measurement pass, chunked delivery, and abort on tab change.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": ["packages/ketcher-core/src/application/render/renderStruct.ts"]
+    },
+    {
       "key": "library-preview-identity",
       "summary": "Register bundled library items by family and source ordinal, and resolve their generated preview when the tile render signature matches.",
       "verdict": "reapply",
