@@ -9,7 +9,8 @@ export const PERSISTENT_RENDER_CACHE_LIMITS = {
   maxEntries: 2000,
   maxTotalBytes: 16 * 1024 * 1024,
   maxEntryBytes: 256 * 1024,
-  timeoutMs: 150,
+  openTimeoutMs: 1000,
+  transactionTimeoutMs: 150,
 };
 
 export type PersistentRenderCacheLimits = typeof PERSISTENT_RENDER_CACHE_LIMITS;
@@ -211,21 +212,26 @@ export class PersistentRenderCache {
     body: TransactionBody<Value>,
   ): Promise<PersistentCacheResult<Value>> {
     if (this.disabledReason) return disabled(this.disabledReason);
-    const operation = this.openDatabase().then((database) =>
+    const database = await this.openDatabase();
+    const result =
       database.kind === 'ok'
-        ? runTransaction(database.value, storeNames, mode, body)
-        : disabled<Value>(database.reason),
-    );
-    const result = await withTimeout(operation, this.limits.timeoutMs);
+        ? await withTimeout(
+            runTransaction(database.value, storeNames, mode, body),
+            this.limits.transactionTimeoutMs,
+          )
+        : disabled<Value>(database.reason);
     if (result.kind === 'disabled') this.disabledReason = result.reason;
     return result;
   }
 
   private openDatabase(): Promise<PersistentCacheResult<IDBDatabase>> {
-    this.database ??= this.requestDatabase().then((database) =>
-      database.kind === 'ok'
-        ? this.clearOnVersionChange(database.value)
-        : database,
+    this.database ??= withTimeout(
+      this.requestDatabase().then((database) =>
+        database.kind === 'ok'
+          ? this.clearOnVersionChange(database.value)
+          : database,
+      ),
+      this.limits.openTimeoutMs,
     );
     return this.database;
   }
