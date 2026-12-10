@@ -560,11 +560,15 @@
     },
     {
       "key": "bond-bold-tool",
-      "summary": "Toggle the bold display from the bond bold tool: set bold with no stereo and keep a type 1 to 4, or clear bold on a bold bond.",
+      "summary": "Toggle the bold display from the bond bold tool and the bond context menu: set bold with no stereo and keep a type 1 to 4, or clear bold on a bold bond, one bond at a time so a multi-bond selection keeps each bond type.",
       "verdict": "reapply",
       "covered": "jest packages/ketcher-core/__tests__/unc-regression/bond-bold-tool.test.ts",
       "commits": [],
-      "files": ["packages/ketcher-core/src/application/editor/actions/bond.ts"]
+      "files": [
+        "packages/ketcher-core/src/application/editor/actions/bond.ts",
+        "packages/ketcher-react/src/script/editor/tool/bond.ts",
+        "packages/ketcher-react/src/script/ui/views/components/ContextMenu/hooks/useBondTypeChange.ts"
+      ]
     },
     {
       "key": "bond-bold-toolbar",
