@@ -21,6 +21,11 @@ export type PersistentCacheResult<Value> =
   | { kind: 'ok'; value: Value }
   | { kind: 'disabled'; reason: PersistenceDisabledReason };
 
+export interface PersistentRenderCacheEntry {
+  key: string;
+  svg: string;
+}
+
 export interface PersistentRenderCacheOptions {
   factory: IDBFactory | undefined;
   version: string;
@@ -85,6 +90,38 @@ function withTimeout<Value>(
   return Promise.race([operation, timeout]).finally(() => clearTimeout(timer));
 }
 
+function withinLimits(meta: MetaRecord, limits: PersistentRenderCacheLimits) {
+  return (
+    meta.entryCount <= limits.maxEntries &&
+    meta.totalBytes <= limits.maxTotalBytes
+  );
+}
+
+function evictOldest(
+  previews: IDBObjectStore,
+  meta: MetaRecord,
+  limits: PersistentRenderCacheLimits,
+  done: () => void,
+) {
+  if (withinLimits(meta, limits)) {
+    done();
+    return;
+  }
+  const cursorRequest = previews.index(LAST_ACCESSED_INDEX).openCursor();
+  cursorRequest.onsuccess = () => {
+    const cursor = cursorRequest.result;
+    if (!cursor || withinLimits(meta, limits)) {
+      done();
+      return;
+    }
+    const record: PreviewRecord = cursor.value;
+    cursor.delete();
+    meta.entryCount -= 1;
+    meta.totalBytes -= record.byteSize;
+    cursor.continue();
+  };
+}
+
 export class PersistentRenderCache {
   private database: Promise<PersistentCacheResult<IDBDatabase>> | undefined;
   private disabledReason: PersistenceDisabledReason | undefined;
@@ -122,6 +159,48 @@ export class PersistentRenderCache {
           if (record) previews.put({ ...record, lastAccessed: touchedAt });
         };
       });
+      return () => undefined;
+    });
+  }
+
+  putMany(
+    entries: PersistentRenderCacheEntry[],
+  ): Promise<PersistentCacheResult<void>> {
+    const writtenAt = this.now();
+    const records = new Map<string, PreviewRecord>();
+    entries.forEach(({ key, svg }) => {
+      const byteSize = svg.length * 2;
+      if (byteSize <= this.limits.maxEntryBytes) {
+        records.set(key, { key, svg, byteSize, lastAccessed: writtenAt });
+      }
+    });
+    return this.run([PREVIEW_STORE, META_STORE], 'readwrite', (transaction) => {
+      const previews = transaction.objectStore(PREVIEW_STORE);
+      const metaStore = transaction.objectStore(META_STORE);
+      const metaRequest = metaStore.get(META_ID);
+      metaRequest.onsuccess = () => {
+        const meta: MetaRecord = metaRequest.result;
+        let pending = records.size;
+        records.forEach((record) => {
+          const existing = previews.get(record.key);
+          existing.onsuccess = () => {
+            const previous: PreviewRecord | undefined = existing.result;
+            if (previous) {
+              meta.entryCount -= 1;
+              meta.totalBytes -= previous.byteSize;
+            }
+            previews.put(record);
+            meta.entryCount += 1;
+            meta.totalBytes += record.byteSize;
+            pending -= 1;
+            if (pending === 0) {
+              evictOldest(previews, meta, this.limits, () =>
+                metaStore.put(meta),
+              );
+            }
+          };
+        });
+      };
       return () => undefined;
     });
   }

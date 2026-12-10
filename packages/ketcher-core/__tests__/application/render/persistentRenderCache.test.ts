@@ -42,6 +42,27 @@ function createFakeFactory({
       put: (value: FakeRecord) =>
         request(() => records.set(value[keyPath], value)),
       clear: () => request(() => records.clear()),
+      index: () => ({
+        openCursor: () => {
+          const ordered = [...records.values()].sort(
+            (a, b) => (a.lastAccessed ?? 0) - (b.lastAccessed ?? 0),
+          );
+          let position = 0;
+          const cursorRequest: FakeRequest = { result: null, onsuccess: null };
+          const cursorAt = () =>
+            position < ordered.length
+              ? {
+                  value: ordered[position],
+                  delete: () => records.delete(ordered[position][keyPath]),
+                  continue: () => {
+                    position += 1;
+                    settle(cursorRequest, cursorAt);
+                  },
+                }
+              : null;
+          return settle(cursorRequest, cursorAt);
+        },
+      }),
     });
     queueMicrotask(() => pending || finish());
     return transaction;
@@ -95,6 +116,8 @@ function seedPreview(stores: Map<string, FakeStore>, key: string) {
     lastAccessed: 0,
   });
 }
+
+const entry = (key: string) => ({ key, svg: `<svg>${key}</svg>` });
 
 describe('PersistentRenderCache', () => {
   it('disables the session when indexedDB is missing', async () => {
@@ -180,5 +203,45 @@ describe('PersistentRenderCache', () => {
     await cache.touchMany(['a']);
 
     expect(log.transactions).toEqual(['readwrite']);
+  });
+  it('replaces entries and keeps meta in step with the records', async () => {
+    const { factory, stores, log } = createFakeFactory();
+    const cache = createCache(factory);
+
+    await cache.putMany([entry('a'), entry('b'), entry('a')]);
+    await cache.putMany([entry('a')]);
+
+    expect(stores.get('meta')?.records.get('meta')).toMatchObject({
+      entryCount: 2,
+      totalBytes: 2 * entry('a').svg.length * 2,
+    });
+    expect(log.transactions).toEqual(['readwrite', 'readwrite', 'readwrite']);
+  });
+
+  it('evicts the least recently accessed records over the entry cap', async () => {
+    const { factory, stores } = createFakeFactory();
+    const cache = createCache(factory, { maxEntries: 2 });
+
+    await cache.putMany([entry('a'), entry('b')]);
+    await cache.touchMany(['a']);
+    await cache.putMany([entry('c')]);
+
+    expect([...(stores.get('svg_previews')?.records.keys() ?? [])]).toEqual([
+      'a',
+      'c',
+    ]);
+    expect(stores.get('meta')?.records.get('meta')).toMatchObject({
+      entryCount: 2,
+    });
+  });
+
+  it('skips entries over the single entry size cap', async () => {
+    const { factory, stores } = createFakeFactory();
+    const cache = createCache(factory);
+    const maxLength = PERSISTENT_RENDER_CACHE_LIMITS.maxEntryBytes / 2;
+
+    await cache.putMany([{ key: 'large', svg: 'x'.repeat(maxLength + 1) }]);
+
+    expect(stores.get('svg_previews')?.records.size).toBe(0);
   });
 });
