@@ -74,9 +74,7 @@ function makeSpec(text: string, fontSize: number): TextMetricSpec {
 }
 
 function makeFillerSpecs(count: number): TextMetricSpec[] {
-  return Array.from({ length: count }, (_, index) =>
-    makeSpec(`L${index}`, 10),
-  );
+  return Array.from({ length: count }, (_, index) => makeSpec(`L${index}`, 10));
 }
 
 describe('batchedTextMetrics', () => {
