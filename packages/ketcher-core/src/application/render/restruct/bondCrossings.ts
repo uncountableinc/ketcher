@@ -90,18 +90,25 @@ function addGap(
 ) {
   const length = Vec2.dist(back.begin, back.end);
   const at = t * length;
-  const cover = front.halfWidth / sine;
+  const footprint = front.halfWidth / sine;
   const clearance = front.halfWidth + GAP_CLEARANCE * bondLength;
-  const half = Math.min(clearance / sine, GAP_MAX_HALF_LENGTH * bondLength);
+  const half = Math.max(
+    footprint,
+    Math.min(clearance / sine, GAP_MAX_HALF_LENGTH * bondLength),
+  );
   const piece = GAP_MIN_PIECE_LENGTH * bondLength;
-  const from = Math.max(
-    at - half,
-    Math.min((back.hiddenBegin ?? 0) + piece, at - cover),
-  );
-  const to = Math.min(
-    at + half,
-    Math.max(length - (back.hiddenEnd ?? 0) - piece, at + cover),
-  );
+  const spareBegin = at - (back.hiddenBegin ?? 0) - piece;
+  const spareEnd = length - (back.hiddenEnd ?? 0) - at - piece;
+  const needed = Math.max(spareBegin, spareEnd) >= half ? half : footprint;
+  const vanishes = Math.max(spareBegin, spareEnd) < needed;
+  const keepsBegin = vanishes || spareBegin >= needed;
+  const keepsEnd = vanishes || spareEnd >= needed;
+  const from = keepsBegin
+    ? at - Math.min(Math.max(spareBegin, footprint), half)
+    : 0;
+  const to = keepsEnd
+    ? at + Math.min(Math.max(spareEnd, footprint), half)
+    : length;
   gaps.push({ from: Math.max(0, from), to: Math.min(length, to) });
 }
 

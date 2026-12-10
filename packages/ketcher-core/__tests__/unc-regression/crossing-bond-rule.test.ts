@@ -75,10 +75,13 @@ describe('crossing bond rule', () => {
   });
 
   it('widens the gap at a shallow angle up to 0.35 bond length', () => {
-    const shallow = segment([0, -0.05], [1, 0.05], [2, 3]);
-    const [gap] = findCrossingGaps([horizontal(), shallow], 1)[0];
-    expect(gap.from).toBeCloseTo(0.15);
-    expect(gap.to).toBeCloseTo(0.85);
+    const shallow = segment([0.1, -0.05], [1.1, 0.05], [2, 3]);
+    const [gap] = findCrossingGaps(
+      [segment([0, 0], [1.2, 0], [0, 1]), shallow],
+      1,
+    )[0];
+    expect(gap.from).toBeCloseTo(0.25);
+    expect(gap.to).toBeCloseTo(0.95);
   });
 
   it('uses the front half width for a double front bond', () => {
@@ -110,7 +113,8 @@ describe('crossing bond rule', () => {
     const far = segment([0.1, -0.5], [0.1, 0.5], [6, 7]);
     const [gaps] = findCrossingGaps([horizontal(), vertical(), near, far], 1);
     expect(gaps).toHaveLength(2);
-    expect(gaps[0].from).toBeCloseTo(0.1 - HALF_WIDTH);
+    expect(gaps[0].from).toBeCloseTo(0);
+    expect(gaps[0].to).toBeCloseTo(0.1 + halfGap);
     expect(gaps[1].from).toBeCloseTo(0.5 - halfGap);
     expect(gaps[1].to).toBeCloseTo(0.6 + halfGap);
   });
@@ -122,8 +126,34 @@ describe('crossing bond rule', () => {
       [0.5 + Math.cos(angle), Math.sin(angle)],
       [2, 3],
     );
+    const verticalAt = (x: number) => segment([x, -0.5], [x, 0.5], [2, 3]);
 
-    it('keeps a piece on each side of a gap between labelled atoms', () => {
+    it('keeps both pieces and the clearance when both fit', () => {
+      const [gap] = findCrossingGaps([horizontal(), verticalAt(0.7)], 1)[0];
+      expect(gap.from).toBeCloseTo(0.7 - halfGap);
+      expect(gap.to).toBeCloseTo(0.7 + halfGap);
+    });
+
+    it('keeps the clearance and drops a short piece near an atom', () => {
+      const [end] = findCrossingGaps([horizontal(), verticalAt(0.85)], 1)[0];
+      expect(end.from).toBeCloseTo(0.85 - halfGap);
+      expect(end.to).toBeCloseTo(1);
+
+      const [begin] = findCrossingGaps([horizontal(), verticalAt(0.15)], 1)[0];
+      expect(begin.from).toBeCloseTo(0);
+      expect(begin.to).toBeCloseTo(0.15 + halfGap);
+    });
+
+    it('drops the piece between a label and the gap', () => {
+      const [gap] = findCrossingGaps(
+        [horizontal({ hiddenEnd: 0.25 }), verticalAt(0.85)],
+        1,
+      )[0];
+      expect(gap.from).toBeCloseTo(0.85 - halfGap);
+      expect(gap.to).toBeCloseTo(1);
+    });
+
+    it('narrows the gap to keep a piece on each side of a short bond', () => {
       const [gap] = findCrossingGaps(
         [horizontal({ hiddenBegin: 0.25, hiddenEnd: 0.25 }), slanted],
         1,
@@ -140,13 +170,6 @@ describe('crossing bond rule', () => {
       const cover = HALF_WIDTH / Math.sin(angle);
       expect(gap.from).toBeCloseTo(0.5 - cover);
       expect(gap.to).toBeCloseTo(0.5 + cover);
-    });
-
-    it('keeps a piece at an unlabelled end', () => {
-      const near = segment([0.2, -0.5], [0.2, 0.5], [2, 3]);
-      const [gap] = findCrossingGaps([horizontal(), near], 1)[0];
-      expect(gap.from).toBeCloseTo(0.15);
-      expect(gap.to).toBeCloseTo(0.2 + halfGap);
     });
   });
 
