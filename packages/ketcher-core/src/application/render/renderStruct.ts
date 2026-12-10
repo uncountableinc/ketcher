@@ -3,12 +3,15 @@ import { Vec2 } from 'domain/entities/vec2';
 import { getOrThrow } from '../../utilities';
 import defaultOptions from './options';
 import { Render } from './raphaelRender';
-import { getRenderCacheKey } from './renderCacheKey';
-import type { RenderOptions } from './render.types';
+import { getRenderCacheKey, RENDER_CACHE_VERSION } from './renderCacheKey';
+import { PersistentRenderCache } from './persistentRenderCache';
 import type {
+  HydrateCacheRequest,
+  HydrateCacheResult,
   RenderBatchRequest,
   RenderBatchResult,
 } from './renderStruct.types';
+import type { RenderOptions } from './render.types';
 import type ReAtom from './restruct/reatom';
 import { Coordinates } from 'application/editor/shared/coordinates';
 import {
@@ -73,6 +76,15 @@ class RenderCache {
 }
 
 const renderCache = new RenderCache();
+let persistentRenderCache: PersistentRenderCache | undefined;
+
+function getPersistentRenderCache(): PersistentRenderCache {
+  persistentRenderCache ??= new PersistentRenderCache({
+    factory: globalThis.indexedDB,
+    version: RENDER_CACHE_VERSION,
+  });
+  return persistentRenderCache;
+}
 
 export class RenderStruct {
   /**
@@ -235,6 +247,56 @@ export class RenderStruct {
     }
 
     return { kind: 'completed', readyCount };
+  }
+
+  static async hydrateCache(
+    request: HydrateCacheRequest,
+  ): Promise<HydrateCacheResult> {
+    const { structs, options, signal } = request;
+    if (signal.aborted) {
+      return { kind: 'aborted' };
+    }
+
+    const missingKeys = new Set<string>();
+    structs.forEach((struct) => {
+      const { cacheKey } = this.getRenderSettings(struct, options);
+      if (cacheKey !== undefined && renderCache.get(cacheKey) === undefined) {
+        missingKeys.add(cacheKey);
+      }
+    });
+    if (missingKeys.size === 0) {
+      return { kind: 'hydrated', hitCount: 0, missCount: 0 };
+    }
+
+    const persistentCache = getPersistentRenderCache();
+    let onAbort: () => void = () => undefined;
+    const aborted = new Promise<{ kind: 'aborted' }>((resolve) => {
+      onAbort = () => resolve({ kind: 'aborted' });
+      signal.addEventListener('abort', onAbort, { once: true });
+    });
+    const result = await Promise.race([
+      persistentCache.getMany([...missingKeys]),
+      aborted,
+    ]);
+    signal.removeEventListener('abort', onAbort);
+
+    if (result.kind === 'aborted' || signal.aborted) {
+      return { kind: 'aborted' };
+    }
+    if (result.kind === 'disabled') {
+      return { kind: 'persistence-disabled', reason: result.reason };
+    }
+
+    const hits = result.value;
+    hits.forEach((svg, key) => renderCache.set(key, svg));
+    if (hits.size > 0) {
+      void persistentCache.touchMany([...hits.keys()]);
+    }
+    return {
+      kind: 'hydrated',
+      hitCount: hits.size,
+      missCount: missingKeys.size - hits.size,
+    };
   }
 
   private static getRenderSettings(
