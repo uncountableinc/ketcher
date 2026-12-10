@@ -64,30 +64,31 @@ const getRowHeight = (titleRows: 1 | 2): number =>
 const getRowCount = (templateCount: number): number =>
   Math.ceil(templateCount / COLUMN_COUNT);
 
-const getInitialVisibleRows = (rowCount: number): Set<number> =>
-  new Set(
-    Array.from(
-      { length: Math.min(rowCount, INITIAL_VISIBLE_ROW_COUNT) },
-      (_, rowIndex) => rowIndex,
-    ),
-  );
+const getInitialVisibleRows = (rowCount: number): Set<number> | null =>
+  typeof globalThis.IntersectionObserver === 'function'
+    ? new Set(
+        Array.from(
+          { length: Math.min(rowCount, INITIAL_VISIBLE_ROW_COUNT) },
+          (_, rowIndex) => rowIndex,
+        ),
+      )
+    : null;
 
 const getVisibleRows = (
   scrollRoot: HTMLElement,
   rowCount: number,
   rowHeight: number,
+  tableOffset: number,
 ): Set<number> => {
+  const tableStart = scrollRoot.scrollTop - tableOffset;
+  const tableEnd = tableStart + scrollRoot.clientHeight;
   const firstVisibleRow = Math.min(
-    Math.max(
-      0,
-      Math.floor(scrollRoot.scrollTop / rowHeight) - ROW_WINDOW_MARGIN,
-    ),
+    Math.max(0, Math.floor(tableStart / rowHeight) - ROW_WINDOW_MARGIN),
     Math.max(0, rowCount - 1),
   );
   const lastVisibleRow = Math.min(
-    rowCount - 1,
-    Math.ceil((scrollRoot.scrollTop + scrollRoot.clientHeight) / rowHeight) +
-      ROW_WINDOW_MARGIN,
+    Math.max(0, rowCount - 1),
+    Math.max(0, Math.ceil(tableEnd / rowHeight) + ROW_WINDOW_MARGIN),
   );
 
   return new Set(
@@ -139,9 +140,7 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
   const rowCount = getRowCount(templates.length);
   const [previousTemplates, setPreviousTemplates] = useState(templates);
   const [visibleRows, setVisibleRows] = useState<Set<number> | null>(() =>
-    typeof globalThis.IntersectionObserver === 'function'
-      ? getInitialVisibleRows(rowCount)
-      : null,
+    getInitialVisibleRows(rowCount),
   );
   const [previewedTemplateIndexes, setPreviewedTemplateIndexes] = useState<
     Set<number>
@@ -153,12 +152,7 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
   const previewQueueTemplatesRef = useRef<readonly Template[] | null>(null);
   const templatesChanged = templates !== previousTemplates;
   const visibleRowsForRender = useMemo(
-    () =>
-      templatesChanged
-        ? typeof globalThis.IntersectionObserver === 'function'
-          ? getInitialVisibleRows(rowCount)
-          : null
-        : visibleRows,
+    () => (templatesChanged ? getInitialVisibleRows(rowCount) : visibleRows),
     [rowCount, templatesChanged, visibleRows],
   );
   const previewedTemplateIndexesForRender = useMemo(
@@ -173,19 +167,33 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
   }
 
   useEffect(() => {
-    const scrollRoot = containerRef.current?.closest<HTMLElement>(
+    visibleRowsRef.current = null;
+    previewQueueRef.current = [];
+    previewQueueTemplatesRef.current = null;
+    const container = containerRef.current;
+    if (!container) {
+      return;
+    }
+    const scrollRoot = container.closest<HTMLElement>(
       '[data-template-scroll-root]',
     );
     if (!scrollRoot) {
-      if (visibleRowsRef.current !== null) {
-        visibleRowsRef.current = null;
-        setVisibleRows(null);
-      }
+      visibleRowsRef.current = null;
+      setVisibleRows(null);
       return;
     }
 
     const updateVisibleRows = () => {
-      const nextVisibleRows = getVisibleRows(scrollRoot, rowCount, rowHeight);
+      const tableOffset =
+        container.getBoundingClientRect().top -
+        scrollRoot.getBoundingClientRect().top +
+        scrollRoot.scrollTop;
+      const nextVisibleRows = getVisibleRows(
+        scrollRoot,
+        rowCount,
+        rowHeight,
+        tableOffset,
+      );
       const currentVisibleRows = visibleRowsRef.current;
       if (
         currentVisibleRows !== null &&
@@ -202,7 +210,20 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
 
     updateVisibleRows();
     scrollRoot.addEventListener('scroll', updateVisibleRows, { passive: true });
-    return () => scrollRoot.removeEventListener('scroll', updateVisibleRows);
+    const scrollRootContent = scrollRoot.firstElementChild;
+    const resizeObserverConstructor = globalThis.ResizeObserver;
+    const resizeObserver =
+      scrollRootContent && typeof resizeObserverConstructor === 'function'
+        ? new resizeObserverConstructor(updateVisibleRows)
+        : null;
+    if (resizeObserver && scrollRootContent) {
+      resizeObserver.observe(scrollRootContent);
+    }
+
+    return () => {
+      scrollRoot.removeEventListener('scroll', updateVisibleRows);
+      resizeObserver?.disconnect();
+    };
   }, [rowCount, rowHeight, startTransition, templates]);
 
   useEffect(() => {

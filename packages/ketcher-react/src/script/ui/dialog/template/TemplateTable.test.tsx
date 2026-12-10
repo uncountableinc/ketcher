@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Struct, Vec2 } from 'ketcher-core';
 import TemplateTable, { type Template } from './TemplateTable';
 
@@ -36,6 +36,7 @@ jest.mock('./TemplateItem', () => ({
 
 const originalRequestIdleCallback = globalThis.requestIdleCallback;
 const originalCancelIdleCallback = globalThis.cancelIdleCallback;
+const originalResizeObserver = globalThis.ResizeObserver;
 
 const createTemplates = (count: number): Template[] =>
   Array.from({ length: count }, (_, index) => {
@@ -97,6 +98,15 @@ describe('TemplateTable', () => {
     } else {
       Reflect.deleteProperty(globalThis, 'cancelIdleCallback');
     }
+
+    if (originalResizeObserver) {
+      Object.defineProperty(globalThis, 'ResizeObserver', {
+        configurable: true,
+        value: originalResizeObserver,
+      });
+    } else {
+      Reflect.deleteProperty(globalThis, 'ResizeObserver');
+    }
   });
 
   it('renders one mounted preview per idle tick', () => {
@@ -129,7 +139,7 @@ describe('TemplateTable', () => {
 
   it('mounts rows within the scroll window', () => {
     render(
-      <div data-template-scroll-root="true">
+      <div data-template-scroll-root="true" data-testid="template-scroll-root">
         <TemplateTable
           templates={createTemplates(100)}
           selected={null}
@@ -142,6 +152,123 @@ describe('TemplateTable', () => {
     expect(screen.getByTestId('templates-modal')).toHaveStyle({
       height: '3675px',
     });
+  });
+
+  it('mounts rows from the table offset within the scroll root', () => {
+    render(
+      <div data-template-scroll-root="true" data-testid="template-scroll-root">
+        <TemplateTable
+          templates={createTemplates(100)}
+          selected={null}
+          onSelect={jest.fn()}
+        />
+      </div>,
+    );
+
+    const scrollRoot = screen.getByTestId('template-scroll-root');
+    const table = screen.getByTestId('templates-modal');
+    Object.defineProperty(scrollRoot, 'scrollTop', {
+      configurable: true,
+      value: 1000,
+    });
+    Object.defineProperty(scrollRoot, 'clientHeight', {
+      configurable: true,
+      value: 300,
+    });
+    jest
+      .spyOn(scrollRoot, 'getBoundingClientRect')
+      .mockReturnValue({ top: 100 } as DOMRect);
+    jest
+      .spyOn(table, 'getBoundingClientRect')
+      .mockReturnValue({ top: 200 } as DOMRect);
+
+    act(() => {
+      fireEvent.scroll(scrollRoot);
+    });
+
+    expect(screen.getAllByTestId('template-item')).toHaveLength(20);
+  });
+
+  it('updates mounted rows when the scroll-root content resizes', () => {
+    const resizeCallbacks: ResizeObserverCallback[] = [];
+    Object.defineProperty(globalThis, 'ResizeObserver', {
+      configurable: true,
+      value: jest
+        .fn()
+        .mockImplementation((callback: ResizeObserverCallback) => {
+          resizeCallbacks.push(callback);
+          return { disconnect: jest.fn(), observe: jest.fn() };
+        }),
+    });
+
+    render(
+      <div data-template-scroll-root="true" data-testid="template-scroll-root">
+        <TemplateTable
+          templates={createTemplates(100)}
+          selected={null}
+          onSelect={jest.fn()}
+        />
+      </div>,
+    );
+
+    const scrollRoot = screen.getByTestId('template-scroll-root');
+    const table = screen.getByTestId('templates-modal');
+    Object.defineProperty(scrollRoot, 'scrollTop', {
+      configurable: true,
+      value: 1000,
+    });
+    Object.defineProperty(scrollRoot, 'clientHeight', {
+      configurable: true,
+      value: 300,
+    });
+    jest
+      .spyOn(scrollRoot, 'getBoundingClientRect')
+      .mockReturnValue({ top: 100 } as DOMRect);
+    const tableRect = jest
+      .spyOn(table, 'getBoundingClientRect')
+      .mockReturnValue({ top: 200 } as DOMRect);
+
+    act(() => {
+      fireEvent.scroll(scrollRoot);
+    });
+    expect(screen.getAllByTestId('template-item')).toHaveLength(20);
+    expect(resizeCallbacks).toHaveLength(1);
+
+    tableRect.mockReturnValue({ top: 900 } as DOMRect);
+    act(() => {
+      resizeCallbacks[0]?.([], {} as ResizeObserver);
+    });
+
+    expect(screen.getAllByTestId('template-item')).toHaveLength(4);
+  });
+
+  it('resets preview scheduling when the template collection changes', () => {
+    const initialTemplates = createTemplates(4);
+    const nextTemplates = createTemplates(4);
+    const view = render(
+      <TemplateTable
+        templates={initialTemplates}
+        selected={null}
+        onSelect={jest.fn()}
+      />,
+    );
+
+    act(() => {
+      idleCallbacks.shift()?.();
+    });
+    expect(getPreviewStates()).toEqual(['true', 'false', 'false', 'false']);
+
+    idleCallbacks.length = 0;
+    view.rerender(
+      <TemplateTable
+        templates={nextTemplates}
+        selected={null}
+        onSelect={jest.fn()}
+      />,
+    );
+
+    expect(getPreviewStates()).toEqual(['false', 'false', 'false', 'false']);
+    expect(requestIdleCallback).toHaveBeenCalled();
   });
 
   it('passes the library preview state to each template item', () => {
