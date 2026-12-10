@@ -1,0 +1,182 @@
+import { BondCrossing } from 'domain/entities/bond';
+import { Vec2 } from 'domain/entities/vec2';
+
+const GAP_CLEARANCE = 0.1;
+const GAP_MAX_HALF_LENGTH = 0.35;
+const HAPTIC_LEVEL_TOLERANCE = 0.05;
+const ENDPOINT_TOLERANCE = 0.01;
+const PARALLEL_SINE = 1e-6;
+const MAX_CELLS_PER_SEGMENT = 16;
+
+export interface CrossingSegment {
+  begin: Vec2;
+  end: Vec2;
+  beginAtom: number;
+  endAtom: number;
+  rank: number;
+  halfWidth: number;
+  cut: boolean;
+  groupAtoms?: number[];
+  groupAtEnd?: boolean;
+}
+
+export interface CrossingGap {
+  from: number;
+  to: number;
+}
+
+export function crossingRank(crossing: BondCrossing | null | undefined) {
+  if (crossing === BondCrossing.FRONT) return 1;
+  if (crossing === BondCrossing.BACK) return -1;
+  return 0;
+}
+
+function shareAtom(a: CrossingSegment, b: CrossingSegment) {
+  return (
+    (a.beginAtom >= 0 &&
+      (a.beginAtom === b.beginAtom || a.beginAtom === b.endAtom)) ||
+    (a.endAtom >= 0 && (a.endAtom === b.beginAtom || a.endAtom === b.endAtom))
+  );
+}
+
+function hapticFront(
+  haptic: CrossingSegment,
+  bond: CrossingSegment,
+  bondLength: number,
+) {
+  const group = haptic.groupAtoms;
+  if (
+    !group?.length ||
+    bond.groupAtoms?.length ||
+    !group.includes(bond.beginAtom) ||
+    !group.includes(bond.endAtom)
+  ) {
+    return 0;
+  }
+  const groupAtEnd = haptic.groupAtEnd ?? true;
+  const centre = groupAtEnd ? haptic.end : haptic.begin;
+  const metal = groupAtEnd ? haptic.begin : haptic.end;
+  const rise = metal.y - centre.y;
+  if (Math.abs(rise) <= HAPTIC_LEVEL_TOLERANCE * bondLength) return 0;
+  return rise > 0 ? -1 : 1;
+}
+
+function isFront(a: CrossingSegment, b: CrossingSegment, bondLength: number) {
+  if (a.rank !== b.rank) return a.rank > b.rank;
+  let haptic = hapticFront(a, b, bondLength);
+  if (haptic === 0) haptic = -hapticFront(b, a, bondLength);
+  return haptic > 0;
+}
+
+function cellRange(segment: CrossingSegment, cell: number) {
+  return {
+    x0: Math.floor(Math.min(segment.begin.x, segment.end.x) / cell),
+    y0: Math.floor(Math.min(segment.begin.y, segment.end.y) / cell),
+    x1: Math.floor(Math.max(segment.begin.x, segment.end.x) / cell),
+    y1: Math.floor(Math.max(segment.begin.y, segment.end.y) / cell),
+  };
+}
+
+function addGap(
+  back: CrossingSegment,
+  front: CrossingSegment,
+  t: number,
+  sine: number,
+  bondLength: number,
+  gaps: CrossingGap[],
+) {
+  const length = Vec2.dist(back.begin, back.end);
+  const clearance = front.halfWidth + GAP_CLEARANCE * bondLength;
+  const half = Math.min(clearance / sine, GAP_MAX_HALF_LENGTH * bondLength);
+  gaps.push({
+    from: Math.max(0, t * length - half),
+    to: Math.min(length, t * length + half),
+  });
+}
+
+function mergeGaps(gaps: CrossingGap[]) {
+  gaps.sort((a, b) => a.from - b.from);
+  const merged: CrossingGap[] = [];
+  gaps.forEach((gap) => {
+    const last = merged[merged.length - 1];
+    if (last && gap.from <= last.to) last.to = Math.max(last.to, gap.to);
+    else merged.push({ ...gap });
+  });
+  return merged;
+}
+
+export function findCrossingGaps(
+  segments: CrossingSegment[],
+  bondLength: number,
+): CrossingGap[][] {
+  const gaps: CrossingGap[][] = segments.map(() => []);
+  if (segments.length < 2 || bondLength <= 0) return gaps;
+
+  let cell = bondLength;
+  segments.forEach((segment) => {
+    cell = Math.max(
+      cell,
+      Vec2.dist(segment.begin, segment.end) / MAX_CELLS_PER_SEGMENT,
+    );
+  });
+
+  const grid = new Map<string, number[]>();
+  segments.forEach((segment, index) => {
+    const { x0, y0, x1, y1 } = cellRange(segment, cell);
+    for (let x = x0; x <= x1; x++) {
+      for (let y = y0; y <= y1; y++) {
+        const key = `${x},${y}`;
+        const members = grid.get(key);
+        if (members) members.push(index);
+        else grid.set(key, [index]);
+      }
+    }
+  });
+
+  const endpointTolerance = ENDPOINT_TOLERANCE * bondLength;
+  const testedWith: number[] = segments.map(() => -1);
+  segments.forEach((a, i) => {
+    const r = a.end.sub(a.begin);
+    const lengthA = r.length();
+    if (lengthA <= endpointTolerance) return;
+
+    const { x0, y0, x1, y1 } = cellRange(a, cell);
+    for (let x = x0; x <= x1; x++) {
+      for (let y = y0; y <= y1; y++) {
+        (grid.get(`${x},${y}`) ?? []).forEach((j) => {
+          if (j <= i || testedWith[j] === i) return;
+          testedWith[j] = i;
+
+          const b = segments[j];
+          if (shareAtom(a, b)) return;
+          const s = b.end.sub(b.begin);
+          const lengthB = s.length();
+          if (lengthB <= endpointTolerance) return;
+          const denominator = Vec2.cross(r, s);
+          const sine = Math.abs(denominator) / (lengthA * lengthB);
+          if (sine < PARALLEL_SINE) return;
+
+          const q = b.begin.sub(a.begin);
+          const t = Vec2.cross(q, s) / denominator;
+          const u = Vec2.cross(q, r) / denominator;
+          if (
+            t * lengthA <= endpointTolerance ||
+            (1 - t) * lengthA <= endpointTolerance ||
+            u * lengthB <= endpointTolerance ||
+            (1 - u) * lengthB <= endpointTolerance
+          ) {
+            return;
+          }
+
+          if (isFront(a, b, bondLength)) {
+            if (b.cut) addGap(b, a, u, sine, bondLength, gaps[j]);
+          } else if (a.cut) {
+            addGap(a, b, t, sine, bondLength, gaps[i]);
+          }
+        });
+      }
+    }
+  });
+
+  return gaps.map(mergeGaps);
+}

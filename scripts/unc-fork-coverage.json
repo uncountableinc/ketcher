@@ -630,6 +630,16 @@
       ]
     },
     {
+      "key": "bond-crossing-rule",
+      "summary": "Find crossing bonds and the gap of each back bond by Crossing rank, the haptic rule, and KET order, as the Indigo renderer does.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-rule.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
+      ]
+    },
+    {
       "key": "render-cache-key-and-lru",
       "summary": "Key rendered structures by an explicit list of their fields and their options, and evict old entries from the bounded cache.",
       "verdict": "reapply",
