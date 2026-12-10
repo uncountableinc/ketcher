@@ -559,6 +559,14 @@
       ]
     },
     {
+      "key": "bond-bold-tool",
+      "summary": "Toggle the bold display from the bond bold tool: set bold with no stereo and keep a type 1 to 4, or clear bold on a bold bond.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/unc-regression/bond-bold-tool.test.ts",
+      "commits": [],
+      "files": ["packages/ketcher-core/src/application/editor/actions/bond.ts"]
+    },
+    {
       "key": "bond-display",
       "summary": "Store a display-only bold value on normal bonds, round-trip it through KET as display: bold, and clear it when a bond edit or an atom merge bond replacement adds stereo or an unsupported type.",
       "verdict": "reapply",
