@@ -3,6 +3,7 @@ import { Vec2 } from 'domain/entities/vec2';
 
 const GAP_CLEARANCE = 0.1;
 const GAP_MAX_HALF_LENGTH = 0.35;
+const GAP_MIN_PIECE_LENGTH = 0.15;
 const HAPTIC_LEVEL_TOLERANCE = 0.05;
 const ENDPOINT_TOLERANCE = 0.01;
 const PARALLEL_SINE = 1e-6;
@@ -18,6 +19,8 @@ export interface CrossingSegment {
   cut: boolean;
   groupAtoms?: number[];
   groupAtEnd?: boolean;
+  hiddenBegin?: number;
+  hiddenEnd?: number;
 }
 
 export interface CrossingGap {
@@ -86,12 +89,20 @@ function addGap(
   gaps: CrossingGap[],
 ) {
   const length = Vec2.dist(back.begin, back.end);
+  const at = t * length;
+  const cover = front.halfWidth / sine;
   const clearance = front.halfWidth + GAP_CLEARANCE * bondLength;
   const half = Math.min(clearance / sine, GAP_MAX_HALF_LENGTH * bondLength);
-  gaps.push({
-    from: Math.max(0, t * length - half),
-    to: Math.min(length, t * length + half),
-  });
+  const piece = GAP_MIN_PIECE_LENGTH * bondLength;
+  const from = Math.max(
+    at - half,
+    Math.min((back.hiddenBegin ?? 0) + piece, at - cover),
+  );
+  const to = Math.min(
+    at + half,
+    Math.max(length - (back.hiddenEnd ?? 0) - piece, at + cover),
+  );
+  gaps.push({ from: Math.max(0, from), to: Math.min(length, to) });
 }
 
 function mergeGaps(gaps: CrossingGap[]) {

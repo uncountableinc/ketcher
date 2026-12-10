@@ -10,7 +10,9 @@ import { Vec2 } from 'domain/entities/vec2';
  * The crossing rule matches the Indigo render2d rule: of two segments that
  * cross at an interior point and share no atom, the higher Crossing rank is in
  * front, then the haptic rule, then the later segment in KET order. The back
- * segment loses (front half width + 0.1) / sine, capped at 0.35, each side.
+ * segment loses (front half width + 0.1) / sine, capped at 0.35, each side,
+ * but keeps 0.15 of its visible length on each side unless the front line
+ * covers it.
  */
 
 const HALF_WIDTH = 1 / 60;
@@ -108,9 +110,44 @@ describe('crossing bond rule', () => {
     const far = segment([0.1, -0.5], [0.1, 0.5], [6, 7]);
     const [gaps] = findCrossingGaps([horizontal(), vertical(), near, far], 1);
     expect(gaps).toHaveLength(2);
-    expect(gaps[0].from).toBe(0);
+    expect(gaps[0].from).toBeCloseTo(0.1 - HALF_WIDTH);
     expect(gaps[1].from).toBeCloseTo(0.5 - halfGap);
     expect(gaps[1].to).toBeCloseTo(0.6 + halfGap);
+  });
+
+  describe('visible pieces', () => {
+    const angle = (20 * Math.PI) / 180;
+    const slanted = segment(
+      [0.5 - Math.cos(angle), -Math.sin(angle)],
+      [0.5 + Math.cos(angle), Math.sin(angle)],
+      [2, 3],
+    );
+
+    it('keeps a piece on each side of a gap between labelled atoms', () => {
+      const [gap] = findCrossingGaps(
+        [horizontal({ hiddenBegin: 0.25, hiddenEnd: 0.25 }), slanted],
+        1,
+      )[0];
+      expect(gap.from).toBeCloseTo(0.4);
+      expect(gap.to).toBeCloseTo(0.6);
+    });
+
+    it('never narrows the gap below the front line', () => {
+      const [gap] = findCrossingGaps(
+        [horizontal({ hiddenBegin: 0.45, hiddenEnd: 0.45 }), slanted],
+        1,
+      )[0];
+      const cover = HALF_WIDTH / Math.sin(angle);
+      expect(gap.from).toBeCloseTo(0.5 - cover);
+      expect(gap.to).toBeCloseTo(0.5 + cover);
+    });
+
+    it('keeps a piece at an unlabelled end', () => {
+      const near = segment([0.2, -0.5], [0.2, 0.5], [2, 3]);
+      const [gap] = findCrossingGaps([horizontal(), near], 1)[0];
+      expect(gap.from).toBeCloseTo(0.15);
+      expect(gap.to).toBeCloseTo(0.2 + halfGap);
+    });
   });
 
   describe('haptic rule', () => {
