@@ -661,6 +661,17 @@
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx",
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less"
       ]
+    },
+    {
+      "key": "ket-bond-sequence",
+      "summary": "Return the original bond ids in the order the KET serializer writes them, so the crossing renderer breaks ties by KET order.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/ket-bond-sequence.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/domain/serializers/ket/toKet/bondSequence.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/toKet/prepare.ts"
+      ]
     }
   ]
 }
