@@ -4,6 +4,8 @@ import {
   RenderStruct,
   Struct,
   Vec2,
+  type HydrateCacheRequest,
+  type HydrateCacheResult,
   type RenderBatchRequest,
   type RenderBatchResult,
 } from 'ketcher-core';
@@ -69,6 +71,8 @@ const createTemplates = (count: number): Template[] =>
     };
   });
 
+const flushHydration = () => act(async () => undefined);
+
 const getPreviewStates = () =>
   screen
     .getAllByTestId('template-item')
@@ -76,10 +80,24 @@ const getPreviewStates = () =>
 
 describe('TemplateTable', () => {
   let batchRequests: RenderBatchRequest[];
+  let hydrateRequests: HydrateCacheRequest[];
+  let resolveHydration: (result: HydrateCacheResult) => void;
+  let holdHydration: boolean;
   let rejectBatch: (error: unknown) => void;
 
   beforeEach(() => {
     batchRequests = [];
+    hydrateRequests = [];
+    holdHydration = false;
+    jest.spyOn(RenderStruct, 'hydrateCache').mockImplementation((request) => {
+      hydrateRequests.push(request);
+      return new Promise<HydrateCacheResult>((resolve) => {
+        resolveHydration = resolve;
+        if (!holdHydration) {
+          resolve({ kind: 'hydrated', hitCount: 0, missCount: 0 });
+        }
+      });
+    });
     jest.spyOn(RenderStruct, 'renderBatch').mockImplementation((request) => {
       batchRequests.push(request);
       return new Promise<RenderBatchResult>((_resolve, reject) => {
@@ -93,7 +111,7 @@ describe('TemplateTable', () => {
     jest.restoreAllMocks();
   });
 
-  it('mounts previews only from the chunks that the batch reports ready', () => {
+  it('mounts previews only from the chunks that the batch reports ready', async () => {
     const templates = createTemplates(10);
     render(
       <TemplateTable
@@ -102,6 +120,7 @@ describe('TemplateTable', () => {
         onSelect={jest.fn()}
       />,
     );
+    await flushHydration();
 
     expect(getPreviewStates()).toEqual(Array(10).fill('false'));
     expect(batchRequests).toHaveLength(1);
@@ -119,7 +138,7 @@ describe('TemplateTable', () => {
     ]);
   });
 
-  it('shows generated previews without sending them to the batch', () => {
+  it('shows generated previews without sending them to hydration or the batch', async () => {
     const templates = createTemplates(3);
     jest
       .mocked(getLibraryPreviewSource)
@@ -139,14 +158,21 @@ describe('TemplateTable', () => {
       />,
     );
 
+    await flushHydration();
+
     expect(getPreviewStates()).toEqual(['false', 'true', 'false']);
+    expect(hydrateRequests).toHaveLength(1);
+    expect(hydrateRequests[0].structs).toEqual([
+      templates[0].struct,
+      templates[2].struct,
+    ]);
     expect(batchRequests[0].structs).toEqual([
       templates[0].struct,
       templates[2].struct,
     ]);
   });
 
-  it('starts the batch for every template once the previews are unavailable', () => {
+  it('starts hydration and the batch for every template once the previews are unavailable', async () => {
     const templates = createTemplates(2);
     const view = render(
       <TemplateTable
@@ -157,6 +183,8 @@ describe('TemplateTable', () => {
       />,
     );
 
+    await flushHydration();
+    expect(hydrateRequests).toHaveLength(0);
     expect(batchRequests).toHaveLength(0);
 
     view.rerender(
@@ -167,14 +195,16 @@ describe('TemplateTable', () => {
         libraryPreviews={{ status: 'unavailable' }}
       />,
     );
+    await flushHydration();
 
+    expect(hydrateRequests).toHaveLength(1);
     expect(batchRequests).toHaveLength(1);
     expect(batchRequests[0].structs).toEqual(
       templates.map((template) => template.struct),
     );
   });
 
-  it('aborts the batch when the templates change or the table unmounts', () => {
+  it('aborts the batch when the templates change or the table unmounts', async () => {
     const view = render(
       <TemplateTable
         templates={createTemplates(2)}
@@ -182,6 +212,7 @@ describe('TemplateTable', () => {
         onSelect={jest.fn()}
       />,
     );
+    await flushHydration();
     view.rerender(
       <TemplateTable
         templates={createTemplates(3)}
@@ -189,6 +220,7 @@ describe('TemplateTable', () => {
         onSelect={jest.fn()}
       />,
     );
+    await flushHydration();
 
     expect(batchRequests[0].signal.aborted).toBe(true);
     act(() => batchRequests[0].onChunk({ readyCount: 2 }));
@@ -210,6 +242,7 @@ describe('TemplateTable', () => {
         onSelect={jest.fn()}
       />,
     );
+    await flushHydration();
     const renderError = new Error('render failed');
 
     await act(async () => rejectBatch(renderError));
@@ -219,6 +252,85 @@ describe('TemplateTable', () => {
       renderError,
     );
     expect(getPreviewStates()).toEqual(['true']);
+  });
+
+  it('waits for hydration before it starts the batch', async () => {
+    holdHydration = true;
+    const templates = createTemplates(2);
+    render(
+      <TemplateTable
+        templates={templates}
+        selected={null}
+        onSelect={jest.fn()}
+      />,
+    );
+    await flushHydration();
+
+    expect(hydrateRequests).toHaveLength(1);
+    expect(hydrateRequests[0]).toMatchObject({
+      options: getTemplateRenderOptions(undefined),
+      structs: templates.map((template) => template.struct),
+    });
+    expect(batchRequests).toHaveLength(0);
+
+    await act(async () =>
+      resolveHydration({ kind: 'hydrated', hitCount: 1, missCount: 1 }),
+    );
+
+    expect(batchRequests).toHaveLength(1);
+    expect(batchRequests[0].structs).toBe(hydrateRequests[0].structs);
+    expect(batchRequests[0].signal).toBe(hydrateRequests[0].signal);
+  });
+
+  it('starts no batch when the table unmounts before hydration finishes', async () => {
+    holdHydration = true;
+    const view = render(
+      <TemplateTable
+        templates={createTemplates(2)}
+        selected={null}
+        onSelect={jest.fn()}
+      />,
+    );
+    await flushHydration();
+    view.unmount();
+
+    expect(hydrateRequests[0].signal.aborted).toBe(true);
+    await act(async () =>
+      resolveHydration({ kind: 'hydrated', hitCount: 2, missCount: 0 }),
+    );
+
+    expect(batchRequests).toHaveLength(0);
+  });
+
+  it('hydrates only the mounted rows of a large User Template library', async () => {
+    const intersectionObserver = jest.fn(() => ({
+      disconnect: jest.fn(),
+      observe: jest.fn(),
+    }));
+    Object.defineProperty(globalThis, 'IntersectionObserver', {
+      configurable: true,
+      value: intersectionObserver,
+      writable: true,
+    });
+    const templates = createTemplates(3000);
+    try {
+      render(
+        <TemplateTable
+          templates={templates}
+          selected={null}
+          onSelect={jest.fn()}
+        />,
+      );
+      await flushHydration();
+    } finally {
+      Reflect.deleteProperty(globalThis, 'IntersectionObserver');
+    }
+
+    expect(hydrateRequests).toHaveLength(1);
+    expect(hydrateRequests[0].structs).toEqual(
+      templates.slice(0, 24).map((template) => template.struct),
+    );
+    expect(batchRequests[0].structs).toEqual(hydrateRequests[0].structs);
   });
 
   it('passes the library preview state to each template item', () => {

@@ -674,6 +674,17 @@
       ]
     },
     {
+      "key": "template-preview-hydration",
+      "summary": "Hydrate the render cache for the pending mounted template previews without a generated image before the batched render starts, and abort hydration with the batch.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx"
+      ]
+    },
+    {
       "key": "render-batch-contract",
       "summary": "Expose the typed request, progress, and result contracts for batched structure rendering and render cache hydration.",
       "verdict": "reapply",
