@@ -103,7 +103,7 @@ describe('bond display lifecycle', () => {
     expect([...target.bonds.values()][0].display).toBe(BondDisplay.BOLD);
   });
 
-  it('preserves display when atom merge replaces a bond', () => {
+  it('preserves display when atom merge moves a bond to the destination atom', () => {
     const struct = new Struct();
     const source = addAtom(struct, 0, 0);
     const neighbor = addAtom(struct, 1, 0);
@@ -118,6 +118,52 @@ describe('bond display lifecycle', () => {
         (bond) => bond.begin === destination || bond.end === destination,
       )?.display,
     ).toBe(BondDisplay.BOLD);
+  });
+});
+
+describe('bond display on atom merge bond replacement', () => {
+  function createReplacedBoldBondReStruct(replacingBondStereo: number) {
+    const struct = new Struct();
+    const source = addAtom(struct, 0, 0);
+    const neighbor = addAtom(struct, 1, 0);
+    const destination = addAtom(struct, 0, 0);
+    struct.bonds.add(
+      new Bond({
+        begin: source,
+        end: neighbor,
+        type: Bond.PATTERN.TYPE.SINGLE,
+        stereo: replacingBondStereo,
+      }),
+    );
+    const boldBondId = addBoldBond(struct, destination, neighbor);
+    const restruct = createReStruct(struct);
+    return { struct, restruct, source, destination, boldBondId };
+  }
+
+  it('clears display when a wedge bond replaces a bold bond and restores it on undo', () => {
+    const { struct, restruct, source, destination, boldBondId } =
+      createReplacedBoldBondReStruct(Bond.PATTERN.STEREO.UP);
+
+    const inverse = fromAtomMerge(restruct, source, destination);
+
+    expect(struct.bonds.get(boldBondId)?.stereo).toBe(Bond.PATTERN.STEREO.UP);
+    expect(struct.bonds.get(boldBondId)?.display).toBeUndefined();
+    expect(() => new KetSerializer().serialize(struct)).not.toThrow();
+
+    inverse.perform(restruct);
+
+    expect(struct.bonds.get(boldBondId)?.stereo).toBe(Bond.PATTERN.STEREO.NONE);
+    expect(struct.bonds.get(boldBondId)?.display).toBe(BondDisplay.BOLD);
+  });
+
+  it('keeps display when a plain bond replaces a bold bond', () => {
+    const { struct, restruct, source, destination, boldBondId } =
+      createReplacedBoldBondReStruct(Bond.PATTERN.STEREO.NONE);
+
+    fromAtomMerge(restruct, source, destination);
+
+    expect(struct.bonds.get(boldBondId)?.display).toBe(BondDisplay.BOLD);
+    expect(() => new KetSerializer().serialize(struct)).not.toThrow();
   });
 });
 
