@@ -21,6 +21,7 @@ import AromIcon from '../../../assets/icons/files/arom.svg';
 import ArrowUpwardIcon from '../../../assets/icons/files/arrow-upward.svg';
 import BondAnyIcon from '../../../assets/icons/files/bond-any.svg';
 import BondAromaticIcon from '../../../assets/icons/files/bond-aromatic.svg';
+import BondBoldIcon from '../../../assets/icons/files/bond-bold.svg';
 import BondCrossedIcon from '../../../assets/icons/files/bond-crossed.svg';
 import BondDative from '../../../assets/icons/files/bond-dative.svg';
 import BondDoubleAromaticIcon from '../../../assets/icons/files/bond-doublearomatic.svg';
@@ -311,6 +312,7 @@ export const iconNameToIcon = {
   bonds: BondSingleIcon,
   'bond-any': BondAnyIcon,
   'bond-aromatic': BondAromaticIcon,
+  'bond-bold': BondBoldIcon,
   'bond-crossed': BondCrossedIcon,
   'bond-hydrogen': BondHydrogenIcon,
   'bond-dative': BondDative,

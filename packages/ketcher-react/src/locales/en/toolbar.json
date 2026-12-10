@@ -72,6 +72,7 @@
     "addImage": "Add Image",
     "bondTypeTitles": {
       "single": "Single Bond",
+      "bold": "Bold Bond",
       "up": "Single Up Bond",
       "down": "Single Down Bond",
       "updown": "Single Up/Down Bond",

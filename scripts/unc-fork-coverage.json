@@ -567,6 +567,24 @@
       "files": ["packages/ketcher-core/src/application/editor/actions/bond.ts"]
     },
     {
+      "key": "bond-bold-toolbar",
+      "summary": "Expose the bold bond action in the Ketcher bond toolbar with its icon and translated label.",
+      "verdict": "reapply",
+      "covered": "none: the toolbar registration is verified in the standalone app, and no fork UI test exists for this configuration-only path",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/components/Icon/utils/iconNameToIcon.ts",
+        "packages/ketcher-react/src/script/ui/action/action.types.ts",
+        "packages/ketcher-react/src/script/ui/action/tools.ts",
+        "packages/ketcher-react/src/script/ui/views/toolbars/LeftToolbar/Bond/options.ts",
+        "packages/ketcher-react/src/script/ui/views/toolbars/toolbar.types.ts",
+        "packages/ketcher-react/src/assets/icons/files/bond-bold.svg",
+        "packages/ketcher-react/src/locales/en/toolbar.json",
+        "packages/ketcher-react/src/locales/es/toolbar.json",
+        "packages/ketcher-react/src/locales/zh-CN/toolbar.json"
+      ]
+    },
+    {
       "key": "bond-display",
       "summary": "Store a display-only bold value on normal bonds, round-trip it through KET as display: bold, and clear it when a bond edit or an atom merge bond replacement adds stereo or an unsupported type.",
       "verdict": "reapply",
