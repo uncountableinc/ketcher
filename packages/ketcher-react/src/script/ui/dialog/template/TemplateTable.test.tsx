@@ -7,8 +7,10 @@ jest.mock('./TemplateItem', () => ({
   default: ({
     shouldRenderPreview,
     renderOptions,
+    libraryPreviews,
   }: {
     shouldRenderPreview: boolean;
+    libraryPreviews?: { status: string };
     renderOptions?: Parameters<
       typeof import('./templateRenderOptions').getTemplateRenderOptions
     >[0];
@@ -21,6 +23,7 @@ jest.mock('./TemplateItem', () => ({
       <div
         data-testid="template-item"
         data-preview={shouldRenderPreview ? 'true' : 'false'}
+        data-library-previews={libraryPreviews?.status}
         data-render-options={
           renderOptions
             ? JSON.stringify(getTemplateRenderOptions(renderOptions))
@@ -122,6 +125,23 @@ describe('TemplateTable', () => {
 
     expect(getPreviewStates().slice(0, 3)).toEqual(['true', 'true', 'false']);
     expect(requestIdleCallback).toHaveBeenCalledTimes(3);
+  });
+
+  it('passes the library preview state to each template item', () => {
+    render(
+      <TemplateTable
+        templates={createTemplates(2)}
+        selected={null}
+        onSelect={jest.fn()}
+        libraryPreviews={{ status: 'unavailable' }}
+      />,
+    );
+
+    expect(
+      screen
+        .getAllByTestId('template-item')
+        .map((item) => item.getAttribute('data-library-previews')),
+    ).toEqual(['unavailable', 'unavailable']);
   });
 
   it('keeps the tile render contract stable when editor viewport options change', () => {

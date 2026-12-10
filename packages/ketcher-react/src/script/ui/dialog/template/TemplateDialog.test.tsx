@@ -1,9 +1,12 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { Struct } from 'ketcher-core';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { KetcherLogger, Struct } from 'ketcher-core';
 import { TemplateDialog } from './TemplateDialog';
 
 const mockSerialize = jest.fn();
 const mockDispatch = jest.fn();
+const mockLoadLibraryPreviews = jest.fn();
+const mockGetLoadedLibraryPreviews = jest.fn();
+const mockTemplateTableProps: Array<{ libraryPreviews?: unknown }> = [];
 
 jest.mock('ketcher-core', () => ({
   ...jest.requireActual('ketcher-core'),
@@ -46,7 +49,14 @@ jest.mock('../../component/view/savebutton', () => ({
   ),
 }));
 
-jest.mock('./TemplateTable', () => () => null);
+jest.mock('./TemplateTable', () => (props: { libraryPreviews?: unknown }) => {
+  mockTemplateTableProps.push(props);
+  return null;
+});
+jest.mock('./libraryPreviews', () => ({
+  loadLibraryPreviews: () => mockLoadLibraryPreviews(),
+  getLoadedLibraryPreviews: () => mockGetLoadedLibraryPreviews(),
+}));
 jest.mock('components', () => ({ Icon: () => null }));
 
 const defaultProps = {
@@ -70,6 +80,73 @@ const defaultProps = {
 describe('TemplateDialog', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockTemplateTableProps.length = 0;
+    mockGetLoadedLibraryPreviews.mockReturnValue(undefined);
+    mockLoadLibraryPreviews.mockReturnValue(new Promise(() => undefined));
+  });
+
+  const createUserTemplate = () => {
+    const struct = new Struct();
+    struct.name = 'User template';
+    return {
+      struct,
+      props: {
+        atomid: 0,
+        bondid: 0,
+        group: 'User Templates',
+        name: 'User template',
+      },
+    };
+  };
+
+  const getLastLibraryPreviews = () =>
+    mockTemplateTableProps[mockTemplateTableProps.length - 1]?.libraryPreviews;
+
+  it('loads the library previews once and passes them to the tables', async () => {
+    const libraryPreviews = { generatedLibraryPreviews: {} };
+    mockLoadLibraryPreviews.mockResolvedValue(libraryPreviews);
+
+    render(<TemplateDialog {...defaultProps} lib={[createUserTemplate()]} />);
+
+    expect(getLastLibraryPreviews()).toEqual({ status: 'loading' });
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(mockLoadLibraryPreviews).toHaveBeenCalledTimes(1);
+    expect(getLastLibraryPreviews()).toEqual({
+      status: 'loaded',
+      libraryPreviews,
+    });
+  });
+
+  it('falls back to structure rendering when the library previews fail to load', async () => {
+    const loadError = new Error('Preview chunk failed');
+    mockLoadLibraryPreviews.mockRejectedValue(loadError);
+
+    render(<TemplateDialog {...defaultProps} lib={[createUserTemplate()]} />);
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(getLastLibraryPreviews()).toEqual({ status: 'unavailable' });
+    expect(KetcherLogger.error).toHaveBeenCalledWith(
+      'TemplateDialog.tsx::TemplateDialog::loadLibraryPreviews',
+      loadError,
+    );
+  });
+
+  it('starts with loaded library previews when an earlier dialog loaded them', () => {
+    const libraryPreviews = { generatedLibraryPreviews: {} };
+    mockGetLoadedLibraryPreviews.mockReturnValue(libraryPreviews);
+
+    render(<TemplateDialog {...defaultProps} lib={[createUserTemplate()]} />);
+
+    expect(mockLoadLibraryPreviews).not.toHaveBeenCalled();
+    expect(mockTemplateTableProps[0]?.libraryPreviews).toEqual({
+      status: 'loaded',
+      libraryPreviews,
+    });
   });
 
   it('does not serialize a reaction with an R-Group fragment when opened', () => {

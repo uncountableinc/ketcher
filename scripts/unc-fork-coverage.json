@@ -548,6 +548,33 @@
       ]
     },
     {
+      "key": "aromatic-ring-ellipse",
+      "summary": "Fit aromatic ring markers to flattened ring geometry while keeping the existing circle for regular rings.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/aromatic-ring-ellipse.test.ts",
+      "commits": ["48588fa77b"],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/reloop.ts",
+        "packages/ketcher-core/src/application/render/restruct/ringMarkerEllipse.ts"
+      ]
+    },
+    {
+      "key": "bond-display",
+      "summary": "Store a display-only bold value on normal bonds, round-trip it through KET as display: bold, and clear it when a bond edit adds stereo or an unsupported type.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/src/domain/serializers/ket/__tests__/bondDisplay.test.ts and packages/ketcher-core/__tests__/application/editor/actions/bondDisplay.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/editor/actions/bond.ts",
+        "packages/ketcher-core/src/domain/entities/bond.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/__tests__/bondDisplay.test.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/fromKet/atomBondToStruct.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/schema.json",
+        "packages/ketcher-core/src/domain/serializers/ket/toKet/moleculeToKet.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/types.ts"
+      ]
+    },
+    {
       "key": "bundled-library-preview-artifact",
       "summary": "Generate deterministic previews for all bundled structure library records.",
       "verdict": "reapply",
@@ -594,6 +621,18 @@
       ]
     },
     {
+      "key": "render-struct-batched-metrics",
+      "summary": "Collect the text labels of a struct, measure uncached labels in one hidden SVG pass, and serve dy-adjusted boxes for batched Raphael papers.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/batchedTextMetrics.test.ts packages/ketcher-core/__tests__/application/render/collectStructTextSpecs.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/batchedTextMetrics.ts",
+        "packages/ketcher-core/src/application/render/collectStructTextSpecs.ts",
+        "packages/ketcher-core/src/application/render/raphael-ext.ts"
+      ]
+    },
+    {
       "key": "library-preview-identity",
       "summary": "Register bundled library items by family and source ordinal, and resolve their generated preview when the tile render signature matches.",
       "verdict": "reapply",
@@ -605,6 +644,22 @@
         "packages/ketcher-react/src/script/ui/state/templates/init-lib.ts",
         "packages/ketcher-react/src/script/ui/state/functionalGroups/index.ts",
         "packages/ketcher-react/src/script/ui/state/saltsAndSolvents/index.ts"
+      ]
+    },
+    {
+      "key": "template-image-previews",
+      "summary": "Show the generated library preview as a tile image when the dialog loaded the preview module and the render signature matches, and keep the structure render for every other case.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less"
       ]
     }
   ]

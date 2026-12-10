@@ -291,6 +291,10 @@
           "type": "string",
           "enum": ["Z", "E", "M", "P"]
         },
+        "display": {
+          "type": "string",
+          "const": "bold"
+        },
         "crossing": {
           "type": "string",
           "enum": ["front", "back"]
@@ -299,6 +303,9 @@
       "oneOf": [
         {
           "required": ["type"],
+          "not": {
+            "required": ["display"]
+          },
           "properties": {
             "type": {
               "type": "integer",
@@ -325,7 +332,36 @@
           }
         },
         {
+          "required": ["type", "display"],
+          "not": {
+            "required": ["customQuery"]
+          },
+          "properties": {
+            "type": {
+              "type": "integer",
+              "enum": [1, 2, 3, 4]
+            },
+            "display": {
+              "const": "bold"
+            },
+            "stereo": {
+              "const": 0
+            },
+            "topology": {
+              "type": "integer",
+              "enum": [0, 1, 2]
+            },
+            "center": {
+              "type": "integer",
+              "enum": [0, -1, 1, 2, 4, 8, 12]
+            }
+          }
+        },
+        {
           "required": ["customQuery"],
+          "not": {
+            "required": ["display"]
+          },
           "properties": {
             "customQuery": {
               "type": "string"
