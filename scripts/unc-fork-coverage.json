@@ -512,7 +512,7 @@
     },
     {
       "key": "template-library-virtual-window",
-      "summary": "Render only template rows near the scroll viewport and queue one preview per idle tick.",
+      "summary": "Render only template rows near the scroll viewport, and send the previews of the mounted rows to the batched render.",
       "verdict": "reapply",
       "verdictNote": "The platform keeps User Templates in browser local storage, so the complete collection remains available for search while the dialog mounts only rows near the viewport.",
       "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx and Playwright ketcher-autotests/tests/specs/Templates/Custom-Templates/custom-templates.spec.ts",
@@ -678,9 +678,14 @@
       "key": "render-batch-offscreen",
       "summary": "Render the mounted template previews that have no generated image through one batched off-screen render with one label measurement pass, chunked delivery, and abort on tab change.",
       "verdict": "reapply",
-      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
       "commits": [],
-      "files": ["packages/ketcher-core/src/application/render/renderStruct.ts"]
+      "files": [
+        "packages/ketcher-core/src/application/render/renderStruct.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/templateRenderOptions.ts"
+      ]
     },
     {
       "key": "library-preview-identity",
