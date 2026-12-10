@@ -138,6 +138,7 @@ const filterLibSelector = createSelector(
 
 const FUNCTIONAL_GROUPS = 'Functional Groups';
 const SALTS_AND_SOLVENTS = 'Salts and Solvents';
+const USER_TEMPLATES_GROUP = 'User Templates';
 
 const HeaderContent = () => {
   const { t } = useTranslation('dialogs');
@@ -206,7 +207,7 @@ const getInitialLibraryPreviewsState = (): LibraryPreviewsState => {
   const libraryPreviews = getLoadedLibraryPreviews();
   return libraryPreviews
     ? { status: 'loaded', libraryPreviews }
-    : { status: 'loading' };
+    : { status: 'unavailable' };
 };
 
 export const TemplateDialog: FC<Props> = (props) => {
@@ -227,18 +228,36 @@ export const TemplateDialog: FC<Props> = (props) => {
   const dispatch = useDispatch();
   const { t } = useTranslation('dialogs');
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const activeTab =
+    isMonomerCreationWizardActive && tab === TemplateTabs.FunctionalGroupLibrary
+      ? TemplateTabs.TemplateLibrary
+      : tab;
 
-  const [expandedAccordions, setExpandedAccordions] = useState<string[]>([
-    props.group,
-  ]);
+  const [expandedAccordions, setExpandedAccordions] = useState<string[]>(
+    props.group ? [props.group] : [],
+  );
   const [libraryPreviewsState, setLibraryPreviewsState] =
     useState<LibraryPreviewsState>(getInitialLibraryPreviewsState);
-  const libraryPreviewsLoading = libraryPreviewsState.status === 'loading';
+  const libraryPreviewsRequestStarted = useRef(
+    libraryPreviewsState.status !== 'unavailable',
+  );
+  const shouldLoadLibraryPreviews =
+    activeTab !== TemplateTabs.TemplateLibrary ||
+    expandedAccordions.some((accordion) => accordion !== USER_TEMPLATES_GROUP);
+
+  const isDialogMountedRef = useRef(true);
+  useEffect(() => {
+    return () => {
+      isDialogMountedRef.current = false;
+    };
+  }, []);
 
   useEffect(() => {
-    if (!libraryPreviewsLoading) {
+    if (!shouldLoadLibraryPreviews || libraryPreviewsRequestStarted.current) {
       return;
     }
+    libraryPreviewsRequestStarted.current = true;
+    setLibraryPreviewsState({ status: 'loading' });
     let isMounted = true;
     loadLibraryPreviews().then(
       (libraryPreviews) => {
@@ -257,9 +276,11 @@ export const TemplateDialog: FC<Props> = (props) => {
       },
     );
     return () => {
-      isMounted = false;
+      if (!isDialogMountedRef.current) {
+        isMounted = false;
+      }
     };
-  }, [libraryPreviewsLoading]);
+  }, [shouldLoadLibraryPreviews]);
   const filteredSaltsAndSolvents = useMemo(
     () => filterFGLib(saltsAndSolvents, filter)[SALTS_AND_SOLVENTS] ?? [],
     [saltsAndSolvents, filter],
@@ -270,11 +291,6 @@ export const TemplateDialog: FC<Props> = (props) => {
   );
 
   const filteredTemplateLib = filterLibSelector(props);
-
-  const activeTab =
-    isMonomerCreationWizardActive && tab === TemplateTabs.FunctionalGroupLibrary
-      ? TemplateTabs.TemplateLibrary
-      : tab;
 
   useEffect(() => {
     searchInputRef.current?.focus();

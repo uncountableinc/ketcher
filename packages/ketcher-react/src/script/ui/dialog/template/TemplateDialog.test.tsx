@@ -85,7 +85,7 @@ describe('TemplateDialog', () => {
     mockLoadLibraryPreviews.mockReturnValue(new Promise(() => undefined));
   });
 
-  const createUserTemplate = () => {
+  const createTemplate = (group = 'User Templates') => {
     const struct = new Struct();
     struct.name = 'User template';
     return {
@@ -93,7 +93,7 @@ describe('TemplateDialog', () => {
       props: {
         atomid: 0,
         bondid: 0,
-        group: 'User Templates',
+        group,
         name: 'User template',
       },
     };
@@ -102,11 +102,24 @@ describe('TemplateDialog', () => {
   const getLastLibraryPreviews = () =>
     mockTemplateTableProps[mockTemplateTableProps.length - 1]?.libraryPreviews;
 
-  it('loads the library previews once and passes them to the tables', async () => {
+  it('does not load library previews for User Templates initially', () => {
+    render(<TemplateDialog {...defaultProps} lib={[createTemplate()]} />);
+
+    expect(mockLoadLibraryPreviews).not.toHaveBeenCalled();
+    expect(getLastLibraryPreviews()).toEqual({ status: 'unavailable' });
+  });
+
+  it('loads the library previews once when a built-in group opens', async () => {
     const libraryPreviews = { generatedLibraryPreviews: {} };
     mockLoadLibraryPreviews.mockResolvedValue(libraryPreviews);
 
-    render(<TemplateDialog {...defaultProps} lib={[createUserTemplate()]} />);
+    render(
+      <TemplateDialog
+        {...defaultProps}
+        group="Aromatics"
+        lib={[createTemplate('Aromatics')]}
+      />,
+    );
 
     expect(getLastLibraryPreviews()).toEqual({ status: 'loading' });
     await act(async () => {
@@ -120,11 +133,54 @@ describe('TemplateDialog', () => {
     });
   });
 
+  it('keeps the library previews when a group is toggled during loading', async () => {
+    let resolvePreviews: (value: unknown) => void = () => undefined;
+    const libraryPreviewsPromise = new Promise((resolve) => {
+      resolvePreviews = resolve;
+    });
+    mockLoadLibraryPreviews.mockReturnValue(libraryPreviewsPromise);
+
+    render(
+      <TemplateDialog {...defaultProps} lib={[createTemplate('Aromatics')]} />,
+    );
+
+    expect(mockLoadLibraryPreviews).not.toHaveBeenCalled();
+    expect(getLastLibraryPreviews()).toEqual({ status: 'unavailable' });
+
+    const accordionSummary = screen.getByText(/Aromatics/);
+    fireEvent.click(accordionSummary);
+
+    expect(mockLoadLibraryPreviews).toHaveBeenCalledTimes(1);
+    expect(getLastLibraryPreviews()).toEqual({ status: 'loading' });
+
+    fireEvent.click(accordionSummary);
+
+    const libraryPreviews = { generatedLibraryPreviews: {} };
+    await act(async () => {
+      resolvePreviews(libraryPreviews);
+      await Promise.resolve();
+    });
+
+    fireEvent.click(accordionSummary);
+
+    expect(mockLoadLibraryPreviews).toHaveBeenCalledTimes(1);
+    expect(getLastLibraryPreviews()).toEqual({
+      status: 'loaded',
+      libraryPreviews,
+    });
+  });
+
   it('falls back to structure rendering when the library previews fail to load', async () => {
     const loadError = new Error('Preview chunk failed');
     mockLoadLibraryPreviews.mockRejectedValue(loadError);
 
-    render(<TemplateDialog {...defaultProps} lib={[createUserTemplate()]} />);
+    render(
+      <TemplateDialog
+        {...defaultProps}
+        group="Aromatics"
+        lib={[createTemplate('Aromatics')]}
+      />,
+    );
     await act(async () => {
       await Promise.resolve();
     });
@@ -140,7 +196,7 @@ describe('TemplateDialog', () => {
     const libraryPreviews = { generatedLibraryPreviews: {} };
     mockGetLoadedLibraryPreviews.mockReturnValue(libraryPreviews);
 
-    render(<TemplateDialog {...defaultProps} lib={[createUserTemplate()]} />);
+    render(<TemplateDialog {...defaultProps} lib={[createTemplate()]} />);
 
     expect(mockLoadLibraryPreviews).not.toHaveBeenCalled();
     expect(mockTemplateTableProps[0]?.libraryPreviews).toEqual({
