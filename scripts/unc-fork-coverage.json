@@ -621,12 +621,13 @@
     },
     {
       "key": "render-struct-batched-metrics",
-      "summary": "Measure uncached text labels in one hidden SVG pass and serve dy-adjusted boxes for batched Raphael papers.",
+      "summary": "Collect the text labels of a struct, measure uncached labels in one hidden SVG pass, and serve dy-adjusted boxes for batched Raphael papers.",
       "verdict": "reapply",
-      "covered": "jest packages/ketcher-core/__tests__/application/render/batchedTextMetrics.test.ts",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/batchedTextMetrics.test.ts packages/ketcher-core/__tests__/application/render/collectStructTextSpecs.test.ts",
       "commits": [],
       "files": [
         "packages/ketcher-core/src/application/render/batchedTextMetrics.ts",
+        "packages/ketcher-core/src/application/render/collectStructTextSpecs.ts",
         "packages/ketcher-core/src/application/render/raphael-ext.ts"
       ]
     },
