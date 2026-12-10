@@ -134,6 +134,7 @@ export function bondToStruct(source, atomOffset = 0) {
   ifDef(params, 'reactingCenterStatus', source.center);
   ifDef(params, 'stereo', source.stereo);
   ifDef(params, 'cip', source.cip);
+  ifDef(params, 'display', source.display);
   if (typeof source.customQuery === 'string') {
     assertCustomQueryLength(source.customQuery, 'Bond');
   }
