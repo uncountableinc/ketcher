@@ -4,9 +4,11 @@ import {
   clearTextMetricCache,
   disableBatchedTextMetrics,
   enableBatchedTextMetrics,
+  getBatchedTextElementBBox,
   measureUncachedTextSpecs,
   normalizeFontFamily,
   normalizeFontSize,
+  TEXT_METRIC_CACHE_LIMIT,
   type TextMetricSpec,
 } from 'application/render/batchedTextMetrics';
 
@@ -69,6 +71,12 @@ function makeSpec(text: string, fontSize: number): TextMetricSpec {
     textAnchor: 'middle',
     textRendering: '',
   };
+}
+
+function makeFillerSpecs(count: number): TextMetricSpec[] {
+  return Array.from({ length: count }, (_, index) =>
+    makeSpec(`L${index}`, 10),
+  );
 }
 
 describe('batchedTextMetrics', () => {
@@ -146,5 +154,41 @@ describe('batchedTextMetrics', () => {
     expect(
       domBBoxElements.some((element) => batchContainer.contains(element)),
     ).toBe(true);
+  });
+
+  it('evicts the oldest metric when the session cache exceeds its limit', () => {
+    installSvgDomMetrics();
+    const firstSpec = makeSpec('First', 10);
+
+    expect(measureUncachedTextSpecs([firstSpec])).toBe(1);
+    expect(
+      measureUncachedTextSpecs(makeFillerSpecs(TEXT_METRIC_CACHE_LIMIT)),
+    ).toBe(TEXT_METRIC_CACHE_LIMIT);
+
+    expect(measureUncachedTextSpecs([makeSpec('L0', 10)])).toBe(0);
+    expect(measureUncachedTextSpecs([firstSpec])).toBe(1);
+  });
+
+  it('keeps a metric that a batched bbox read used before the overflow', () => {
+    installSvgDomMetrics();
+    const readSpec = makeSpec('Read', 10);
+    const unreadSpec = makeSpec('Unread', 10);
+    measureUncachedTextSpecs([readSpec, unreadSpec]);
+    measureUncachedTextSpecs(makeFillerSpecs(TEXT_METRIC_CACHE_LIMIT - 2));
+
+    const readBox = getBatchedTextElementBBox({
+      attrs: { text: 'Read', 'font-family': 'Arial', 'font-size': 10 },
+      node: {
+        style: {},
+        getAttribute: () => null,
+        getElementsByTagName: () => [],
+        ownerDocument: document,
+      },
+    });
+    expect(readBox).toBeDefined();
+
+    expect(measureUncachedTextSpecs([makeSpec('Overflow', 10)])).toBe(1);
+    expect(measureUncachedTextSpecs([readSpec])).toBe(0);
+    expect(measureUncachedTextSpecs([unreadSpec])).toBe(1);
   });
 });
