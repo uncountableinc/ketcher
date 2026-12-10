@@ -1,6 +1,7 @@
 import {
   type BondAttributes,
   Bond,
+  BondDisplay,
   StructBondEndpointAccess,
 } from 'domain/entities/bond';
 
@@ -25,6 +26,17 @@ describe('Bond', () => {
       };
 
       expect(Bond.getAttrHash(bond)).toStrictEqual(attrs);
+    });
+
+    it('returns a display attribute when the bond has one', () => {
+      const bond = new Bond({
+        ...bondParams,
+        display: BondDisplay.BOLD,
+      });
+
+      expect(Bond.getAttrHash(bond)).toMatchObject({
+        display: BondDisplay.BOLD,
+      });
     });
   });
 
@@ -102,6 +114,15 @@ describe('Bond', () => {
       const bond = new Bond(bondParams);
 
       expect(bond.clone()).toStrictEqual(bond);
+    });
+
+    it('preserves the display attribute', () => {
+      const bond = new Bond({
+        ...bondParams,
+        display: BondDisplay.BOLD,
+      });
+
+      expect(bond.clone().display).toBe(BondDisplay.BOLD);
     });
 
     it('should return copy of bond with new begin and end coordinates', () => {
