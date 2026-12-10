@@ -1,9 +1,13 @@
 import type { Struct } from 'domain/entities/struct';
 import type { RenderStructOptions } from './renderStruct';
 
+export type RenderBatchOptions = RenderStructOptions & {
+  wrapperDimensions: Pick<DOMRectReadOnly, 'width' | 'height'>;
+};
+
 export interface RenderBatchRequest {
   structs: readonly Struct[];
-  options: RenderStructOptions;
+  options: RenderBatchOptions;
   chunkSize: number;
   signal: AbortSignal;
   onChunk: (progress: RenderBatchProgress) => void;
