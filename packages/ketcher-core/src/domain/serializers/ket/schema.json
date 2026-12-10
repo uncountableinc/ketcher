@@ -304,7 +304,15 @@
         {
           "required": ["type"],
           "not": {
-            "required": ["display"]
+            "anyOf": [
+              { "required": ["display"] },
+              {
+                "allOf": [
+                  { "required": ["crossing"] },
+                  { "properties": { "type": { "enum": [11] } } }
+                ]
+              }
+            ]
           },
           "properties": {
             "type": {
@@ -323,12 +331,6 @@
               "type": "integer",
               "enum": [0, -1, 1, 2, 4, 8, 12]
             }
-          },
-          "not": {
-            "allOf": [
-              { "required": ["crossing"] },
-              { "properties": { "type": { "enum": [11] } } }
-            ]
           }
         },
         {
