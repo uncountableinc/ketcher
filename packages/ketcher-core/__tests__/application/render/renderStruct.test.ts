@@ -7,14 +7,51 @@ jest.mock('application/render/raphaelRender', () => ({
   })),
 }));
 
+jest.mock('application/render/batchedTextMetrics', () => ({
+  ...jest.requireActual<typeof import('application/render/batchedTextMetrics')>(
+    'application/render/batchedTextMetrics',
+  ),
+  enableBatchedTextMetrics: jest.fn(),
+  measureUncachedTextSpecs: jest.fn(() => 0),
+}));
+
 import fs from 'fs';
 import path from 'path';
+import { Atom } from 'domain/entities/atom';
 import { Struct } from 'domain/entities/struct';
+import { Vec2 } from 'domain/entities/vec2';
 import { KetSerializer } from 'domain/serializers';
 import { RenderStruct } from 'application/render/renderStruct';
 import { Render } from 'application/render/raphaelRender';
+import {
+  enableBatchedTextMetrics,
+  measureUncachedTextSpecs,
+} from 'application/render/batchedTextMetrics';
+import type { RenderBatchRequest } from 'application/render/renderStruct.types';
 
 const renderMock = jest.mocked(Render);
+const enableBatchedTextMetricsMock = jest.mocked(enableBatchedTextMetrics);
+const measureUncachedTextSpecsMock = jest.mocked(measureUncachedTextSpecs);
+
+const createStructs = (count: number): Struct[] =>
+  Array.from({ length: count }, (_, index) => {
+    const struct = new Struct();
+    struct.atoms.add(new Atom({ label: 'N', pp: new Vec2(index, 0) }));
+    return struct;
+  });
+
+const createBatchRequest = (
+  structs: Struct[],
+  cachePrefix: string,
+  overrides: Partial<RenderBatchRequest> = {},
+): RenderBatchRequest => ({
+  structs,
+  options: { cachePrefix, wrapperDimensions: { width: 98, height: 98 } },
+  chunkSize: 2,
+  signal: new AbortController().signal,
+  onChunk: jest.fn(),
+  ...overrides,
+});
 const connectedMonomersKet = fs.readFileSync(
   path.join(
     __dirname,
@@ -28,6 +65,8 @@ describe('RenderStruct', () => {
 
   beforeEach(() => {
     renderMock.mockClear();
+    enableBatchedTextMetricsMock.mockClear();
+    measureUncachedTextSpecsMock.mockClear();
     globalThis.isPolymerEditorTurnedOn = false;
   });
 
@@ -134,5 +173,94 @@ describe('RenderStruct', () => {
     });
 
     expect(renderMock).toHaveBeenCalledTimes(2002);
+  });
+
+  it('renders batch misses off-screen in ordered chunks after one metric pass', async () => {
+    const request = createBatchRequest(createStructs(5), 'batch-chunks');
+
+    await expect(RenderStruct.renderBatch(request)).resolves.toEqual({
+      kind: 'completed',
+      readyCount: 5,
+    });
+
+    expect(jest.mocked(request.onChunk).mock.calls).toEqual([
+      [{ readyCount: 2 }],
+      [{ readyCount: 4 }],
+      [{ readyCount: 5 }],
+    ]);
+    expect(measureUncachedTextSpecsMock).toHaveBeenCalledTimes(1);
+    expect(measureUncachedTextSpecsMock.mock.calls[0][0]).toEqual(
+      expect.arrayContaining([expect.objectContaining({ text: 'N' })]),
+    );
+    expect(renderMock).toHaveBeenCalledTimes(5);
+    renderMock.mock.calls.forEach(([wrapperElement, options]) => {
+      expect(wrapperElement.isConnected).toBe(false);
+      expect(options).toMatchObject({ width: 98, height: 98 });
+    });
+    expect(enableBatchedTextMetricsMock.mock.calls).toEqual(
+      renderMock.mock.results.map(({ value }) => [value.paper]),
+    );
+  });
+
+  it('serves batch output as cache hits to the batch and to render', async () => {
+    const structs = createStructs(3);
+    await RenderStruct.renderBatch(createBatchRequest(structs, 'batch-hits'));
+    renderMock.mockClear();
+    measureUncachedTextSpecsMock.mockClear();
+
+    const request = createBatchRequest(structs, 'batch-hits');
+    await RenderStruct.renderBatch(request);
+    const wrapper = document.createElement('div');
+    RenderStruct.render(wrapper, structs[0], request.options);
+
+    expect(renderMock).not.toHaveBeenCalled();
+    expect(measureUncachedTextSpecsMock).not.toHaveBeenCalled();
+    expect(jest.mocked(request.onChunk)).toHaveBeenCalledTimes(2);
+    expect(wrapper.innerHTML).toBe('<svg></svg>');
+  });
+
+  it('stops before the next chunk after an abort', async () => {
+    const controller = new AbortController();
+    const onChunk = jest.fn(() => controller.abort());
+    const request = createBatchRequest(createStructs(5), 'batch-abort', {
+      signal: controller.signal,
+      onChunk,
+    });
+
+    await expect(RenderStruct.renderBatch(request)).resolves.toEqual({
+      kind: 'aborted',
+      readyCount: 2,
+    });
+    expect(onChunk).toHaveBeenCalledTimes(1);
+    expect(renderMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('does no work for a signal that is already aborted', async () => {
+    const controller = new AbortController();
+    controller.abort();
+    const request = createBatchRequest(createStructs(2), 'batch-pre-abort', {
+      signal: controller.signal,
+    });
+
+    await expect(RenderStruct.renderBatch(request)).resolves.toEqual({
+      kind: 'aborted',
+      readyCount: 0,
+    });
+    expect(measureUncachedTextSpecsMock).not.toHaveBeenCalled();
+    expect(renderMock).not.toHaveBeenCalled();
+    expect(request.onChunk).not.toHaveBeenCalled();
+  });
+
+  it('rejects with the error of a failed render', async () => {
+    const error = new Error('render failed');
+    renderMock.mockImplementationOnce(() => {
+      throw error;
+    });
+
+    await expect(
+      RenderStruct.renderBatch(
+        createBatchRequest(createStructs(1), 'batch-error'),
+      ),
+    ).rejects.toBe(error);
   });
 });

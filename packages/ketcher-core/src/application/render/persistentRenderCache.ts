@@ -1,0 +1,205 @@
+const DATABASE_NAME = 'ketcher-render-cache';
+const DATABASE_VERSION = 1;
+const PREVIEW_STORE = 'svg_previews';
+const META_STORE = 'meta';
+const LAST_ACCESSED_INDEX = 'by_last_accessed';
+const META_ID = 'meta';
+
+export const PERSISTENT_RENDER_CACHE_LIMITS = {
+  maxEntries: 2000,
+  maxTotalBytes: 16 * 1024 * 1024,
+  maxEntryBytes: 256 * 1024,
+  openTimeoutMs: 1000,
+  transactionTimeoutMs: 150,
+};
+
+export type PersistentRenderCacheLimits = typeof PERSISTENT_RENDER_CACHE_LIMITS;
+
+export type PersistenceDisabledReason =
+  'unavailable' | 'timeout' | 'operational-error';
+
+export type PersistentCacheResult<Value> =
+  | { kind: 'ok'; value: Value }
+  | { kind: 'disabled'; reason: PersistenceDisabledReason };
+
+export interface PersistentRenderCacheOptions {
+  factory: IDBFactory | undefined;
+  version: string;
+  now?: () => number;
+  limits?: PersistentRenderCacheLimits;
+}
+
+interface PreviewRecord {
+  key: string;
+  svg: string;
+  byteSize: number;
+  lastAccessed: number;
+}
+
+interface MetaRecord {
+  id: typeof META_ID;
+  version: string;
+  entryCount: number;
+  totalBytes: number;
+}
+
+type TransactionMode = 'readonly' | 'readwrite';
+
+type TransactionBody<Value> = (transaction: IDBTransaction) => () => Value;
+
+const ok = <Value>(value: Value): PersistentCacheResult<Value> => ({
+  kind: 'ok',
+  value,
+});
+
+const disabled = <Value>(
+  reason: PersistenceDisabledReason,
+): PersistentCacheResult<Value> => ({ kind: 'disabled', reason });
+
+function runTransaction<Value>(
+  database: IDBDatabase,
+  storeNames: string[],
+  mode: TransactionMode,
+  body: TransactionBody<Value>,
+): Promise<PersistentCacheResult<Value>> {
+  return new Promise((resolve) => {
+    try {
+      const transaction = database.transaction(storeNames, mode);
+      const read = body(transaction);
+      transaction.oncomplete = () => resolve(ok(read()));
+      transaction.onerror = () => resolve(disabled('operational-error'));
+      transaction.onabort = () => resolve(disabled('operational-error'));
+    } catch {
+      resolve(disabled('operational-error'));
+    }
+  });
+}
+
+function withTimeout<Value>(
+  operation: Promise<PersistentCacheResult<Value>>,
+  timeoutMs: number,
+): Promise<PersistentCacheResult<Value>> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<PersistentCacheResult<Value>>((resolve) => {
+    timer = setTimeout(() => resolve(disabled('timeout')), timeoutMs);
+  });
+  return Promise.race([operation, timeout]).finally(() => clearTimeout(timer));
+}
+
+export class PersistentRenderCache {
+  private database: Promise<PersistentCacheResult<IDBDatabase>> | undefined;
+  private disabledReason: PersistenceDisabledReason | undefined;
+  private readonly now: () => number;
+  private readonly limits: PersistentRenderCacheLimits;
+
+  constructor(private readonly options: PersistentRenderCacheOptions) {
+    this.now = options.now ?? Date.now;
+    this.limits = options.limits ?? PERSISTENT_RENDER_CACHE_LIMITS;
+  }
+
+  getMany(keys: string[]): Promise<PersistentCacheResult<Map<string, string>>> {
+    return this.run([PREVIEW_STORE], 'readonly', (transaction) => {
+      const previews = transaction.objectStore(PREVIEW_STORE);
+      const hits = new Map<string, string>();
+      new Set(keys).forEach((key) => {
+        const request = previews.get(key);
+        request.onsuccess = () => {
+          const record: PreviewRecord | undefined = request.result;
+          if (record) hits.set(key, record.svg);
+        };
+      });
+      return () => hits;
+    });
+  }
+
+  touchMany(keys: string[]): Promise<PersistentCacheResult<void>> {
+    return this.run([PREVIEW_STORE], 'readwrite', (transaction) => {
+      const previews = transaction.objectStore(PREVIEW_STORE);
+      const touchedAt = this.now();
+      new Set(keys).forEach((key) => {
+        const request = previews.get(key);
+        request.onsuccess = () => {
+          const record: PreviewRecord | undefined = request.result;
+          if (record) previews.put({ ...record, lastAccessed: touchedAt });
+        };
+      });
+      return () => undefined;
+    });
+  }
+
+  private async run<Value>(
+    storeNames: string[],
+    mode: TransactionMode,
+    body: TransactionBody<Value>,
+  ): Promise<PersistentCacheResult<Value>> {
+    if (this.disabledReason) return disabled(this.disabledReason);
+    const database = await this.openDatabase();
+    const result =
+      database.kind === 'ok'
+        ? await withTimeout(
+            runTransaction(database.value, storeNames, mode, body),
+            this.limits.transactionTimeoutMs,
+          )
+        : disabled<Value>(database.reason);
+    if (result.kind === 'disabled') this.disabledReason = result.reason;
+    return result;
+  }
+
+  private openDatabase(): Promise<PersistentCacheResult<IDBDatabase>> {
+    this.database ??= withTimeout(
+      this.requestDatabase().then((database) =>
+        database.kind === 'ok'
+          ? this.clearOnVersionChange(database.value)
+          : database,
+      ),
+      this.limits.openTimeoutMs,
+    );
+    return this.database;
+  }
+
+  private requestDatabase(): Promise<PersistentCacheResult<IDBDatabase>> {
+    const factory = this.options.factory;
+    if (!factory) return Promise.resolve(disabled('unavailable'));
+    return new Promise((resolve) => {
+      try {
+        const request = factory.open(DATABASE_NAME, DATABASE_VERSION);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          database
+            .createObjectStore(PREVIEW_STORE, { keyPath: 'key' })
+            .createIndex(LAST_ACCESSED_INDEX, 'lastAccessed');
+          database.createObjectStore(META_STORE, { keyPath: 'id' });
+        };
+        request.onsuccess = () => resolve(ok(request.result));
+        request.onerror = () => resolve(disabled('operational-error'));
+        request.onblocked = () => resolve(disabled('operational-error'));
+      } catch {
+        resolve(disabled('unavailable'));
+      }
+    });
+  }
+
+  private clearOnVersionChange(
+    database: IDBDatabase,
+  ): Promise<PersistentCacheResult<IDBDatabase>> {
+    const version = this.options.version;
+    const stores = [PREVIEW_STORE, META_STORE];
+    return runTransaction(database, stores, 'readwrite', (transaction) => {
+      const metaStore = transaction.objectStore(META_STORE);
+      const metaRequest = metaStore.get(META_ID);
+      metaRequest.onsuccess = () => {
+        const meta: MetaRecord | undefined = metaRequest.result;
+        if (meta?.version === version) return;
+        transaction.objectStore(PREVIEW_STORE).clear();
+        const freshMeta: MetaRecord = {
+          id: META_ID,
+          version,
+          entryCount: 0,
+          totalBytes: 0,
+        };
+        metaStore.put(freshMeta);
+      };
+      return () => database;
+    });
+  }
+}

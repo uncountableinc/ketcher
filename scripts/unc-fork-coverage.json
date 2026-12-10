@@ -512,7 +512,7 @@
     },
     {
       "key": "template-library-virtual-window",
-      "summary": "Render only template rows near the scroll viewport and queue one preview per idle tick.",
+      "summary": "Render only template rows near the scroll viewport, and send the previews of the mounted rows to the batched render.",
       "verdict": "reapply",
       "verdictNote": "The platform keeps User Templates in browser local storage, so the complete collection remains available for search while the dialog mounts only rows near the viewport.",
       "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx and Playwright ketcher-autotests/tests/specs/Templates/Custom-Templates/custom-templates.spec.ts",
@@ -653,8 +653,18 @@
       ]
     },
     {
+      "key": "persistent-render-cache",
+      "summary": "Store rendered preview SVGs in a bounded IndexedDB cache with atomic writes, eviction by last access, version clear, and a disabled session on any storage failure.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/persistentRenderCache.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/persistentRenderCache.ts"
+      ]
+    },
+    {
       "key": "render-batch-contract",
-      "summary": "Expose the typed request, progress, and result contract for batched structure rendering.",
+      "summary": "Expose the typed request, progress, and result contracts for batched structure rendering and render cache hydration.",
       "verdict": "reapply",
       "covered": "none: the type-only contract has no runtime behavior; package type validation and test:circ are the checks",
       "commits": [],
@@ -662,6 +672,19 @@
         "packages/ketcher-core/src/application/render/renderStruct.types.ts",
         "packages/ketcher-core/src/application/render/index.ts",
         "packages/ketcher-core/src/index.ts"
+      ]
+    },
+    {
+      "key": "render-batch-offscreen",
+      "summary": "Render the mounted template previews that have no generated image through one batched off-screen render with one label measurement pass, chunked delivery, and abort on tab change.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderStruct.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/templateRenderOptions.ts"
       ]
     },
     {
