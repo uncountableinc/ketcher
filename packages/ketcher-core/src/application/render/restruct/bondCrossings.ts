@@ -87,7 +87,7 @@ function addGap(
 ) {
   const length = Vec2.dist(back.begin, back.end);
   const clearance = front.halfWidth + GAP_CLEARANCE * bondLength;
-  const half = Math.min(clearance / sine, GAP_MAX_HALF_LENGTH * bondLength);
+  const half = Math.min(clearance / sine, GAP_MAX_HALF_LENGTH * length);
   gaps.push({
     from: Math.max(0, t * length - half),
     to: Math.min(length, t * length + half),

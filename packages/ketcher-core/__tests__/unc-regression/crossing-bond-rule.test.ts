@@ -79,6 +79,13 @@ describe('crossing bond rule', () => {
     expect(gap.to).toBeCloseTo(0.85);
   });
 
+  it('keeps visible pieces when labels shorten a shallow back bond', () => {
+    const labelled = segment([0.2, -0.03], [0.8, 0.03], [2, 3]);
+    const [gap] = findCrossingGaps([labelled, horizontal()], 1)[0];
+    expect(gap.from).toBeCloseTo(0.09);
+    expect(gap.to).toBeCloseTo(0.51);
+  });
+
   it('uses the front half width for a double front bond', () => {
     const [gap] = findCrossingGaps(
       [horizontal(), vertical({ halfWidth: 0.1 })],
