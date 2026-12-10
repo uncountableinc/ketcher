@@ -1,0 +1,184 @@
+import {
+  PERSISTENT_RENDER_CACHE_LIMITS,
+  PersistentRenderCache,
+} from 'application/render/persistentRenderCache';
+
+type FakeRecord = { [field: string]: unknown; lastAccessed?: number };
+type FakeRequest = { result: unknown; onsuccess: (() => void) | null };
+type FakeStore = { keyPath: string; records: Map<unknown, FakeRecord> };
+
+function createFakeFactory({
+  failTransactions = false,
+  hangOpen = false,
+} = {}) {
+  const stores = new Map<string, FakeStore>();
+  const log = { opens: 0, transactions: [] as string[] };
+
+  function createTransaction(mode: string) {
+    log.transactions.push(mode);
+    let pending = 0;
+    const transaction = {
+      oncomplete: null as (() => void) | null,
+      onerror: null as (() => void) | null,
+      onabort: null as (() => void) | null,
+      objectStore: (name: string) => storeApi(stores.get(name) as FakeStore),
+    };
+    const settle = (request: FakeRequest, run: () => unknown) => {
+      pending += 1;
+      queueMicrotask(() => {
+        request.result = run();
+        request.onsuccess?.();
+        pending -= 1;
+        if (pending === 0) queueMicrotask(() => pending || finish());
+      });
+      return request;
+    };
+    const finish = () =>
+      failTransactions ? transaction.onerror?.() : transaction.oncomplete?.();
+    const request = (run: () => unknown) =>
+      settle({ result: undefined, onsuccess: null }, run);
+    const storeApi = ({ keyPath, records }: FakeStore) => ({
+      get: (key: string) => request(() => records.get(key)),
+      put: (value: FakeRecord) =>
+        request(() => records.set(value[keyPath], value)),
+      clear: () => request(() => records.clear()),
+    });
+    queueMicrotask(() => pending || finish());
+    return transaction;
+  }
+
+  const database = {
+    createObjectStore: (name: string, { keyPath }: { keyPath: string }) => {
+      stores.set(name, { keyPath, records: new Map() });
+      return { createIndex: () => undefined };
+    },
+    transaction: (_names: string[], mode: string) => createTransaction(mode),
+  };
+  const factory = {
+    open: () => {
+      log.opens += 1;
+      const openRequest = {
+        result: database,
+        onupgradeneeded: null as (() => void) | null,
+        onsuccess: null as (() => void) | null,
+      };
+      if (!hangOpen) {
+        queueMicrotask(() => {
+          if (stores.size === 0) openRequest.onupgradeneeded?.();
+          openRequest.onsuccess?.();
+        });
+      }
+      return openRequest;
+    },
+  };
+  return { factory: factory as unknown as IDBFactory, stores, log };
+}
+
+function createCache(
+  factory: IDBFactory | undefined,
+  { version = 'v1', maxEntries = 2000 } = {},
+) {
+  let clock = 0;
+  return new PersistentRenderCache({
+    factory,
+    version,
+    now: () => (clock += 1),
+    limits: { ...PERSISTENT_RENDER_CACHE_LIMITS, maxEntries },
+  });
+}
+
+function seedPreview(stores: Map<string, FakeStore>, key: string) {
+  stores.get('svg_previews')?.records.set(key, {
+    key,
+    svg: `<svg>${key}</svg>`,
+    byteSize: 24,
+    lastAccessed: 0,
+  });
+}
+
+describe('PersistentRenderCache', () => {
+  it('disables the session when indexedDB is missing', async () => {
+    const cache = createCache(undefined);
+
+    await expect(cache.getMany(['a'])).resolves.toEqual({
+      kind: 'disabled',
+      reason: 'unavailable',
+    });
+  });
+
+  it('reads hits and touches only existing records', async () => {
+    const { factory, stores, log } = createFakeFactory();
+    const cache = createCache(factory);
+    await cache.getMany([]);
+    seedPreview(stores, 'a');
+    seedPreview(stores, 'b');
+
+    const hits = await cache.getMany(['a', 'b', 'c', 'a']);
+    await cache.touchMany(['a', 'missing']);
+
+    expect(hits).toEqual({
+      kind: 'ok',
+      value: new Map([
+        ['a', '<svg>a</svg>'],
+        ['b', '<svg>b</svg>'],
+      ]),
+    });
+    const previews = stores.get('svg_previews')?.records;
+    expect(previews?.get('a')?.lastAccessed).toBe(1);
+    expect(previews?.has('missing')).toBe(false);
+    expect(log.transactions).toEqual([
+      'readwrite',
+      'readonly',
+      'readonly',
+      'readwrite',
+    ]);
+  });
+
+  it('clears both stores when the cache version changes', async () => {
+    const { factory, stores } = createFakeFactory();
+    await createCache(factory, { version: 'v1' }).getMany([]);
+    seedPreview(stores, 'a');
+
+    const hits = await createCache(factory, { version: 'v2' }).getMany(['a']);
+
+    expect(hits).toEqual({ kind: 'ok', value: new Map() });
+    expect(stores.get('meta')?.records.get('meta')).toEqual({
+      id: 'meta',
+      version: 'v2',
+      entryCount: 0,
+      totalBytes: 0,
+    });
+  });
+
+  it('disables the session after a timeout without opening again', async () => {
+    jest.useFakeTimers();
+    const { factory, log } = createFakeFactory({ hangOpen: true });
+    const cache = createCache(factory);
+
+    const pending = cache.getMany(['a']);
+    jest.advanceTimersByTime(PERSISTENT_RENDER_CACHE_LIMITS.timeoutMs);
+    await expect(pending).resolves.toEqual({
+      kind: 'disabled',
+      reason: 'timeout',
+    });
+    await expect(cache.touchMany(['a'])).resolves.toEqual({
+      kind: 'disabled',
+      reason: 'timeout',
+    });
+    expect(log.opens).toBe(1);
+    jest.useRealTimers();
+  });
+
+  it('disables the session after a transaction error', async () => {
+    const { factory, log } = createFakeFactory({ failTransactions: true });
+    const cache = createCache(factory);
+
+    await expect(cache.getMany(['a'])).resolves.toEqual({
+      kind: 'disabled',
+      reason: 'operational-error',
+    });
+    await cache.touchMany(['a']);
+
+    expect(log.transactions).toEqual(['readwrite']);
+  });
+});
