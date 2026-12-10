@@ -245,6 +245,13 @@ export const TemplateDialog: FC<Props> = (props) => {
     activeTab !== TemplateTabs.TemplateLibrary ||
     expandedAccordions.some((accordion) => accordion !== USER_TEMPLATES_GROUP);
 
+  const isDialogMountedRef = useRef(true);
+  useEffect(() => {
+    return () => {
+      isDialogMountedRef.current = false;
+    };
+  }, []);
+
   useEffect(() => {
     if (!shouldLoadLibraryPreviews || libraryPreviewsRequestStarted.current) {
       return;
@@ -269,7 +276,9 @@ export const TemplateDialog: FC<Props> = (props) => {
       },
     );
     return () => {
-      isMounted = false;
+      if (!isDialogMountedRef.current) {
+        isMounted = false;
+      }
     };
   }, [shouldLoadLibraryPreviews]);
   const filteredSaltsAndSolvents = useMemo(

@@ -133,6 +133,43 @@ describe('TemplateDialog', () => {
     });
   });
 
+  it('keeps the library previews when a group is toggled during loading', async () => {
+    let resolvePreviews: (value: unknown) => void = () => undefined;
+    const libraryPreviewsPromise = new Promise((resolve) => {
+      resolvePreviews = resolve;
+    });
+    mockLoadLibraryPreviews.mockReturnValue(libraryPreviewsPromise);
+
+    render(
+      <TemplateDialog {...defaultProps} lib={[createTemplate('Aromatics')]} />,
+    );
+
+    expect(mockLoadLibraryPreviews).not.toHaveBeenCalled();
+    expect(getLastLibraryPreviews()).toEqual({ status: 'unavailable' });
+
+    const accordionSummary = screen.getByText(/Aromatics/);
+    fireEvent.click(accordionSummary);
+
+    expect(mockLoadLibraryPreviews).toHaveBeenCalledTimes(1);
+    expect(getLastLibraryPreviews()).toEqual({ status: 'loading' });
+
+    fireEvent.click(accordionSummary);
+
+    const libraryPreviews = { generatedLibraryPreviews: {} };
+    await act(async () => {
+      resolvePreviews(libraryPreviews);
+      await Promise.resolve();
+    });
+
+    fireEvent.click(accordionSummary);
+
+    expect(mockLoadLibraryPreviews).toHaveBeenCalledTimes(1);
+    expect(getLastLibraryPreviews()).toEqual({
+      status: 'loaded',
+      libraryPreviews,
+    });
+  });
+
   it('falls back to structure rendering when the library previews fail to load', async () => {
     const loadError = new Error('Preview chunk failed');
     mockLoadLibraryPreviews.mockRejectedValue(loadError);
