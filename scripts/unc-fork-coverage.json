@@ -653,6 +653,16 @@
       ]
     },
     {
+      "key": "persistent-render-cache",
+      "summary": "Store rendered preview SVGs in a bounded IndexedDB cache with atomic writes, eviction by last access, version clear, and a disabled session on any storage failure.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/persistentRenderCache.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/persistentRenderCache.ts"
+      ]
+    },
+    {
       "key": "render-batch-contract",
       "summary": "Expose the typed request, progress, and result contract for batched structure rendering.",
       "verdict": "reapply",
