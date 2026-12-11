@@ -1,4 +1,7 @@
-import { bondChangingAction } from 'application/editor/actions/bond';
+import {
+  bondChangingAction,
+  fromBondsBoldToggle,
+} from 'application/editor/actions/bond';
 import { Render, ReStruct } from 'application/render';
 import type { RenderOptions } from 'application/render/render.types';
 import {
@@ -16,13 +19,7 @@ const boldToolProps: Partial<BondAttributes> = {
   display: BondDisplay.BOLD,
 };
 
-function createBond(attributes: Partial<BondAttributes>) {
-  const struct = new Struct();
-  const begin = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(0, 0) }));
-  const end = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(1, 0) }));
-  const bondId = struct.bonds.add(
-    new Bond({ begin, end, type: Bond.PATTERN.TYPE.SINGLE, ...attributes }),
-  );
+function createReStruct(struct: Struct) {
   struct.initHalfBonds();
   struct.initNeighbors();
   const render = new Render(
@@ -30,6 +27,17 @@ function createBond(attributes: Partial<BondAttributes>) {
     { scale: 40, width: 100, height: 100 } as unknown as RenderOptions,
   );
   const restruct = new ReStruct(struct, render);
+  return restruct;
+}
+
+function createBond(attributes: Partial<BondAttributes>) {
+  const struct = new Struct();
+  const begin = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(0, 0) }));
+  const end = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(1, 0) }));
+  const bondId = struct.bonds.add(
+    new Bond({ begin, end, type: Bond.PATTERN.TYPE.SINGLE, ...attributes }),
+  );
+  const restruct = createReStruct(struct);
   return { struct, restruct, bondId };
 }
 
@@ -53,6 +61,37 @@ describe('bond bold tool', () => {
     const bond = struct.bonds.get(bondId);
     expect(bond?.display).toBe(BondDisplay.BOLD);
     expect(bond?.type).toBe(Bond.PATTERN.TYPE.DOUBLE);
+  });
+
+  it('preserves bond types when toggling bold on multiple bonds', () => {
+    const struct = new Struct();
+    const atoms = [0, 1, 2].map((x) =>
+      struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(x, 0) })),
+    );
+    const bondIds = [
+      struct.bonds.add(
+        new Bond({
+          begin: atoms[0],
+          end: atoms[1],
+          type: Bond.PATTERN.TYPE.DOUBLE,
+        }),
+      ),
+      struct.bonds.add(
+        new Bond({
+          begin: atoms[1],
+          end: atoms[2],
+          type: Bond.PATTERN.TYPE.AROMATIC,
+        }),
+      ),
+    ];
+    const restruct = createReStruct(struct);
+
+    fromBondsBoldToggle(restruct, bondIds);
+
+    expect(struct.bonds.get(bondIds[0])?.type).toBe(Bond.PATTERN.TYPE.DOUBLE);
+    expect(struct.bonds.get(bondIds[0])?.display).toBe(BondDisplay.BOLD);
+    expect(struct.bonds.get(bondIds[1])?.type).toBe(Bond.PATTERN.TYPE.AROMATIC);
+    expect(struct.bonds.get(bondIds[1])?.display).toBe(BondDisplay.BOLD);
   });
 
   it('clears stereo when it sets bold', () => {

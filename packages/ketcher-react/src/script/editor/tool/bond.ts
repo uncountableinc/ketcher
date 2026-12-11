@@ -24,6 +24,7 @@ import {
   Vec2,
   bondChangingAction,
   fromBondAddition,
+  fromBondsBoldToggle,
   fromBondsAttrs,
   FunctionalGroup,
   SGroup,
@@ -124,7 +125,10 @@ class BondTool implements Tool {
         return;
       }
 
-      const action = fromBondsAttrs(struct, selectedBonds, bondProps);
+      const action =
+        bondProps.display === Bond.PATTERN.DISPLAY.BOLD
+          ? fromBondsBoldToggle(struct, selectedBonds)
+          : fromBondsAttrs(struct, selectedBonds, bondProps);
       editor.update(action);
       editor.selection(null);
       this.isNotActiveTool = true;

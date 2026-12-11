@@ -72,6 +72,7 @@
     "addImage": "添加图片",
     "bondTypeTitles": {
       "single": "单键",
+      "bold": "粗体键",
       "up": "上楔形键",
       "down": "下楔形键",
       "updown": "上下楔形键",

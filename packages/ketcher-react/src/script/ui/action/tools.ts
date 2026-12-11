@@ -15,6 +15,7 @@
  ***************************************************************************/
 
 import {
+  Bond,
   RxnArrowMode,
   SimpleObjectMode,
   findStereoAtoms,
@@ -398,6 +399,19 @@ const toolActions: Record<string, ToolActionEntry> = {
   },
   bonds: {
     hidden: (options) => isHidden(options, 'bonds'),
+  },
+  'bond-bold': {
+    title: 'toolbar:tools.bondTypeTitles.bold',
+    titleParams: { type: 'toolbar:tools.bondTypeTitles.bold' },
+    action: {
+      tool: 'bond',
+      opts: {
+        type: Bond.PATTERN.TYPE.SINGLE,
+        stereo: Bond.PATTERN.STEREO.NONE,
+        display: Bond.PATTERN.DISPLAY.BOLD,
+      },
+    },
+    hidden: (options) => isHidden(options, 'bond-bold'),
   },
   [IMAGE_KEY]: {
     title: 'toolbar:tools.addImage',
