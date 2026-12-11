@@ -213,14 +213,17 @@ export class PersistentRenderCache {
   ): Promise<PersistentCacheResult<Value>> {
     if (this.disabledReason) return disabled(this.disabledReason);
     const database = await this.openDatabase();
-    const result =
-      database.kind === 'ok'
-        ? await withTimeout(
-            runTransaction(database.value, storeNames, mode, body),
-            this.limits.transactionTimeoutMs,
-          )
-        : disabled<Value>(database.reason);
-    if (result.kind === 'disabled') this.disabledReason = result.reason;
+    if (database.kind === 'disabled') {
+      this.disabledReason = database.reason;
+      return disabled(database.reason);
+    }
+    const result = await withTimeout(
+      runTransaction(database.value, storeNames, mode, body),
+      this.limits.transactionTimeoutMs,
+    );
+    if (result.kind === 'disabled' && result.reason !== 'timeout') {
+      this.disabledReason = result.reason;
+    }
     return result;
   }
 
