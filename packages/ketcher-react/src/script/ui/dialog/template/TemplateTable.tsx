@@ -22,12 +22,16 @@ import {
   useState,
   useTransition,
 } from 'react';
-import type { Struct } from 'ketcher-core';
+import { KetcherLogger, RenderStruct, type Struct } from 'ketcher-core';
 import type { IStructRenderProps } from 'components';
 import clsx from 'clsx';
 import classes from './TemplateTable.module.less';
 import TemplateItem from './TemplateItem';
-import type { LibraryPreviewsState } from './libraryPreviews';
+import {
+  type LibraryPreviewsState,
+  getLibraryPreviewSource,
+} from './libraryPreviews';
+import { getTemplateRenderOptions } from './templateRenderOptions';
 
 export interface Template {
   struct: Struct;
@@ -57,6 +61,7 @@ const TWO_ROW_TITLE_HEIGHT = 147;
 const ONE_ROW_TITLE_HEIGHT = 134;
 const ROW_WINDOW_MARGIN = 2;
 const INITIAL_VISIBLE_ROW_COUNT = 1;
+const PREVIEW_BATCH_SIZE = 24;
 
 const getRowHeight = (titleRows: 1 | 2): number =>
   titleRows === 1 ? ONE_ROW_TITLE_HEIGHT : TWO_ROW_TITLE_HEIGHT;
@@ -64,13 +69,15 @@ const getRowHeight = (titleRows: 1 | 2): number =>
 const getRowCount = (templateCount: number): number =>
   Math.ceil(templateCount / COLUMN_COUNT);
 
-const getInitialVisibleRows = (rowCount: number): Set<number> =>
-  new Set(
-    Array.from(
-      { length: Math.min(rowCount, INITIAL_VISIBLE_ROW_COUNT) },
-      (_, rowIndex) => rowIndex,
-    ),
-  );
+const getInitialVisibleRows = (rowCount: number): Set<number> | null =>
+  typeof globalThis.IntersectionObserver === 'function'
+    ? new Set(
+        Array.from(
+          { length: Math.min(rowCount, INITIAL_VISIBLE_ROW_COUNT) },
+          (_, rowIndex) => rowIndex,
+        ),
+      )
+    : null;
 
 const getVisibleRows = (
   scrollRoot: HTMLElement,
@@ -151,8 +158,10 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
   const [, startTransition] = useTransition();
   const containerRef = useRef<HTMLDivElement>(null);
   const visibleRowsRef = useRef<Set<number> | null>(visibleRows);
-  const previewQueueRef = useRef<number[]>([]);
-  const previewQueueTemplatesRef = useRef<readonly Template[] | null>(null);
+  const previewedIndexesRef = useRef({
+    templates,
+    indexes: new Set<number>(),
+  });
   const templatesChanged = templates !== previousTemplates;
   const visibleRowsForRender = useMemo(
     () => (templatesChanged ? getInitialVisibleRows(rowCount) : visibleRows),
@@ -171,8 +180,6 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
 
   useEffect(() => {
     visibleRowsRef.current = null;
-    previewQueueRef.current = [];
-    previewQueueTemplatesRef.current = null;
     const container = containerRef.current;
     if (!container) {
       return;
@@ -233,65 +240,81 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
     if (libraryPreviews?.status === 'loading') {
       return;
     }
-    if (previewQueueTemplatesRef.current !== templates) {
-      previewQueueRef.current = [];
-      previewQueueTemplatesRef.current = templates;
+    if (previewedIndexesRef.current.templates !== templates) {
+      previewedIndexesRef.current = { templates, indexes: new Set() };
     }
 
-    const mountedIndexes = getMountedTemplateIndexes(
+    const previewedIndexes = previewedIndexesRef.current.indexes;
+    const pendingIndexes = getMountedTemplateIndexes(
       templates.length,
       rowCount,
       visibleRowsForRender,
-    );
-    const mountedIndexSet = new Set(mountedIndexes);
-    previewQueueRef.current = previewQueueRef.current.filter(
-      (templateIndex) =>
-        mountedIndexSet.has(templateIndex) &&
-        !previewedTemplateIndexesForRender.has(templateIndex),
-    );
+    ).filter((templateIndex) => !previewedIndexes.has(templateIndex));
+    const markPreviewed = (templateIndexes: readonly number[]) => {
+      templateIndexes.forEach((templateIndex) =>
+        previewedIndexes.add(templateIndex),
+      );
+      startTransition(() => {
+        setPreviewedTemplateIndexes(
+          (previousIndexes) =>
+            new Set([...previousIndexes, ...templateIndexes]),
+        );
+      });
+    };
+    const hasLibraryPreview = (templateIndex: number) =>
+      libraryPreviews?.status === 'loaded' &&
+      getLibraryPreviewSource(
+        libraryPreviews.libraryPreviews,
+        templates[templateIndex],
+        renderOptions,
+      ) !== undefined;
 
-    mountedIndexes.forEach((templateIndex) => {
-      if (
-        !previewedTemplateIndexesForRender.has(templateIndex) &&
-        !previewQueueRef.current.includes(templateIndex)
-      ) {
-        previewQueueRef.current.push(templateIndex);
-      }
-    });
-
-    if (previewQueueRef.current.length === 0) {
+    const staticIndexes = pendingIndexes.filter(hasLibraryPreview);
+    const dynamicIndexes = pendingIndexes.filter(
+      (templateIndex) => !hasLibraryPreview(templateIndex),
+    );
+    if (staticIndexes.length > 0) {
+      markPreviewed(staticIndexes);
+    }
+    if (dynamicIndexes.length === 0) {
       return;
     }
 
-    const renderNextPreview = () => {
-      const templateIndex = previewQueueRef.current.shift();
-      if (templateIndex === undefined) {
-        return;
-      }
-      startTransition(() => {
-        setPreviewedTemplateIndexes((previousIndexes) => {
-          const nextIndexes = new Set(previousIndexes);
-          nextIndexes.add(templateIndex);
-          return nextIndexes;
-        });
+    const controller = new AbortController();
+    const structs = dynamicIndexes.map(
+      (templateIndex) => templates[templateIndex].struct,
+    );
+    const options = getTemplateRenderOptions(renderOptions);
+    RenderStruct.hydrateCache({ structs, options, signal: controller.signal })
+      .then((hydration) =>
+        hydration.kind === 'aborted' || controller.signal.aborted
+          ? undefined
+          : RenderStruct.renderBatch({
+              structs,
+              options,
+              chunkSize: PREVIEW_BATCH_SIZE,
+              signal: controller.signal,
+              onChunk: ({ readyCount }) => {
+                if (!controller.signal.aborted) {
+                  markPreviewed(dynamicIndexes.slice(0, readyCount));
+                }
+              },
+            }),
+      )
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          KetcherLogger.error('TemplateTable.tsx::renderBatch', error);
+          markPreviewed(dynamicIndexes);
+        }
       });
-    };
-
-    const requestIdle = globalThis.requestIdleCallback;
-    if (typeof requestIdle === 'function') {
-      const callbackId = requestIdle(renderNextPreview);
-      return () => globalThis.cancelIdleCallback?.(callbackId);
-    }
-
-    const frameId = globalThis.requestAnimationFrame(renderNextPreview);
-    return () => globalThis.cancelAnimationFrame(frameId);
+    return () => controller.abort();
   }, [
-    libraryPreviews?.status,
+    libraryPreviews,
+    renderOptions,
     rowCount,
     startTransition,
     templates,
     visibleRowsForRender,
-    previewedTemplateIndexesForRender,
   ]);
   const rowIndexes =
     visibleRowsForRender === null
