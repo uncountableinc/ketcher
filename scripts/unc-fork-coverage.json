@@ -710,6 +710,14 @@
       ]
     },
     {
+      "key": "render-batch-persistence",
+      "summary": "Write the new SVGs of each finished render batch chunk to the IndexedDB render cache in one call, so finished chunks persist after an abort, and keep single renders in memory only.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": ["packages/ketcher-core/src/application/render/renderStruct.ts"]
+    },
+    {
       "key": "library-preview-identity",
       "summary": "Register bundled library items by family and source ordinal, and resolve their generated preview when the tile render signature matches.",
       "verdict": "reapply",

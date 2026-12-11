@@ -4,7 +4,10 @@ import { getOrThrow } from '../../utilities';
 import defaultOptions from './options';
 import { Render } from './raphaelRender';
 import { getRenderCacheKey, RENDER_CACHE_VERSION } from './renderCacheKey';
-import { PersistentRenderCache } from './persistentRenderCache';
+import {
+  PersistentRenderCache,
+  type PersistentRenderCacheEntry,
+} from './persistentRenderCache';
 import type {
   HydrateCacheRequest,
   HydrateCacheResult,
@@ -225,6 +228,7 @@ export class RenderStruct {
         return { kind: 'aborted', readyCount };
       }
       const chunkEnd = Math.min(readyCount + chunkSize, structs.length);
+      const chunkEntries: PersistentRenderCacheEntry[] = [];
       for (let index = readyCount; index < chunkEnd; index += 1) {
         const prepared = preparedByIndex.get(index);
         const { cacheKey } = settingsList[index];
@@ -234,13 +238,19 @@ export class RenderStruct {
         ) {
           continue;
         }
-        this.drawPreparedRender(
+        const svg = this.drawPreparedRender(
           document.createElement('div'),
           prepared,
           cacheKey,
           options,
           true,
         );
+        if (cacheKey !== undefined) {
+          chunkEntries.push({ key: cacheKey, svg });
+        }
+      }
+      if (chunkEntries.length > 0) {
+        void getPersistentRenderCache().putMany(chunkEntries);
       }
       readyCount = chunkEnd;
       onChunk({ readyCount });
@@ -376,7 +386,7 @@ export class RenderStruct {
     cacheKey: string | undefined,
     options: RenderStructOptions,
     useBatchedTextMetrics: boolean,
-  ) {
+  ): string {
     const rnd = new Render(wrapperElement, drawOptions);
     if (useBatchedTextMetrics) {
       enableBatchedTextMetrics(rnd.paper);
@@ -398,9 +408,11 @@ export class RenderStruct {
 
     this.removeSmallAttachmentPointLabelsInModal(rnd, options);
 
+    const svg = rnd.clientArea.innerHTML;
     if (cacheKey !== undefined) {
-      renderCache.set(cacheKey, rnd.clientArea.innerHTML);
+      renderCache.set(cacheKey, svg);
     }
+    return svg;
   }
 }
 

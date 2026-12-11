@@ -16,23 +16,18 @@
 
 import {
   type FC,
-  useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
   useTransition,
 } from 'react';
-import { KetcherLogger, RenderStruct, type Struct } from 'ketcher-core';
+import type { Struct } from 'ketcher-core';
 import type { IStructRenderProps } from 'components';
 import clsx from 'clsx';
 import classes from './TemplateTable.module.less';
 import TemplateItem from './TemplateItem';
-import {
-  type LibraryPreviewsState,
-  getLibraryPreviewSource,
-} from './libraryPreviews';
-import { getTemplateRenderOptions } from './templateRenderOptions';
+import type { LibraryPreviewsState } from './libraryPreviews';
 
 export interface Template {
   struct: Struct;
@@ -61,8 +56,7 @@ const COLUMN_COUNT = 4;
 const TWO_ROW_TITLE_HEIGHT = 147;
 const ONE_ROW_TITLE_HEIGHT = 134;
 const ROW_WINDOW_MARGIN = 2;
-const INITIAL_VISIBLE_ROW_COUNT = 6;
-const PREVIEW_BATCH_SIZE = 24;
+const INITIAL_VISIBLE_ROW_COUNT = 1;
 
 const getRowHeight = (titleRows: 1 | 2): number =>
   titleRows === 1 ? ONE_ROW_TITLE_HEIGHT : TWO_ROW_TITLE_HEIGHT;
@@ -77,6 +71,36 @@ const getInitialVisibleRows = (rowCount: number): Set<number> =>
       (_, rowIndex) => rowIndex,
     ),
   );
+
+const getVisibleRows = (
+  scrollRoot: HTMLElement,
+  rowCount: number,
+  rowHeight: number,
+  tableOffset: number,
+): Set<number> => {
+  const tableStart = scrollRoot.scrollTop - tableOffset;
+  const tableEnd = tableStart + scrollRoot.clientHeight;
+  const tableHeight = rowCount * rowHeight;
+  const marginHeight = ROW_WINDOW_MARGIN * rowHeight;
+  if (tableEnd + marginHeight < 0 || tableStart - marginHeight > tableHeight) {
+    return new Set();
+  }
+  const firstVisibleRow = Math.min(
+    Math.max(0, Math.floor(tableStart / rowHeight) - ROW_WINDOW_MARGIN),
+    Math.max(0, rowCount - 1),
+  );
+  const lastVisibleRow = Math.min(
+    Math.max(0, rowCount - 1),
+    Math.max(0, Math.ceil(tableEnd / rowHeight) + ROW_WINDOW_MARGIN),
+  );
+
+  return new Set(
+    Array.from(
+      { length: Math.max(0, lastVisibleRow - firstVisibleRow + 1) },
+      (_, offset) => firstVisibleRow + offset,
+    ),
+  );
+};
 
 const getMountedTemplateIndexes = (
   templateCount: number,
@@ -119,29 +143,19 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
   const rowCount = getRowCount(templates.length);
   const [previousTemplates, setPreviousTemplates] = useState(templates);
   const [visibleRows, setVisibleRows] = useState<Set<number> | null>(() =>
-    typeof globalThis.IntersectionObserver === 'function'
-      ? getInitialVisibleRows(rowCount)
-      : null,
+    getInitialVisibleRows(rowCount),
   );
   const [previewedTemplateIndexes, setPreviewedTemplateIndexes] = useState<
     Set<number>
   >(() => new Set());
   const [, startTransition] = useTransition();
   const containerRef = useRef<HTMLDivElement>(null);
-  const rowRefs = useRef(new Map<number, HTMLDivElement>());
   const visibleRowsRef = useRef<Set<number> | null>(visibleRows);
-  const previewedIndexesRef = useRef({
-    templates,
-    indexes: new Set<number>(),
-  });
+  const previewQueueRef = useRef<number[]>([]);
+  const previewQueueTemplatesRef = useRef<readonly Template[] | null>(null);
   const templatesChanged = templates !== previousTemplates;
   const visibleRowsForRender = useMemo(
-    () =>
-      templatesChanged
-        ? typeof globalThis.IntersectionObserver === 'function'
-          ? getInitialVisibleRows(rowCount)
-          : null
-        : visibleRows,
+    () => (templatesChanged ? getInitialVisibleRows(rowCount) : visibleRows),
     [rowCount, templatesChanged, visibleRows],
   );
   const previewedTemplateIndexesForRender = useMemo(
@@ -155,148 +169,134 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
     setPreviewedTemplateIndexes(new Set());
   }
 
-  const setRowRef = useCallback(
-    (rowIndex: number, element: HTMLDivElement | null) => {
-      if (element) {
-        rowRefs.current.set(rowIndex, element);
-      } else {
-        rowRefs.current.delete(rowIndex);
-      }
-    },
-    [],
-  );
-
   useEffect(() => {
-    visibleRowsRef.current =
-      typeof globalThis.IntersectionObserver === 'function'
-        ? getInitialVisibleRows(rowCount)
-        : null;
-    if (typeof globalThis.IntersectionObserver !== 'function') {
+    visibleRowsRef.current = null;
+    previewQueueRef.current = [];
+    previewQueueTemplatesRef.current = null;
+    const container = containerRef.current;
+    if (!container) {
       return;
     }
-
-    const scrollRoot = containerRef.current?.closest<HTMLElement>(
+    const scrollRoot = container.closest<HTMLElement>(
       '[data-template-scroll-root]',
     );
     if (!scrollRoot) {
+      visibleRowsRef.current = null;
+      setVisibleRows(null);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const currentVisibleRows = visibleRowsRef.current ?? new Set<number>();
-        const nextVisibleRows = new Set(currentVisibleRows);
-        let changed = false;
+    const updateVisibleRows = () => {
+      const tableOffset =
+        container.getBoundingClientRect().top -
+        scrollRoot.getBoundingClientRect().top +
+        scrollRoot.scrollTop;
+      const nextVisibleRows = getVisibleRows(
+        scrollRoot,
+        rowCount,
+        rowHeight,
+        tableOffset,
+      );
+      const currentVisibleRows = visibleRowsRef.current;
+      if (
+        currentVisibleRows !== null &&
+        currentVisibleRows.size === nextVisibleRows.size &&
+        [...currentVisibleRows].every((rowIndex) =>
+          nextVisibleRows.has(rowIndex),
+        )
+      ) {
+        return;
+      }
+      visibleRowsRef.current = nextVisibleRows;
+      startTransition(() => setVisibleRows(nextVisibleRows));
+    };
 
-        entries.forEach((entry) => {
-          const rowIndex = Number(
-            entry.target.getAttribute('data-template-row'),
-          );
-          const rowWasVisible = nextVisibleRows.has(rowIndex);
-          if (entry.isIntersecting && !rowWasVisible) {
-            nextVisibleRows.add(rowIndex);
-            changed = true;
-          } else if (!entry.isIntersecting && rowWasVisible) {
-            nextVisibleRows.delete(rowIndex);
-            changed = true;
-          }
-        });
+    updateVisibleRows();
+    scrollRoot.addEventListener('scroll', updateVisibleRows, { passive: true });
+    const scrollRootContent = scrollRoot.firstElementChild;
+    const resizeObserverConstructor = globalThis.ResizeObserver;
+    const resizeObserver =
+      scrollRootContent && typeof resizeObserverConstructor === 'function'
+        ? new resizeObserverConstructor(updateVisibleRows)
+        : null;
+    if (resizeObserver && scrollRootContent) {
+      resizeObserver.observe(scrollRootContent);
+    }
 
-        if (changed) {
-          visibleRowsRef.current = nextVisibleRows;
-          startTransition(() => setVisibleRows(nextVisibleRows));
-        }
-      },
-      {
-        root: scrollRoot,
-        rootMargin: `${rowHeight * ROW_WINDOW_MARGIN}px 0px`,
-      },
-    );
-
-    rowRefs.current.forEach((row) => observer.observe(row));
-    return () => observer.disconnect();
+    return () => {
+      scrollRoot.removeEventListener('scroll', updateVisibleRows);
+      resizeObserver?.disconnect();
+    };
   }, [rowCount, rowHeight, startTransition, templates]);
 
   useEffect(() => {
     if (libraryPreviews?.status === 'loading') {
       return;
     }
-    if (previewedIndexesRef.current.templates !== templates) {
-      previewedIndexesRef.current = { templates, indexes: new Set() };
+    if (previewQueueTemplatesRef.current !== templates) {
+      previewQueueRef.current = [];
+      previewQueueTemplatesRef.current = templates;
     }
 
-    const previewedIndexes = previewedIndexesRef.current.indexes;
-    const pendingIndexes = getMountedTemplateIndexes(
+    const mountedIndexes = getMountedTemplateIndexes(
       templates.length,
       rowCount,
       visibleRowsForRender,
-    ).filter((templateIndex) => !previewedIndexes.has(templateIndex));
-    const markPreviewed = (templateIndexes: readonly number[]) => {
-      templateIndexes.forEach((templateIndex) =>
-        previewedIndexes.add(templateIndex),
-      );
-      startTransition(() => {
-        setPreviewedTemplateIndexes(
-          (previousIndexes) =>
-            new Set([...previousIndexes, ...templateIndexes]),
-        );
-      });
-    };
-    const hasLibraryPreview = (templateIndex: number) =>
-      libraryPreviews?.status === 'loaded' &&
-      getLibraryPreviewSource(
-        libraryPreviews.libraryPreviews,
-        templates[templateIndex],
-        renderOptions,
-      ) !== undefined;
-
-    const staticIndexes = pendingIndexes.filter(hasLibraryPreview);
-    const dynamicIndexes = pendingIndexes.filter(
-      (templateIndex) => !hasLibraryPreview(templateIndex),
     );
-    if (staticIndexes.length > 0) {
-      markPreviewed(staticIndexes);
-    }
-    if (dynamicIndexes.length === 0) {
+    const mountedIndexSet = new Set(mountedIndexes);
+    previewQueueRef.current = previewQueueRef.current.filter(
+      (templateIndex) =>
+        mountedIndexSet.has(templateIndex) &&
+        !previewedTemplateIndexesForRender.has(templateIndex),
+    );
+
+    mountedIndexes.forEach((templateIndex) => {
+      if (
+        !previewedTemplateIndexesForRender.has(templateIndex) &&
+        !previewQueueRef.current.includes(templateIndex)
+      ) {
+        previewQueueRef.current.push(templateIndex);
+      }
+    });
+
+    if (previewQueueRef.current.length === 0) {
       return;
     }
 
-    const controller = new AbortController();
-    const structs = dynamicIndexes.map(
-      (templateIndex) => templates[templateIndex].struct,
-    );
-    const options = getTemplateRenderOptions(renderOptions);
-    RenderStruct.hydrateCache({ structs, options, signal: controller.signal })
-      .then((hydration) =>
-        hydration.kind === 'aborted' || controller.signal.aborted
-          ? undefined
-          : RenderStruct.renderBatch({
-              structs,
-              options,
-              chunkSize: PREVIEW_BATCH_SIZE,
-              signal: controller.signal,
-              onChunk: ({ readyCount }) => {
-                if (!controller.signal.aborted) {
-                  markPreviewed(dynamicIndexes.slice(0, readyCount));
-                }
-              },
-            }),
-      )
-      .catch((error: unknown) => {
-        if (!controller.signal.aborted) {
-          KetcherLogger.error('TemplateTable.tsx::renderBatch', error);
-          markPreviewed(dynamicIndexes);
-        }
+    const renderNextPreview = () => {
+      const templateIndex = previewQueueRef.current.shift();
+      if (templateIndex === undefined) {
+        return;
+      }
+      startTransition(() => {
+        setPreviewedTemplateIndexes((previousIndexes) => {
+          const nextIndexes = new Set(previousIndexes);
+          nextIndexes.add(templateIndex);
+          return nextIndexes;
+        });
       });
-    return () => controller.abort();
+    };
+
+    const requestIdle = globalThis.requestIdleCallback;
+    if (typeof requestIdle === 'function') {
+      const callbackId = requestIdle(renderNextPreview);
+      return () => globalThis.cancelIdleCallback?.(callbackId);
+    }
+
+    const frameId = globalThis.requestAnimationFrame(renderNextPreview);
+    return () => globalThis.cancelAnimationFrame(frameId);
   }, [
-    libraryPreviews,
-    renderOptions,
+    libraryPreviews?.status,
     rowCount,
     startTransition,
     templates,
     visibleRowsForRender,
+    previewedTemplateIndexesForRender,
   ]);
+  const rowIndexes =
+    visibleRowsForRender === null
+      ? Array.from({ length: rowCount }, (_, rowIndex) => rowIndex)
+      : [...visibleRowsForRender].sort((first, second) => first - second);
 
   return (
     <div
@@ -306,45 +306,43 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
       })}
       data-testid="templates-modal"
       ref={containerRef}
+      style={{ height: rowCount * rowHeight }}
     >
-      {Array.from({ length: rowCount }, (_, rowIndex) => {
+      {rowIndexes.map((rowIndex) => {
         const firstTemplateIndex = rowIndex * COLUMN_COUNT;
         const lastTemplateIndex = Math.min(
           firstTemplateIndex + COLUMN_COUNT,
           templates.length,
         );
-        const rowIsVisible =
-          visibleRowsForRender === null || visibleRowsForRender.has(rowIndex);
 
         return (
           <div
             className={classes.tableRow}
             data-template-row={rowIndex}
             key={rowIndex}
-            ref={(element) => setRowRef(rowIndex, element)}
+            style={{ top: rowIndex * rowHeight }}
           >
-            {rowIsVisible &&
-              templates
-                .slice(firstTemplateIndex, lastTemplateIndex)
-                .map((tmpl, offset) => {
-                  const templateIndex = firstTemplateIndex + offset;
-                  return (
-                    <TemplateItem
-                      key={`${tmpl.struct.name}_${templateIndex}`}
-                      tmpl={tmpl}
-                      index={templateIndex}
-                      isSelected={selected?.struct === tmpl.struct}
-                      shouldRenderPreview={previewedTemplateIndexesForRender.has(
-                        templateIndex,
-                      )}
-                      renderOptions={renderOptions}
-                      libraryPreviews={libraryPreviews}
-                      onSelect={onSelect}
-                      onDelete={onDelete}
-                      onAttach={onAttach}
-                    />
-                  );
-                })}
+            {templates
+              .slice(firstTemplateIndex, lastTemplateIndex)
+              .map((tmpl, offset) => {
+                const templateIndex = firstTemplateIndex + offset;
+                return (
+                  <TemplateItem
+                    key={`${tmpl.struct.name}_${templateIndex}`}
+                    tmpl={tmpl}
+                    index={templateIndex}
+                    isSelected={selected?.struct === tmpl.struct}
+                    shouldRenderPreview={previewedTemplateIndexesForRender.has(
+                      templateIndex,
+                    )}
+                    renderOptions={renderOptions}
+                    libraryPreviews={libraryPreviews}
+                    onSelect={onSelect}
+                    onDelete={onDelete}
+                    onAttach={onAttach}
+                  />
+                );
+              })}
           </div>
         );
       })}

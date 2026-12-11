@@ -20,13 +20,15 @@
 .tableContent {
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
 .tableRow {
   display: grid;
-  flex: none;
   gap: 0 8px;
   grid-template-columns: repeat(4, 100px);
+  position: absolute;
+  inset-inline-start: 0;
 }
 
 .structTitle {
