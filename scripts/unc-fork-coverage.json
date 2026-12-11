@@ -686,7 +686,7 @@
     },
     {
       "key": "persistent-render-cache",
-      "summary": "Store rendered preview SVGs in a bounded IndexedDB cache with atomic writes, eviction by last access, version clear, and a disabled session on any storage failure.",
+      "summary": "Store rendered preview SVGs in a bounded IndexedDB cache with atomic writes, eviction by last access, version clear, a disabled session on an open failure or a transaction error, and a miss for only the current call when a transaction passes its time bound.",
       "verdict": "reapply",
       "covered": "jest packages/ketcher-core/__tests__/application/render/persistentRenderCache.test.ts",
       "commits": [],

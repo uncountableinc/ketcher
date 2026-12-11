@@ -223,8 +223,10 @@ describe('PersistentRenderCache', () => {
     });
   });
 
-  it('disables the session after a transaction timeout', async () => {
-    const { factory } = createFakeFactory({ hangTransactionMode: 'readonly' });
+  it('keeps the session enabled after a transaction timeout', async () => {
+    const { factory, log } = createFakeFactory({
+      hangTransactionMode: 'readonly',
+    });
     const cache = createCache(factory, {
       timeouts: { transactionTimeoutMs: 5 },
     });
@@ -234,9 +236,10 @@ describe('PersistentRenderCache', () => {
       reason: 'timeout',
     });
     await expect(cache.touchMany(['a'])).resolves.toEqual({
-      kind: 'disabled',
-      reason: 'timeout',
+      kind: 'ok',
+      value: undefined,
     });
+    expect(log.transactions).toEqual(['readwrite', 'readonly', 'readwrite']);
   });
 
   it('disables the session after a transaction error', async () => {
