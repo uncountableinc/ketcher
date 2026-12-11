@@ -281,24 +281,32 @@ const TemplateTable: FC<TemplateTableProps> = (props) => {
     }
 
     const controller = new AbortController();
-    RenderStruct.renderBatch({
-      structs: dynamicIndexes.map(
-        (templateIndex) => templates[templateIndex].struct,
-      ),
-      options: getTemplateRenderOptions(renderOptions),
-      chunkSize: PREVIEW_BATCH_SIZE,
-      signal: controller.signal,
-      onChunk: ({ readyCount }) => {
+    const structs = dynamicIndexes.map(
+      (templateIndex) => templates[templateIndex].struct,
+    );
+    const options = getTemplateRenderOptions(renderOptions);
+    RenderStruct.hydrateCache({ structs, options, signal: controller.signal })
+      .then((hydration) =>
+        hydration.kind === 'aborted' || controller.signal.aborted
+          ? undefined
+          : RenderStruct.renderBatch({
+              structs,
+              options,
+              chunkSize: PREVIEW_BATCH_SIZE,
+              signal: controller.signal,
+              onChunk: ({ readyCount }) => {
+                if (!controller.signal.aborted) {
+                  markPreviewed(dynamicIndexes.slice(0, readyCount));
+                }
+              },
+            }),
+      )
+      .catch((error: unknown) => {
         if (!controller.signal.aborted) {
-          markPreviewed(dynamicIndexes.slice(0, readyCount));
+          KetcherLogger.error('TemplateTable.tsx::renderBatch', error);
+          markPreviewed(dynamicIndexes);
         }
-      },
-    }).catch((error: unknown) => {
-      if (!controller.signal.aborted) {
-        KetcherLogger.error('TemplateTable.tsx::renderBatch', error);
-        markPreviewed(dynamicIndexes);
-      }
-    });
+      });
     return () => controller.abort();
   }, [
     libraryPreviews,
