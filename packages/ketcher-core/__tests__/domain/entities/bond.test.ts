@@ -25,6 +25,7 @@ describe('Bond', () => {
         type: 1,
       };
 
+      expect(bond.display).toBe(BondDisplay.NONE);
       expect(Bond.getAttrHash(bond)).toStrictEqual(attrs);
     });
 
@@ -46,6 +47,7 @@ describe('Bond', () => {
       expect(Bond.attrGetDefault('topology')).toBe(0);
       expect(Bond.attrGetDefault('type')).toBe(1);
       expect(Bond.attrGetDefault('reactingCenterStatus')).toBe(0);
+      expect(Bond.attrGetDefault('display')).toBe(BondDisplay.NONE);
     });
   });
 

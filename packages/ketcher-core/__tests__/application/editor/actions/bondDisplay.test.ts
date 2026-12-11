@@ -60,10 +60,12 @@ describe('bond display lifecycle', () => {
 
     expect(struct.bonds.get(bondId)?.display).toBe(BondDisplay.BOLD);
 
-    const clearInverse = new BondAttr(bondId, 'display', undefined).perform(
-      restruct,
-    );
-    expect(struct.bonds.get(bondId)?.display).toBeUndefined();
+    const clearInverse = new BondAttr(
+      bondId,
+      'display',
+      BondDisplay.NONE,
+    ).perform(restruct);
+    expect(struct.bonds.get(bondId)?.display).toBe(BondDisplay.NONE);
     clearInverse.perform(restruct);
     expect(struct.bonds.get(bondId)?.display).toBe(BondDisplay.BOLD);
 
@@ -147,7 +149,7 @@ describe('bond display on atom merge bond replacement', () => {
     const inverse = fromAtomMerge(restruct, source, destination);
 
     expect(struct.bonds.get(boldBondId)?.stereo).toBe(Bond.PATTERN.STEREO.UP);
-    expect(struct.bonds.get(boldBondId)?.display).toBeUndefined();
+    expect(struct.bonds.get(boldBondId)?.display).toBe(BondDisplay.NONE);
     expect(() => new KetSerializer().serialize(struct)).not.toThrow();
 
     inverse.perform(restruct);
@@ -184,7 +186,7 @@ describe('bond display attribute edits', () => {
       stereo: Bond.PATTERN.STEREO.UP,
     });
 
-    expect(struct.bonds.get(bondId)?.display).toBeUndefined();
+    expect(struct.bonds.get(bondId)?.display).toBe(BondDisplay.NONE);
     expect(() => new KetSerializer().serialize(struct)).not.toThrow();
 
     inverse.perform(restruct);
@@ -198,7 +200,7 @@ describe('bond display attribute edits', () => {
 
     fromBondsAttrs(restruct, bondId, { type: Bond.PATTERN.TYPE.ANY });
 
-    expect(struct.bonds.get(bondId)?.display).toBeUndefined();
+    expect(struct.bonds.get(bondId)?.display).toBe(BondDisplay.NONE);
     expect(() => new KetSerializer().serialize(struct)).not.toThrow();
   });
 

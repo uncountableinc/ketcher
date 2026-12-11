@@ -274,8 +274,10 @@ export function fromBondsAttrs(
       }
     });
 
-    if (bond.display !== undefined && !Bond.isBoldDisplayAllowed(bond)) {
-      action.addOp(new BondAttr(bid, 'display', undefined).perform(restruct));
+    if (bond.display !== BondDisplay.NONE && !Bond.isBoldDisplayAllowed(bond)) {
+      action.addOp(
+        new BondAttr(bid, 'display', BondDisplay.NONE).perform(restruct),
+      );
     }
 
     if (shouldRecalculateImplicitH) {
@@ -482,7 +484,7 @@ function fromBondBoldToggle(
   bond: Bond,
 ): Action {
   if (bond.display === BondDisplay.BOLD) {
-    return fromBondsAttrs(restruct, itemID, { display: undefined });
+    return fromBondsAttrs(restruct, itemID, { display: BondDisplay.NONE });
   }
 
   const type = Bond.isBoldDisplayAllowed({

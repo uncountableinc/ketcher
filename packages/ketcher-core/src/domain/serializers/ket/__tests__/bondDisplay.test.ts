@@ -49,6 +49,15 @@ describe('KET bond display', () => {
     expect(bond).not.toHaveProperty('display');
   });
 
+  it('resolves an absent KET display to NONE', () => {
+    const bond = bondToStruct({
+      atoms: [0, 1],
+      type: Bond.PATTERN.TYPE.SINGLE,
+    });
+
+    expect(bond.display).toBe(BondDisplay.NONE);
+  });
+
   it.each([
     ['unsupported bond type', { type: Bond.PATTERN.TYPE.ANY }],
     [

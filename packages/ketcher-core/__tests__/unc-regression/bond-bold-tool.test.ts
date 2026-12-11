@@ -127,7 +127,7 @@ describe('bond bold tool', () => {
     applyTool(restruct, bondId, boldToolProps);
 
     const bond = struct.bonds.get(bondId);
-    expect(bond?.display).toBeUndefined();
+    expect(bond?.display).toBe(BondDisplay.NONE);
     expect(bond?.type).toBe(Bond.PATTERN.TYPE.AROMATIC);
   });
 
@@ -142,7 +142,7 @@ describe('bond bold tool', () => {
     });
 
     const bond = struct.bonds.get(bondId);
-    expect(bond?.display).toBeUndefined();
+    expect(bond?.display).toBe(BondDisplay.NONE);
     expect(bond?.stereo).toBe(Bond.PATTERN.STEREO.UP);
   });
 
@@ -155,7 +155,7 @@ describe('bond bold tool', () => {
     const undoAction = setAction.perform(restruct);
 
     let bond = struct.bonds.get(bondId);
-    expect(bond?.display).toBeUndefined();
+    expect(bond?.display).toBe(BondDisplay.NONE);
     expect(bond?.stereo).toBe(Bond.PATTERN.STEREO.DOWN);
 
     undoAction.perform(restruct);

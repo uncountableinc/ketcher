@@ -19,7 +19,7 @@ import {
   type AtomAttributes,
   type AtomQueryProperties,
 } from 'domain/entities/atom';
-import { Bond, type BondAttributes } from 'domain/entities/bond';
+import { Bond, BondDisplay, type BondAttributes } from 'domain/entities/bond';
 import { Elements, CUSTOM_QUERY_MAX_LENGTH } from 'domain/constants';
 import { ifDef } from 'utilities';
 
@@ -134,7 +134,7 @@ export function bondToStruct(source, atomOffset = 0) {
   ifDef(params, 'reactingCenterStatus', source.center);
   ifDef(params, 'stereo', source.stereo);
   ifDef(params, 'cip', source.cip);
-  ifDef(params, 'display', source.display);
+  params.display = source.display ?? BondDisplay.NONE;
   ifDef(params, 'crossing', source.crossing);
   if (typeof source.customQuery === 'string') {
     assertCustomQueryLength(source.customQuery, 'Bond');

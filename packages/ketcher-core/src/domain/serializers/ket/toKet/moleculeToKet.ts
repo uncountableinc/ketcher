@@ -179,7 +179,7 @@ function rglabelToKet(source: Atom): KetRgLabelNode {
 function bondToKet(source: Bond): KetBondNode {
   const result: KetBondNode = {};
   if (
-    source.display !== undefined &&
+    source.display !== BondDisplay.NONE &&
     (source.display !== BondDisplay.BOLD || !Bond.isBoldDisplayAllowed(source))
   ) {
     throw new Error(
@@ -198,7 +198,7 @@ function bondToKet(source: Bond): KetBondNode {
     ifDef(result, 'topology', source.topology, 0);
     ifDef(result, 'center', source.reactingCenterStatus, 0);
     ifDef(result, 'cip', source.cip, '');
-    ifDef(result, 'display', source.display);
+    ifDef(result, 'display', source.display, BondDisplay.NONE);
   }
   ifDef(result, 'crossing', source.crossing);
   ifDef(result, 'selected', source.getInitiallySelected());

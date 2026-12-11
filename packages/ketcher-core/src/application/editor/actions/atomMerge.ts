@@ -15,7 +15,7 @@
  ***************************************************************************/
 
 import { Atom } from 'domain/entities/atom';
-import { Bond } from 'domain/entities/bond';
+import { Bond, BondDisplay } from 'domain/entities/bond';
 import {
   AtomAttr,
   AttachmentGroupAttr,
@@ -123,10 +123,11 @@ export function fromAtomMerge(
       const mergedBond =
         mergeBond != null ? { ...mergeBond, ...attrs } : undefined;
       if (
-        mergedBond?.display != null &&
+        mergedBond &&
+        mergedBond.display !== BondDisplay.NONE &&
         !Bond.isBoldDisplayAllowed(mergedBond)
       ) {
-        action.addOp(new BondAttr(mergeBondId, 'display', undefined));
+        action.addOp(new BondAttr(mergeBondId, 'display', BondDisplay.NONE));
       }
     }
 

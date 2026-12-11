@@ -27,6 +27,7 @@ import type { BondCIP } from 'domain/entities/types';
 import { HAPTIC_BOND_TYPE } from 'domain/constants/bonds';
 
 export enum BondDisplay {
+  NONE = 'none',
   BOLD = 'bold',
 }
 
@@ -113,7 +114,7 @@ export class Bond extends BaseMicromoleculeEntity {
     reactingCenterStatus: Bond.PATTERN.REACTING_CENTER.UNMARKED,
     cip: null,
     customQuery: null,
-    display: undefined,
+    display: BondDisplay.NONE,
     crossing: null,
   };
 
@@ -129,7 +130,7 @@ export class Bond extends BaseMicromoleculeEntity {
   sb: number;
   sa: number;
   cip?: BondCIP | null;
-  display?: BondDisplay;
+  display: BondDisplay;
   crossing: BondCrossing | null;
   hb1?: number;
   hb2?: number;
@@ -152,7 +153,7 @@ export class Bond extends BaseMicromoleculeEntity {
     this.customQuery = null;
     this.reactingCenterStatus = 0;
     this.cip = attributes.cip ?? null;
-    this.display = attributes.display;
+    this.display = attributes.display ?? BondDisplay.NONE;
     this.crossing = attributes.crossing ?? null;
     this.len = 0;
     this.sb = 0;
@@ -186,7 +187,10 @@ export class Bond extends BaseMicromoleculeEntity {
     const attrs: Partial<Pick<BondAttributes, keyof typeof Bond.attrlist>> = {};
     for (const attr in this.attrlist) {
       const key = attr as keyof typeof Bond.attrlist;
-      if (key === 'stereo' || bond[key]) {
+      if (
+        key === 'stereo' ||
+        (key === 'display' ? bond.display !== BondDisplay.NONE : bond[key])
+      ) {
         attrs[key] = bond[key] as never;
       }
     }
