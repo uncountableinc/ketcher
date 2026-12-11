@@ -10,9 +10,10 @@ import { Vec2 } from 'domain/entities/vec2';
  * The crossing rule matches the Indigo render2d rule: of two segments that
  * cross at an interior point and share no atom, the higher Crossing rank is in
  * front, then the haptic rule, then the later segment in KET order. The back
- * segment loses (front half width + 0.1) / sine, capped at 0.35, each side,
- * but keeps 0.15 of its visible length on each side unless the front line
- * covers it.
+ * segment loses (front half width + 0.1) / sine, capped at 0.35 and never
+ * below the front line, each side. A side whose visible piece would be
+ * shorter than 0.15 is dropped, and the gap narrows only when both sides
+ * would drop.
  */
 
 const HALF_WIDTH = 1 / 60;
@@ -231,5 +232,73 @@ describe('crossing bond rule', () => {
     );
     const [gaps] = findCrossingGaps([long, ...crossers], 1);
     expect(gaps).toHaveLength(20);
+  });
+
+  describe('dense cell', () => {
+    function denseCell(count: number) {
+      let seed = 7;
+      const random = () => {
+        seed = (seed * 1103515245 + 12345) % 2147483648;
+        return seed / 2147483648;
+      };
+      return Array.from({ length: count }, (_, index) => {
+        const x = 0.35 + 0.2 * random();
+        const y = 0.1 + 0.2 * random();
+        const direction = random() * Math.PI;
+        return segment(
+          [x, y],
+          [x + 0.3 * Math.cos(direction), y + 0.3 * Math.sin(direction)],
+          [2 * index, 2 * index + 1],
+        );
+      });
+    }
+
+    function crossingAt(back: CrossingSegment, front: CrossingSegment) {
+      const r = back.end.sub(back.begin);
+      const s = front.end.sub(front.begin);
+      const denominator = Vec2.cross(r, s);
+      if (Math.abs(denominator) < 1e-3 * r.length() * s.length()) return null;
+      const q = front.begin.sub(back.begin);
+      const t = Vec2.cross(q, s) / denominator;
+      const u = Vec2.cross(q, r) / denominator;
+      const margin = 0.02;
+      const interior =
+        Math.min(t, 1 - t) * r.length() > margin &&
+        Math.min(u, 1 - u) * s.length() > margin;
+      return interior ? t * r.length() : null;
+    }
+
+    function p95CrossingPass(segments: CrossingSegment[], runs: number) {
+      const times = Array.from({ length: runs }, () => {
+        const start = performance.now();
+        findCrossingGaps(segments, 1);
+        return performance.now() - start;
+      }).sort((a, b) => a - b);
+      return times[Math.ceil(0.95 * runs) - 1];
+    }
+
+    it('gives every crossing pair in one cell its gap', () => {
+      const segments = denseCell(300);
+      const gaps = findCrossingGaps(segments, 1);
+      let crossings = 0;
+      const missed: number[][] = [];
+      segments.forEach((back, i) => {
+        segments.slice(i + 1).forEach((front, offset) => {
+          const at = crossingAt(back, front);
+          if (at === null) return;
+          crossings++;
+          if (!gaps[i].some((gap) => gap.from <= at && at <= gap.to)) {
+            missed.push([i, i + 1 + offset]);
+          }
+        });
+      });
+      expect(crossings).toBeGreaterThan(1000);
+      expect(missed).toEqual([]);
+    });
+
+    it('keeps the crossing pass within its limits when every bond shares one cell', () => {
+      expect(p95CrossingPass(denseCell(500), 20)).toBeLessThanOrEqual(500);
+      expect(p95CrossingPass(denseCell(2000), 5)).toBeLessThanOrEqual(6000);
+    }, 60000);
   });
 });

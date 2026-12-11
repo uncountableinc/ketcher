@@ -82,13 +82,13 @@ function cellRange(segment: CrossingSegment, cell: number) {
 
 function addGap(
   back: CrossingSegment,
+  length: number,
   front: CrossingSegment,
   t: number,
   sine: number,
   bondLength: number,
   gaps: CrossingGap[],
 ) {
-  const length = Vec2.dist(back.begin, back.end);
   const at = t * length;
   const footprint = front.halfWidth / sine;
   const clearance = front.halfWidth + GAP_CLEARANCE * bondLength;
@@ -153,9 +153,11 @@ export function findCrossingGaps(
 
   const endpointTolerance = ENDPOINT_TOLERANCE * bondLength;
   const testedWith: number[] = segments.map(() => -1);
+  const directions = segments.map((segment) => segment.end.sub(segment.begin));
+  const lengths = directions.map((direction) => direction.length());
   segments.forEach((a, i) => {
-    const r = a.end.sub(a.begin);
-    const lengthA = r.length();
+    const r = directions[i];
+    const lengthA = lengths[i];
     if (lengthA <= endpointTolerance) return;
 
     const { x0, y0, x1, y1 } = cellRange(a, cell);
@@ -167,16 +169,17 @@ export function findCrossingGaps(
 
           const b = segments[j];
           if (shareAtom(a, b)) return;
-          const s = b.end.sub(b.begin);
-          const lengthB = s.length();
+          const s = directions[j];
+          const lengthB = lengths[j];
           if (lengthB <= endpointTolerance) return;
           const denominator = Vec2.cross(r, s);
           const sine = Math.abs(denominator) / (lengthA * lengthB);
           if (sine < PARALLEL_SINE) return;
 
-          const q = b.begin.sub(a.begin);
-          const t = Vec2.cross(q, s) / denominator;
-          const u = Vec2.cross(q, r) / denominator;
+          const qx = b.begin.x - a.begin.x;
+          const qy = b.begin.y - a.begin.y;
+          const t = (qx * s.y - qy * s.x) / denominator;
+          const u = (qx * r.y - qy * r.x) / denominator;
           if (
             t * lengthA <= endpointTolerance ||
             (1 - t) * lengthA <= endpointTolerance ||
@@ -187,9 +190,9 @@ export function findCrossingGaps(
           }
 
           if (isFront(a, b, bondLength)) {
-            if (b.cut) addGap(b, a, u, sine, bondLength, gaps[j]);
+            if (b.cut) addGap(b, lengthB, a, u, sine, bondLength, gaps[j]);
           } else if (a.cut) {
-            addGap(a, b, t, sine, bondLength, gaps[i]);
+            addGap(a, lengthA, b, t, sine, bondLength, gaps[i]);
           }
         });
       }
