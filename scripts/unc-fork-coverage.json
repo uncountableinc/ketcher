@@ -789,6 +789,17 @@
         "packages/ketcher-core/src/domain/serializers/ket/toKet/bondSequence.ts",
         "packages/ketcher-core/src/domain/serializers/ket/toKet/prepare.ts"
       ]
+    },
+    {
+      "key": "lone-pair-data-placement",
+      "summary": "Place attached lone-pair data S-groups in the widest free bond sector.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/domain/helpers/lonePairDataPosition.test.ts",
+      "commits": ["55da67f30"],
+      "files": [
+        "packages/ketcher-core/src/domain/helpers/datPositionContributions.ts",
+        "packages/ketcher-core/src/domain/helpers/lonePairDataPosition.ts"
+      ]
     }
   ]
 }
