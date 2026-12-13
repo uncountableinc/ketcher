@@ -1,0 +1,1085 @@
+locator-timeout	specs/Bugs/ketcher-3.3.0-bugs.spec.ts	["Ketcher bugs in 3.3.0"]	Case 26: Correct structure of DBU (solvent in the structure library)
+locator-timeout	specs/File-Management/Open-And-Save-Files/CDXML-Enhanced-Stereochemistry/cdxml-enhanced-stereochemistry.spec.ts	["CDXML Enhanced Stereochemistry"]	Adding Mixed AND stereo marks to structure
+locator-timeout	specs/File-Management/Open-And-Save-Files/CDXML-Enhanced-Stereochemistry/cdxml-enhanced-stereochemistry.spec.ts	["CDXML Enhanced Stereochemistry"]	Adding Mixed OR stereo marks to structure
+locator-timeout	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that loaded from .cdx file and added to selected place on Canvas images of (PNG, SVG) can be deleted using "Clear Canvas" (or Ctrl+Delete)
+locator-timeout	specs/File-Management/Open-And-Save-Files/Open-File/Load-Fragment/load-fragment.spec.ts	["load as fragment (Add to Canvas) srtuctures from files with different formats"]	Load Fragment - Load as fragment (Add to Canvas) - ket-files
+locator-timeout	specs/File-Management/Open-And-Save-Files/Open-File/Load-Fragment/load-fragment.spec.ts	["load as fragment (Add to Canvas) srtuctures from files with different formats"]	Load Fragment - Load as fragment (Add to Canvas) - mol-files
+locator-timeout	specs/File-Management/Open-And-Save-Files/Open-File/Load-Fragment/load-fragment.spec.ts	["load as fragment (Add to Canvas) srtuctures from files with different formats"]	Load Fragment - Load as fragment (Add to Canvas) - rxn-files
+locator-timeout	specs/File-Management/Open-And-Save-Files/Open-File/Load-Fragment/load-fragment.spec.ts	["load as fragment (Add to Canvas) srtuctures from files with different formats"]	Load Fragment - Load as fragment (Add to Canvas) - smi-files
+locator-timeout	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(Erase atom with stereo labels and Undo) Manipulations with structure with stereo labels
+locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	(hetero-adduct)Calculation of exact mass for different types of structures
+locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	Calculate selected structure
+locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	Calculation for structure with S-group - Data S-group
+locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	Calculation for structure with S-group - Multiple group
+locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	Calculation for structure with S-group - SRU polymer
+locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	Validate the Calculation of exact mass for a part of molecule
+locator-timeout	specs/Indigo-Tools/Clean-Tools/clean-tools.spec.ts	["Indigo Tools - Clean Tools"]	Clean Up action on part of structure with R-Group label
+locator-timeout	specs/Indigo-Tools/Clean-Tools/clean-tools.spec.ts	["Indigo Tools - Clean Tools"]	Clean Up cyclic structures
+locator-timeout	specs/Indigo-Tools/Clean-Tools/clean-tools.spec.ts	["Indigo Tools - Clean Tools"]	Clean Up part of chain structures
+locator-timeout	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	AND stereo mark assignment
+locator-timeout	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	AND stereo mark assignment to two stereocenters
+locator-timeout	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Add AND and OR stereo mark assignment
+locator-timeout	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Add to AND stereo mark assignment
+locator-timeout	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Add to OR stereo mark assignment
+locator-timeout	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Check Enhanced Stereochemistry modal window
+locator-timeout	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	OR stereo mark assignment
+locator-timeout	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	OR stereo mark assignment to two stereocenters
+locator-timeout	specs/Indigo-Tools/Layout/layout.spec.ts	["Indigo Tools - Layout"]	Layout part of chain structures
+locator-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in PNG: "]	1. Petide L (from library)
+locator-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in PNG: "]	2. Sugar UNA (from library)
+locator-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in SVG: "]	2. Sugar UNA (from library)
+locator-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in SVG: "]	6. CHEM 4FB (from library)
+locator-timeout	specs/Reaction-tool/Mapping-Unmapping tool/mapping-tool.spec.ts	["Mapping Tools"]	Click atoms to map atoms in a reaction
+locator-timeout	specs/Reaction-tool/Mapping-Unmapping tool/mapping-tool.spec.ts	["Mapping Tools"]	Click atoms to map atoms of reactants or products
+locator-timeout	specs/Reactions/Cascade-Reactions/cascade-reactions.spec.ts	["Cascade Reactions"]	1. RDF RXN V2000 file with cascade reaction with reagents can be loaded, after that they can be Undo/Redo
+locator-timeout	specs/Reactions/Cascade-Reactions/cascade-reactions.spec.ts	["Cascade Reactions"]	2. RDF RXN V3000 file with cascade reaction with reagents can be loaded, after that they can be Undo/Redo
+locator-timeout	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify that loaded from .ket file and added to selected place on Canvas 3 different Multi-Tailed Arrows can be deleted using "Clear Canvas" (or Ctrl+Delete)
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Able to check any check-mark
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Attachment point dialog
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Click cancel in dialog window
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Create reaction with Attachment point
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Modify atom with Attchment point (add Not List atom, Any Atom, Group Generics)
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Modify atom with Attchment point (add atom)
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Modify attachment point
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Remove attachment points
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Rendering of Attachment points
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Undo/Redo actions
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Verify that changing primary attachment points to secondary updates the visualization
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Verify that changing secondary attachment points to primary updates the visualization
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Verify that removing all attachment points updates the visualization
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Erase-Tool/erase-tool.spec.ts	["Erase Tool"]	Erase atom and bond
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Fragment selection/fragment-selection-tool.spec.ts	["Fragment selection tool"]	Molecule selection
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Fragment selection/fragment-selection-tool.spec.ts	["Fragment selection tool"]	Select and drag reaction components
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["Open Ketcher"]	Brackets rendering for whole r-group structure
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["Open Ketcher"]	Brackets rendering for whole r-group structure even with attachment points
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["Open Ketcher"]	Change R-Group definition for multiple R-Group members
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["Open Ketcher"]	Delete R-Group member
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["Open Ketcher"]	R-Group definition is not deleted when root structure was deleted
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["Open Ketcher"]	Remove R-Group member from R-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-label-dialog.spec.ts	["R-Group Label Tool"]	Move Actions with Reaction components with R-Group label
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-label-dialog.spec.ts	["R-Group Label Tool"]	Move whole Reaction components with R-Group label
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rectangle selection/rectangle-tool.spec.ts	["Rectangle selection tool"]	Delete with selection
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rectangle selection/rectangle-tool.spec.ts	["Rectangle selection tool"]	Drag structure
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rectangle selection/rectangle-tool.spec.ts	["Rectangle selection tool"]	Fusing bonds together
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rectangle selection/rectangle-tool.spec.ts	["Rectangle selection tool"]	Reaction components dragging
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Non-selected end of the selected bond should be the rotation center
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Unselected label rotation
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Add R-Group Label and Undo/Redo on Chain with Data S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Add atom on Chain with Data S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Click on atom opens menu with context for atom
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Click on bond opens menu with context for bond
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Delete and Undo/Redo atom on Chain with Data S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/s-group-click-atom-bond.spec.ts	["S-Group Properties"]	An atom is created with the name `Test` and the value 8
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Add R-Group Label and Undo/Redo on Chain with Multiple S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Add atom on Chain with Data S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Attachment point inside S-Group brackets
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Brackets rendering for atom
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Brackets rendering for bond
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Brackets rendering for whole s-group structure even with attachment points
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Delete and Undo/Redo atom on Chain with Multiple S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Edit S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/copolymer-S-Group-type.spec.ts	["Copolymer S-Group type"]	Check that Repeat Pattern drop-down menu contain options Head-to-Tail, Head-to-Head and Either/Unknown.
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/copolymer-S-Group-type.spec.ts	["Copolymer S-Group type"]	Check that the chosen Subtype and Repeat Pattern areshown next to the right bracket as an abbreviation.
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/copolymer-S-Group-type.spec.ts	["Copolymer S-Group type"]	Check that two new drop-down menus added below the type drop-down menu
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/copolymer-S-Group-type.spec.ts	["Copolymer S-Group type"]	Check that when Apply is selected, the selected structure encompassed with large brackets.
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/copolymer-S-Group-type.spec.ts	["Copolymer S-Group type"]	Verify that Subtype drop-down menu contain options Random, Alternating and Block
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/copolymer-S-Group-type.spec.ts	["Copolymer S-Group type"]	Verify that a new option added to the S-group type menu - Copolymer
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/copolymer-S-Group-type.spec.ts	["Copolymer S-Group type"]	Verify that after the user chooses the subtype and the repeating pattern, the Apply button become active.
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Add R-Group Label and Undo/Redo on Chain with SRU polymer S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Add Template on Chain with SRU polymer S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Add atom on Chain with SRU polymer S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Brackets rendering for atom
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Brackets rendering for bond
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Connection of labels "Either unknown"
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Connection of labels "Head-to-head"
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Delete and Undo/Redo atom on Chain with SRU polymer S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Edit SRU polymer S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Add R-Group Label on Chain with Superatom S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Add Template on Chain with Superatom S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Add atom on Chain with Superatom S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Brackets rendering for atom
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Brackets rendering for bond
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Check that hotkeys for atoms working after Remove Abbreviation on Chain with Superatom S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Delete atom on Chain with Superatom S-Group
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/Lasso-Selection-Tool/lasso-tool.spec.ts	["Lasso Selection tool"]	Delete with selection
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/Lasso-Selection-Tool/lasso-tool.spec.ts	["Lasso Selection tool"]	Drag atom/bond/molecule
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/Lasso-Selection-Tool/lasso-tool.spec.ts	["Lasso Selection tool"]	Drag the reaction components
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	'Reacting Center' field: verification - 1/2 navigate with down and up
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	'Reacting Center' field: verification - 2/2 with letter 'C'
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	'Reacting Center' field: verification - 2/2 with letter 'M'
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	'Reacting Center' field: verification - 2/2 with letter 'N'
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	'Reacting Center' field: verification - 2/2 with letter 'O'
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	'Reacting Center' field: verification - 2/2 with letter 'U'
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	'Topology' field: verification - 1/2 navigate with down and up
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	'Topology' field: verification - 2/2 with letter 'C'
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	'Topology' field: verification - 2/2 with letter 'E'
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	'Topology' field: verification - 2/2 with letter 'R'
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Apply for all selected bonds
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Bond properties dialog: verification
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Reacting Center' field value - 1/2 edit and save
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Reacting Center' field value - 2/2 open and edit
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Topology' field value - 1/2 save
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Topology' field value - 2/2 open
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value - save
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Any type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Aromatic type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Dative type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Double Cis/Trans type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Double type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Double/Aromatic type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Hydrogen type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Single Down type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Single Up type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Single Up/Down type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Single type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Single/Aromatic type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Single/Double type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Change 'Type' field value to Triple type
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Different combinations - 1/3 edit a chain and save .mol file
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Different combinations - 2/3 open the saved .mol file
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	Different combinations - 3/3 open the saved *.rxn and edit it
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	`Type` field: verification - 1/3 navigate with down and up
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	`Type` field: verification - 2/3 navigate with s
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/bond-properties.spec.ts	["Bond Properties"]	`Type` field: verification - 3/3 navigate with t
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/select-all.spec.ts	["Select all"]	Select all using hot-key - 2/4 cut and paste
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/select-all.spec.ts	["Select all"]	Select all using hot-key - 3/4 copy and paste
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Canvas Expansion when Structure is Moved Outside Down
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Canvas Expansion when Structure is Moved Outside Left
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Canvas Expansion when Structure is Moved Outside Right
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Canvas Expansion when Structure is Moved Outside Up
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Field value text when placed on a structure becomes hard to access
+locator-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Move structure over the border of the canvas
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Isotope in modal and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Isotope in modal and press Cancel
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Hydrogen count in modal and Edit
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Hydrogen count in modal and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Hydrogen count in modal and press Cancel
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Ring bond count in modal and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Ring bond count in modal and press Cancel
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Substitution count in modal and Edit
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Substitution count in modal and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Substitution count in modal and press Cancel
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Unsaturated in modal and Edit
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Unsaturated in modal and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Query specific - Unsaturated in modal and press Cancel
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Radical in modal and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Radicals in modal and press Cancel
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Reaction flags - Inversion (Inverts) and Exact change in modal and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Reaction flags - Inversion (Inverts) in modal and press Cancel
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Reaction flags - Inversion (Retains) and Exact change in modal and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Valence in modal and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Valence in modal and press Cancel
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add incorrect Isotope in modal
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add incorrect negative Isotope in modal
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Change Atom Alias on structure and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Change Atom Alias on structure and press Cancel
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Change Atom Label on structure and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Change Atom Label on structure and press Cancel
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Charge of the Atoms
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Dialog - Atom type - List
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Dialog - Atom type - Special
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Dialog - Number of Atom
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Double click on the selected atom do not create error
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Edit Atom Label and Alias on structure and press Apply
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Hydrogen count - Representation of blank selection
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Open the saved *.mol file and edit it
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Open the saved *.mol file with Ring bond count and edit it
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Ring bonds count - Editing and Undo/Redo
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Ring bonds count - Representation
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Substitution count - Representation of blank selection
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Type in the Charge field any incorrect data
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Type in the Charge field number bigger than maximum
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Typing Isotopes in Label Edit modal
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Typing atom symbols - Single selected atom (symbol has two letters)
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Typing atom symbols - atoms of different structures
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Typing in Radicals - three atoms through Label Edit modal
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Typing the atom symbol with the different atom properties - three atoms through Label Edit modal
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Adding a List from Periodic table to structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Adding a Not List from Periodic table to structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Delete Generic atom from structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Deleting of one middle atom from a bunch of three not deleting another two atoms
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Manipulation with structures with different atoms, List/Not List and Generic Group - Move whole structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/group-generics-buttons-check.spec.ts	["Generic nodes"]	Acylic Carbo atoms adding to the atom of structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/group-generics-buttons-check.spec.ts	["Generic nodes"]	Acylic atoms adding to the atom of structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/group-generics-buttons-check.spec.ts	["Generic nodes"]	G and G* adding to the atom of structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/special-nodes.spec.ts	["Special nodes"]	D-button adding to multiple atoms of structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/special-nodes.spec.ts	["Special nodes"]	H+-button adding to multiple atoms of structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/special-nodes.spec.ts	["Special nodes"]	Pol-button adding to multiple atoms of structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/special-nodes.spec.ts	["Special nodes"]	R-button adding to multiple atoms of structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/special-nodes.spec.ts	["Special nodes"]	T-button adding to multiple atoms of structure
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Charge-Tool/charge-tool.spec.ts	["Charge tool"]	Change charge on different atoms
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Charge-Tool/charge-tool.spec.ts	["Charge tool"]	Check that pressing the hot button Charge Minus on an atom applies the correct charge
+locator-timeout	specs/Structure-Creating-&-Editing/Atom/Charge-Tool/charge-tool.spec.ts	["Charge tool"]	Check that pressing the hot button Charge Plus on an atom applies the correct charge
+locator-timeout	specs/Structure-Creating-&-Editing/Chain-Tool/chain-tool-actions.spec.ts	["Chain Tool verification"]	Chain tool - edit saved file
+locator-timeout	specs/Structure-Creating-&-Editing/SMARTS-attributes/Bond-attributes/bond-attributes.spec.ts	["Checking bond attributes in SMARTS format"]	Setting custom query - any OR double
+locator-timeout	specs/Structure-Creating-&-Editing/Text-Tool/text-tools-modification-and-manipulation.spec.ts	["Text tools test cases"]	 Selection of a text object and a structure
+locator-timeout	specs/Templates/Custom-Templates/custom-templates.spec.ts	["Open Ketcher"]	Case - Custom Templates scroll reveals later tiles
+locator-timeout	specs/Templates/Custom-Templates/custom-templates.spec.ts	["Open Ketcher"]	Custom Templates - Window UI
+locator-timeout	specs/Templates/Custom-Templates/custom-templates.spec.ts	["Open Ketcher"]	Thumbnail images are readable in Template Dialog
+locator-timeout	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools"]	Add Chain to the expanded Functional group
+locator-timeout	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools"]	Fragment Selection of expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools3"]	Attach cutted Functional Group to atoms of structure
+locator-timeout	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools3"]	Check structure on canvas when atom is hovered and Functional Group selected using hotkey
+locator-timeout	specs/Templates/Functional-Groups/click-and-drag-fg-on-canvas.spec.ts	["Click and drag FG on canvas"]	Ms forms a bond with FMOC
+locator-timeout	specs/Templates/Functional-Groups/click-fg-on-canvas.spec.ts	["Click Functional Group on canvas"]	Ms replaces the Cbz functional group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add Atom by hotkey to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add Atom to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add Attachment Point Tool to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add Bond to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add Chain to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add Charge Minus to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add Charge Plus to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add Erase to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add Functional Group abbreviation to FG connected to terminal atoms of structure
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add R-Group Fragment Tool to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add R-Group Label Tool to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add Template to expanded Functional Group
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Ordinary elements should not show explicit valences (PO4H2)
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Ordinary elements should not show explicit valences (SO3H)
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Select Functional Group by hovering one of the atom of structure and press hotkey
+locator-timeout	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Selection highlight is displayed correctly for functional groups with longer names
+locator-timeout	specs/Templates/Salts-and-Solvents/click-salts-on-canvas.spec.ts	["Click Salts and Solvents on canvas"]	sulfolane places near the Cbz functional group
+locator-timeout	specs/Templates/Template-Manipulations/Template-manipulations.spec.ts	["Template Manupulations"]	Templates - Manipulations with Bond Tool
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and Paste structure and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste and Edit the pasted Structure
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste the Atom from reaction
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste the Bond from reaction
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy the Bond from reaction
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy/Cut/Paste reaction at the same canvas
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste Aromatic structure and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste Mapped reaction and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste R-Group structure
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste Structure with Simple objects and text and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste all kind of S-groups and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste and Edit the pasted Structure
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste complex R-Group structure and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste expanded and contracted Functional Froups and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste reaction by hotkeys and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste reaction with changed arrow and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste reaction with multiple arrows and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste structure and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste structure with Stereo and Chiral flag and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste structure with Stereochemistry and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste structure with attached data and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste the Generic S-Group structure and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut and Paste the S-Group structure and edit
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut the Atom from reaction
+locator-timeout	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut the Bond from reaction
+locator-timeout	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Multiple Undo/Redo
+locator-timeout	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo Attachment Point tool
+locator-timeout	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo Copy/Paste
+locator-timeout	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo Cut/Paste
+locator-timeout	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo Hotkeys
+locator-timeout	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo Zoom In/Zoom Out
+locator-timeout	specs/User-Interface/Floating-windows/floating-windows.spec.ts	["Floating windows"]	Calculate values (data on canvas)
+locator-timeout	specs/User-Interface/Floating-windows/floating-windows.spec.ts	["Floating windows"]	Calculated Values
+locator-timeout	specs/User-Interface/Floating-windows/floating-windows.spec.ts	["Floating windows"]	Calculated values: check accuracy
+locator-timeout	specs/User-Interface/Floating-windows/floating-windows.spec.ts	["Floating windows"]	Calculated values: check accuracy 2
+locator-timeout	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check Attach S-Group for bond by right-click menu
+locator-timeout	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check deleting for bonds
+locator-timeout	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check editing for bonds
+locator-timeout	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check right-click menu for bonds
+locator-timeout	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check right-click submenu for Query bonds
+locator-timeout	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check selecting Bond type for bonds
+locator-timeout	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check that right-click menu does not cancel selected tool
+locator-timeout	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Multiple Bond editing by right-click menu
+locator-timeout	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Right click on a Bond with selected S-Group tool not opens S-Group Properties window
+locator-timeout	specs/User-Interface/Select-Tools/select-tools.spec.ts	["Select tools tests"]	when add molecula and choose select tools and move cursor to edge it should show specific pointer
+screenshot	specs/API/api-set-get-molecule.spec.ts	["Tests for API setMolecule/getMolecule"]	2. Verify absence "Enhanced Stereochemistry" flag and stereocenters when load structure by API
+screenshot	specs/API/api-set-get-molecule.spec.ts	["Tests for API setMolecule/getMolecule"]	Add a molecule with custom atom properties
+screenshot	specs/API/view-only-mode.spec.ts	["Tests for API setMolecule/getMolecule"]	Check that application administrator can switch into and out of view-only mode at runtime using Ketcher API ketcher.editor.options
+screenshot	specs/API/view-only-mode.spec.ts	["Tests for API setMolecule/getMolecule"]	Check that application administrator can switch into and out of view-only mode at runtime using Ketcher API ketcher.editor.setOptions
+screenshot	specs/API/view-only-mode.spec.ts	["Tests for API setMolecule/getMolecule"]	Verify that the right-click context menu is fully blocked in view-only mode
+screenshot	specs/API/view-only-mode.spec.ts	["Tests for API setMolecule/getMolecule"]	Verify that view-only mode is still turned off after two requests in a row window.ketcher.editor.setOptions(JSON.stringify({ viewOnlyMode: false}))
+screenshot	specs/Bugs/add-to-canvas-preserves-existing-elements.spec.ts	["Add to Canvas - Preserve Existing Elements"]	Existing elements on canvas should not be moved when adding new element from file
+screenshot	specs/Bugs/ketcher-2.26.0-bugs.spec.ts	["Ketcher bugs in 2.26.0"]	Case 16: No overlapping UI elements in Query Properties right-click menu
+screenshot	specs/Bugs/ketcher-2.26.0-bugs.spec.ts	["Ketcher bugs in 2.26.0"]	Case 41: System opens correct context menu for monomers on micro canvas if clicked on atom or bond
+screenshot	specs/Bugs/ketcher-2.26.0-bugs.spec.ts	["Ketcher bugs in 2.26.0"]	Case 54: The arrow is displayed correct (right direction) when import from rxn file
+screenshot	specs/Bugs/ketcher-2.26.0-bugs.spec.ts	["Ketcher bugs in 2.26.0"]	Case 9: The reaction can be saved to MOL V3000
+screenshot	specs/Bugs/ketcher-2.28.0-bugs.spec.ts	[]	Case 33: Stereo flags are displayed despite enabling 'Ignore chiral flag' in MOL V2000 files
+screenshot	specs/Bugs/ketcher-2.28.0-bugs.spec.ts	[]	Case 7: Hydrogens are not shown for single atoms in Macro mode (and for atom in bonds too)
+screenshot	specs/Bugs/ketcher-3.1.0-bugs.spec.ts	["Ketcher bugs in 3.1.0"]	Case 11: System not shows Edit S-Group option for bond of molecule if it has attachment point
+screenshot	specs/Bugs/ketcher-3.1.0-bugs.spec.ts	["Ketcher bugs in 3.1.0"]	Case 5: Adding attachment point to microstructure already connected to monomer - causes problems when switch to Macro mode
+screenshot	specs/Bugs/ketcher-3.1.0-bugs.spec.ts	["Ketcher bugs in 3.1.0"]	Case 8: Changing any parameter at Settings not cause Undo/Redo work wrong (or delete undo history)
+screenshot	specs/Bugs/ketcher-3.2.0-bugs.spec.ts	["Ketcher bugs in 3.2.0"]	Case 21: R Group logic condition is not wrong if loaded from MOL
+screenshot	specs/Bugs/ketcher-3.2.0-bugs.spec.ts	["Ketcher bugs in 3.2.0"]	Case 23: System not losts one stereo label if load from MOL
+screenshot	specs/Bugs/ketcher-3.2.0-bugs.spec.ts	["Ketcher bugs in 3.2.0"]	Case 26: Export to SMILES works if loaded from MOL
+screenshot	specs/Bugs/ketcher-3.3.0-bugs.spec.ts	["Ketcher bugs in 3.3.0"]	Case 27: System not assign stereo label to every atom after load from MOL
+screenshot	specs/Bugs/ketcher-3.3.0-bugs.spec.ts	["Ketcher bugs in 3.3.0"]	Case 28: Able to load MOL file if it contain R8 rgroup inside r-group - system not throws an error: Cannot read properties of undefined (reading toLowerCase)
+screenshot	specs/Bugs/ketcher-3.4.0-bugs.spec.ts	["Ketcher bugs in 3.4.0"]	Case 16: It is not possible to expand ambiguous monomers on micromolecules canvas
+screenshot	specs/Bugs/ketcher-3.4.0-bugs.spec.ts	["Ketcher bugs in 3.4.0"]	Case 17: It is not possible to expand unknown nucleotide on micromolecules canvas
+screenshot	specs/Bugs/ketcher-3.6.0-bugs.spec.ts	["Ketcher bugs in 3.6.0"]	Case 5: Monomer tooltip appears and not remain in place when mouse cursor moved away
+screenshot	specs/Examples/ketcher-files.spec.ts	[]	opening inchi files
+screenshot	specs/Examples/ketcher-files.spec.ts	[]	opening rnx files
+screenshot	specs/Examples/ketcher-files.spec.ts	[]	opening smi files
+screenshot	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files"]	opening cdx files from clipboard
+screenshot	specs/File-Management/Open-And-Save-Files/CDXML-Enhanced-Stereochemistry/cdxml-enhanced-stereochemistry.spec.ts	["CDXML Enhanced Stereochemistry"]	Adding AND stereo marks to structure
+screenshot	specs/File-Management/Open-And-Save-Files/CDXML-Enhanced-Stereochemistry/cdxml-enhanced-stereochemistry.spec.ts	["CDXML Enhanced Stereochemistry"]	Adding OR stereo marks to structure
+screenshot	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Functional Groups - Open from .cdxml file with contracted and expanded function
+screenshot	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Open structure in another editor
+screenshot	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Open/save/open cdxml file with structure
+screenshot	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Paste CDXML
+screenshot	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that unsplit nucleotides connected with bases could be saved to Cdxml file and loaded back
+screenshot	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Open and Save file - CML - CML for R-group and other features
+screenshot	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Open and Save file - CML - CML for reaction
+screenshot	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Open and Save file - CML - CML for some structures
+screenshot	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Open and Save file - CML - CML for structure
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Images of allowed formats (PNG) with different elements together can be added to selected place on Canvas from 2 different CDX/CDXML and save to CDX
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Images of allowed formats (PNG) with different elements together can be added to selected place on Canvas from 2 different CDX/CDXML and save to CDXML
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Images of allowed formats (SVG) with different elements together can be added to selected place on Canvas from 2 different CDX/CDXML and save to CDX
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Images of allowed formats (SVG) with different elements together can be added to selected place on Canvas from 2 different CDX/CDXML and save to CDXML
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Images of allowed formats (SVG, PNG) with different elements together can be added to selected place on Canvas from 2 different CDX/CDXML and save to CDX
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Images of allowed formats (SVG, PNG) with different elements together can be added to selected place on Canvas from 2 different CDX/CDXML and save to CDXML
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify adding SVG and PNG images with the canvas zoomed to 400%. After placing the images, zoom out to 20% and then press the 100% zoom button
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that action of adding to Canvas images of allowed formats (PNG) together from CDXML file can be Undo/Redo
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that action of adding to Canvas images of allowed formats (PNG, SVG) together from .ket file can be Undo/Redo
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that action of adding to Canvas images of allowed formats (SVG) together from CDX file can be Undo/Redo
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that action of adding to Canvas images of allowed formats (SVG) together from CDXML file can be Undo/Redo
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that action of adding to Canvas images of allowed formats (SVG, PNG) together from CDX file can be Undo/Redo
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that action of adding to Canvas images of allowed formats (SVG, PNG) together from CDXML file can be Undo/Redo
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that added from KET PNG images with elements are displayed on preview and can be saved together to PNG file with the correct positions and layers
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that added from KET PNG images with elements are displayed on preview and can be saved together to SVG file with the correct positions and layers
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that added from KET SVG images are displayed on preview and can be saved to SVG files with correct positions and layers
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that adding to selected place on Canvas images of (PNG, SVG) using "Add Image" can be deleted using "Clear Canvas" (or Ctrl+Delete)
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that images of (PNG, SVG) are copied from .cdxml format and added to canvas using "PASTE FROM CLIPBOARD - Add to Canvas"
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that images of (PNG, SVG) are copied from .ket format and added to canvas using "PASTE FROM CLIPBOARD - Add to Canvas"
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that images of SVG and PNG format can be added from two different KET files saved and opened
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that images of allowed formats (PNG) can be zoomed in/out (20, 400, 100) before/after adding to Canvas from CDXML file
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that images of allowed formats together (PNG, SVG) can be zoomed in/out (20, 400, 100) before/after adding to Canvas from CDXML file
+screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that images together (PNG, SVG) are correctly displayed in .ket format in Save Structure Preview
+screenshot	specs/File-Management/Open-And-Save-Files/InChi/InChi.spec.ts	[]	Open and Save file - Generate structure from InChI String - Chain string that contains some double bonds
+screenshot	specs/File-Management/Open-And-Save-Files/InChi/InChi.spec.ts	[]	Open and Save file - Generate structure from InChI String - Chain string that contains some triple bonds
+screenshot	specs/File-Management/Open-And-Save-Files/InChi/InChi.spec.ts	[]	Open and Save file - Generate structure from InChI String - Chain string with single bonds only
+screenshot	specs/File-Management/Open-And-Save-Files/InChi/InChi.spec.ts	[]	Open and Save file - Generate structure from InChI String - Structure with stereobonds
+screenshot	specs/File-Management/Open-And-Save-Files/InChi/InChi.spec.ts	[]	Open and Save file - Generate structure from InChI String - Sugars without stereobonds
+screenshot	specs/File-Management/Open-And-Save-Files/InChi/InChi.spec.ts	[]	Open and Save file - Generate structure from InChI String - inserting correct string for multiple structures
+screenshot	specs/File-Management/Open-And-Save-Files/KET-Files/ket-files-properties.spec.ts	["Ket files"]	The Hash spacing setting with px option is applied, click on layout and it should be saved to KET specification
+screenshot	specs/File-Management/Open-And-Save-Files/KET-Files/ket-v2-text-formatting.spec.ts	["KET v2.0 text formatting — Open file and verify text"]	KET v2.0 text can be loaded via Paste from Clipboard
+screenshot	specs/File-Management/Open-And-Save-Files/KET-Files/ket-v2-text-formatting.spec.ts	["KET v2.0 text formatting — Open file and verify text"]	Open KET v2.0 file via Open file dialog — all text formatting variants appear on canvas
+screenshot	specs/File-Management/Open-And-Save-Files/KET-Files/ket-v2-text-formatting.spec.ts	["KET v2.0 text formatting — Open file and verify text"]	Round-trip: all formatting fields are preserved after open and re-export as KET
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Don`t creates invalid molfiles with "NaN"
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	MDL Molfile v2000: Correct padding for M ALS
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open structure with R-Group from v3000 mol file
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open/Save Alias and Pseudoatoms
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open/Save V3000 mol file contains Rgroup
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open/Save V3000 mol file contains Sgroup
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open/Save V3000 mol file contains Sgroup - 2
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open/Save file with S-Groups
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open/Save structure with bond properties
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open/Save v3000 mol file with assigned Alias
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Save structure as *.mol V3000
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	Open/Save files for ferrocen-like structures 1/2 - open ferrocene_radical01.mol
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	Open/Save files for ferrocen-like structures 1/2 - open ferrocene_radical02.mol
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	Open/Save files for ferrocen-like structures 1/2 - open ferrocene_radical03.mol
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	Open/Save files for ferrocen-like structures 1/2 - open ferrocene_radical04.mol
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	Open/Save files for ferrocen-like structures 1/2 - open ferrocene_radical05.mol
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	Open/Save files for ferrocen-like structures 1/2 - open ferrocene_radical06.mol
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	Open/Save files for ferrocen-like structures 1/2 - open ferrocene_radical07.mol
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	Open/Save files for ferrocen-like structures 1/2 - open ferrocene_radical08.mol
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open V3000 file with R-Groups with Fragments
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save Markush files 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save V2000 *.mol file contains abbreviation 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save V3000 *.mol file contains abbreviation 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save V3000 file with atom and bond properties 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save V3000 mol file contains abs stereochemistry 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save V3000 mol file contains attached data 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save file contains Heteroatoms 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save file contains abs stereochemistry 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save file with Attached data 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save file with R-Groups 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - V3000 *.mol file contains Heteroatoms 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save files - Open/Save structure with atom properties 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-with-rbc-sub-unc-queries.spec.ts	[]	Open MOL file with RBC,SUB,UNC queries
+screenshot	specs/File-Management/Open-And-Save-Files/Open-File/open-file.spec.ts	["open files with different formats"]	Open file - Input .mol, InChi
+screenshot	specs/File-Management/Open-And-Save-Files/Open-File/open-file.spec.ts	["open files with different formats"]	Open file - Input .rxn string
+screenshot	specs/File-Management/Open-And-Save-Files/Open-File/open-file.spec.ts	["open files with different formats"]	Open file - Input InChi-string 1/3
+screenshot	specs/File-Management/Open-And-Save-Files/Open-File/open-file.spec.ts	["open files with different formats"]	Open file - Input InChi-string 2/3
+screenshot	specs/File-Management/Open-And-Save-Files/Open-File/open-file.spec.ts	["open files with different formats"]	Open ket file with SMARTS attributes
+screenshot	specs/File-Management/Open-And-Save-Files/Open-File/open-file.spec.ts	["open files with different formats"]	opening inchi files
+screenshot	specs/File-Management/Open-And-Save-Files/Open-File/open-file.spec.ts	["open files with different formats"]	opening rxn files
+screenshot	specs/File-Management/Open-And-Save-Files/Open-File/open-file.spec.ts	["open files with different formats"]	opening smi files
+screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts	["Saving in .png files"]	Export to PNG: Verify it is possible to export connection nucleotides with chems to PNG
+screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts	["Saving in .png files"]	Export to PNG: Verify it is possible to export unsplit-nucleotides-connected-with-bases to PNG
+screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts	["Saving in .png files"]	Export to PNG: Verify it is possible to export unsplit-nucleotides-connected-with-nucleotides to PNG
+screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts	["Saving in .png files"]	Export to PNG: Verify it is possible to export unsplit-nucleotides-connected-with-peptides to PNG
+screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts	["Saving in .png files"]	Export to PNG: Verify it is possible to export unsplit-nucleotides-connected-with-phosphates to PNG
+screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts	["Saving in .png files"]	Export to PNG: Verify it is possible to export unsplit-nucleotides-connected-with-sugars to PNG
+screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts	["Saving in .png files"]	Verify it is possible to export the schema with retrosynthetic, angel arrows and plus to PNG
+screenshot	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Import the structure from the saved RXN 2000/3000 file
+screenshot	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Open the RXN v2000 file with S-Group Properties Type = Multiple group
+screenshot	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Open the RXN v3000 file with S-Group Properties Type = Multiple group
+screenshot	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Reaction from file that contains Heteroatoms 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Reaction from file that contains abbreviation 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Reaction with atom and bond properties
+screenshot	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - V3000 rxn file contains Rgroup 1/2 - open
+screenshot	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Open SDF V2000 file and place it on canvas
+screenshot	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Open SDF V3000 file and place it on canvas
+screenshot	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Open SDF v2000 file and save it
+screenshot	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Open SDF v3000 file and save it
+screenshot	specs/File-Management/Open-And-Save-Files/SMARTS-Files/smarts-files.spec.ts	["Loading SMARTS files"]	Loading SMARTS with aromatic atom list
+screenshot	specs/File-Management/Open-And-Save-Files/Save-File/save-file.spec.ts	["Open/Save/Paste files"]	Paste from clipboard in "Daylight SMILES" format structure with attachment point and query features
+screenshot	specs/File-Management/Open-And-Save-Files/Save-File/save-file.spec.ts	["Open/Save/Paste files"]	Paste from clipboard in "Extended SMILES" format structure with attachment point and query features
+screenshot	specs/File-Management/Open-And-Save-Files/Save-File/save-file.spec.ts	["Open/Save/Paste files"]	Paste from clipboard in "InChi" format structure
+screenshot	specs/File-Management/Open-And-Save-Files/Save-File/save-file.spec.ts	["Open/Save/Paste files"]	Paste the content from mol-string
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	Enhanced stereo labels on atropisomers are not lost when opening saved Extended SMILES
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	Open Daylight SMILES file with reagent above arrow
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	Open SMILE file with S-Group Properties
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	Single Up, Single Down and Single Up/Down stereobonds is preserved after pasting a SMILES structure
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	SmileString for structure with Atom properties
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	SmileString for structure with Bond properties
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	SmileString from V2000 mol file contains abs stereochemistry
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	SmileString from file that contains alias and pseudoatom
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	SmileString from mol file that contains Heteroatoms
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	SmileString from mol file that contains Sgroup
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	SmileString from mol file that contains abbreviation
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	SmileString from mol file that contains attached data
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	SmileString from mol file that contains combination of different features
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	SmileString from reaction consists of two or more reaction arrows and structures
+screenshot	specs/File-Management/Smile-Files/smile-files.spec.ts	["SMILES files"]	Stereobond is preserved after pasting a SMILES structure
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/aromatize-dearomatize.spec.ts	["Aromatize/Dearomatize Tool"]	(RxnV2000) Save cyclic structures with a circle inside the cycle
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/aromatize-dearomatize.spec.ts	["Aromatize/Dearomatize Tool"]	(RxnV3000) Save cyclic structures with a circle inside the cycle
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/aromatize-dearomatize.spec.ts	["Aromatize/Dearomatize Tool"]	(Undo/Redo) Manipulations with cyclic structures with a circle inside the cycle
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/aromatize-dearomatize.spec.ts	["Aromatize/Dearomatize Tool"]	Cycles with Aromatic Bonds
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/aromatize-dearomatize.spec.ts	["Aromatize/Dearomatize Tool"]	Non-aromatic structures - Single bonds only
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/implicit-hydrogen-after-aromatize.spec.ts	["Shows correctly implicit Hydrogen after aromatize"]	for eighth.ket
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/implicit-hydrogen-after-aromatize.spec.ts	["Shows correctly implicit Hydrogen after aromatize"]	for fifth.ket
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/implicit-hydrogen-after-aromatize.spec.ts	["Shows correctly implicit Hydrogen after aromatize"]	for fourth.ket
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/implicit-hydrogen-after-aromatize.spec.ts	["Shows correctly implicit Hydrogen after aromatize"]	for second.ket
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/implicit-hydrogen-after-aromatize.spec.ts	["Shows correctly implicit Hydrogen after aromatize"]	for seventh.ket
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/implicit-hydrogen-after-aromatize.spec.ts	["Shows correctly implicit Hydrogen after aromatize"]	for sixth.ket
+screenshot	specs/Indigo-Tools/Aromatize-Dearomatize/implicit-hydrogen-after-aromatize.spec.ts	["Shows correctly implicit Hydrogen after aromatize"]	for third.ket
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(1 structure) Calculate files that contain stereo labels (various structure combinations)
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(2 structure) Calculate files that contain stereo labels (various structure combinations)
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(3 structure) Calculate files that contain stereo labels (various structure combinations)
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(4 structure) Calculate files that contain stereo labels (various structure combinations)
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(5 structure) Calculate files that contain stereo labels (various structure combinations)
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(6 structure) Calculate files that contain stereo labels (various structure combinations)
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(7 structure) Calculate files that contain stereo labels (various structure combinations)
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(Add a new stereobond to the structure) Manipulations with structure with stereo labels
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(Erase bond with stereo labels and Undo) Manipulations with structure with stereo labels
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	(Rotate structure) Manipulations with structure with stereo labels
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	Aromatize/Undo with structure that contain stereo labels
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	Check tooltip and labels
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	Copy/Paste of structure that contain stereo labels
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	Layout/Undo with structure that contain stereo labels
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	Operation with a structure without stereo properties
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	Operation with structure including stereo properties (E/Z labels)
+screenshot	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	Operation with structure including stereo properties (R/S labels)
+screenshot	specs/Indigo-Tools/Clean-Tools/clean-tools.spec.ts	["Indigo Tools - Clean Tools"]	Cleaned structure is placed horizontally
+screenshot	specs/Indigo-Tools/Clean-Tools/clean-tools.spec.ts	["Indigo Tools - Clean Tools"]	Structure with S-Groups
+screenshot	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	(Select part of structure)Check Enhanced Stereochemistry modal window for two structure with a stereocenter(s)
+screenshot	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Auto fade And/Or center labels
+screenshot	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Check Enhanced Stereochemistry modal window for two structure with a stereocenter(s)
+screenshot	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Check modal when AND/OR Group not added to structure
+screenshot	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Edit Mixed flag text
+screenshot	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Radio buttons: unchecked
+screenshot	specs/Indigo-Tools/Layout/layout.spec.ts	["Indigo Tools - Layout"]	After applying Layout, the structure does not disappear and can be interacted with
+screenshot	specs/Indigo-Tools/Layout/layout.spec.ts	["Indigo Tools - Layout"]	Center molecule after layout
+screenshot	specs/Indigo-Tools/Layout/layout.spec.ts	["Indigo Tools - Layout"]	Layout action on part of structure with Attachment point
+screenshot	specs/Indigo-Tools/Layout/layout.spec.ts	["Indigo Tools - Layout"]	Layout action on part of structure with S-Group
+screenshot	specs/Indigo-Tools/Layout/layout.spec.ts	["Indigo Tools - Layout"]	Layout action on part of structure with Stereobonds
+screenshot	specs/Indigo-Tools/Layout/layout.spec.ts	["Indigo Tools - Layout"]	Layout action on part of structure with different properties
+screenshot	specs/Indigo-Tools/Layout/layout.spec.ts	["Indigo Tools - Layout"]	Layout part of structure of R-Group member with R-Group logic
+screenshot	specs/Indigo-Tools/Reaction Auto-mapping tool/reaction-am-tool-veryfing-button.spec.ts	["Verifying buttons on reaction am tool dropdown","With autoMapping"]	After the manual mapping with incorrect ordering
+screenshot	specs/Indigo-Tools/Reaction Auto-mapping tool/reaction-am-tool-veryfing-button.spec.ts	["Verifying buttons on reaction am tool dropdown","With autoMapping"]	After the manual mapping with incorrect pairs
+screenshot	specs/Indigo-Tools/Reaction Auto-mapping tool/reaction-am-tool-veryfing-button.spec.ts	["Verifying buttons on reaction am tool dropdown","With autoMapping"]	Compare the behavior
+screenshot	specs/Indigo-Tools/Reaction Auto-mapping tool/reaction-am-tool-veryfing-button.spec.ts	["Verifying buttons on reaction am tool dropdown","full reaction on canvas"]	Alter-option mode
+screenshot	specs/Indigo-Tools/Reaction Auto-mapping tool/reaction-am-tool-veryfing-button.spec.ts	["Verifying buttons on reaction am tool dropdown","full reaction on canvas"]	Discard-option mode
+screenshot	specs/Indigo-Tools/Reaction Auto-mapping tool/reaction-am-tool-veryfing-button.spec.ts	["Verifying buttons on reaction am tool dropdown","full reaction on canvas"]	Keep-option mode
+screenshot	specs/Indigo-Tools/Reaction Auto-mapping tool/reaction-am-tool-veryfing-button.spec.ts	["Verifying buttons on reaction am tool dropdown"]	Clear mode
+screenshot	specs/Indigo-Tools/Reaction Auto-mapping tool/reaction-am-tool-veryfing-button.spec.ts	["Verifying buttons on reaction am tool dropdown"]	Half reaction on canvas
+screenshot	specs/Indigo-Tools/Reaction Auto-mapping tool/reaction-am-tool-veryfing-button.spec.ts	["Verifying buttons on reaction am tool dropdown"]	Not possible when the reaction is absent on canvas
+screenshot	specs/Indigo-Tools/Reaction Auto-mapping tool/reaction-am-tool-veryfing-button.spec.ts	["Verifying buttons on reaction am tool dropdown"]	UI dialog
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens-With-Respect-To-Selected-Atoms/toggle-explicit-hydrogens-with-respect-to-selected-atoms.spec.ts	["1. User can expand hydrogens for "]	by Aromatic/Aromatic (Ring Topology) - Zero hydrogens (Any Atom).ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens-With-Respect-To-Selected-Atoms/toggle-explicit-hydrogens-with-respect-to-selected-atoms.spec.ts	["1. User can expand hydrogens for "]	by Aromatic/Aromatic - One hydrogens (Ge).ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens-With-Respect-To-Selected-Atoms/toggle-explicit-hydrogens-with-respect-to-selected-atoms.spec.ts	["2. User can expand hydrogens for "]	by Aromatic/Aromatic (Ring Topology) - Zero hydrogens (Any Atom)+A.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens-With-Respect-To-Selected-Atoms/toggle-explicit-hydrogens-with-respect-to-selected-atoms.spec.ts	["2. User can expand hydrogens for "]	by Aromatic/Aromatic - One hydrogens (Ge)+A.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["10. Fold/unfold hydrogens for"]	by All Custom Query Bonds with S-Group - SRU Polymer - Either Unknown.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["10. Fold/unfold hydrogens for"]	by All Custom Query Bonds with S-Group - SRU Polymer - Head-to-head.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["10. Fold/unfold hydrogens for"]	by All Custom Query Bonds with S-Group - SRU Polymer - Head-to-tail.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Either topology - Unmarked - S-Group - SRU polymer - Either unknown.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Either topology - Unmarked - S-Group - SRU polymer - Head-to-head.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Either topology - Unmarked - S-Group - SRU polymer - Head-to-tail.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Ring topology - Unmarked - S-Group - SRU polymer - Either unknown.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Ring topology - Unmarked - S-Group - SRU polymer - Head-to-head.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Ring topology - Unmarked - S-Group - SRU polymer - Head-to-tail.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["16. Fold/unfold hydrogens for"]	by Bonds with QFA on the canvas - Either topology - Unmarked - S-Group - SRU polymer - Either unknown.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["16. Fold/unfold hydrogens for"]	by Bonds with QFA on the canvas - Either topology - Unmarked - S-Group - SRU polymer - Head-to-head.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["16. Fold/unfold hydrogens for"]	by Bonds with QFA on the canvas - Either topology - Unmarked - S-Group - SRU polymer - Head-to-tail.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["16. Fold/unfold hydrogens for"]	by Bonds with QFA on the canvas - Ring topology - Unmarked - S-Group - SRU polymer - Either unknown.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["16. Fold/unfold hydrogens for"]	by Bonds with QFA on the canvas - Ring topology - Unmarked - S-Group - SRU polymer - Head-to-head.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["16. Fold/unfold hydrogens for"]	by Bonds with QFA on the canvas - Ring topology - Unmarked - S-Group - SRU polymer - Head-to-tail.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["8. Fold/unfold hydrogens for"]	by Ordinary Atoms - All Groups.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["9. Fold/unfold hydrogens for"]	by Ordinary Atoms - All Groups - with Custom query feature atom on the canvas.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["Toggle-Explicit-Hydrogens Tool"]	(Undo/Redo)
+screenshot	specs/Macromolecule-editor/Import-Saving-Files/import-saving-ket.spec.ts	["Import-Saving .ket Files"]	Check that macro .ket file can be imported in micro mode
+screenshot	specs/Macromolecule-editor/Import-Saving-Files/import-saving-mol.spec.ts	["Import-Saving .mol Files"]	Check that macro .mol file can be imported in micro mode
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Add monomers in macro mode then switch to micro mode and check that it can not be expanded and abreviation can not be removed
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Added to Canvas (from CDX file) of allowed formats (SVG) are not presented on Canvas after switching to Macro mode and presented after returning to Micro 
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Added to Canvas (from CDX file) of allowed formats together (PNG, SVG) are not presented on Canvas after switching to Macro mode and presented after returning to Micro 
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Added to Canvas (from CDXML file) of allowed formats (PNG) are not presented on Canvas after switching to Macro mode and presented after returning to Micro 
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Added to Canvas (from CDXML file) of allowed formats (SVG) are not presented on Canvas after switching to Macro mode and presented after returning to Micro 
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Added to Canvas (from CDXML file) of allowed formats together (PNG, SVG) are not presented on Canvas after switching to Macro mode and presented after returning to Micro 
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check it is NOT possible to attach R-Group to AP label
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check it is NOT possible to attach bond to AP label
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check it is NOT possible to attach old AP to new AP label
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check it is NOT possible to change charge of AP label (select it and use A+/A- buttons)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check it is impossible to create attachment point if atom is a part of s-group
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check it is possible to wrap AP labed to R-group (by fragment tool)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check that AP label disappear if we delete bond between AP label and atom (stand alone AP label is not possible)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check that Aromatize/Dearomatize works for molecules with AP
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check that Calculate CIPs works for molecules with AP
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check that Clean Up works for molecules with AP
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check that attachment point added in micro mode used as attachment point when switch to macro mode
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check that in context menu for AP - only Delete and Highlight avaliable
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Check that it is not possible to change bond type between monomer and micromolecule in micro mode
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Connect micro structure with attachment point to Base in macro mode
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Connect micro structure with attachment point to CHEM in macro mode
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Connect micro structure with attachment point to Phosphate in macro mode
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Connect micro structure with attachment point to Sugar in macro mode
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Delete bond between micro structure with attachment point and Base in macro mode and Undo deletion
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Delete bond between micro structure with attachment point and CHEM in macro mode and Undo deletion
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Delete bond between micro structure with attachment point and CHEM in micro mode and Undo deletion
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Delete bond between micro structure with attachment point and Phosphate in macro mode and Undo deletion
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Delete bond between micro structure with attachment point and Sugar in macro mode and Undo deletion
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Delete macro structure Base in micro mode and Undo deletion
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Delete macro structure Phosphate in micro mode and Undo deletion
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Delete macro structure Sugar in micro mode and Undo deletion
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Ensure that system does not allow create s-group if structure have attachment point
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Make full screen mode in micro mode and switch to macro mode.
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Open a macro file and put in center of canvas in micro mode then switch to macro
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify that added to Canvas images together (PNG, SVG) are not presented on the Canvas after switching to Macro mode and presented after returning to Micro
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify that system does not create a new attachment point if all 8 attachment points (R1-R8) already exist in the structure
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher2.spec.ts	["Macro-Micro-Switcher2"]	Connection one molecule to another one by drugging one over another - result indicate existence of AP label and it remain back after delete connection
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher4.spec.ts	[]	Verify that a thick foreground bond flanked by wedges renders identically in molecules and macromolecules modes
+screenshot	specs/Macromolecule-editor/Ruler/ruler.spec.ts	["Tests for Ruler"]	Case 16: Change layout by dragging ruler slider in Sequence and Snake mode when opened Calculate properties window
+screenshot	specs/Macromolecule-editor/Sequence-Mode/sequence-mode-edit.spec.ts	["Sequence edit mode"]	Users can add new nucleotides at end of a sequence fragment as text
+screenshot	specs/Reaction-tool/Mapping-Unmapping tool/mapping-tool.spec.ts	["Mapping Tools","Mapping reactions"]	Remove the reaction components
+screenshot	specs/Reactions/Cascade-Reactions/cascade-reactions.spec.ts	["Cascade Reactions"]	Verify that Cascade and Single reactions can be added to selected place on Canvas from 2 different RDF files
+screenshot	specs/Reactions/Cascade-Reactions/cascade-reactions.spec.ts	["Cascade Reactions"]	Verify that Cascade reaction with elements saved to RDF V2000/V3000 after various operations of adding tail, deleted structures, copy/paste, undo/redo on the canvas can be saved/loaded to/from V2000
+screenshot	specs/Reactions/Cascade-Reactions/cascade-reactions.spec.ts	["Cascade Reactions"]	Verify that Cascade reaction with elements saved to RDF V2000/V3000 after various operations of adding tail, deleted structures, copy/paste, undo/redo on the canvas can be saved/loaded to/from V3000
+screenshot	specs/Reactions/Reaction-Validation/reaction-validation.spec.ts	["Reaction validation"]	Editing reaction with combination of products
+screenshot	specs/Reactions/Reaction-Validation/reaction-validation.spec.ts	["Reaction validation"]	Editing reaction with combination of reactants
+screenshot	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	By button, add default Multi-Tailed Arrow, add 3 new tails by right-click, and manupulate with tails and add extra tails, after that save in KET
+screenshot	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify that 3 different Multi-Tailed Arrows are copied from .ket format and added to selected place on Canvas using "PASTE FROM CLIPBOARD - Add to Canvas"
+screenshot	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify that Multi-Tailed Arrow with head positioned less than 0.01 to top tail cannot be added from KET file - no longer applicable since 0.01 is the new limit
+screenshot	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify that Verify that Multi-Tailed Arrow with head thats positioned at 0.01 to bottom tail can be added from KET file to Canvas
+screenshot	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify that adding to selected place on Canvas Multi-Tailed Arrows using "Multi-Tailed Arrow Tool" can be deleted using "Clear Canvas" (or Ctrl+Delete)
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 1. reaction-arrow-open-angle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 10. reaction-arrow-equilibrium-open-angle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 11. reaction-arrow-unbalanced-equilibrium-filled-half-bow check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 12. reaction-arrow-unbalanced-equilibrium-open-half-angle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 13. reaction-arrow-unbalanced-equilibrium-large-filled-half-bow check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 14. reaction-arrow-unbalanced-equilibrium-filled-half-triangle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 15. reaction-arrow-elliptical-arc-arrow-filled-bow check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 16. reaction-arrow-elliptical-arc-arrow-filled-triangle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 17. reaction-arrow-elliptical-arc-arrow-open-angle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 18. reaction-arrow-elliptical-arc-arrow-open-half-angle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 19. reaction-arrow-multitail check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 2. reaction-arrow-filled-triangle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 3. reaction-arrow-filled-bow check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 4. reaction-arrow-dashed-open-angle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 5. reaction-arrow-failed check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 6. reaction-arrow-retrosynthetic check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 7. reaction-arrow-both-ends-filled-triangle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 8. reaction-arrow-equilibrium-filled-half-bow check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 9. reaction-arrow-equilibrium-filled-triangle check
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Non-default Reaction Arrow Tool - Manipulations with different tool"]	Click the equilibrium arrow with the Erase tool, Undo, Erase for part of reaction, Undo/Redo
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Non-default Reaction Arrow Tool - Manipulations with different tool"]	Select reaction arrow, copy and paste it onto the canvas
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Plus sign - Manipulations with different Tools"]	Select the whole reaction and move it, Undo, Erase tool
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Reaction Arrow - Manipulations with different Tools"]	Select the whole reaction and move it, Undo, Erase tool
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Resizing reaction arrow - Saving"]	open files
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools "]	Actions on the reaction with non-default reaction arrows
+screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools "]	Verify reaction is registered in undo/redo chain
+screenshot	specs/Reagents/CDX-Format/reagents-cdx-format.spec.ts	["Reagents CDX format"]	Open file in "CDX" format
+screenshot	specs/Reagents/CDX-Format/reagents-cdx-format.spec.ts	["Reagents CDX format"]	Paste from clipboard in "CDX" format
+screenshot	specs/Reagents/CDXML-Format/reagents-cdxml-format.spec.ts	["Reagents CDXML format"]	Detection molecule as reagent below arrow and write reagent information in "CDXML" format in "Preview" tab
+screenshot	specs/Reagents/CDXML-Format/reagents-cdxml-format.spec.ts	["Reagents CDXML format"]	Detection text as reagent below arrow and write reagent information in "CDXML" format in "Preview" tab
+screenshot	specs/Reagents/CDXML-Format/reagents-cdxml-format.spec.ts	["Reagents CDXML format"]	File saves in "CDXML" format
+screenshot	specs/Reagents/CDXML-Format/reagents-cdxml-format.spec.ts	["Reagents CDXML format"]	Open File CDXML with molecules above and below one arrow
+screenshot	specs/Reagents/CDXML-Format/reagents-cdxml-format.spec.ts	["Reagents CDXML format"]	Open File CDXML with reagent HCl below arrow
+screenshot	specs/Reagents/CDXML-Format/reagents-cdxml-format.spec.ts	["Reagents CDXML format"]	Open File CDXML with reagent NH3 above arrow
+screenshot	specs/Reagents/CDXML-Format/reagents-cdxml-format.spec.ts	["Reagents CDXML format"]	Paste from clipboard in "CDXML" format
+screenshot	specs/Reagents/CML-format/CML-format.spec.ts	["Reagents CML format"]	File saves in "CML" format
+screenshot	specs/Reagents/RXN-Format/reagents-rxn-format.spec.ts	["Reagents RXN format"]	Paste from clipboard in "RXN V2000" format
+screenshot	specs/Reagents/RXN-Format/reagents-rxn-format.spec.ts	["Reagents RXN format"]	Paste from clipboard in "RXN V3000" format
+screenshot	specs/Reagents/SMARTS-Format/reagents-smarts-format.spec.ts	["Reagents SMARTS format"]	Open from file in "Daylight SMARTS" format
+screenshot	specs/Reagents/SMARTS-Format/reagents-smarts-format.spec.ts	["Reagents SMARTS format"]	Paste from clipboard in "Daylight SMARTS" format
+screenshot	specs/Reagents/SMARTS-Format/reagents-smarts-format.spec.ts	["Reagents SMARTS format"]	Structure is opened with Not List atoms saved in "Daylight SMARTS" format
+screenshot	specs/Reagents/SMILES-Format/reagents-smiles-format.spec.ts	["Reagents SMILES format"]	Open from file in "Daylight SMILES" format
+screenshot	specs/Reagents/SMILES-Format/reagents-smiles-format.spec.ts	["Reagents SMILES format"]	Open from file in "Extended SMILES" format
+screenshot	specs/Reagents/SMILES-Format/reagents-smiles-format.spec.ts	["Reagents SMILES format"]	Paste from clipboard in "Daylight SMILES" format
+screenshot	specs/Reagents/SMILES-Format/reagents-smiles-format.spec.ts	["Reagents SMILES format"]	Paste from clipboard in "Extended SMILES" format
+screenshot	specs/Reagents/reagents-molecule-above-arrow.spec.ts	["Reagents molecule above arrow"]	Open File CDXML with reagent NH3 above arrow
+screenshot	specs/Reagents/reagents-molecule-above-arrow.spec.ts	["Reagents molecule above arrow"]	Open File RXN v3000 with reagent NH3 above arrow
+screenshot	specs/Reagents/reagents-molecule-below-arrow.spec.ts	["Reagents molecule below arrow"]	Open File CDXML with reagent HCl below arrow
+screenshot	specs/Reagents/reagents-molecule-below-arrow.spec.ts	["Reagents molecule below arrow"]	Open File RXN v3000 with reagent HCl below arrow
+screenshot	specs/Settings/ACS Style/acs-style-settings.spec.ts	["ACS Style Settings"]	Verify ACS Style button and setting after clicking
+screenshot	specs/Settings/Atoms/atoms-settings.spec.ts	["Atom Settings"]	Non-terminal hetero atom when "Show hydrogen labels" = Terminal and Hetero
+screenshot	specs/Settings/Stereochemistry/ignore-chiral-flag.spec.ts	["Ignore Chiral Flag"]	Verify absence "Enhanced Stereochemistry" flag and stereocenters2
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/actions-with-attachment-point-tool.spec.ts	["Attachment Point Tool"]	Opening *.mol V2000 file with S-Group containing Attachment point
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/actions-with-attachment-point-tool.spec.ts	["Attachment Point Tool"]	Opening saved .ket file and doing some action on it
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/actions-with-attachment-point-tool.spec.ts	["Attachment Point Tool"]	Opening the *.ket file with S-Group containing "Attachment point"
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Click and Save as *.smi file
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Click not on atom
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Copy/Paste actions
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Copy/Paste reaction with Attachment point
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Delete the atom with attachment point(s) with Erase tool.
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Delete the atom with attachment point(s) with hotkey.
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Drag atoms consist attachment points
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Rotate structure with attachment points
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Save as *.smi file
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Select any Atom from Atom Palette, press the atom with attachment point and drag.
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Select any Template, press the atom with attachment point and drag.
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Verify that the attachment point visualization matches the rendering to PNG/SVG mockup(on one structure)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Verify that the attachment point visualization matches the rendering to PNG/SVG mockup(on several structures)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	With any Bond tool click the atom with attachment point(s.
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Erase-Tool/erase-tool.spec.ts	["Erase Tool"]	Erase reaction
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Fragment selection/fragment-selection-tool.spec.ts	["Fragment selection tool"]	Deleting molecule
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Fragment selection/fragment-selection-tool.spec.ts	["Fragment selection tool"]	Drawing selection contours correctly for hovered structures
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Fragment selection/fragment-selection-tool.spec.ts	["Fragment selection tool"]	Reaction component selection
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Fragment selection/fragment-selection-tool.spec.ts	["Fragment selection tool"]	Undo - Redo moving of structures
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Layout/layout-tool.spec.ts	["Layout"]	Structures are displayed in the middle of the screen after clicks "Layout" button
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["Open Ketcher"]	Copy/Paste actions Structure with R-Group label
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["Open Ketcher"]	Cut/Paste actions Structure with R-Group label
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-label-dialog.spec.ts	["R-Group Label Tool"]	Add Bond to the R-Group Label
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-label-dialog.spec.ts	["R-Group Label Tool"]	Add Chain to the R-Group Label
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-label-dialog.spec.ts	["R-Group Label Tool"]	Add Template to the R-Group Label
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-label-dialog.spec.ts	["R-Group Label Tool"]	Copy/Paste actions Structure with R-Group label
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-label-dialog.spec.ts	["R-Group Label Tool"]	Move Structure with R-Group label
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-label-dialog.spec.ts	["R-Group Label Tool"]	Move whole Structure with R-Group label
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-tool.spec.ts	["R-Group"]	Copy and paste R-Group structure
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-tool.spec.ts	["R-Group"]	Cut and Paste R-Group structure
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-tool.spec.ts	["R-Group"]	Icons and tooltips
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-tool.spec.ts	["R-Group"]	Open .smi file with R-Group features
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rectangle selection/rectangle-tool.spec.ts	["Rectangle selection tool"]	Reaction components selection
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rectangle selection/rectangle-tool.spec.ts	["Rectangle selection tool"]	Structure selection with rectangle selection tool
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation snapping"]	bisector snapping for 2+ bonds
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation snapping"]	for 90, 120 and 180 degrees
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Cancel rotation on "Escape" key
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Cancel rotation on right click
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Check rotate history
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Click on rotation handle activates rotation mode
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Floating icons are shown
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Floating icons have tooltips
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Horizontal flip for part of structure with selected bond
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Horizontal flip for part of structure without selected bond
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Multiple "Escape" key presses cancel rotation
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Performs horizontal flip for non-selected structure
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Performs vertical flip for non-selected structure
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Reaction is flipped
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Rotate by 1 degree step
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Rotate by 60 degrees
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Rotate only selected structure
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Rotate part of structure
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Rotate reaction
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Rotate structure and release mouse
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Selected label rotation
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Set of angles shown always covers [-90 - +90] range relatively to the handle position
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Structure remains selected after "Escape" key
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Vertical flip for part of structure with selected bond
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Vertical flip for part of structure without selected bond
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Rotation/rotation.spec.ts	["Rotation"]	Works with different zoom level and screen resolution
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Add Data S-Group Group context to Chain
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Add Data S-Group Multifragment context to Chain
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Add Data S-Group for the reaction components
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Add Data S-Group for the reaction components with attached radio button
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Add Data S-Group to atoms of Chain
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Add Data S-Group to bonds of Chain
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Copy/Paste structure with S-Group
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Create S-Group
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Delete whole Chain with Data S-Group and Undo/Redo
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Edit Data S-Group Field name and Field Value
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Edit S-Group
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Hover over created S-Group displays tooltip for it
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	S-Group properties dialog for atom of Benzene ring
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	S-Group properties dialog for bond of Benzene ring
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	S-Group properties dialog for whole structure of Benzene ring
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Selecting all structure opens menu with context for Fragment
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Brackets rendering for whole s-group structure
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Check validations on limitation (Try add -1 in Repeat count)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Check validations on limitation (Try add 0 in Repeat count)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Check validations on limitation (Try add 201 in Repeat count)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Copy/Paste structure with Multiple S-Group
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Delete whole Chain with Multiple S-Group and Undo/Redo
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Limit on maximum count
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Limit on minimum count
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Brackets rendering for whole structure
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Connection of labels "Head-to-tail"
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Copy/Paste structure with SRU polymer S-Group
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Cut/Paste structure with SRU polymer S-Group
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Delete whole Chain with SRU polymer S-Group and Undo/Redo
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Brackets rendering for whole structure
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Copy/Paste structure with Superatom S-Group
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Delete whole Chain with Superatom S-Group and Undo/Redo
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Edit Superatom S-Group
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/Lasso-Selection-Tool/lasso-tool.spec.ts	["Lasso Selection tool"]	Select the reaction components
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(100px to Down with Shift key) Structure Movement with Arrow Keys (10px move)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(100px to Left with Shift key) Structure Movement with Arrow Keys (10px move)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(100px to Right with Shift key) Structure Movement with Arrow Keys (10px move)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(100px to Up with Shift key) Structure Movement with Arrow Keys (10px move)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(50px to Down) Structure Movement with Arrow Keys (1px move)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(50px to Left) Structure Movement with Arrow Keys (1px move)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(50px to Right) Structure Movement with Arrow Keys (1px move)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(50px to Up) Structure Movement with Arrow Keys (1px move)
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Pressing atoms hotkey when atoms are selected
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Selection Drop-down list
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Selection for chain structure
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Selection for several templates
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Selection is not reset when using context menu
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Using rounded rectangles for selection of bonds and atom labels
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Verify flipping horizontally with multiple disconnected structures selected
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Verify flipping vertically with multiple disconnected structures selected
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	"Query properties" section with the contents of the "Query specific" drop-down list inside the "Edit" section
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Add Radicals value on different atoms
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Change Atom Label on structure to incorrect and press Cancel
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Change Isotope value on different atoms
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Change Valence value on different atoms
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Change charge on different atoms
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Colored atoms - Applying of atom properties to colored atoms
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Colored atoms set - Mapping reaction
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Open saved structure and edit atoms
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Typing in Charge for sigle atom
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Typing in isotope - several atoms through Label Edit modal
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/Atom-Generics/atom-generics-buttons.spec.ts	["Generic node"]	adding atoms_A
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/Atom-Generics/atom-generics-buttons.spec.ts	["Generic node"]	adding atoms_AH
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/Atom-Generics/atom-generics-buttons.spec.ts	["Generic node"]	adding atoms_M
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/Atom-Generics/atom-generics-buttons.spec.ts	["Generic node"]	adding atoms_MH
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/Atom-Generics/atom-generics-buttons.spec.ts	["Generic node"]	adding atoms_Q
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/Atom-Generics/atom-generics-buttons.spec.ts	["Generic node"]	adding atoms_QH
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/Atom-Generics/atom-generics-buttons.spec.ts	["Generic node"]	adding atoms_X
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/Atom-Generics/atom-generics-buttons.spec.ts	["Generic node"]	adding atoms_XH
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Adding to structure a new atom from Periodic table
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Copy and paste structure with List/Not List and Generic Group
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Erase part of structure with List/Not List and Generic Group
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Select part of structure and press Atom in toolbar
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Zoom In and Zoom Out of structure with List/Not List and Generic Group
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/group-generics-buttons-check.spec.ts	["Generic nodes"]	Acylic Hetero atoms adding to the atom of structure
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/group-generics-buttons-check.spec.ts	["Generic nodes"]	Cyclic Carbo atoms adding to the atom of structure
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/group-generics-buttons-check.spec.ts	["Generic nodes"]	Cyclic Hetero atoms adding to the atom of structure
+screenshot	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/group-generics-buttons-check.spec.ts	["Generic nodes"]	Cyclic atoms adding to the atom of structure
+screenshot	specs/Structure-Creating-&-Editing/Bond-Tool/all-bonds.spec.ts	["Bond Tool"]	Adding custom s-groups to bonds correctly selects bonds
+screenshot	specs/Structure-Creating-&-Editing/Bond-Tool/all-bonds.spec.ts	["Bond Tool"]	Drop down list: verification
+screenshot	specs/Structure-Creating-&-Editing/Bond-Tool/all-bonds.spec.ts	["Bond Tool"]	Multiple bond editing not changes bond types to all selected bonds
+screenshot	specs/Structure-Creating-&-Editing/SMARTS-attributes/Bond-attributes/bond-attributes.spec.ts	["Checking converting bond attributes to custom query"]	Converting Topology = "Either" and Type = "Single" to custom query
+screenshot	specs/Structure-Creating-&-Editing/SMARTS-attributes/Reaction-queries-attributes/reaction-queries-attributes.spec.ts	["Checking pasting S-Group as SMARTS"]	Pasting SMARTS with one query group should not trigger any error
+screenshot	specs/Structure-Creating-&-Editing/SMARTS-attributes/Reaction-queries-attributes/reaction-queries-attributes.spec.ts	["Checking pasting S-Group as SMARTS"]	Pasting SMARTS with two query groups should not trigger any error
+screenshot	specs/Structure-Creating-&-Editing/Simple-Objects/action-on-simple-objects.spec.ts	["Action on simples objects"]	Simple Objects - Adding structure to simple objects
+screenshot	specs/Structure-Creating-&-Editing/Simple-Objects/action-on-simple-objects.spec.ts	["Action on simples objects"]	Simple Objects - Copy/Cut/Paste actions on simple objects
+screenshot	specs/Structure-Creating-&-Editing/Simple-Objects/action-on-simple-objects.spec.ts	["Action on simples objects"]	Simple Objects - Zoom In, Zoom Out
+screenshot	specs/Structure-Creating-&-Editing/Simple-Objects/simple-objects-draw-ellipse.spec.ts	["Draw Ellipse"]	Simple Objects - Draw a lot of ellipses
+screenshot	specs/Structure-Creating-&-Editing/Simple-Objects/simple-objects-draw-line.spec.ts	["draw and highlight line"]	Simple Objects - Draw a lot of lines - moving and separeting crossed lines
+screenshot	specs/Structure-Creating-&-Editing/Simple-Objects/simple-objects-draw-rectangle.spec.ts	["Draw Rectangle"]	Simple Objects - Draw a lot of rectangles - moving and separeting crossed lines
+screenshot	specs/Structure-Creating-&-Editing/Text-Tool/text-formating.spec.ts	["Text tools test cases"]	Open saved .ket file
+screenshot	specs/Structure-Creating-&-Editing/Text-Tool/text-formating.spec.ts	["Text tools test cases"]	Selection of different types of text objects
+screenshot	specs/Structure-Creating-&-Editing/Text-Tool/text-formating.spec.ts	["Text tools test cases"]	UTF-8 compatible ("Paste from Clipboard")
+screenshot	specs/Structure-Creating-&-Editing/Text-Tool/text-tools-modification-and-manipulation.spec.ts	["Text tools test cases"]	 Delete created text object in the text editor field
+screenshot	specs/Structure-Creating-&-Editing/Text-Tool/text-tools-modification-and-manipulation.spec.ts	["Text tools test cases"]	 Delete created text object with Selection Tool and "Delete" button on a keyboard
+screenshot	specs/Structure-Creating-&-Editing/Text-Tool/text-tools-modification-and-manipulation.spec.ts	["Text tools test cases"]	 Delete two objects with Erase and Lasso Selection Tool and "Delete" button on a keyboard
+screenshot	specs/Structure-Creating-&-Editing/Text-Tool/text-tools-modification-and-manipulation.spec.ts	["Text tools test cases"]	Delete with and Lasso Selection Tool and "Delete" button on a keyboard
+screenshot	specs/Structure-Creating-&-Editing/Text-Tool/text-tools-modification-and-manipulation.spec.ts	["Text tools test cases"]	Text tool - Delete with Erase tool
+screenshot	specs/Templates/Custom-Templates/custom-templates.spec.ts	["Open Ketcher"]	Edit templates - Template Name
+screenshot	specs/Templates/Custom-Templates/custom-templates.spec.ts	["Open Ketcher"]	When switching between tabs-the focus is active
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools"]	Add Atom to the expanded Functional group
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools"]	Add Bond to the expanded Functional group
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools"]	Add Charge to the Functional group
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools"]	Rotate Tool (FG + Other structures)
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools"]	Rotate of expanded Functional Group
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools2"]	Contract Functional Group on a structure
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools2"]	Expand Functional Group on a structure
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools2"]	Horizontal Flip of expanded Functional Group
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools2"]	Rectangle and Lasso Selection of expanded Functional Group
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools2"]	The Functional Group is added to all top of the bonds
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools2"]	Vertical Flip of expanded Functional Group
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools3"]	Attach copied Functional Group to atoms of structure
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools3"]	Expand/Contract/Remove Abbreviation with multiple FG
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools3"]	Expand/Remove abbreviation context menu with selected tools
+screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools3"]	Filtering Functional Groups
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add a custom structure to a canvas with an expanded functional group and contract it
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Attach functional group to the molecule
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Copy/Paste action with contracted functional group
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Copy/Paste action with expanded functional group
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Expand/Contract unknown superatom
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Highlight Functional Group with Selection tool
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Open from .ket file with contracted and expanded functional groups
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Open from V2000 file with contracted functional group
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Open from V2000 file with expanded functional group
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Open from V3000 file with contracted and expanded functional groups
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Paste from Clipboard with contracted and expanded functional groups
+screenshot	specs/Templates/S-Groups/s-groups.spec.ts	["S-Groups"]	Open file with several s-groups and check brackets
+screenshot	specs/Templates/Template-Library/template-library.spec.ts	["Templates - Template Library"]	Functional groups tab
+screenshot	specs/Templates/Template-Manipulations/Template-manipulations.spec.ts	["Open Ketcher"]	The different templates are attached to the atoms of existing benzene-1
+screenshot	specs/User-Interface/Clear-Canvas/clear-canvas.spec.ts	["Clear canvas"]	Clear Canvas - Hotkeys
+screenshot	specs/User-Interface/Clear-Canvas/clear-canvas.spec.ts	["Clear canvas"]	Clear Canvas - Structure is opened from ket-file 
+screenshot	specs/User-Interface/Clear-Canvas/clear-canvas.spec.ts	["Clear canvas"]	Clear Canvas - Undo/Redo
+screenshot	specs/User-Interface/Editing-Tools/3D-Viewer/three-d-viewer.spec.ts	["3D Viewer"]	Reaction with static objects preserves all elements after Apply (#5388)
+screenshot	specs/User-Interface/Editing-Tools/3D-Viewer/three-d-viewer.spec.ts	["3D Viewer"]	Structure with Heteroatoms without Save Position
+screenshot	specs/User-Interface/Editing-Tools/3D-Viewer/three-d-viewer.spec.ts	["3D Viewer"]	Structure with a Stereobonds without Save Position
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste All kinds of bonds
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste R-Group structure
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste Stereo structure with Chiral flag
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste Structure with Simple objects and text
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste all kind of S-groups
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste complex R-Group structure
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste expanded and contracted Functional Froups
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste expanded and contracted Salts and Solvents
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste reaction by hotkeys
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste structure with Stereochemistry
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste the Generic S-Group structure
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste the S-Group structure
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste the reaction
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste the reaction with hotkey
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste the structure with attached data
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy structure
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy the Atom from reaction
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy the reaction with hotkey
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut all structures
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut all structures via hotkey (CTRL+X)
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut one Atom on structure
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut one Bond on structure
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut part of structures
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Cut the reaction with hotkey
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Multiple Paste action
+screenshot	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo Data S-Group tool
+screenshot	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo Mapping tool template action
+screenshot	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo Multiple Group tool
+screenshot	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo S-Group , Structure, Chain
+screenshot	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo SRU Polymer tool
+screenshot	specs/User-Interface/Editing-Tools/Undo-Redo/undo-redo-actions.spec.ts	["Undo/Redo Actions"]	Undo/Redo Superatom tool
+screenshot	specs/User-Interface/Floating-windows/floating-windows.spec.ts	["Floating windows"]	Paste from clipboard
+screenshot	specs/User-Interface/Hand-tool/hand-tool.spec.ts	["Hand tool"]	Able to scroll canvas down and to the right
+screenshot	specs/User-Interface/Hand-tool/hand-tool.spec.ts	["Hand tool"]	Moving canvas
+screenshot	specs/User-Interface/Hand-tool/hand-tool.spec.ts	["Hand tool"]	Shortcut Ctrl+Alt+H/Cmd+H
+screenshot	specs/User-Interface/Hot-Keys/hotkeys.spec.ts	["Hot keys"]	Verify move by ctrl when its a part of molecula as ring with attachment bonds
+screenshot	specs/User-Interface/Hot-Keys/hotkeys.spec.ts	["Hot keys"]	Verify move by ctrl when its a whole molecula
+screenshot	specs/User-Interface/Outline-For-Hovered-Structures/outline-for-hovered-structures.spec.ts	["Outline for hovered structures"]	Should draw selection outline correctly for hovered structures
+screenshot	specs/User-Interface/Preview-For-Abbreviated-Structures/preview-for-abbreviated-structures.spec.ts	["Preview for abbreviated structures: functional groups"]	Should remove preview when context menu is shown after right click
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check right-click menu for S-Groups selection
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check right-click menu for atoms
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check right-click property change for atoms
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check that menu Enhanced stereochemistry is grayed out if atom does not have enhanced stereochemistry
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check that removed Add attachment point functionality
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Check that the menu Enhanced stereochemistry is NOT grayed out if the atom have enhanced stereochemistry
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Click on the "Highlight" option and confirm that the standard colors are displayed (eight colors and a "No highlight" option)
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Perform undo and redo operations after applying a highlight and verify that the highlight state is accurately restored
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Right click on an Atom with selected S-Group tool not opens S-Group Properties window
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Verify that the "Highlight" option appears below "Add attachment point." for selected atom
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Verify that the "Highlight" option appears below "Attach S-Group." for selected bond
+screenshot	specs/User-Interface/Right-Click-Menu/right-click.spec.ts	["Right-click menu"]	Verify that the "Highlight" option appears below "Enhanced stereochemistry," separated by a horizontal delimiter line for selected multiple atoms and bonds
+screenshot	specs/User-Interface/Select-Tools/select-tools.spec.ts	["Select tools tests"]	Attachment points are highlited with CTRL+A
+screenshot	specs/User-Interface/Toolbar/toolbar-ui.spec.ts	["Open Ketcher"]	[Shift+Tab] Switches Selection Mode
+screenshot	specs/User-Interface/Zoom-Changes/zoom-changes.spec.ts	["Zoom changes"]	Automatically adjust zoom when opening a structure from a file
+screenshot	specs/User-Interface/Zoom-Changes/zoom-changes.spec.ts	["Zoom changes"]	Automatically adjust zoom when pasting a structure from a file
+screenshot	specs/User-Interface/Zoom-Changes/zoom-changes.spec.ts	["Zoom changes"]	Zoom actions for structures with Rgroup
+test-timeout	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that action of adding to Canvas images of allowed formats (PNG) together from CDX file can be Undo/Redo
+test-timeout	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that loaded from .cdxml file and added to selected place on Canvas images of (PNG, SVG) can be deleted using "Clear Canvas" (or Ctrl+Delete)
+test-timeout	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Verify that loaded from .ket file and added to selected place on Canvas images of (PNG, SVG) can be deleted using "Clear Canvas" (or Ctrl+Delete)
+test-timeout	specs/Indigo-Tools/Clean-Tools/clean-tools.spec.ts	["Indigo Tools - Clean Tools"]	Multiple undo
+test-timeout	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Radio buttons: checked
+test-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in PNG: "]	3. Base nC6n5C (from library)
+test-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in PNG: "]	4. Phosphate bnn (from library)
+test-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in PNG: "]	5. Unsplit nucleotide Super-G (from library)
+test-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in PNG: "]	6. CHEM 4FB (from library)
+test-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in SVG: "]	1. Petide L (from library)
+test-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in SVG: "]	3. Base nC6n5C (from library)
+test-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in SVG: "]	4. Phosphate bnn (from library)
+test-timeout	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that part expanded and part non-expanded monomers on same structure exported as their symbols and their atom and bond form in SVG: "]	5. Unsplit nucleotide Super-G (from library)
+test-timeout	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify that action of adding to Canvas of Multi-Tailed Arrows from .ket file can be Undo/Redo
+test-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["Open Ketcher"]	Create several R-Group members
+test-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/select-all.spec.ts	["Select all"]	Select all using hot-key - 1/4 move
+test-timeout	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/select-all.spec.ts	["Select all"]	Select all using hot-key - 4/4 delete
+test-timeout	specs/User-Interface/Clear-Canvas/clear-canvas.spec.ts	["Clear canvas"]	Clear Canvas - Structure is opened from smile-string
+value	specs/API/api-set-get-molecule.spec.ts	["Tests for API setMolecule/getMolecule"]	Set and Get Molecule containing chiral centers V2000
+value	specs/API/view-only-mode.spec.ts	["Tests for API setMolecule/getMolecule"]	Check saving in MOL V2000 format in View only mode
+value	specs/Bugs/ketcher-2.28.0-bugs.spec.ts	[]	Case 13: Export to ket (and getKET function) change incrementally internal IDs every call
+value	specs/Bugs/ketcher-3.2.0-bugs.spec.ts	["Ketcher bugs in 3.2.0"]	Case 24: Export molecule which contains atom with five neighbors and stereo-bond not cause error
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that simple schema with retrosynthetic arrow could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that the schema with diagonal retrosynthetic arrow could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that the schema with retrosynthetic, angel arrows and plus could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that the schema with reverse retrosynthetic arrow and pluses could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that the schema with two retrosynthetic arrows could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that the schema with vertical retrosynthetic arrow and pluses could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that unsplit nucleotides connected with another nucleotides could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that unsplit nucleotides connected with chems could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that unsplit nucleotides connected with peptides could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that unsplit nucleotides connected with phosphates could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files without screenshots"]	Validate that unsplit nucleotides connected with sugars could be saved to Cdx file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files"]	Open from .cdx file with contracted and expanded Salts and Solvents
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files"]	Open from .cdx file with contracted and expanded functional groups
+value	specs/File-Management/Open-And-Save-Files/CDX-Files/cdx-files.spec.ts	["CDX files"]	opening cdx files with R-group
+value	specs/File-Management/Open-And-Save-Files/CDXML-Enhanced-Stereochemistry/cdxml-enhanced-stereochemistry.spec.ts	["CDXML Enhanced Stereochemistry"]	AND stereo marks - Save as *.cdxml file
+value	specs/File-Management/Open-And-Save-Files/CDXML-Enhanced-Stereochemistry/cdxml-enhanced-stereochemistry.spec.ts	["CDXML Enhanced Stereochemistry"]	Mixed AND stereo marks - Save as *.cdxml file
+value	specs/File-Management/Open-And-Save-Files/CDXML-Enhanced-Stereochemistry/cdxml-enhanced-stereochemistry.spec.ts	["CDXML Enhanced Stereochemistry"]	Mixed OR stereo marks - Save as *.cdxml file
+value	specs/File-Management/Open-And-Save-Files/CDXML-Enhanced-Stereochemistry/cdxml-enhanced-stereochemistry.spec.ts	["CDXML Enhanced Stereochemistry"]	Mixed stereo marks - Save as *.cdxml file
+value	specs/File-Management/Open-And-Save-Files/CDXML-Enhanced-Stereochemistry/cdxml-enhanced-stereochemistry.spec.ts	["CDXML Enhanced Stereochemistry"]	OR stereo marks - Save as *.cdxml file
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Save/Open file - Save *.cdxml file
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that the schema with diagonal retrosynthetic arrow could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that the schema with retrosynthetic, angel arrows and plus could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that the schema with reverse retrosynthetic arrow and pluses could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that the schema with two retrosynthetic arrows could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that the schema with vertical retrosynthetic arrow could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that the simple schema with retrosynthetic arrow could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that unsplit nucleotides connected with another nucleotides could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that unsplit nucleotides connected with chems could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that unsplit nucleotides connected with peptides could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that unsplit nucleotides connected with phosphates could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/CDXML-Files/cdxml-files.spec.ts	["Tests for API setMolecule/getMolecule"]	Validate that unsplit nucleotides connected with sugars could be saved to Cdxml file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that the simple schema with diagonal retrosynthetic arrow could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that the simple schema with retrosynthetic arrow could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that the simple schema with retrosynthetic, angel arrows and plus could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that the simple schema with reverse retrosynthetic arrow and pluses could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that the simple schema with two retrosynthetic arrows could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that the simple schema with vertical retrosynthetic arrow could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that unsplit nucleotides connected with chems could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that unsplit nucleotides connected with nucleotides could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that unsplit nucleotides connected with peptides could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that unsplit nucleotides connected with phosphates could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that unsplit nucleotides connected with sugars could be saved to CML file and loaded back
+value	specs/File-Management/Open-And-Save-Files/KET-Files/ket-files-properties.spec.ts	[]	Save a structure with properties to KET format
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files-export-import-query-features.spec.ts	["Open Ketcher"]	10. H count: User can export and load back molecules with H count query feature to Mol file. Feature values remain in place.
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files-export-import-query-features.spec.ts	["Open Ketcher"]	16. Ring bond count: User can export and load back molecules with Ring bond count query feature to Mol file. Feature values remain in place.
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files-export-import-query-features.spec.ts	["Open Ketcher"]	25. Substitution count: User can export and load back molecules with Substitution count query feature to Mol file. Feature values remain in place.
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files-export-import-query-features.spec.ts	["Open Ketcher"]	28. Unsaturated: User can export and load back molecules with Unsaturated query feature to Mol file. Feature values remain in place.
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files-export-import-query-features.spec.ts	["Open Ketcher"]	34. All Atom Query features together: User can export and load back molecules with query feature to Mol file. Feature values remain in place.
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files-export-import-query-features.spec.ts	["Open Ketcher"]	4. Chirality: User can export and load back molecules with Chirality query feature to Mol file. Feature values remain in place.
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Save file"]	Open/Save Alias and Pseudoatoms
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Save file"]	Open/Save V3000 mol file contains Rgroup
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Save file"]	Open/Save V3000 mol file contains Sgroup
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Save file"]	Open/Save V3000 mol file contains Sgroup - 2
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Save file"]	Open/Save v3000 mol file with assigned Alias
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	The ACS setting is applied, click on layout and it should be save to MOL v2000
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	The Bond length setting with px option is applied and it should be save to MOL v2000
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file"]	V3000 mol file contains different Bond properties
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save Markush files 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save V2000 *.mol file contains abbreviation 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save V3000 *.mol file contains abbreviation 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save V3000 file with atom and bond properties 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save V3000 mol file contains abs stereochemistry 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save V3000 mol file contains attached data 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save file contains Heteroatoms 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save file contains abs stereochemistry 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save file with Attached data 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Open/Save file with R-Groups 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - Save V3000 molfile as V2000 molfile
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save file - V3000 *.mol file contains Heteroatoms 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	[]	Open and Save files - Open/Save structure with atom properties 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/Open-File/Load-Fragment/load-fragment.spec.ts	["load as fragment (Add to Canvas) srtuctures from files with different formats"]	Open/Import structure as a KET file - open KET file
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Reaction from file that contains Heteroatoms 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Reaction from file that contains Sgroup
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Reaction from file that contains abbreviation 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - V3000 rxn file contains Rgroup 2/2 - save
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	The Hash spacing setting with inch option is applied and it should be save to RXN3000
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	The Hash spacing setting with px option is applied and it should be save to RXN3000
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that simple schema with retrosynthetic arrow could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that simple schema with retrosynthetic arrow could be saved to rxn3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that the schema with diagonaly retrosynthetic arrow could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that the schema with diagonaly retrosynthetic arrow could be saved to rxn3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that the schema with retrosynthetic, angel arrows and plus could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that the schema with retrosynthetic, angel arrows and plus could be saved to rxn3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that the schema with reverse retrosynthetic arrow and pluses could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that the schema with reverse retrosynthetic arrow and pluses could be saved to rxn3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that the schema with two retrosynthetic arrows could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that the schema with two retrosynthetic arrows could be saved to rxn3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that the schema with vertical retrosynthetic arrow could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that the schema with vertical retrosynthetic arrow could be saved to rxn3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that unsplit nucleotides connected with chems could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that unsplit nucleotides connected with other nucleotides could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that unsplit nucleotides connected with peptides could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that unsplit nucleotides connected with phosphates could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Validate that unsplit nucleotides connected with sugars could be saved to rxn2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Validate that unsplit nucleotides connected with another nucleotides could be saved to sdf 2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Validate that unsplit nucleotides connected with another nucleotides could be saved to sdf 3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Validate that unsplit nucleotides connected with chems could be saved to sdf 2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Validate that unsplit nucleotides connected with chems could be saved to sdf 3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Validate that unsplit nucleotides connected with peptides could be saved to sdf 2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Validate that unsplit nucleotides connected with peptides could be saved to sdf 3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Validate that unsplit nucleotides connected with phosphates could be saved to sdf 2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Validate that unsplit nucleotides connected with phosphates could be saved to sdf 3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Validate that unsplit nucleotides connected with sugars could be saved to sdf 2000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/SDF-Files/sdf-files.spec.ts	["CDF files"]	Validate that unsplit nucleotides connected with sugars could be saved to sdf 3000 file and loaded back
+value	specs/File-Management/Open-And-Save-Files/Save-File/save-file.spec.ts	["Open/Save/Paste files"]	Save *.ket file with atom list and atom properties
+value	specs/File-Management/Open-And-Save-Files/Save-File/save-file.spec.ts	["Save files"]	Automatic selection of MDL Molfile v3000 encoding is work if the number of atoms (or bonds) exceeds 999
+value	specs/File-Management/Open-And-Save-Files/Save-File/save-file.spec.ts	["Save files"]	Save as a .rxn file if reaction consists of two or more reaction arrows
+value	specs/File-Management/Open-And-Save-Files/Save-File/save-file.spec.ts	["Save files"]	Save file - Save *.mol file
+value	specs/File-Management/Open-And-Save-Files/Save-File/save-file.spec.ts	["Save files"]	Support for exporting to "SDF V2000" file format
+value	specs/File-Management/Open-And-Save-Files/Save-File/save-file.spec.ts	["Save files"]	Support for exporting to "SDF V3000" file format
+value	specs/Indigo-Tools/Aromatize-Dearomatize/aromatize-dearomatize.spec.ts	["Aromatize/Dearomatize Tool"]	(MolV2000) Save cyclic structures with a circle inside the cycle
+value	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	Check .ket file CIP data must be moved from s-group properties to atom properties
+value	specs/Indigo-Tools/Calculate-CIP-Tool/calculate-cip-tool.spec.ts	["Indigo Tools - Calculate CIP Tool"]	Save as .mol V3000 file structure with stereo labels
+value	specs/Indigo-Tools/Clean-Tools/clean-tools.spec.ts	["Indigo Tools - Clean Tools"]	Clean action
+value	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	AND stereo marks - Save as *.ket file and edit
+value	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Mixed AND stereo marks - Save as *.ket file and edit
+value	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Mixed OR stereo marks - Save as *.ket file and edit
+value	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Mixed stereo marks - Save as *.ket file and edit
+value	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	OR stereo marks - Save as *.ket file and edit
+value	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Save in Molfile V2000 - If none of the structures had the ABS (Chiral) Flag
+value	specs/Indigo-Tools/Enhanced-Stereochemistry/enhanced-stereochemistry.spec.ts	["Enhanced Stereochemistry Tool"]	Save in Molfile V2000 - If one of the saved structures had the ABS (Chiral) Flag
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Validate that it is possible to save micro-macro connection to mol v2000 file
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Validate that it is possible to save micro-macro connection to sdf v2000 file
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Validate that it is possible to save micro-macro connection to sdf v3000 file
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Validate that we can save bond between micro and macro structures to KET
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify presence and correctness of attachment points (SAP) in the SGROUP segment of CDX molecular structure files
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify presence and correctness of attachment points (SAP) in the SGROUP segment of CDXML molecular structure files
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify presence and correctness of attachment points (SAP) in the SGROUP segment of MOL V2000 molecular structure files
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify presence and correctness of attachment points (SAP) in the SGROUP segment of SDF V2000 molecular structure files
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify presence and correctness of attachment points (SAP) in the SGROUP segment of SDF V3000 molecular structure files
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify presence and correctness of attachment points (atomRefs) in the SuperatomSgroup segment of CML molecular structure files
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher2.spec.ts	["Macro-Micro-Switcher2"]	Check that attachment points and leaving groups are correctly represented in KET format
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher2.spec.ts	["Macro-Micro-Switcher2"]	Check that attachment points and leaving groups are correctly represented in Mol V3000 format
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher2.spec.ts	["Macro-Micro-Switcher2"]	Validate that it is possible to save micro-macro connection to mol v3000 file
+value	specs/Reaction-tool/Mapping-Unmapping tool/mapping-tool.spec.ts	["Mapping reactions"]	Save as *.rxn file
+value	specs/Reactions/Cascade-Reactions/cascade-reactions.spec.ts	["Cascade Reactions"]	Verify that RDF file with elements without reaction MOL V2000 cant be loaded and error is displayed
+value	specs/Reactions/Reaction-Validation/reaction-validation.spec.ts	["Reaction validation"]	Only one structure is on canvas and reaction arrow
+value	specs/Reactions/Reaction-Validation/reaction-validation.spec.ts	["Reaction validation"]	Only one structure is on canvas and reaction arrow RXN V3000
+value	specs/Reactions/Reaction-Validation/reaction-validation.spec.ts	["Reaction validation"]	Reaction can have a combination of products
+value	specs/Reactions/Reaction-Validation/reaction-validation.spec.ts	["Reaction validation"]	Reaction can have a combination of reactants
+value	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify that Multi-Tailed Arrows with different elements together can be added to selected place on Canvas from 2 different .ket files
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/actions-with-attachment-point-tool.spec.ts	["Attachment Point Tool"]	Saving the S-Group structure with Attachment point in *.ket file
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Click and Save as *.mol file
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Click and Save as *.rxn file
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Save as *.mol file
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Save as *.mol file V3000
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Save as *.rxn file
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/Attachment-Point-Tool/attachment-point-tool.spec.ts	["Attachment Point Tool"]	Save as *.rxn file V3000
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["R-Group Fragment Tool"]	Save as *.mol V2000 file
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-fragment-tool.spec.ts	["R-Group Fragment Tool"]	Save as *.mol V3000 file
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-label-dialog.spec.ts	["R-Group Label Tool"]	Save as *.rxn V3000 file
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-label-dialog.spec.ts	["R-Group Label Tool"]	Save as *.rxn file
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-tool.spec.ts	["R-Group"]	Save as .mol V2000 file with R-Group features
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/R-group-tool/r-group-tool.spec.ts	["R-Group"]	Save as .mol V3000 file with R-Group features
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Add S-Group properties to structure and atom
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Open .mol file with Data S-Group and save it as .cml file
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/data-s-group-tool.spec.ts	["Data S-Group tool"]	Save/Open S-Group
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Data-S-Group-Tool/s-group-click-atom-bond.spec.ts	["S-Group Properties"]	Checking export to MOL v2000 of Sugar, Base and Phosphate type S-Group 
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Add S-Group properties to structure and atom
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Multiple-S-Group-Tool/multiple-s-group-tool.spec.ts	["Multiple S-Group tool"]	Save/Open Multiple S-Group
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Add S-Group properties to structure and atom
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SRU-Polymer/sru-polymer-tool.spec.ts	["SRU Polymer tool"]	Save/Open SRU polymer S-Group
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Add S-Group Query component properties to structure and atom
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Add S-Group properties to structure and atom
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Save/Open Superatom S-Group
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	All atom properties information saved as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	All atom properties information saved as *.rxn file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Reaction flags information saved as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Save structure with Isotope information as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Save structure with Query specific - H count information as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Save structure with Query specific - Ring bond count information as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Save structure with Query specific - Substitution count information as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Save structure with Radical information as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Save structure with Valence information as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Save structure with two Charge as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Save the structure as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Save two structures the structure as *.mol file
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Colored atoms - save as mol-file and render
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Colored atoms - save as rxn-file and render
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Generic Groups - save as mol-file and render
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	Generic Groups - save as rxn-file and render
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	List/Not List - save as mol-file and render
+value	specs/Structure-Creating-&-Editing/Atom/Atom-Tool/atom-tool.spec.ts	["Atom Tool"]	List/Not List - save as rxn-file and render
+value	specs/Structure-Creating-&-Editing/Chain-Tool/chain-tool-actions.spec.ts	["Chain Tool verification"]	Chain tool - Save and render
+value	specs/Structure-Creating-&-Editing/Simple-Objects/action-on-simple-objects.spec.ts	["Action on simples objects"]	Simple objects - Open and save as .ket file
+value	specs/Structure-Creating-&-Editing/Text-Tool/text-formating.spec.ts	["Text tools test cases"]	Saving text object as a .ket file
+value	specs/Structure-Creating-&-Editing/Text-Tool/text-tools.spec.ts	["Text tools test cases"]	Multi-line imported text hangs downward from anchor (#7043)
+value	specs/Templates/Template-Manipulations/Template-manipulations.spec.ts	["Template Manupulations"]	Save as *.mol file
+value	specs/Templates/Template-Manipulations/Template-manipulations.spec.ts	["Template Manupulations"]	Save as *.rxn file
+value	specs/User-Interface/Left-toolbar/left-toolbar-ui.spec.ts	["Left toolbar UI tests"]	left toolbar bonds verification
