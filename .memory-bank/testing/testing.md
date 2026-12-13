@@ -606,3 +606,12 @@ Every new feature must have e2e tests that cover:
 
 ## Other rules to follow
 - Run tests after implementation to ensure they pass and do what they are supposed to do.
+## FullScale quarantine
+
+`run-tests.yml` (FullScale) runs the `chromium` project with `PLAYWRIGHT_QUARANTINE=on`. The project then skips each test listed in `ketcher-autotests/quarantine/chromium.txt`, the baseline of tests that fail on fork master. Local runs, `unc-regression.yml`, and `run-tests-popup.yml` leave the variable unset and run every test. Tests under `specs/unc-regression/` are never quarantined.
+
+- Manifest line: `<failure-class>\t<file relative to tests/>\t<describe path as a JSON array>\t<test title>`. Each line must match exactly one test. The shard 1 job checks this.
+- Each shard writes its `--list` selection and a completion marker. `merge_reports` fails when a shard has no marker or a selected test did not run.
+- A normal run uploads the `quarantine-update` artifact. Its summary names the new failures outside the manifest.
+- Refresh: dispatch FullScale with `quarantine: off` (240-minute shard timeout). Review the added and removed lines in the summary, copy `chromium.candidate.txt` over the manifest, and open a PR. Do not use an incomplete run.
+- Generator tests: `cd ketcher-autotests && npm run test:quarantine`.
