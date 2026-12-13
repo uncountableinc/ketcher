@@ -84,6 +84,7 @@ jobs:
           IGNORE_UNSTABLE_TESTS=$IGNORE_UNSTABLE_TESTS
           CI_ENVIRONMENT=$CI_ENVIRONMENT
           USE_SEPARATE_INDIGO_WASM=$USE_SEPARATE_INDIGO_WASM
+          NUM_WORKERS=${{ (github.event_name == 'workflow_dispatch' && inputs.quarantine == 'off') && 8 || '' }}
           EOF
       - name: Run tests
         run: |
