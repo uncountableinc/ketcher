@@ -17,6 +17,10 @@ function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 }
 
+function normalizeTitle(title) {
+  return title.replace(/\s+/g, ' ');
+}
+
 function normalizeTestFile(file) {
   const posix = file.replace(/\\/g, '/');
   let relative = posix;
@@ -110,7 +114,9 @@ function identityKey(project, record) {
 function grepTitleRegExp(project, record) {
   const parts = [project, record.file, ...record.describePath, record.title];
   return new RegExp(
-    `^${parts.map((part) => `${escapeRegExp(part)}${TAG}`).join('\\s+')}$`,
+    `^${parts
+      .map((part) => `${escapeRegExp(part).replace(/ /g, '\\s+')}${TAG}`)
+      .join('\\s+')}$`,
   );
 }
 
@@ -125,6 +131,7 @@ function quarantineGrepInvert(manifestPath, project) {
 module.exports = {
   FAILURE_CLASSES,
   escapeRegExp,
+  normalizeTitle,
   normalizeTestFile,
   parseManifest,
   serializeRecord,

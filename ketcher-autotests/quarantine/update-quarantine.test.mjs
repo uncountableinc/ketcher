@@ -120,6 +120,53 @@ test('validates one manifest line to one listed test', () => {
   assert.throws(() => validateList([record, record], list), /matches 2 lines/);
 });
 
+test('drops anonymous describe titles like the Playwright grep title', () => {
+  const [entry] = collectTests({
+    suites: [
+      {
+        title: FILE,
+        file: FILE,
+        specs: [],
+        suites: [
+          {
+            title: '',
+            specs: [],
+            suites: [
+              {
+                title: 'Molecule (#7043)',
+                specs: [spec('a', [])],
+                suites: [],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  assert.deepEqual(entry.record.describePath, ['Molecule (#7043)']);
+  const line = serializeRecord({ ...entry.record, failureClass: 'value' });
+  assert.equal(line, `value\t${FILE}\t["Molecule (#7043)"]\ta`);
+  assert.ok(
+    grepTitleRegExp('chromium', entry.record).test(
+      `chromium ${FILE} Molecule (#7043) a`,
+    ),
+  );
+});
+
+test('stores multi-line titles with single spaces', () => {
+  const [entry] = collectTests(report([spec('below arrow \n  and write', [])]));
+  assert.equal(entry.record.title, 'below arrow and write');
+  const line = serializeRecord({ ...entry.record, failureClass: 'value' });
+  assert.deepEqual(parseManifest(line)[0].title, 'below arrow and write');
+  const pattern = grepTitleRegExp('chromium', entry.record);
+  assert.ok(
+    pattern.test(`chromium ${FILE} Molecule (#7043) below arrow \n  and write`),
+  );
+  assert.ok(
+    !pattern.test(`chromium ${FILE} Molecule (#7043) below arrow and writes`),
+  );
+});
+
 test('classifies each failure class in priority order', () => {
   assert.equal(
     classifyFailure(result('failed', 'expect(page).toHaveScreenshot failed')),

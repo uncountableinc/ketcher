@@ -8,6 +8,7 @@ const {
   grepTitleRegExp,
   identityKey,
   normalizeTestFile,
+  normalizeTitle,
   parseManifest,
   serializeRecord,
 } = manifest;
@@ -23,14 +24,20 @@ export function collectTests(report) {
       for (const test of spec.tests ?? []) {
         tests.push({
           project: test.projectName,
-          record: { file, describePath, title: spec.title },
+          record: { file, describePath, title: normalizeTitle(spec.title) },
           test,
           tags: spec.tags ?? [],
         });
       }
     }
     for (const child of suite.suites ?? []) {
-      visit(child, file, [...describePath, child.title]);
+      visit(
+        child,
+        file,
+        child.title
+          ? [...describePath, normalizeTitle(child.title)]
+          : describePath,
+      );
     }
   };
   for (const fileSuite of report.suites ?? []) {
