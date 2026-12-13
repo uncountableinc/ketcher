@@ -151,6 +151,17 @@ export const StructureLibraryDialog = (page: Page) => {
       }
     },
 
+    async revealTile(rowIndex: number) {
+      await page
+        .getByTestId('templates-modal')
+        .locator(`[data-template-row="${rowIndex}"]`)
+        .scrollIntoViewIfNeeded();
+    },
+
+    templateTile(templateName: LibraryTemplate | string) {
+      return page.getByTestId(templateName);
+    },
+
     async selectTemplate(
       sectionName: TemplateLibraryTab,
       templateName: LibraryTemplate | string,

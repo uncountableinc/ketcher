@@ -33,9 +33,11 @@ export function prepareStructForKet(struct: Struct) {
       new Pile<number>(),
     );
 
+    const sourceAtomIdMap = new Map<number, number>();
     ketNodes.push({
       type: 'rgroup',
-      fragment: struct.clone(fragsAtoms),
+      fragment: struct.clone(fragsAtoms, null, false, sourceAtomIdMap),
+      sourceAtomIdMap,
       center: getFragmentCenter(struct, fragsAtoms),
       data: { rgnumber, rgroup },
     });

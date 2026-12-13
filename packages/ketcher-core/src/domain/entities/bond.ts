@@ -26,6 +26,15 @@ import type { SGroup } from 'domain/entities/sgroup';
 import type { BondCIP } from 'domain/entities/types';
 import { HAPTIC_BOND_TYPE } from 'domain/constants/bonds';
 
+export enum BondDisplay {
+  BOLD = 'bold',
+}
+
+export enum BondCrossing {
+  FRONT = 'front',
+  BACK = 'back',
+}
+
 export interface BondAttributes {
   reactingCenterStatus?: number | null;
   topology?: number | null;
@@ -36,6 +45,8 @@ export interface BondAttributes {
   end: number;
   begin: number;
   cip?: BondCIP | null;
+  display?: BondDisplay;
+  crossing?: BondCrossing | null;
   isPreview?: boolean;
   initiallySelected?: initiallySelectedType;
   beginSuperatomAttachmentPointNumber?: number;
@@ -91,6 +102,8 @@ export class Bond extends BaseMicromoleculeEntity {
       ORDER_CHANGED: 8,
       MADE_OR_BROKEN_AND_CHANGED: 12,
     },
+
+    DISPLAY: BondDisplay,
   };
 
   static readonly attrlist = {
@@ -100,6 +113,8 @@ export class Bond extends BaseMicromoleculeEntity {
     reactingCenterStatus: Bond.PATTERN.REACTING_CENTER.UNMARKED,
     cip: null,
     customQuery: null,
+    display: undefined,
+    crossing: null,
   };
 
   begin: number;
@@ -114,6 +129,8 @@ export class Bond extends BaseMicromoleculeEntity {
   sb: number;
   sa: number;
   cip?: BondCIP | null;
+  display?: BondDisplay;
+  crossing: BondCrossing | null;
   hb1?: number;
   hb2?: number;
   angle: number;
@@ -135,6 +152,8 @@ export class Bond extends BaseMicromoleculeEntity {
     this.customQuery = null;
     this.reactingCenterStatus = 0;
     this.cip = attributes.cip ?? null;
+    this.display = attributes.display;
+    this.crossing = attributes.crossing ?? null;
     this.len = 0;
     this.sb = 0;
     this.sa = 0;
@@ -286,6 +305,21 @@ export class Bond extends BaseMicromoleculeEntity {
     if (attr in this.attrlist) {
       return this.attrlist[attr];
     }
+  }
+
+  static isBoldDisplayAllowed(
+    bond: Pick<Bond, 'type' | 'stereo' | 'customQuery'>,
+  ): boolean {
+    return (
+      !bond.customQuery &&
+      bond.stereo === Bond.PATTERN.STEREO.NONE &&
+      [
+        Bond.PATTERN.TYPE.SINGLE,
+        Bond.PATTERN.TYPE.DOUBLE,
+        Bond.PATTERN.TYPE.TRIPLE,
+        Bond.PATTERN.TYPE.AROMATIC,
+      ].includes(bond.type)
+    );
   }
 
   isQuery(): boolean {

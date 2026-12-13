@@ -39,6 +39,7 @@ const defaults = [
       '**/node_modules/**',
       '**/dist/**',
       '**/build/**',
+      'packages/ketcher-react/src/templates/generated-library-previews.ts',
       'packages/ketcher-core/docs/**',
       'example/public/**',
       'example/build/**',

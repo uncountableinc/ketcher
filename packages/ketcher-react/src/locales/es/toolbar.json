@@ -72,6 +72,7 @@
     "addImage": "Añadir imagen",
     "bondTypeTitles": {
       "single": "Enlace simple",
+      "bold": "Enlace en negrita",
       "up": "Enlace simple hacia arriba",
       "down": "Enlace simple hacia abajo",
       "updown": "Enlace simple arriba/abajo",

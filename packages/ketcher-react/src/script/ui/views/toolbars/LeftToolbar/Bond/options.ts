@@ -20,6 +20,7 @@ import { makeItems } from '../../ToolbarGroupItem/utils';
 
 const bondCommon: ToolbarItem[] = makeItems([
   'bond-single',
+  'bond-bold',
   'bond-double',
   'bond-triple',
 ]);

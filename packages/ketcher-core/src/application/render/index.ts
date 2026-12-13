@@ -1,4 +1,5 @@
 export * from './renderStruct';
+export * from './renderStruct.types';
 export * from './raphaelRender';
 export * from './restruct';
 export * from './renderers';

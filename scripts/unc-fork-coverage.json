@@ -526,6 +526,22 @@
       ]
     },
     {
+      "key": "template-library-virtual-window",
+      "summary": "Render only template rows near the scroll viewport, and send the previews of the mounted rows to the batched render.",
+      "verdict": "reapply",
+      "verdictNote": "The platform keeps User Templates in browser local storage, so the complete collection remains available for search while the dialog mounts only rows near the viewport.",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx and Playwright ketcher-autotests/tests/specs/Templates/Custom-Templates/custom-templates.spec.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/useSaltsAndSolvets.ts"
+      ]
+    },
+    {
       "key": "load-fragment-commit",
       "summary": "Commit a loaded fragment that is not a paste at the canvas centre, and dispatch the change event after every load that is not a fragment.",
       "verdict": "reapply",
@@ -544,6 +560,249 @@
       "files": [
         "packages/ketcher-react/src/components/Dialog/Dialog.tsx",
         "packages/ketcher-react/src/script/ui/views/modal/components/Text/Text.tsx"
+      ]
+    },
+    {
+      "key": "aromatic-ring-ellipse",
+      "summary": "Fit aromatic ring markers to flattened ring geometry while keeping the existing circle for regular rings.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/aromatic-ring-ellipse.test.ts",
+      "commits": ["48588fa77b"],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/reloop.ts",
+        "packages/ketcher-core/src/application/render/restruct/ringMarkerEllipse.ts"
+      ]
+    },
+    {
+      "key": "bond-bold-tool",
+      "summary": "Toggle the bold display from the bond bold tool and the bond context menu: set bold with no stereo and keep a type 1 to 4, or clear bold on a bold bond, one bond at a time so a multi-bond selection keeps each bond type.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/unc-regression/bond-bold-tool.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/editor/actions/bond.ts",
+        "packages/ketcher-react/src/script/editor/tool/bond.ts",
+        "packages/ketcher-react/src/script/ui/views/components/ContextMenu/hooks/useBondTypeChange.ts"
+      ]
+    },
+    {
+      "key": "bond-bold-toolbar",
+      "summary": "Expose the bold bond action in the Ketcher bond toolbar with its icon and translated label.",
+      "verdict": "reapply",
+      "covered": "none: the toolbar registration is verified in the standalone app, and no fork UI test exists for this configuration-only path",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/components/Icon/utils/iconNameToIcon.ts",
+        "packages/ketcher-react/src/script/ui/action/action.types.ts",
+        "packages/ketcher-react/src/script/ui/action/tools.ts",
+        "packages/ketcher-react/src/script/ui/views/toolbars/LeftToolbar/Bond/options.ts",
+        "packages/ketcher-react/src/script/ui/views/toolbars/toolbar.types.ts",
+        "packages/ketcher-react/src/assets/icons/files/bond-bold.svg",
+        "packages/ketcher-react/src/locales/en/toolbar.json",
+        "packages/ketcher-react/src/locales/es/toolbar.json",
+        "packages/ketcher-react/src/locales/zh-CN/toolbar.json"
+      ]
+    },
+    {
+      "key": "bond-display",
+      "summary": "Store a display-only bold value on normal bonds, round-trip it through KET as display: bold, and clear it when a bond edit or an atom merge bond replacement adds stereo or an unsupported type.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/src/domain/serializers/ket/__tests__/bondDisplay.test.ts and packages/ketcher-core/__tests__/application/editor/actions/bondDisplay.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/editor/actions/atomMerge.ts",
+        "packages/ketcher-core/src/application/editor/actions/bond.ts",
+        "packages/ketcher-core/src/domain/entities/bond.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/__tests__/bondDisplay.test.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/fromKet/atomBondToStruct.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/schema.json",
+        "packages/ketcher-core/src/domain/serializers/ket/toKet/moleculeToKet.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/types.ts"
+      ]
+    },
+    {
+      "key": "bond-display-render",
+      "summary": "Draw an explicit bold single, double, or aromatic bond with the stereo-bold bar geometry, without stereo.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/bond-display-render.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/boldBondGeometry.ts",
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts"
+      ]
+    },
+    {
+      "key": "bundled-library-preview-artifact",
+      "summary": "Generate deterministic previews for all bundled structure library records.",
+      "verdict": "reapply",
+      "covered": "scripts/codemods/generate-library-previews.mjs",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/templates/generated-library-previews.ts"
+      ]
+    },
+    {
+      "key": "template-tile-contract",
+      "summary": "Use one fixed 98x98 render contract for template previews.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/templateRenderOptions.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx"
+      ]
+    },
+    {
+      "key": "bond-crossing-value",
+      "summary": "Persist manual Front and Back crossing values in KET and expose them in Bond Properties.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-value.test.ts",
+      "commits": ["7b5f446fc5"],
+      "files": [
+        "packages/ketcher-core/src/domain/entities/bond.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/fromKet/atomBondToStruct.ts",
+        "packages/ketcher-react/src/script/ui/views/modal/components/toolbox/Bond/Bond.tsx"
+      ]
+    },
+    {
+      "key": "bond-crossing-rule",
+      "summary": "Find crossing bonds and the gap of each back bond by Crossing rank, the haptic rule, and KET order, as the Indigo renderer does.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-rule.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
+      ]
+    },
+    {
+      "key": "render-cache-key-and-lru",
+      "summary": "Key rendered structures by an explicit list of their fields and their options, and evict old entries from the bounded cache.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderCacheKey.test.ts packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderCacheKey.ts",
+        "packages/ketcher-core/src/application/render/renderStruct.ts"
+      ]
+    },
+    {
+      "key": "render-struct-batched-metrics",
+      "summary": "Collect the text labels of a struct, measure uncached labels in one hidden SVG pass, and serve dy-adjusted boxes for batched Raphael papers. The session metric cache keeps at most 5,000 entries and evicts the least recently used.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/batchedTextMetrics.test.ts packages/ketcher-core/__tests__/application/render/collectStructTextSpecs.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/batchedTextMetrics.ts",
+        "packages/ketcher-core/src/application/render/collectStructTextSpecs.ts",
+        "packages/ketcher-core/src/application/render/raphael-ext.ts"
+      ]
+    },
+    {
+      "key": "persistent-render-cache",
+      "summary": "Store rendered preview SVGs in a bounded IndexedDB cache with atomic writes, eviction by last access, version clear, a disabled session on an open failure or a transaction error, and a miss for only the current call when a transaction passes its time bound.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/persistentRenderCache.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/persistentRenderCache.ts"
+      ]
+    },
+    {
+      "key": "render-cache-hydration",
+      "summary": "Hydrate the in-memory render cache from the IndexedDB render cache in one read per request, touch the hits, and drop a late read after an abort.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderStruct.ts",
+        "packages/ketcher-core/src/application/render/renderCacheKey.ts"
+      ]
+    },
+    {
+      "key": "template-preview-hydration",
+      "summary": "Hydrate the render cache for the pending mounted template previews without a generated image before the batched render starts, and abort hydration with the batch.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx"
+      ]
+    },
+    {
+      "key": "render-batch-contract",
+      "summary": "Expose the typed request, progress, and result contracts for batched structure rendering and render cache hydration.",
+      "verdict": "reapply",
+      "covered": "none: the type-only contract has no runtime behavior; package type validation and test:circ are the checks",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderStruct.types.ts",
+        "packages/ketcher-core/src/application/render/index.ts",
+        "packages/ketcher-core/src/index.ts"
+      ]
+    },
+    {
+      "key": "render-batch-offscreen",
+      "summary": "Render the mounted template previews that have no generated image through one batched off-screen render with one label measurement pass, chunked delivery, and abort on tab change.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderStruct.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/templateRenderOptions.ts"
+      ]
+    },
+    {
+      "key": "render-batch-persistence",
+      "summary": "Write the new SVGs of each finished render batch chunk to the IndexedDB render cache in one call, so finished chunks persist after an abort, and keep single renders in memory only.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": ["packages/ketcher-core/src/application/render/renderStruct.ts"]
+    },
+    {
+      "key": "library-preview-identity",
+      "summary": "Register bundled library items by family and source ordinal, and resolve their generated preview when the tile render signature matches.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.test.ts",
+        "packages/ketcher-react/src/script/ui/state/templates/init-lib.ts",
+        "packages/ketcher-react/src/script/ui/state/functionalGroups/index.ts",
+        "packages/ketcher-react/src/script/ui/state/saltsAndSolvents/index.ts"
+      ]
+    },
+    {
+      "key": "template-image-previews",
+      "summary": "Show the generated library preview as a tile image when the dialog loaded the preview module and the render signature matches, and keep the structure render for every other case.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less"
+      ]
+    },
+    {
+      "key": "ket-bond-sequence",
+      "summary": "Return the original bond ids in the order the KET serializer writes them, so the crossing renderer breaks ties by KET order.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/ket-bond-sequence.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/domain/serializers/ket/toKet/bondSequence.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/toKet/prepare.ts"
       ]
     }
   ]

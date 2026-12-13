@@ -15,7 +15,7 @@
  ***************************************************************************/
 
 import type { AtomAttributes } from 'domain/entities/atom';
-import { type BondAttributes, Bond } from 'domain/entities/bond';
+import { type BondAttributes, Bond, BondDisplay } from 'domain/entities/bond';
 import type { Vec2 } from 'domain/entities/vec2';
 import { FunctionalGroup } from 'domain/entities/functionalGroup';
 import {
@@ -274,6 +274,10 @@ export function fromBondsAttrs(
       }
     });
 
+    if (bond.display !== undefined && !Bond.isBoldDisplayAllowed(bond)) {
+      action.addOp(new BondAttr(bid, 'display', undefined).perform(restruct));
+    }
+
     if (shouldRecalculateImplicitH) {
       action.addOp(new CalcImplicitH([bond.begin, bond.end]).perform(restruct));
     }
@@ -419,6 +423,10 @@ export function bondChangingAction(
   bond: Bond,
   bondProps: Partial<BondAttributes>,
 ): Action {
+  if (bondProps.display === BondDisplay.BOLD) {
+    return fromBondBoldToggle(restruct, itemID, bond);
+  }
+
   const action = new Action();
   let newItemId = itemID;
   if (
@@ -448,6 +456,48 @@ export function bondChangingAction(
   }
 
   return fromBondsAttrs(restruct, newItemId, bondProps).mergeWith(action);
+}
+
+export function fromBondsBoldToggle(
+  restruct: ReStruct,
+  bondIds: Array<number>,
+): Action {
+  const action = new Action();
+  bondIds.forEach((bondId) => {
+    const bond = restruct.molecule.bonds.get(bondId);
+    if (bond) {
+      action.mergeWith(
+        bondChangingAction(restruct, bondId, bond, {
+          display: BondDisplay.BOLD,
+        }),
+      );
+    }
+  });
+  return action;
+}
+
+function fromBondBoldToggle(
+  restruct: ReStruct,
+  itemID: number,
+  bond: Bond,
+): Action {
+  if (bond.display === BondDisplay.BOLD) {
+    return fromBondsAttrs(restruct, itemID, { display: undefined });
+  }
+
+  const type = Bond.isBoldDisplayAllowed({
+    type: bond.type,
+    stereo: Bond.PATTERN.STEREO.NONE,
+    customQuery: null,
+  })
+    ? bond.type
+    : Bond.PATTERN.TYPE.SINGLE;
+  return fromBondsAttrs(restruct, itemID, {
+    type,
+    stereo: Bond.PATTERN.STEREO.NONE,
+    customQuery: null,
+    display: BondDisplay.BOLD,
+  });
 }
 
 function addAttachmentPointToSuperatom(
