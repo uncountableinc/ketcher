@@ -187,7 +187,7 @@ describe('formulation S-group rendering', () => {
     {
       type: 'COM',
       subscript: 'c',
-      compno: '2',
+      compno: 2,
       expectedSetLength: 4,
       expectedLabels: ['c', '2'],
     },
