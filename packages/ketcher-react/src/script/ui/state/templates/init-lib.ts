@@ -5,7 +5,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *    http://www.apache.org/licenses/LICENSE-2.0
+ *    https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -24,11 +24,14 @@ import {
 
 import { appUpdate } from '../options/actions';
 import { storage } from '../../storage-ext';
+import { registerLibraryPreviewIdentities } from '../../dialog/template/libraryPreviews';
 import templatesRawData from '../../../../templates/library.sdf';
 import type { AnyAction, Dispatch } from 'redux';
 
 let cachedInitData: [Dispatch<AnyAction>, string, Element];
-let needReinitializeTemplateLibrary = false;
+let shouldReinitializeTemplateLibrary = false;
+const USER_TEMPLATE_BATCH_SIZE = 32;
+const USER_TEMPLATE_YIELD_TIMEOUT_MS = 100;
 
 interface TemplateLibrary {
   type: string;
@@ -53,14 +56,16 @@ const deserializeSdfTemplates = (
 
   const sdfSerializer = new SdfSerializer(options);
   const tmpls = sdfSerializer.deserialize(templatesRawData);
+  if (!options.ignoreChiralFlag) {
+    registerLibraryPreviewIdentities(tmpls, 'templateLibrary');
+  }
   const prefetch = prefetchRender(tmpls, baseUrl + '/templates/', cacheEl);
 
   return prefetch.then((cachedFiles) =>
     tmpls.map((tmpl) => {
       const pr = prefetchSplit(tmpl);
       if (pr.file)
-        tmpl.props.prerender =
-          cachedFiles.indexOf(pr.file) !== -1 ? `#${pr.id}` : '';
+        tmpl.props.prerender = cachedFiles.includes(pr.file) ? `#${pr.id}` : '';
 
       return tmpl;
     }),
@@ -76,52 +81,81 @@ export default async function initTmplLib(
 
   const fileName = 'library.sdf';
 
-  return deserializeSdfTemplates(baseUrl, cacheEl, fileName).then((res) => {
-    const lib = res.concat(userTmpls());
-    dispatch(initLib(lib));
-    dispatch(appUpdate({ templates: true }) as unknown as AnyAction);
-    if (needReinitializeTemplateLibrary) {
-      reinitializeTemplateLibrary();
-      needReinitializeTemplateLibrary = false;
-    }
-  });
+  return deserializeSdfTemplates(baseUrl, cacheEl, fileName).then(
+    async (res) => {
+      const lib = [...res, ...(await userTmpls())];
+      dispatch(initLib(lib));
+      dispatch(appUpdate({ templates: true }) as unknown as AnyAction);
+      if (shouldReinitializeTemplateLibrary) {
+        reinitializeTemplateLibrary();
+        shouldReinitializeTemplateLibrary = false;
+      }
+    },
+  );
 }
 
 export function reinitializeTemplateLibrary(): void {
   if (!cachedInitData) {
-    needReinitializeTemplateLibrary = true;
+    shouldReinitializeTemplateLibrary = true;
     return;
   }
 
   initTmplLib(...cachedInitData);
 }
 
-function userTmpls(): SdfItem[] {
+async function userTmpls(): Promise<SdfItem[]> {
   const userLib = storage.getItem('ketcher-tmpls');
   if (!Array.isArray(userLib) || userLib.length === 0) return [];
   const ketSerializer = new KetSerializer();
-  return userLib
-    .map((tmpl) => {
+  const templates: SdfItem[] = [];
+
+  for (
+    let batchStart = 0;
+    batchStart < userLib.length;
+    batchStart += USER_TEMPLATE_BATCH_SIZE
+  ) {
+    const batchEnd = Math.min(
+      batchStart + USER_TEMPLATE_BATCH_SIZE,
+      userLib.length,
+    );
+    for (let index = batchStart; index < batchEnd; index += 1) {
+      const tmpl = userLib[index];
       try {
         if (tmpl.props === '') tmpl.props = {};
         tmpl.props.group = 'User Templates';
 
-        return {
+        templates.push({
           struct: ketSerializer.deserialize(tmpl.struct),
           props: tmpl.props,
-        };
-      } catch (e) {
-        KetcherLogger.error('init-lib.ts::userTmpls', e);
-        return null;
+        });
+      } catch (error) {
+        KetcherLogger.error('init-lib.ts::userTmpls', error);
       }
-    })
-    .filter((tmpl): tmpl is SdfItem => tmpl !== null);
+    }
+    if (batchEnd < userLib.length) {
+      await yieldToBrowser();
+    }
+  }
+
+  return templates;
+}
+
+function yieldToBrowser(): Promise<void> {
+  if (typeof globalThis.requestIdleCallback === 'function') {
+    return new Promise((resolve) => {
+      globalThis.requestIdleCallback(() => resolve(), {
+        timeout: USER_TEMPLATE_YIELD_TIMEOUT_MS,
+      });
+    });
+  }
+
+  return new Promise((resolve) => globalThis.setTimeout(resolve, 0));
 }
 
 export function prefetchStatic(url: string): Promise<string> {
   return fetch(url, { credentials: 'same-origin' }).then((resp) => {
     if (resp.ok) return resp.text();
-    throw Error('Could not fetch ' + url);
+    throw new Error('Could not fetch ' + url);
   });
 }
 
@@ -143,14 +177,14 @@ function prefetchRender(
   const files = tmpls.reduce((res, tmpl) => {
     const file = prefetchSplit(tmpl).file;
 
-    if (file && res.indexOf(file) === -1) res.push(file);
+    if (file && !res.includes(file)) res.push(file);
 
     return res;
   }, [] as string[]);
   const fetch = Promise.all(
     files.map((fn) =>
-      prefetchStatic(baseUrl + fn).catch((e) => {
-        KetcherLogger.error('init-lib.ts::prefetchRender', e);
+      prefetchStatic(baseUrl + fn).catch((error) => {
+        KetcherLogger.error('init-lib.ts::prefetchRender', error);
       }),
     ),
   );
