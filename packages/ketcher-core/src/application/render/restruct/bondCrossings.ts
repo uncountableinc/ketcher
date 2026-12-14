@@ -201,3 +201,60 @@ export function findCrossingGaps(
 
   return gaps.map(mergeGaps);
 }
+
+// The gaps of one drawn bond, as distances along the axis that starts at
+// axisBegin and runs along the unit vector axisDir.
+export interface CrossingCut {
+  axisBegin: Vec2;
+  axisDir: Vec2;
+  gaps: CrossingGap[];
+}
+
+// Returns the visible pieces of the line from a to b. Each line of a double,
+// triple, or aromatic bond projects onto the bond axis, so all of them lose
+// the same interval, as in the Indigo drawLineWithGaps.
+export function visibleLinePieces(
+  a: Vec2,
+  b: Vec2,
+  cut: CrossingCut | null | undefined,
+): [Vec2, Vec2][] {
+  if (!cut?.gaps.length) return [[a, b]];
+  const sa = Vec2.dot(a.sub(cut.axisBegin), cut.axisDir);
+  const sb = Vec2.dot(b.sub(cut.axisBegin), cut.axisDir);
+  if (Math.abs(sb - sa) < PARALLEL_SINE) return [[a, b]];
+
+  const forward = sa < sb;
+  const first = forward ? a : b;
+  const last = forward ? b : a;
+  const s0 = Math.min(sa, sb);
+  const s1 = Math.max(sa, sb);
+  const at = (s: number) => {
+    const f = (s - s0) / (s1 - s0);
+    return Vec2.lc2(first, 1 - f, last, f);
+  };
+
+  const pieces: [Vec2, Vec2][] = [];
+  let start = s0;
+  cut.gaps.forEach((gap) => {
+    if (gap.to <= start || gap.from >= s1) return;
+    if (gap.from > start) pieces.push([at(start), at(gap.from)]);
+    start = gap.to;
+  });
+  if (start < s1) pieces.push([at(start), last]);
+  return pieces;
+}
+
+export function sameCrossingGaps(
+  a: CrossingGap[] | undefined,
+  b: CrossingGap[] | undefined,
+) {
+  const left = a ?? [];
+  const right = b ?? [];
+  return (
+    left.length === right.length &&
+    left.every(
+      (gap, index) =>
+        gap.from === right[index].from && gap.to === right[index].to,
+    )
+  );
+}

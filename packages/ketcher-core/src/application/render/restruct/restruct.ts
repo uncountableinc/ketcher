@@ -29,6 +29,7 @@ import { LayerMap } from './generalEnumTypes';
 import ReAtom from './reatom';
 import { ReAttachmentGroup } from './reattachmentGroup';
 import ReBond from './rebond';
+import { updateBondCrossingCuts } from './bondCrossingLayout';
 import ReDataSGroupData from './redatasgroupdata';
 import ReEnhancedFlag from './reenhancedFlag';
 import ReFrag from './refrag';
@@ -993,6 +994,13 @@ class ReStruct {
 
   showBonds(): void {
     const options = this.render.options;
+
+    if (this.bondsChanged.size > 0) {
+      this.bondsChanged.forEach((_value, bid) => {
+        this.bonds.get(bid)?.updateGeometry(this, bid, options);
+      });
+      updateBondCrossingCuts(this);
+    }
 
     this.bondsChanged.forEach((_value, bid) => {
       const bond = this.bonds.get(bid);
