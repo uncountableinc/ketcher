@@ -9,6 +9,11 @@ on:
       - master
       - 'release/**'
   workflow_dispatch:
+    inputs:
+      update_baselines:
+        description: Write changed screenshots and expected files, and upload them
+        type: boolean
+        default: false
 
 env:
   # Warnings breaks build on CI
@@ -82,7 +87,19 @@ jobs:
           cd example/ && nohup npm run serve:standalone > /dev/null 2>&1 &
           cd ketcher-autotests/
           npx playwright install chromium
-          npx playwright test --project=chromium --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+          touch /tmp/baseline-marker
+          npx playwright test --project=chromium --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }} $UPDATE_ARGS
+        env:
+          GENERATE_DATA: ${{ inputs.update_baselines && 'true' || 'false' }}
+          UPDATE_ARGS: ${{ inputs.update_baselines && '--update-snapshots=changed --retries=0' || '' }}
+      - name: Collect updated baselines
+        if: ${{ always() && inputs.update_baselines }}
+        run: cd ketcher-autotests && find tests -type f -newer /tmp/baseline-marker > /tmp/changed.txt && tar czf /tmp/baselines.tgz -T /tmp/changed.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ always() && inputs.update_baselines }}
+        with:
+          name: baselines-chromium-${{ matrix.shardIndex }}
+          path: /tmp/baselines.tgz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         # run even if previous steps fails
         if: always()
