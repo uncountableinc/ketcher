@@ -78,6 +78,11 @@
                 ]
             }
         ],
+        "stereoFlagPosition": {
+            "x": 13.935038819586286,
+            "y": 6.482116044540545,
+            "z": 0
+        },
         "properties": [
             {
                 "mol0_key": "mol0_value"
@@ -135,6 +140,11 @@
                 ]
             }
         ],
+        "stereoFlagPosition": {
+            "x": 16.479985758793404,
+            "y": 6.472188409504756,
+            "z": 0
+        },
         "properties": [
             {
                 "mol1_key": "mol1_value"

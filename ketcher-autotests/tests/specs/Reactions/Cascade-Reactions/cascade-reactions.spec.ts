@@ -94,7 +94,9 @@ test.describe('Cascade Reactions', () => {
       true,
     );
     const errorMessage = await ErrorMessageDialog(page).getErrorMessage();
-    expect(errorMessage).toContain('Molfile version unknown:');
+    // The fork converts RDF on the Indigo server (server-format-routing), so
+    // the dialog shows the Indigo error, not the JS parser error.
+    expect(errorMessage).toContain('Convert error!');
     await ErrorMessageDialog(page).close();
     await PasteFromClipboardDialog(page).cancel();
   });

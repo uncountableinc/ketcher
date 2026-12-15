@@ -37,8 +37,8 @@ test.describe('Mapping Tools', () => {
     );
     await mapTwoAtoms(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 23 }),
-      getAtomLocator(page, { atomLabel: 'C', atomId: 33 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 4 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 14 }),
     );
     await takeEditorScreenshot(page);
   });
@@ -83,11 +83,11 @@ test.describe('Mapping Tools', () => {
     await LeftToolbar(page).selectReactionMappingTool(
       ReactionMappingType.ReactionMapping,
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 23 }).click();
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 4 }).click();
     await dragTo(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 23 }),
-      getAtomLocator(page, { atomLabel: 'C', atomId: 37 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 4 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 18 }),
     );
     await takeEditorScreenshot(page);
   });

@@ -4,41 +4,41 @@
 <reactantList>
 <molecule>
     <atomArray>
-        <atom id="a0" elementType="Tl" mrvValence="3" hydrogenCount="3" x2="28.8348" y2="-8.61136"/>
+        <atom id="a0" elementType="Tl" mrvValence="3" hydrogenCount="3" x2="28.3697" y2="-8.61136"/>
     </atomArray>
 </molecule>
 <molecule>
     <atomArray>
-        <atom id="a0" elementType="Dy" mrvValence="2" hydrogenCount="2" x2="31.8825" y2="-8.56181"/>
+        <atom id="a0" elementType="Dy" mrvValence="2" hydrogenCount="2" x2="31.4173" y2="-8.56181"/>
     </atomArray>
 </molecule>
 <molecule>
     <atomArray>
-        <atom id="a0" elementType="Br" x2="-2.48245" y2="-10.3262"/>
-        <atom id="a1" elementType="C" x2="-1.61643" y2="-9.82622"/>
-        <atom id="a2" elementType="C" x2="-1.61643" y2="-8.82622"/>
-        <atom id="a3" elementType="C" x2="-0.7504" y2="-8.32622"/>
-        <atom id="a4" elementType="C" x2="0.115626" y2="-8.82622"/>
-        <atom id="a5" elementType="C" x2="0.981651" y2="-8.32622"/>
-        <atom id="a6" elementType="O" x2="1.84768" y2="-8.82622"/>
-        <atom id="a7" elementType="C" x2="2.7137" y2="-8.32622"/>
-        <atom id="a8" elementType="C" x2="2.7137" y2="-7.32622"/>
-        <atom id="a9" elementType="N" hydrogenCount="0" x2="1.84768" y2="-6.82622"/>
-        <atom id="a10" elementType="C" x2="0.934131" y2="-7.23295"/>
-        <atom id="a11" elementType="C" x2="0.265" y2="-6.48981"/>
-        <atom id="a12" elementType="N" x2="0.765" y2="-5.62378"/>
-        <atom id="a13" elementType="C" x2="1.74315" y2="-5.8317"/>
-        <atom id="a14" elementType="C" x2="3.57973" y2="-8.82622"/>
-        <atom id="a15" elementType="C" x2="4.44575" y2="-8.32622"/>
-        <atom id="a16" elementType="C" x2="5.31178" y2="-8.82622"/>
-        <atom id="a17" elementType="C" x2="5.31178" y2="-9.82622"/>
-        <atom id="a18" elementType="Cl" x2="6.1778" y2="-10.3262"/>
-        <atom id="a19" elementType="C" x2="4.44575" y2="-10.3262"/>
-        <atom id="a20" elementType="C" x2="3.57973" y2="-9.82622"/>
-        <atom id="a21" elementType="Cl" x2="2.7137" y2="-10.3262"/>
-        <atom id="a22" elementType="C" x2="0.115625" y2="-9.82622"/>
-        <atom id="a23" elementType="Cl" x2="0.981651" y2="-10.3262"/>
-        <atom id="a24" elementType="C" x2="-0.7504" y2="-10.3262"/>
+        <atom id="a0" elementType="Br" x2="-2.94757" y2="-10.3262"/>
+        <atom id="a1" elementType="C" x2="-2.08155" y2="-9.82622"/>
+        <atom id="a2" elementType="C" x2="-2.08155" y2="-8.82622"/>
+        <atom id="a3" elementType="C" x2="-1.21552" y2="-8.32622"/>
+        <atom id="a4" elementType="C" x2="-0.349496" y2="-8.82622"/>
+        <atom id="a5" elementType="C" x2="0.516529" y2="-8.32622"/>
+        <atom id="a6" elementType="O" x2="1.38255" y2="-8.82622"/>
+        <atom id="a7" elementType="C" x2="2.24858" y2="-8.32622"/>
+        <atom id="a8" elementType="C" x2="2.24858" y2="-7.32622"/>
+        <atom id="a9" elementType="N" hydrogenCount="0" x2="1.38255" y2="-6.82622"/>
+        <atom id="a10" elementType="C" x2="0.469009" y2="-7.23295"/>
+        <atom id="a11" elementType="C" x2="-0.200122" y2="-6.48981"/>
+        <atom id="a12" elementType="N" x2="0.299878" y2="-5.62378"/>
+        <atom id="a13" elementType="C" x2="1.27803" y2="-5.8317"/>
+        <atom id="a14" elementType="C" x2="3.1146" y2="-8.82622"/>
+        <atom id="a15" elementType="C" x2="3.98063" y2="-8.32622"/>
+        <atom id="a16" elementType="C" x2="4.84666" y2="-8.82622"/>
+        <atom id="a17" elementType="C" x2="4.84666" y2="-9.82622"/>
+        <atom id="a18" elementType="Cl" x2="5.71268" y2="-10.3262"/>
+        <atom id="a19" elementType="C" x2="3.98063" y2="-10.3262"/>
+        <atom id="a20" elementType="C" x2="3.1146" y2="-9.82622"/>
+        <atom id="a21" elementType="Cl" x2="2.24858" y2="-10.3262"/>
+        <atom id="a22" elementType="C" x2="-0.349497" y2="-9.82622"/>
+        <atom id="a23" elementType="Cl" x2="0.516529" y2="-10.3262"/>
+        <atom id="a24" elementType="C" x2="-1.21552" y2="-10.3262"/>
     </atomArray>
     <bondArray>
         <bond atomRefs2="a0 a1" order="1"/>
@@ -74,35 +74,35 @@
 <productList>
 <molecule>
     <atomArray>
-        <atom id="a0" elementType="F" x2="13.4957" y2="-7.233"/>
-        <atom id="a1" elementType="C" x2="15.2295" y2="-7.23251"/>
-        <atom id="a2" elementType="S" x2="14.3643" y2="-6.73188"/>
-        <atom id="a3" elementType="C" x2="15.2295" y2="-8.23548"/>
-        <atom id="a4" elementType="C" x2="13.4957" y2="-8.23997"/>
-        <atom id="a5" elementType="C" x2="14.3664" y2="-8.73599"/>
-        <atom id="a6" elementType="S" x2="16.0958" y2="-6.73313"/>
-        <atom id="a7" elementType="C" x2="16.9647" y2="-7.23447"/>
-        <atom id="a8" elementType="C" x2="16.1019" y2="-8.73883"/>
-        <atom id="a9" elementType="C" x2="16.9669" y2="-8.2324"/>
-        <atom id="a10" elementType="S" x2="17.8255" y2="-6.73569"/>
-        <atom id="a11" elementType="C" x2="18.6912" y2="-7.23261"/>
-        <atom id="a12" elementType="C" x2="17.836" y2="-8.7313"/>
-        <atom id="a13" elementType="C" x2="18.6955" y2="-8.22551"/>
-        <atom id="a14" elementType="S" x2="19.5465" y2="-6.73444"/>
-        <atom id="a15" elementType="F" x2="20.4089" y2="-7.22695"/>
-        <atom id="a16" elementType="C" x2="19.5614" y2="-8.71999"/>
-        <atom id="a17" elementType="C" x2="20.4155" y2="-8.21485"/>
-        <atom id="a18" elementType="C" x2="17.8414" y2="-9.72984"/>
-        <atom id="a19" elementType="C" x2="16.1083" y2="-9.74537"/>
-        <atom id="a20" elementType="C" x2="16.9818" y2="-10.2356"/>
-        <atom id="a21" elementType="C" x2="21.277" y2="-8.70099"/>
-        <atom id="a22" elementType="C" x2="21.2877" y2="-9.69344"/>
-        <atom id="a23" elementType="C" x2="19.5722" y2="-9.71641"/>
-        <atom id="a24" elementType="C" x2="20.4391" y2="-10.1979"/>
-        <atom id="a25" elementType="C" x2="14.3716" y2="-9.73499"/>
-        <atom id="a26" elementType="C" x2="13.5066" y2="-10.2414"/>
-        <atom id="a27" elementType="C" x2="12.6273" y2="-8.74843"/>
-        <atom id="a28" elementType="C" x2="12.6392" y2="-9.74982"/>
+        <atom id="a0" elementType="F" x2="13.0306" y2="-7.233"/>
+        <atom id="a1" elementType="C" x2="14.7644" y2="-7.23251"/>
+        <atom id="a2" elementType="S" x2="13.8991" y2="-6.73188"/>
+        <atom id="a3" elementType="C" x2="14.7644" y2="-8.23548"/>
+        <atom id="a4" elementType="C" x2="13.0306" y2="-8.23997"/>
+        <atom id="a5" elementType="C" x2="13.9013" y2="-8.73599"/>
+        <atom id="a6" elementType="S" x2="15.6306" y2="-6.73313"/>
+        <atom id="a7" elementType="C" x2="16.4996" y2="-7.23447"/>
+        <atom id="a8" elementType="C" x2="15.6368" y2="-8.73883"/>
+        <atom id="a9" elementType="C" x2="16.5018" y2="-8.2324"/>
+        <atom id="a10" elementType="S" x2="17.3604" y2="-6.73569"/>
+        <atom id="a11" elementType="C" x2="18.226" y2="-7.23261"/>
+        <atom id="a12" elementType="C" x2="17.3709" y2="-8.7313"/>
+        <atom id="a13" elementType="C" x2="18.2304" y2="-8.22551"/>
+        <atom id="a14" elementType="S" x2="19.0814" y2="-6.73444"/>
+        <atom id="a15" elementType="F" x2="19.9438" y2="-7.22695"/>
+        <atom id="a16" elementType="C" x2="19.0963" y2="-8.71999"/>
+        <atom id="a17" elementType="C" x2="19.9504" y2="-8.21485"/>
+        <atom id="a18" elementType="C" x2="17.3762" y2="-9.72984"/>
+        <atom id="a19" elementType="C" x2="15.6432" y2="-9.74537"/>
+        <atom id="a20" elementType="C" x2="16.5167" y2="-10.2356"/>
+        <atom id="a21" elementType="C" x2="20.8119" y2="-8.70099"/>
+        <atom id="a22" elementType="C" x2="20.8226" y2="-9.69344"/>
+        <atom id="a23" elementType="C" x2="19.107" y2="-9.71641"/>
+        <atom id="a24" elementType="C" x2="19.9739" y2="-10.1979"/>
+        <atom id="a25" elementType="C" x2="13.9065" y2="-9.73499"/>
+        <atom id="a26" elementType="C" x2="13.0415" y2="-10.2414"/>
+        <atom id="a27" elementType="C" x2="12.1622" y2="-8.74843"/>
+        <atom id="a28" elementType="C" x2="12.174" y2="-9.74982"/>
     </atomArray>
     <bondArray>
         <bond atomRefs2="a2 a0" order="2"/>
