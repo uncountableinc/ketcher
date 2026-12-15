@@ -30,25 +30,25 @@ const testCasesForOpeningFiles = [
     firstFile: 'Molfiles-V2000/glutamine.mol',
     secondFile: 'Molfiles-V2000/cyclopentyl.mol',
     atomType: 'O',
-    atomId: 20,
+    atomId: 9,
   },
   {
     firstFile: 'Molfiles-V2000/cyclopentyl.mol',
     secondFile: 'Rxn-V2000/reaction-3.rxn',
     atomType: 'C',
-    atomId: 16,
+    atomId: 4,
   },
   {
     firstFile: 'Molfiles-V2000/glutamine.mol',
     secondFile: 'SMILES/1840-cyclopentyl.smi',
     atomType: 'O',
-    atomId: 20,
+    atomId: 9,
   },
   {
     firstFile: 'Molfiles-V2000/glutamine.mol',
     secondFile: 'KET/simple-chain.ket',
     atomType: 'O',
-    atomId: 20,
+    atomId: 9,
   },
 ];
 
