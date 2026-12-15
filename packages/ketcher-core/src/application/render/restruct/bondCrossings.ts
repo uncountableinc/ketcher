@@ -245,16 +245,16 @@ export function visibleLinePieces(
 }
 
 export function sameCrossingGaps(
-  a: CrossingGap[] | undefined,
-  b: CrossingGap[] | undefined,
+  a: CrossingGap[],
+  b: CrossingGap[],
+  tolerance: number,
 ) {
-  const left = a ?? [];
-  const right = b ?? [];
+  const close = (x: number, y: number) => Math.abs(x - y) <= tolerance;
   return (
-    left.length === right.length &&
-    left.every(
+    a.length === b.length &&
+    a.every(
       (gap, index) =>
-        gap.from === right[index].from && gap.to === right[index].to,
+        close(gap.from, b[index].from) && close(gap.to, b[index].to),
     )
   );
 }

@@ -663,7 +663,7 @@
     },
     {
       "key": "bond-crossing-render",
-      "summary": "Draw the back bond of each crossing in pieces in the editor, with the gap of the crossing rule, and redraw every bond whose gap changes.",
+      "summary": "Draw the back bond of each crossing in pieces in the editor, with the gap of the crossing rule, and redraw each bond whose gap moves more than 0.001 B. Keep the KET bond order until the topology changes.",
       "verdict": "reapply",
       "covered": "jest __tests__/unc-regression/crossing-bond-render.test.ts",
       "commits": [],

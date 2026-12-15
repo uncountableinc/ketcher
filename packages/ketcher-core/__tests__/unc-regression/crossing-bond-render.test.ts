@@ -112,6 +112,16 @@ function pieces(struct: Struct, bondId: number): number {
   );
 }
 
+function bondPath(struct: Struct, bondId: number) {
+  const bond = struct.bonds.get(bondId);
+  if (!bond) throw new Error(`no bond ${bondId}`);
+  const path = document.querySelector(
+    `path[data-testid="bond"][data-fromatomid="${bond.begin}"][data-toatomid="${bond.end}"]`,
+  );
+  if (!path) throw new Error(`bond ${bondId} is not drawn`);
+  return path;
+}
+
 // A horizontal bond from (0, 0) to (2, 0) and a vertical bond from (1, -1)
 // to (1, 1), in two molecules. The horizontal bond comes first in KET order.
 function cross(horizontal: Partial<Bond> = {}, vertical: Partial<Bond> = {}) {
@@ -267,5 +277,52 @@ describe('crossing bond rendering', () => {
 
     expect(pieces(struct, h)).toBe(1);
     expect(pieces(struct, v)).toBe(1);
+  });
+
+  it('keeps the drawn back bond when a drag step elsewhere changes B a little', () => {
+    const { struct, h } = cross();
+    const far = addBond(struct, addAtom(struct, 10, 0), addAtom(struct, 11, 0));
+    const restruct = render(struct);
+    const drawn = bondPath(struct, h);
+    expect(pieces(struct, h)).toBe(2);
+
+    const farBond = struct.bonds.get(far);
+    const farEnd = farBond && struct.atoms.get(farBond.end);
+    if (!farBond || !farEnd) throw new Error('no far bond');
+    farEnd.pp = farEnd.pp.add(new Vec2(0.01, 0));
+    restruct.markAtom(farBond.end, 1);
+    restruct.markBond(far, 1);
+    restruct.update(false);
+
+    expect(document.body.contains(drawn)).toBe(true);
+    expect(pieces(struct, h)).toBe(2);
+  });
+
+  it('orders the crossing bonds again when an undo moves a bond to the end of the bond order', () => {
+    const struct = new Struct();
+    const left = addAtom(struct, 0, 0);
+    const right = addAtom(struct, 2, 0);
+    const top = addAtom(struct, 1, -1);
+    const bottom = addAtom(struct, 1, 1);
+    const corner = addAtom(struct, 3, 1.5);
+    const h = addBond(struct, left, right);
+    const v = addBond(struct, top, bottom);
+    // Two more bonds join h and v in one molecule and cross neither.
+    addBond(struct, right, corner);
+    addBond(struct, corner, bottom);
+    const restruct = render(struct);
+    expect(pieces(struct, h)).toBe(2);
+    expect(pieces(struct, v)).toBe(1);
+
+    // An undo of a bond delete adds the bond again at the end of the order.
+    const horizontal = struct.bonds.get(h);
+    if (!horizontal) throw new Error('no horizontal bond');
+    struct.bonds.delete(h);
+    struct.bonds.set(h, horizontal);
+    restruct.markBond(h, 1);
+    restruct.update(false);
+
+    expect(pieces(struct, h)).toBe(1);
+    expect(pieces(struct, v)).toBe(2);
   });
 });
