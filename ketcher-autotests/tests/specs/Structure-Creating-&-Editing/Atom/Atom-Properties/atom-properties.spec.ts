@@ -146,7 +146,7 @@ test.describe('Atom Properties', () => {
       The selected carbon atom isn`t changed with 'Na' atom symbol.
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).fillLabel('Na');
@@ -161,7 +161,7 @@ test.describe('Atom Properties', () => {
       The selected carbon atom is changed with 'Sb' atom symbol.
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
 
@@ -312,18 +312,18 @@ test.describe('Atom Properties', () => {
       'Molfiles-V2000/benzene-and-cyclopentadiene.mol',
     );
     await page.keyboard.down('Shift');
-    await getAtomLocator(page, { atomLabel: 'N', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'N', atomId: 10 }).click({
       force: true,
     });
-    await getAtomLocator(page, { atomLabel: 'O', atomId: 13 }).click({
+    await getAtomLocator(page, { atomLabel: 'O', atomId: 2 }).click({
       force: true,
     });
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 11 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).click({
       force: true,
     });
     await page.keyboard.up('Shift');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 11 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -358,7 +358,7 @@ test.describe('Atom Properties', () => {
       The selected carbon atom does not changed.
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
 
@@ -398,7 +398,7 @@ test.describe('Atom Properties', () => {
       'Molfiles-V2000/benzene-ring-with-alias.mol',
     );
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
 
@@ -415,7 +415,7 @@ test.describe('Atom Properties', () => {
       Nitrogen = 7, Oxygen = 8
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -442,7 +442,7 @@ test.describe('Atom Properties', () => {
       - "Not list (checkbox)" should be added
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).selectAtomType(AtomType.List);
@@ -457,7 +457,7 @@ test.describe('Atom Properties', () => {
       - new item "Special" (input field) and "edit" icon should be added
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).selectAtomType(AtomType.Special);
@@ -475,7 +475,7 @@ test.describe('Atom Properties', () => {
       The '2-' symbol appears near the selected atom on top-right side.
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -483,7 +483,7 @@ test.describe('Atom Properties', () => {
     });
     await takeEditorScreenshot(page);
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -491,7 +491,7 @@ test.describe('Atom Properties', () => {
     });
     await takeEditorScreenshot(page);
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -508,7 +508,7 @@ test.describe('Atom Properties', () => {
       The 'Apply' button becomes disabled.
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).fillCharge('A');
@@ -524,7 +524,7 @@ test.describe('Atom Properties', () => {
       The 'Apply' button becomes disabled.
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).fillCharge('9999');
@@ -626,7 +626,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).fillIsotope('18');
@@ -643,7 +643,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 1 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -660,7 +660,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 1 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).fillIsotope('b');
@@ -675,7 +675,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 1 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).fillIsotope('-88');
@@ -785,7 +785,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).selectValence(Valence.Three);
@@ -802,7 +802,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 1 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -871,7 +871,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).selectRadical(Radical.Monoradical);
@@ -891,7 +891,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 1 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -927,7 +927,7 @@ test.describe('Atom Properties', () => {
       page,
       'Molfiles-V2000/chain-with-radicals.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 11 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -943,19 +943,19 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).click({
       force: true,
       delay: 2000,
     });
     await LabelEditDialog(page).setLabel('O.');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
       delay: 2000,
     });
     await LabelEditDialog(page).setLabel('N:');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).click({
       force: true,
       delay: 2000,
     });
@@ -1014,7 +1014,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).expandQuerySpecific();
@@ -1034,7 +1034,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 1 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1070,7 +1070,7 @@ test.describe('Atom Properties', () => {
       page,
       'Molfiles-V2000/chain-with-ring-bond-count.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 11 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1087,19 +1087,19 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).click({
       force: true,
       delay: 2000,
     });
     await LabelEditDialog(page).setLabel('15s^^2-');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
       delay: 2000,
     });
     await LabelEditDialog(page).setLabel('209Pb:2+');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).click({
       force: true,
       delay: 2000,
     });
@@ -1156,42 +1156,42 @@ test.describe('Atom Properties', () => {
       Description: Ring bond count atom property is displayed as specified from the menu item.
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { RingBondCount: RingBondCount.As_Drawn },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 1 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { RingBondCount: RingBondCount.Zero },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { RingBondCount: RingBondCount.Two },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { RingBondCount: RingBondCount.Three },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 11 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 4 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { RingBondCount: RingBondCount.Four },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1219,7 +1219,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).expandQuerySpecific();
@@ -1237,7 +1237,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1253,14 +1253,14 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { HCount: HCount.Two },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1293,7 +1293,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1313,7 +1313,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).expandQuerySpecific();
@@ -1333,7 +1333,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1349,14 +1349,14 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { SubstitutionCount: SubstitutionCount.Two },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1392,7 +1392,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1410,7 +1410,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).expandQuerySpecific();
@@ -1428,7 +1428,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1447,7 +1447,7 @@ test.describe('Atom Properties', () => {
       'Molfiles-V2000/chain-with-unsaturated.mol',
     );
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1463,7 +1463,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).dblclick({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -1493,7 +1493,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
       delay: 2000,
     });
@@ -1607,7 +1607,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).expandReactionFlags();
@@ -1625,7 +1625,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({

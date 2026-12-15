@@ -533,7 +533,7 @@ test.describe('Rotation', () => {
     });
     const targetAtom = getAtomLocator(page, {
       atomLabel: 'C',
-      atomId: 32,
+      atomId: 7,
     });
     await takeElementScreenshot(page, targetAtom, { padding: 100 });
   });
@@ -550,7 +550,7 @@ test.describe('Rotation', () => {
     await selectAllStructuresOnCanvas(page);
     const targetAtom = getAtomLocator(page, {
       atomLabel: 'C',
-      atomId: 32,
+      atomId: 7,
     });
     const screenBeforeRotation = await takeElementScreenshot(page, targetAtom, {
       padding: 150,
@@ -645,7 +645,7 @@ test.describe('Rotation', () => {
     await openFileAndAddToCanvas(page, chainWithDoubleBond);
     const coordinatesToStartSelection = 70;
     const smallShift = 20;
-    const doubleBond = getBondLocator(page, { bondId: 18 });
+    const doubleBond = getBondLocator(page, { bondId: 6 });
     const box = await doubleBond.boundingBox();
     if (!box) throw new Error('Bond bounding box not found');
     const centerX = box.x + box.width / 2;
@@ -670,7 +670,7 @@ test.describe('Rotation', () => {
     const coordinatesToStartSelection = 90;
     const smallShift = 15;
 
-    const stereoBond = getBondLocator(page, { bondId: 14, bondStereo: 1 });
+    const stereoBond = getBondLocator(page, { bondId: 6, bondStereo: 1 });
     const box = await stereoBond.boundingBox();
     if (!box) throw new Error('Bond bounding box not found');
     const centerX = box.x + box.width / 2;

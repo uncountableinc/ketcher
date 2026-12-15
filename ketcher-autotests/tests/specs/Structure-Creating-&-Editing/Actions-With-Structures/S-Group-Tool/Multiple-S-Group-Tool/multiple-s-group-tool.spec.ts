@@ -45,7 +45,7 @@ test.describe('Multiple S-Group tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -62,7 +62,7 @@ test.describe('Multiple S-Group tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
-    await getBondLocator(page, { bondId: 9 }).click({ force: true });
+    await getBondLocator(page, { bondId: 3 }).click({ force: true });
     await SGroupPropertiesDialog(page).setOptions({
       Type: TypeOption.MultipleGroup,
       RepeatCount: '88',
@@ -91,7 +91,7 @@ test.describe('Multiple S-Group tool', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true },
     );
     await selectAllStructuresOnCanvas(page);
@@ -110,7 +110,7 @@ test.describe('Multiple S-Group tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/multiple-group.ket');
     await LeftToolbar(page).sGroup();
-    const point = await getBondLocator(page, { bondId: 9 });
+    const point = await getBondLocator(page, { bondId: 3 });
     await ContextMenu(page, point).click(MicroBondOption.EditSGroup);
     await SGroupPropertiesDialog(page).setRepeatCountValue('99');
     await SGroupPropertiesDialog(page).apply();
@@ -125,7 +125,7 @@ test.describe('Multiple S-Group tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/multiple-group.ket');
     await RightToolbar(page).clickAtom(Atom.Oxygen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await CommonLeftToolbar(page).areaSelectionTool();
@@ -141,7 +141,7 @@ test.describe('Multiple S-Group tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/multiple-group.ket');
     await CommonLeftToolbar(page).erase();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -183,7 +183,7 @@ test.describe('Multiple S-Group tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/multiple-group.ket');
     await LeftToolbar(page).selectRGroupTool(RGroupType.RGroupLabel);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await RGroupDialog(page).setRGroupLabels(RGroup.R8);
@@ -331,7 +331,7 @@ test.describe('Multiple S-Group tool', () => {
     });
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true, secondary: true },
     );
     await takeEditorScreenshot(page);

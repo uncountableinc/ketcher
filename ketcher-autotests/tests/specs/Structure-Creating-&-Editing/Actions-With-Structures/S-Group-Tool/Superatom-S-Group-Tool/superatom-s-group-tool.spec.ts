@@ -53,7 +53,7 @@ test.describe('Superatom S-Group tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -70,7 +70,7 @@ test.describe('Superatom S-Group tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
-    await getBondLocator(page, { bondId: 9 }).click({ force: true });
+    await getBondLocator(page, { bondId: 3 }).click({ force: true });
     await SGroupPropertiesDialog(page).setOptions({
       Type: TypeOption.Superatom,
       Name: 'Test@!#$%12345',
@@ -118,7 +118,7 @@ test.describe('Superatom S-Group tool', () => {
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/superatom.mol');
     await expandAbbreviation(page, getAbbreviationLocator(page, { name: 'w' }));
     await RightToolbar(page).clickAtom(Atom.Oxygen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -133,7 +133,7 @@ test.describe('Superatom S-Group tool', () => {
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/superatom.mol');
     await expandAbbreviation(page, getAbbreviationLocator(page, { name: 'w' }));
     await CommonLeftToolbar(page).erase();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -168,7 +168,7 @@ test.describe('Superatom S-Group tool', () => {
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/superatom.mol');
     await expandAbbreviation(page, getAbbreviationLocator(page, { name: 'w' }));
     await BottomToolbar(page).clickRing(RingButton.Benzene);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -185,7 +185,7 @@ test.describe('Superatom S-Group tool', () => {
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/superatom.mol');
     await expandAbbreviation(page, getAbbreviationLocator(page, { name: 'w' }));
     await LeftToolbar(page).selectRGroupTool(RGroupType.RGroupLabel);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -203,7 +203,7 @@ test.describe('Superatom S-Group tool', () => {
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/superatom.mol');
     await expandAbbreviation(page, getAbbreviationLocator(page, { name: 'w' }));
     await atomToolbar.clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await EditAbbreviationDialog(page).removeAbbreviation();

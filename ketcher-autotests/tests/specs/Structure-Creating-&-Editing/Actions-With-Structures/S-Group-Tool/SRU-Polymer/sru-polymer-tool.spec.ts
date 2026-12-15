@@ -50,7 +50,7 @@ test.describe('SRU Polymer tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -68,7 +68,7 @@ test.describe('SRU Polymer tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
-    await getBondLocator(page, { bondId: 9 }).click({ force: true });
+    await getBondLocator(page, { bondId: 3 }).click({ force: true });
     await SGroupPropertiesDialog(page).setOptions({
       Type: TypeOption.SRUPolymer,
       PolymerLabel: 'A',
@@ -111,7 +111,7 @@ test.describe('SRU Polymer tool', () => {
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/sru-polymer.mol');
     await LeftToolbar(page).sGroup();
-    const point = await getBondLocator(page, { bondId: 17 });
+    const point = await getBondLocator(page, { bondId: 3 });
     await ContextMenu(page, point).click(MicroBondOption.EditSGroup);
     await SGroupPropertiesDialog(page).selectRepeatPattern(
       RepeatPatternOption.HeadToHead,
@@ -128,7 +128,7 @@ test.describe('SRU Polymer tool', () => {
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/sru-polymer.mol');
     await LeftToolbar(page).sGroup();
-    const point = await getBondLocator(page, { bondId: 17 });
+    const point = await getBondLocator(page, { bondId: 3 });
     await ContextMenu(page, point).click(MicroBondOption.EditSGroup);
     await SGroupPropertiesDialog(page).selectRepeatPattern(
       RepeatPatternOption.EitherUnknown,
@@ -145,7 +145,7 @@ test.describe('SRU Polymer tool', () => {
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/sru-polymer.mol');
     await LeftToolbar(page).sGroup();
-    const point = await getBondLocator(page, { bondId: 17 });
+    const point = await getBondLocator(page, { bondId: 3 });
     await ContextMenu(page, point).click(MicroBondOption.EditSGroup);
     await SGroupPropertiesDialog(page).setPolymerLabelValue('A');
     await SGroupPropertiesDialog(page).selectRepeatPattern(
@@ -164,7 +164,7 @@ test.describe('SRU Polymer tool', () => {
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/sru-polymer.mol');
     await RightToolbar(page).clickAtom(Atom.Oxygen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await CommonLeftToolbar(page).areaSelectionTool();
@@ -180,7 +180,7 @@ test.describe('SRU Polymer tool', () => {
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/sru-polymer.mol');
     await CommonLeftToolbar(page).erase();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -220,7 +220,7 @@ test.describe('SRU Polymer tool', () => {
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/sru-polymer.mol');
     await BottomToolbar(page).clickRing(RingButton.Benzene);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await CommonLeftToolbar(page).areaSelectionTool();
@@ -243,7 +243,7 @@ test.describe('SRU Polymer tool', () => {
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/sru-polymer.mol');
     await LeftToolbar(page).selectRGroupTool(RGroupType.RGroupLabel);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await RGroupDialog(page).setRGroupLabels(RGroup.R12);

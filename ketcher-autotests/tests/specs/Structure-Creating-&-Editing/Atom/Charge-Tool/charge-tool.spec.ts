@@ -65,7 +65,7 @@ test.describe('Charge tool', () => {
     await getAtomLocator(page, { atomLabel: 'S' }).first().click({
       force: true,
     });
-    await getAtomLocator(page, { atomLabel: 'O', atomId: 20 }).click({
+    await getAtomLocator(page, { atomLabel: 'O', atomId: 8 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -80,7 +80,7 @@ test.describe('Charge tool', () => {
     When you click outside atom atoms are not changed.
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/heteroatoms.mol');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 14 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).hover({
       force: true,
     });
     await page.keyboard.press('Shift++');
@@ -98,7 +98,7 @@ test.describe('Charge tool', () => {
     When you click outside atom atoms are not changed.
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/heteroatoms.mol');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 14 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).hover({
       force: true,
     });
     await page.keyboard.press('-');

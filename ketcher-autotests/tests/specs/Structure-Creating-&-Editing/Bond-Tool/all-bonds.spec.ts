@@ -587,7 +587,7 @@ test.describe('Bond Tool', () => {
     await clickOnCanvas(page, point.x, point.y, { from: 'pageCenter' });
     await dragMouseTo(page, x + 50, y);
     await takeEditorScreenshot(page);
-    const point1 = await getBondLocator(page, { bondId: 13 });
+    const point1 = await getBondLocator(page, { bondId: 6 });
     await ContextMenu(page, point1).click(MicroBondOption.EditSelectedBonds);
     await BondPropertiesDialog(page).selectBondTopology(
       BondTopologyOption.Ring,

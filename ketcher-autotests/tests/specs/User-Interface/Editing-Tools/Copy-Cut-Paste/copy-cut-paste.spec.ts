@@ -270,7 +270,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     Description: After the clicking the Copy button, the selected object not disappears.
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/query-features.mol');
-    await getBondLocator(page, { bondId: 30 }).click({ force: true });
+    await getBondLocator(page, { bondId: 0 }).click({ force: true });
     await MoleculesTopToolbar(page).copy();
     await takeEditorScreenshot(page);
   });

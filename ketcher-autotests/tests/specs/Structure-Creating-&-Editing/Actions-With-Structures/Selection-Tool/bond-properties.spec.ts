@@ -43,7 +43,7 @@ test.describe('Bond Properties', () => {
       Reacting Center - 'Unmarked'.
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getBondLocator(page, { bondId: 7 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 1 }).dblclick({ force: true });
     await takeEditorScreenshot(page);
   });
 
@@ -64,7 +64,7 @@ test.describe('Bond Properties', () => {
         (first letters of the bond types in the list).
       */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-    await getBondLocator(page, { bondId: 7 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 1 }).dblclick({ force: true });
     await BondPropertiesDialog(page).bondTypeDropdown.click();
     let i = 0;
     while (i < 5) {
@@ -96,7 +96,7 @@ test.describe('Bond Properties', () => {
         (first letters of the bond types in the list).
       */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-    await getBondLocator(page, { bondId: 7 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 1 }).dblclick({ force: true });
     await BondPropertiesDialog(page).bondTypeDropdown.click();
     let i = 0;
     while (i < 2) {
@@ -121,7 +121,7 @@ test.describe('Bond Properties', () => {
         (first letters of the bond types in the list).
       */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-    await getBondLocator(page, { bondId: 7 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 1 }).dblclick({ force: true });
     await BondPropertiesDialog(page).bondTypeDropdown.click();
     let i = 0;
     while (i < 2) {
@@ -155,7 +155,7 @@ test.describe('Bond Properties', () => {
             *.mol file is correctly opened in Ketcher, applied bond property is correctly represented.
           */
       await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-      await getBondLocator(page, { bondId: 7 }).dblclick({ force: true });
+      await getBondLocator(page, { bondId: 1 }).dblclick({ force: true });
       await BondPropertiesDialog(page).setOptions({
         type: type[1] as BondTypeOption,
       });
@@ -169,7 +169,7 @@ test.describe('Bond Properties', () => {
           *.mol file is correctly opened in Ketcher, applied bond property is correctly represented.
         */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-    await getBondLocator(page, { bondId: 8 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 2 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       type: BondTypeOption.Double,
     });
@@ -183,7 +183,7 @@ test.describe('Bond Properties', () => {
      * */
 
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-    await getBondLocator(page, { bondId: 8 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 2 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       type: BondTypeOption.Double,
     });
@@ -208,7 +208,7 @@ test.describe('Bond Properties', () => {
           User is able to select the Topology by typing the E, C, R letters.
         */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-    await getBondLocator(page, { bondId: 7 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 1 }).dblclick({ force: true });
     await BondPropertiesDialog(page).bondTopologyDropdown.click();
     let i = 0;
     while (i < 2) {
@@ -237,7 +237,7 @@ test.describe('Bond Properties', () => {
           User is able to select the Topology by typing the E, C, R letters.
         */
       await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-      await getBondLocator(page, { bondId: 7 }).dblclick({ force: true });
+      await getBondLocator(page, { bondId: 1 }).dblclick({ force: true });
       await BondPropertiesDialog(page).bondTopologyDropdown.click();
       await page.keyboard.press(letter);
       await takeEditorScreenshot(page);
@@ -257,16 +257,16 @@ test.describe('Bond Properties', () => {
         */
 
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-    await getBondLocator(page, { bondId: 8 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 2 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       topology: BondTopologyOption.Ring,
     });
-    await getBondLocator(page, { bondId: 6 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 0 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       topology: BondTopologyOption.Chain,
     });
 
-    await getBondLocator(page, { bondId: 11 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 5 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       topology: BondTopologyOption.Chain,
     });
@@ -291,7 +291,7 @@ test.describe('Bond Properties', () => {
       'Molfiles-V2000/mol_1461_to_open-expected.mol',
     );
 
-    await getBondLocator(page, { bondId: 6 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 0 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       topology: BondTopologyOption.Either,
     });
@@ -311,7 +311,7 @@ test.describe('Bond Properties', () => {
         */
 
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-    await getBondLocator(page, { bondId: 7 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 1 }).dblclick({ force: true });
     await BondPropertiesDialog(page).bondReactingCenterDropdown.click();
     let i = 0;
     while (i < 2) {
@@ -340,7 +340,7 @@ test.describe('Bond Properties', () => {
           User is able to select the Topology by typing the E, C, R letters.
         */
       await openFileAndAddToCanvas(page, 'Molfiles-V2000/benzene.mol');
-      await getBondLocator(page, { bondId: 7 }).dblclick({ force: true });
+      await getBondLocator(page, { bondId: 1 }).dblclick({ force: true });
       await BondPropertiesDialog(page).bondReactingCenterDropdown.click();
       await page.keyboard.press(letter);
       await takeEditorScreenshot(page);
@@ -357,7 +357,7 @@ test.describe('Bond Properties', () => {
     BondReactingCenterOption.Unmarked,
   ];
 
-  const bondIds = [22, 18, 19, 24, 25, 26, 20];
+  const bondIds = [4, 0, 1, 6, 7, 8, 2];
 
   test(`Change 'Reacting Center' field value - 1/2 edit and save`, async ({
     page,
@@ -392,12 +392,12 @@ test.describe('Bond Properties', () => {
         reactingCenter: rCOptions[i],
       });
     }
-    await getBondLocator(page, { bondId: 29 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 11 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       reactingCenter: BondReactingCenterOption.Center,
     });
 
-    await getBondLocator(page, { bondId: 29 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 11 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       reactingCenter: BondReactingCenterOption.Unmarked,
     });
@@ -423,7 +423,7 @@ test.describe('Bond Properties', () => {
       page,
       'Rxn-V2000/rxn-1463-to-open-expected.rxn',
     );
-    await getBondLocator(page, { bondId: 29 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 11 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       reactingCenter: BondReactingCenterOption.Center,
     });
@@ -446,7 +446,7 @@ test.describe('Bond Properties', () => {
 
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/mol_2926_to_open.mol');
     await selectAllStructuresOnCanvas(page);
-    await getBondLocator(page, { bondId: 10 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 0 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       type: BondTypeOption.Double,
     });
@@ -460,17 +460,17 @@ test.describe('Bond Properties', () => {
     await page.mouse.move(x - offset, y - offset);
     await dragMouseTo(page, x + offset, y + offset);
 
-    await getBondLocator(page, { bondId: 12 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 2 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       type: BondTypeOption.Single,
     });
 
-    await getBondLocator(page, { bondId: 12 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 2 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       topology: BondTopologyOption.Chain,
     });
 
-    await getBondLocator(page, { bondId: 12 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 2 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       reactingCenter: BondReactingCenterOption.Center,
     });
@@ -489,21 +489,21 @@ test.describe('Bond Properties', () => {
 
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/mol_2926_to_open.mol');
 
-    await getBondLocator(page, { bondId: 11 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 1 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       type: BondTypeOption.Double,
       topology: BondTopologyOption.Chain,
       reactingCenter: BondReactingCenterOption.Center,
     });
 
-    await getBondLocator(page, { bondId: 13 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 3 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       type: BondTypeOption.SingleUp,
       topology: BondTopologyOption.Ring,
       reactingCenter: BondReactingCenterOption.NoChange,
     });
 
-    await getBondLocator(page, { bondId: 15 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 5 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       type: BondTypeOption.SingleUp,
       topology: BondTopologyOption.Chain,
@@ -532,7 +532,7 @@ test.describe('Bond Properties', () => {
       page,
       'Molfiles-V2000/mol_1465_to_open-expected.mol',
     );
-    await getBondLocator(page, { bondId: 16 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 6 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       type: BondTypeOption.SingleUp,
       topology: BondTopologyOption.Chain,
@@ -572,7 +572,7 @@ test.describe('Bond Properties', () => {
       page,
       'Rxn-V2000/rxn-1465-to-open-expected.rxn',
     );
-    await getBondLocator(page, { bondId: 31 }).dblclick({ force: true });
+    await getBondLocator(page, { bondId: 15 }).dblclick({ force: true });
     await BondPropertiesDialog(page).setOptions({
       type: BondTypeOption.Double,
     });
