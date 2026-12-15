@@ -401,7 +401,7 @@ test.describe('Data S-Group tool', () => {
 
     await openFileAndAddToCanvas(page, 'KET/chain-with-name-and-value.ket');
     await atomToolbar.clickAtom(Atom.Oxygen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await CommonLeftToolbar(page).areaSelectionTool();
@@ -417,7 +417,7 @@ test.describe('Data S-Group tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain-with-name-and-value.ket');
     await CommonLeftToolbar(page).erase();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -439,7 +439,7 @@ test.describe('Data S-Group tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain-with-name-and-value.ket');
     await LeftToolbar(page).selectRGroupTool(RGroupType.RGroupLabel);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await RGroupDialog(page).setRGroupLabels(RGroup.R8);

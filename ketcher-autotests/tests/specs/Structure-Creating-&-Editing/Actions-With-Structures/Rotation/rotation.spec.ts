@@ -577,7 +577,7 @@ test.describe('Rotation', () => {
     */
     const targetAtom = getAtomLocator(page, {
       atomLabel: 'C',
-      atomId: 32,
+      atomId: 7,
     });
     await openFileAndAddToCanvas(
       page,
@@ -597,7 +597,7 @@ test.describe('Rotation', () => {
     */
     const targetAtom = getAtomLocator(page, {
       atomLabel: 'C',
-      atomId: 32,
+      atomId: 7,
     });
     await openFileAndAddToCanvas(
       page,
