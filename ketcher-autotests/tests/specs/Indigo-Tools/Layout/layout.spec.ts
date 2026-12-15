@@ -42,7 +42,7 @@ test.describe('Indigo Tools - Layout', () => {
     );
     const coordinatesToStartSelection = 70;
     const smallShift = 20;
-    const doubleBond = getBondLocator(page, { bondId: 18 });
+    const doubleBond = getBondLocator(page, { bondId: 6 });
     const box = await doubleBond.boundingBox();
     if (!box) throw new Error('Bond bounding box not found');
     const centerX = box.x + box.width / 2;

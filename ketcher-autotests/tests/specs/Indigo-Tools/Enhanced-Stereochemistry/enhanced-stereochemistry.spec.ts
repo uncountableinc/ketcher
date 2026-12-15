@@ -61,7 +61,7 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       page,
       'Molfiles-V2000/stereo-structure-enchanced.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await LeftToolbar(page).stereochemistry();
@@ -83,14 +83,14 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       page,
       'Molfiles-V2000/stereo-structure-enchanced.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
       selectRadioButton: EnhancedStereochemistryRadio.CreateNewOrGroup,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 20 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
@@ -108,14 +108,14 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       page,
       'Molfiles-V2000/stereo-structure-enchanced.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
       selectRadioButton: EnhancedStereochemistryRadio.CreateNewOrGroup,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
@@ -133,14 +133,14 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       page,
       'Molfiles-V2000/stereo-structure-enchanced.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
       selectRadioButton: EnhancedStereochemistryRadio.CreateNewAndGroup,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
@@ -158,7 +158,7 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       page,
       'Molfiles-V2000/stereo-structure-enchanced.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await LeftToolbar(page).stereochemistry();
@@ -239,7 +239,7 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       page,
       'Molfiles-V2000/stereo-structure-enchanced.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await LeftToolbar(page).stereochemistry();
@@ -261,14 +261,14 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       page,
       'Molfiles-V2000/stereo-structure-enchanced.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
       selectRadioButton: EnhancedStereochemistryRadio.CreateNewAndGroup,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 20 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
@@ -286,14 +286,14 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       page,
       'Molfiles-V2000/stereo-structure-enchanced.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
       selectRadioButton: EnhancedStereochemistryRadio.CreateNewAndGroup,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
@@ -317,14 +317,14 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       FileType.KET,
     );
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
       selectRadioButton: EnhancedStereochemistryRadio.CreateNewOrGroup,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
@@ -348,14 +348,14 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       FileType.KET,
     );
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
       selectRadioButton: EnhancedStereochemistryRadio.CreateNewAndGroup,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
@@ -379,14 +379,14 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       FileType.KET,
     );
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
       selectRadioButton: EnhancedStereochemistryRadio.CreateNewOrGroup,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
@@ -410,14 +410,14 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       FileType.KET,
     );
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
       selectRadioButton: EnhancedStereochemistryRadio.CreateNewOrGroup,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
@@ -441,14 +441,14 @@ test.describe('Enhanced Stereochemistry Tool', () => {
       FileType.KET,
     );
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 21 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
       selectRadioButton: EnhancedStereochemistryRadio.CreateNewAndGroup,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {

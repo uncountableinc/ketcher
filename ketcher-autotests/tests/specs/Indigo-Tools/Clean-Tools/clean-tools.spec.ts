@@ -295,7 +295,7 @@ test.describe('Indigo Tools - Clean Tools', () => {
     );
     const coordinatesToStartSelection = 70;
     const smallShift = 20;
-    const doubleBond = getBondLocator(page, { bondId: 18 });
+    const doubleBond = getBondLocator(page, { bondId: 6 });
     const box = await doubleBond.boundingBox();
     if (!box) throw new Error('Bond bounding box not found');
     const centerX = box.x + box.width / 2;
@@ -322,7 +322,7 @@ test.describe('Indigo Tools - Clean Tools', () => {
     );
     const coordinatesToStartSelection = 70;
     const smallShift = 20;
-    const doubleBond = getBondLocator(page, { bondId: 18 });
+    const doubleBond = getBondLocator(page, { bondId: 5 });
     const box = await doubleBond.boundingBox();
     if (!box) throw new Error('Bond bounding box not found');
     const centerX = box.x + box.width / 2;
@@ -416,7 +416,7 @@ test.describe('Indigo Tools - Clean Tools', () => {
       'Molfiles-V2000/distorted-r-group-structure.mol',
     );
     // to select R18 R-Group atom
-    await getAtomLocator(page, { atomLabel: 'R#', atomId: 71 }).click();
+    await getAtomLocator(page, { atomLabel: 'R#', atomId: 33 }).click();
     await IndigoFunctionsToolbar(page).cleanUp();
     await takeEditorScreenshot(page, { maxDiffPixelRatio: 0.05 });
   });
