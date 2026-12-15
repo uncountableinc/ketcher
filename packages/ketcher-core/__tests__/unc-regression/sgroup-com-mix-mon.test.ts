@@ -73,6 +73,15 @@ describe('formulation S-groups survive KET deserialization', () => {
     expect(sgroup.data.subscript).toBe('comp');
     expect(sgroup.data.compno).toBe('2');
   });
+
+  // Indigo 1.50 writes the component number as componentOrder. The fork routes
+  // every MOL load through Indigo, so a COM read from a molfile SNC line
+  // arrives with this key.
+  it('loads the component number from the Indigo componentOrder key', () => {
+    const sgroup = deserializeSGroup({ type: 'COM', componentOrder: 2 });
+
+    expect(sgroup.data.compno).toBe(2);
+  });
 });
 
 describe('formulation S-groups survive a KET round trip', () => {
