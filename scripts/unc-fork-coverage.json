@@ -181,7 +181,7 @@
       "key": "context-menu-capture",
       "summary": "Right-click capture and context-menu placement inside the editor.",
       "verdict": "reapply",
-      "covered": "playwright tests/specs/unc-regression/context-menu.spec.ts",
+      "covered": "playwright tests/specs/unc-regression/context-menu.spec.ts; chromium-popup context-menu specs cover the stacking above a host dialog",
       "commits": [
         "bf79b6f0c",
         "259898396",
@@ -193,6 +193,7 @@
       "files": [
         "packages/ketcher-react/src/contexify.css",
         "packages/ketcher-react/src/index.tsx",
+        "packages/ketcher-react/src/script/ui/views/components/ContextMenu/ContextMenu.module.less",
         "packages/ketcher-react/src/script/ui/views/components/ContextMenu/ContextMenu.tsx",
         "packages/ketcher-react/src/script/ui/views/components/ContextMenu/ContextMenuTrigger.tsx"
       ]
