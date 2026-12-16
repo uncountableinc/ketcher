@@ -214,6 +214,7 @@ locator-timeout	specs/Structure-Creating-&-Editing/Chain-Tool/chain-tool-actions
 locator-timeout	specs/Structure-Creating-&-Editing/SMARTS-attributes/Bond-attributes/bond-attributes.spec.ts	["Checking bond attributes in SMARTS format"]	Setting custom query - any OR double
 locator-timeout	specs/Structure-Creating-&-Editing/Simple-Objects/simple-objects-draw-line.spec.ts	["draw and highlight line"]	Simple Objects - Edit Line - Moving
 locator-timeout	specs/Structure-Creating-&-Editing/Simple-Objects/simple-objects-draw-line.spec.ts	["draw and highlight line"]	drawing and highlighting
+locator-timeout	specs/Structure-Creating-&-Editing/Simple-Objects/simple-objects-draw-rectangle.spec.ts	["Draw Rectangle"]	Simple Object - Edit the Rectangle - changing size
 locator-timeout	specs/Structure-Creating-&-Editing/Text-Tool/text-tools-modification-and-manipulation.spec.ts	["Text tools test cases"]	 Selection of a text object and a structure
 locator-timeout	specs/Templates/Custom-Templates/custom-templates.spec.ts	["Open Ketcher"]	Case - Custom Templates scroll reveals later tiles
 locator-timeout	specs/Templates/Custom-Templates/custom-templates.spec.ts	["Open Ketcher"]	Custom Templates - Window UI
