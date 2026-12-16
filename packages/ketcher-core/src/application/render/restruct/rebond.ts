@@ -419,7 +419,6 @@ class ReBond extends ReObject {
   ): void {
     const bond = restruct.molecule.bonds.get(bid);
     if (!bond || isBondHidden(restruct.molecule, bond)) return;
-    checkStereoBold(bid, this, restruct);
     ReBond.bondRecalc(this, restruct, options);
     setDoubleBondShift(this, restruct.molecule);
   }
@@ -437,6 +436,7 @@ class ReBond extends ReObject {
     const hb2 = hb2Id === undefined ? null : struct.halfBonds.get(hb2Id);
 
     if (hb1Id === undefined || hb2Id === undefined || !hb1 || !hb2) return;
+    checkStereoBold(bid, this, restruct);
     const isSnapping = restruct.isSnappingBond(bid);
     this.path = getBondPath(restruct, this, hb1, hb2, isSnapping);
     this.rbb = util.relBox(this.path.getBBox());
