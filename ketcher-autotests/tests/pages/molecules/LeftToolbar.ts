@@ -39,6 +39,55 @@ export const LeftToolbar = (page: Page) => {
     addImageButton: page.getByTestId('images'),
   };
 
+  const dropdown = page.getByTestId('multi-tool-dropdown');
+  const dropdownActionTimeout = 5000;
+  const maxDropdownAttempts = 5;
+
+  // The editor closes an open dropdown on a debounced update after a canvas
+  // change, and the expand icon toggles a dropdown closed while another menu is
+  // open. So reopen the dropdown until it stays open for the option click.
+  const retryDropdownAction = async (action: () => Promise<void>) => {
+    let lastError: unknown;
+    for (let attempt = 0; attempt < maxDropdownAttempts; attempt++) {
+      try {
+        await action();
+        return;
+      } catch (error) {
+        lastError = error;
+        console.warn('Toolbar dropdown closed before the action, retrying...');
+      }
+    }
+    throw new Error(
+      `Toolbar dropdown action failed after ${maxDropdownAttempts} attempts.`,
+      { cause: lastError },
+    );
+  };
+
+  const openDropdown = async (toolButton: Locator) => {
+    if (!(await dropdown.isVisible())) {
+      await toolButton
+        .getByTestId('dropdown-expand')
+        .click({ timeout: dropdownActionTimeout });
+    }
+    await dropdown.waitFor({
+      state: 'visible',
+      timeout: dropdownActionTimeout,
+    });
+  };
+
+  const expandDropdown = async (toolButton: Locator) => {
+    await retryDropdownAction(() => openDropdown(toolButton));
+  };
+
+  const selectDropdownOption = async (toolButton: Locator, option: string) => {
+    await retryDropdownAction(async () => {
+      await openDropdown(toolButton);
+      await dropdown
+        .getByTestId(option)
+        .click({ timeout: dropdownActionTimeout });
+    });
+  };
+
   return {
     ...locators,
 
@@ -119,31 +168,24 @@ export const LeftToolbar = (page: Page) => {
     },
 
     async expandReactionMappingToolsDropdown() {
-      const reactionMappingToolbar = page.getByTestId('multi-tool-dropdown');
-
-      await locators.reactionMappingToolsButton
-        .getByTestId('dropdown-expand')
-        .click();
-      await reactionMappingToolbar.waitFor({ state: 'visible' });
+      await expandDropdown(locators.reactionMappingToolsButton);
     },
 
     async selectReactionMappingTool(
       reactionMappingType: ReactionMappingType = ReactionMappingType.ReactionMapping,
     ) {
-      await this.expandReactionMappingToolsDropdown();
-      await page.getByTestId(reactionMappingType).first().click();
+      await selectDropdownOption(
+        locators.reactionMappingToolsButton,
+        reactionMappingType,
+      );
     },
 
     async expandShapeToolsDropdown() {
-      const shapeToolbar = page.getByTestId('multi-tool-dropdown');
-
-      await locators.shapeToolsButton.getByTestId('dropdown-expand').click();
-      await shapeToolbar.waitFor({ state: 'visible' });
+      await expandDropdown(locators.shapeToolsButton);
     },
 
     async selectShapeTool(shapeType: ShapeType) {
-      await this.expandShapeToolsDropdown();
-      await page.getByTestId(shapeType).first().click();
+      await selectDropdownOption(locators.shapeToolsButton, shapeType);
     },
 
     async text() {
