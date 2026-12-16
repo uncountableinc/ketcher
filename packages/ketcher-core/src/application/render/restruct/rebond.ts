@@ -405,8 +405,8 @@ class ReBond extends ReObject {
     return rect.attr(highlightStyle);
   }
 
-  // Computes the geometry that show() reads. show() calls it before it draws
-  // the bond.
+  // Computes the geometry that show() reads. ReStruct.showBonds calls it for
+  // each changed bond before it draws the bond.
   updateGeometry(
     restruct: ReStruct,
     bid: number,
@@ -414,6 +414,7 @@ class ReBond extends ReObject {
   ): void {
     const bond = restruct.molecule.bonds.get(bid);
     if (!bond || isBondHidden(restruct.molecule, bond)) return;
+    checkStereoBold(bid, this, restruct);
     ReBond.bondRecalc(this, restruct, options);
     setDoubleBondShift(this, restruct.molecule);
   }
@@ -424,8 +425,6 @@ class ReBond extends ReObject {
     const bond = restruct.molecule.bonds.get(bid);
     if (!bond || isBondHidden(struct, bond)) return;
 
-    this.updateGeometry(restruct, bid, options);
-
     const paper = render.paper;
     const hb1Id = this.b.hb1;
     const hb2Id = this.b.hb2;
@@ -433,7 +432,6 @@ class ReBond extends ReObject {
     const hb2 = hb2Id === undefined ? null : struct.halfBonds.get(hb2Id);
 
     if (hb1Id === undefined || hb2Id === undefined || !hb1 || !hb2) return;
-    checkStereoBold(bid, this, restruct);
     const isSnapping = restruct.isSnappingBond(bid);
     this.path = getBondPath(restruct, this, hb1, hb2, isSnapping);
     this.rbb = util.relBox(this.path.getBBox());
