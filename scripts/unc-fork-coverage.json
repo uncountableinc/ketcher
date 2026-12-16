@@ -662,6 +662,17 @@
       ]
     },
     {
+      "key": "bond-crossing-cut-draw",
+      "summary": "Draw each line of a single, double, triple, aromatic, Any, or haptic bond in visible pieces around the gaps of an optional crossing cut, and keep the bond path unchanged when no cut is passed.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-draw.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/draw.ts",
+        "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
+      ]
+    },
+    {
       "key": "render-cache-key-and-lru",
       "summary": "Key rendered structures by an explicit list of their fields and their options, and evict old entries from the bounded cache.",
       "verdict": "reapply",

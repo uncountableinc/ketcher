@@ -8,6 +8,7 @@ const HAPTIC_LEVEL_TOLERANCE = 0.05;
 const ENDPOINT_TOLERANCE = 0.01;
 const PARALLEL_SINE = 1e-6;
 const MAX_CELLS_PER_SEGMENT = 16;
+const ROUNDING_PIECE_SHARE = 1e-9;
 
 export interface CrossingSegment {
   begin: Vec2;
@@ -26,6 +27,15 @@ export interface CrossingSegment {
 export interface CrossingGap {
   from: number;
   to: number;
+}
+
+// Sorted gaps along the unit axis from axisBegin. minPieceLength is the line
+// width, because round caps draw a shorter piece as a dot.
+export interface CrossingCut {
+  axisBegin: Vec2;
+  axisDir: Vec2;
+  gaps: CrossingGap[];
+  minPieceLength: number;
 }
 
 export function crossingRank(crossing: BondCrossing | null | undefined) {
@@ -200,4 +210,41 @@ export function findCrossingGaps(
   });
 
   return gaps.map(mergeGaps);
+}
+
+// As in the Indigo drawLineWithGaps, each line of a bond loses the same axis
+// interval.
+export function visibleLinePieces(
+  a: Vec2,
+  b: Vec2,
+  cut: CrossingCut | null | undefined,
+): [Vec2, Vec2][] {
+  if (!cut?.gaps.length) return [[a, b]];
+  const sa = Vec2.dot(a.sub(cut.axisBegin), cut.axisDir);
+  const sb = Vec2.dot(b.sub(cut.axisBegin), cut.axisDir);
+  if (Math.abs(sb - sa) < PARALLEL_SINE) return [[a, b]];
+
+  const forward = sa < sb;
+  const first = forward ? a : b;
+  const last = forward ? b : a;
+  const s0 = Math.min(sa, sb);
+  const s1 = Math.max(sa, sb);
+  const at = (s: number) => {
+    const f = (s - s0) / (s1 - s0);
+    return Vec2.lc2(first, 1 - f, last, f);
+  };
+
+  const minPiece = Math.max(
+    cut.minPieceLength,
+    ROUNDING_PIECE_SHARE * (s1 - s0),
+  );
+  const pieces: [Vec2, Vec2][] = [];
+  let start = s0;
+  cut.gaps.forEach((gap) => {
+    if (gap.to <= start || gap.from >= s1) return;
+    if (gap.from - start > minPiece) pieces.push([at(start), at(gap.from)]);
+    start = gap.to;
+  });
+  if (s1 - start > minPiece) pieces.push([at(start), last]);
+  return pieces;
 }
