@@ -30,7 +30,7 @@ test.describe('Fragment selection tool', () => {
     await CommonLeftToolbar(page).areaSelectionTool(
       SelectionToolType.Structure,
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 4 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -57,7 +57,7 @@ test.describe('Fragment selection tool', () => {
     await page.keyboard.down('Shift');
     await getPlusLocator(page).nth(1).click({ force: true });
     await getArrowLocator(page, {}).nth(0).click({ force: true });
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 29 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
       force: true,
     });
     await dragMouseTo(page, 300, 200);

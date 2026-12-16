@@ -375,7 +375,7 @@ test.describe('Atom Properties', () => {
       The selected carbon atom is changed with typed text.
     */
     await openFileAndAddToCanvas(page, 'KET/benzene-ring-with-two-atoms.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
 
@@ -738,7 +738,7 @@ test.describe('Atom Properties', () => {
       Description: The 'Isotope' 18O added. Number colored in red as Oxygen atom.
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 1 }).click({
       force: true,
       delay: 2000,
     });
@@ -1113,35 +1113,35 @@ test.describe('Atom Properties', () => {
       Description: Ring bond count atom property is displayed as specified from the menu item.
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { RingBondCount: RingBondCount.As_Drawn },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 1 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { RingBondCount: RingBondCount.Zero },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { RingBondCount: RingBondCount.Two },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
       QuerySpecificProperties: { RingBondCount: RingBondCount.Three },
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 11 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 4 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).setOptions({
@@ -1590,7 +1590,7 @@ test.describe('Atom Properties', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 7 }).dblclick({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).dblclick({
       force: true,
     });
     await AtomPropertiesDialog(page).expandReactionFlags();

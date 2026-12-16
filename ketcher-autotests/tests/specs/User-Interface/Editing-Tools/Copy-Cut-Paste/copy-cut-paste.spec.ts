@@ -180,7 +180,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     */
     await openFileAndAddToCanvas(page, 'Rxn-V2000/reaction-dif-prop.rxn');
     await waitForRender(page, async () => {
-      await getAtomLocator(page, { atomLabel: 'C', atomId: 24 }).click({
+      await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
         force: true,
       });
     });
@@ -204,7 +204,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     */
     await openFileAndAddToCanvas(page, 'Rxn-V2000/reaction-dif-prop.rxn');
     await waitForRender(page, async () => {
-      await getBondLocator(page, { bondId: 18 }).click({ force: true });
+      await getBondLocator(page, { bondId: 0 }).click({ force: true });
     });
     await cutToClipboardByKeyboard(page, { delay: INPUT_DELAY });
     await pasteFromClipboardByKeyboard(page, { delay: INPUT_DELAY });
@@ -330,7 +330,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     */
     await openFileAndAddToCanvas(page, 'Rxn-V2000/reaction-dif-prop.rxn');
     await waitForRender(page, async () => {
-      await getAtomLocator(page, { atomLabel: 'C', atomId: 23 }).click({
+      await getAtomLocator(page, { atomLabel: 'C', atomId: 4 }).click({
         force: true,
       });
     });
