@@ -1,6 +1,7 @@
 import {
   crossingRank,
   findCrossingGaps,
+  visibleLinePieces,
   type CrossingSegment,
 } from 'application/render/restruct/bondCrossings';
 import { BondCrossing } from 'domain/entities/bond';
@@ -49,6 +50,34 @@ describe('crossing bond rule', () => {
     expect(crossingRank(BondCrossing.BACK)).toBe(-1);
     expect(crossingRank(null)).toBe(0);
     expect(crossingRank(undefined)).toBe(0);
+  });
+
+  describe('visible line pieces', () => {
+    const cut = {
+      axisBegin: new Vec2(0, 0),
+      axisDir: new Vec2(1, 0),
+      gaps: [{ from: 0.4, to: 0.6 }],
+    };
+
+    it('returns the whole line when no cut is present', () => {
+      expect(visibleLinePieces(new Vec2(0, 0), new Vec2(1, 0), null)).toEqual([
+        [new Vec2(0, 0), new Vec2(1, 0)],
+      ]);
+    });
+
+    it('removes the cut interval from a line', () => {
+      expect(visibleLinePieces(new Vec2(0, 0), new Vec2(1, 0), cut)).toEqual([
+        [new Vec2(0, 0), new Vec2(0.4, 0)],
+        [new Vec2(0.6, 0), new Vec2(1, 0)],
+      ]);
+    });
+
+    it('preserves the gap when the line endpoints are reversed', () => {
+      expect(visibleLinePieces(new Vec2(1, 0), new Vec2(0, 0), cut)).toEqual([
+        [new Vec2(0, 0), new Vec2(0.4, 0)],
+        [new Vec2(0.6, 0), new Vec2(1, 0)],
+      ]);
+    });
   });
 
   it('cuts the earlier bond in KET order on a tie', () => {
