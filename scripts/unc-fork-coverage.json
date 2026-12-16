@@ -613,8 +613,7 @@
       "commits": [],
       "files": [
         "packages/ketcher-core/src/application/render/restruct/boldBondGeometry.ts",
-        "packages/ketcher-core/src/application/render/restruct/rebond.ts",
-        "packages/ketcher-core/src/application/render/restruct/restruct.ts"
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts"
       ]
     },
     {
