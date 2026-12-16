@@ -8,6 +8,7 @@ const HAPTIC_LEVEL_TOLERANCE = 0.05;
 const ENDPOINT_TOLERANCE = 0.01;
 const PARALLEL_SINE = 1e-6;
 const MAX_CELLS_PER_SEGMENT = 16;
+const ROUNDING_PIECE_SHARE = 1e-9;
 
 export interface CrossingSegment {
   begin: Vec2;
@@ -28,6 +29,14 @@ export interface CrossingGap {
   to: number;
 }
 
+// Sorted gaps along the unit axis from axisBegin. minPieceLength is the line
+// width, because round caps draw a shorter piece as a dot.
+export interface CrossingCut {
+  axisBegin: Vec2;
+  axisDir: Vec2;
+  gaps: CrossingGap[];
+  minPieceLength: number;
+}
 export function crossingRank(crossing: BondCrossing | null | undefined) {
   if (crossing === BondCrossing.FRONT) return 1;
   if (crossing === BondCrossing.BACK) return -1;
@@ -202,17 +211,8 @@ export function findCrossingGaps(
   return gaps.map(mergeGaps);
 }
 
-// The gaps of one drawn bond, as distances along the axis that starts at
-// axisBegin and runs along the unit vector axisDir.
-export interface CrossingCut {
-  axisBegin: Vec2;
-  axisDir: Vec2;
-  gaps: CrossingGap[];
-}
-
-// Returns the visible pieces of the line from a to b. Each line of a double,
-// triple, or aromatic bond projects onto the bond axis, so all of them lose
-// the same interval, as in the Indigo drawLineWithGaps.
+// As in the Indigo drawLineWithGaps, each line of a bond loses the same axis
+// interval.
 export function visibleLinePieces(
   a: Vec2,
   b: Vec2,
@@ -233,13 +233,17 @@ export function visibleLinePieces(
     return Vec2.lc2(first, 1 - f, last, f);
   };
 
+  const minPiece = Math.max(
+    cut.minPieceLength,
+    ROUNDING_PIECE_SHARE * (s1 - s0),
+  );
   const pieces: [Vec2, Vec2][] = [];
   let start = s0;
   cut.gaps.forEach((gap) => {
     if (gap.to <= start || gap.from >= s1) return;
-    if (gap.from > start) pieces.push([at(start), at(gap.from)]);
+    if (gap.from - start > minPiece) pieces.push([at(start), at(gap.from)]);
     start = gap.to;
   });
-  if (start < s1) pieces.push([at(start), last]);
+  if (s1 - start > minPiece) pieces.push([at(start), last]);
   return pieces;
 }

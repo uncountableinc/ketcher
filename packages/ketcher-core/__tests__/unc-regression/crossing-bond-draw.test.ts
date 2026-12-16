@@ -8,16 +8,11 @@ import {
 import type { HalfBond } from 'domain/entities/halfBond';
 import { Vec2 } from 'domain/entities/vec2';
 
-/*
- * The bond draw primitives take an optional crossing cut. With a cut, each
- * line of the bond loses the gap interval along the bond axis. Without a cut,
- * each primitive builds the same path as before.
- */
-
 const cut: CrossingCut = {
   axisBegin: new Vec2(0, 0),
   axisDir: new Vec2(1, 0),
   gaps: [{ from: 0.4, to: 0.6 }],
+  minPieceLength: 0,
 };
 
 const options = {
@@ -72,6 +67,29 @@ describe('crossing bond draw primitives', () => {
         [new Vec2(0, 0), new Vec2(0.4, 0)],
         [new Vec2(0.6, 0), new Vec2(1, 0)],
       ]);
+    });
+
+    it('drops a piece shorter than the minimum piece length', () => {
+      expect(
+        visibleLinePieces(new Vec2(0.35, 0.1), new Vec2(1, 0.1), {
+          ...cut,
+          minPieceLength: 0.1,
+        }),
+      ).toEqual([[new Vec2(0.6, 0.1), new Vec2(1, 0.1)]]);
+    });
+
+    it('leaves no rounding sliver when a gap runs to the line end', () => {
+      // The projected end of this line is one rounding step past its length.
+      const end = new Vec2(3, 5);
+      const length = end.length();
+      const pieces = visibleLinePieces(new Vec2(0, 0), end, {
+        axisBegin: new Vec2(0, 0),
+        axisDir: end.normalized(),
+        gaps: [{ from: length / 2, to: length }],
+        minPieceLength: 0,
+      });
+      expect(pieces).toHaveLength(1);
+      expect(pieces[0][0]).toEqual(new Vec2(0, 0));
     });
   });
 
@@ -183,5 +201,22 @@ describe('crossing bond draw primitives', () => {
         cut,
       ),
     ).toEqual([cutStroke(0.05), cutStroke(-0.05)]);
+  });
+
+  it('cuts the dashed lines of a query aromatic bond', () => {
+    const dash = [0.1, 0.1];
+    const [dashed, solid] = draw.aromaticBondPaths(
+      new Vec2(0, 0.05),
+      new Vec2(0, -0.05),
+      new Vec2(1, 0.05),
+      new Vec2(1, -0.05),
+      1,
+      dash,
+      cut,
+    );
+    expect(solid).toBe(cutStroke(-0.05));
+    const xs = [...dashed.matchAll(/M ([\d.]+) ,/g)].map((m) => Number(m[1]));
+    expect(xs.some((x) => x > 0.4 && x < 0.6)).toBe(false);
+    expect(xs).toHaveLength(4);
   });
 });

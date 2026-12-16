@@ -68,6 +68,7 @@ export function updateBondCrossingCuts(restruct: ReStruct): void {
         axisBegin: segment.begin,
         axisDir: segment.end.sub(segment.begin).normalized(),
         gaps: gaps[index],
+        minPieceLength: 2 * segment.halfWidth,
       });
     });
   }
