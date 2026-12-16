@@ -102,6 +102,7 @@ class ReStruct {
   private readonly ccFragmentType: Pool<number> = new Pool();
 
   private structChanged = false;
+  private bondCrossingChanged = false;
   public needRecalculateVisibleAtomsAndBonds = false;
 
   // TWIMC, Those maps are accessed via dynamic names, using static maps field + 'Changed' string
@@ -396,10 +397,15 @@ class ReStruct {
     });
 
     this.structChanged = false;
+    this.bondCrossingChanged = false;
   }
 
   markItemRemoved(): void {
     this.structChanged = true;
+  }
+
+  markBondCrossingChanged(): void {
+    this.bondCrossingChanged = true;
   }
 
   markBond(bid: number, mark: number): void {
@@ -995,19 +1001,12 @@ class ReStruct {
   showBonds(): void {
     const options = this.render.options;
 
-    if (this.bondsChanged.size > 0) {
+    if (this.bondsChanged.size > 0 || this.bondCrossingChanged) {
       this.bondsChanged.forEach((_value, bid) => {
         this.bonds.get(bid)?.updateGeometry(this, bid, options);
       });
       updateBondCrossingCuts(this);
     }
-
-    this.bondsChanged.forEach((_value, bid) => {
-      const bond = this.bonds.get(bid);
-      if (bond) {
-        bond.updateGeometry(this, bid, options);
-      }
-    });
 
     this.bondsChanged.forEach((_value, bid) => {
       const bond = this.bonds.get(bid);

@@ -69,6 +69,7 @@ class BondDelete extends BaseOperation {
     });
     restruct.clearVisel(rebond.visel);
     restruct.bonds.delete(bid);
+    restruct.markBondCrossingChanged();
     restruct.markItemRemoved();
 
     const structBond = struct.bonds.get(bid);
