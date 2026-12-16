@@ -969,7 +969,7 @@ test.describe('Templates - Functional Group Tools3', () => {
     await cutToClipboardByKeyboard(page);
     await pasteFromClipboardByKeyboard(page);
     await waitForRender(page, async () => {
-      await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).click({
+      await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).click({
         force: true,
       });
     });

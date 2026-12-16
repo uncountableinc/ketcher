@@ -238,7 +238,7 @@ test.describe('Template Manupulations', () => {
       waitForMergeInitialization: true,
     });
     await BottomToolbar(page).clickRing(RingButton.Benzene);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 25 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).hover({
       force: true,
     });
     await dragMouseTo(page, 300, 300);
