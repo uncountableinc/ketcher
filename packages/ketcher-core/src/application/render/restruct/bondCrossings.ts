@@ -28,14 +28,6 @@ export interface CrossingGap {
   to: number;
 }
 
-// The gaps of one drawn bond, as distances along the axis that starts at
-// axisBegin and runs along the unit vector axisDir.
-export interface CrossingCut {
-  axisBegin: Vec2;
-  axisDir: Vec2;
-  gaps: CrossingGap[];
-}
-
 export function crossingRank(crossing: BondCrossing | null | undefined) {
   if (crossing === BondCrossing.FRONT) return 1;
   if (crossing === BondCrossing.BACK) return -1;
@@ -208,6 +200,14 @@ export function findCrossingGaps(
   });
 
   return gaps.map(mergeGaps);
+}
+
+// The gaps of one drawn bond, as distances along the axis that starts at
+// axisBegin and runs along the unit vector axisDir.
+export interface CrossingCut {
+  axisBegin: Vec2;
+  axisDir: Vec2;
+  gaps: CrossingGap[];
 }
 
 // Returns the visible pieces of the line from a to b. Each line of a double,

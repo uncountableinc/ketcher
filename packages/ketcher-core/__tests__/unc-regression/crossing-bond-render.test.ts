@@ -1,0 +1,279 @@
+import { ReStruct, Render } from 'application/render';
+import type { RenderOptions } from 'application/render/render.types';
+import {
+  AttachmentGroup,
+  Atom,
+  Bond,
+  BondCrossing,
+  Struct,
+  Vec2,
+} from 'domain/entities';
+
+/*
+ * The editor draws the back bond of each crossing in pieces, with the gap the
+ * crossing rule finds (crossing-bond-rule.test.ts), so it matches the Indigo
+ * thumbnails and exports.
+ */
+
+type SvgSvgElementWithRaphaelMethods = SVGSVGElement & {
+  createSVGMatrix: () => DOMMatrix;
+  createSVGPoint: () => DOMPoint;
+};
+
+const option = {
+  microModeScale: 20,
+  width: 100,
+  height: 100,
+} as RenderOptions;
+
+function mockSvgGeometry() {
+  const svgSvgElement = globalThis.SVGSVGElement
+    .prototype as unknown as SvgSvgElementWithRaphaelMethods;
+  const identity = {
+    a: 1,
+    b: 0,
+    c: 0,
+    d: 1,
+    e: 0,
+    f: 0,
+    inverse() {
+      return this;
+    },
+    multiply() {
+      return this;
+    },
+    translate() {
+      return this;
+    },
+    scale() {
+      return this;
+    },
+    rotate() {
+      return this;
+    },
+  };
+  svgSvgElement.createSVGMatrix = () => identity as unknown as DOMMatrix;
+  svgSvgElement.createSVGPoint = () =>
+    ({
+      x: 0,
+      y: 0,
+      matrixTransform() {
+        return this;
+      },
+    }) as unknown as DOMPoint;
+  // An empty box, so no atom label clips a bond end in these tests.
+  globalThis.SVGElement.prototype.getBBox = () =>
+    ({ x: 0, y: 0, width: 0, height: 0 }) as DOMRect;
+}
+
+function addAtom(struct: Struct, x: number, y: number, label = 'C') {
+  return struct.atoms.add(new Atom({ label, pp: new Vec2(x, y) }));
+}
+
+function addBond(
+  struct: Struct,
+  begin: number,
+  end: number,
+  attrs: Partial<Bond> = {},
+): number {
+  const bond = new Bond({
+    begin,
+    end,
+    type: Bond.PATTERN.TYPE.SINGLE,
+    ...attrs,
+  });
+  const bondId = struct.bonds.add(bond);
+  struct.bondInitHalfBonds(bondId, bond);
+  return bondId;
+}
+
+function render(struct: Struct) {
+  struct.initNeighbors();
+  struct.setImplicitHydrogen();
+  struct.markFragments();
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const restruct = new ReStruct(struct, new Render(container, option));
+  restruct.update(true);
+  return restruct;
+}
+
+// The number of separate pieces each line of the bond is drawn in.
+function pieces(struct: Struct, bondId: number): number {
+  const bond = struct.bonds.get(bondId);
+  if (!bond) throw new Error(`no bond ${bondId}`);
+  return Array.from(
+    document.querySelectorAll(
+      `path[data-testid="bond"][data-fromatomid="${bond.begin}"][data-toatomid="${bond.end}"]`,
+    ),
+  ).reduce(
+    (count, path) => count + (path.getAttribute('d')?.match(/M/g)?.length ?? 0),
+    0,
+  );
+}
+
+// A horizontal bond from (0, 0) to (2, 0) and a vertical bond from (1, -1)
+// to (1, 1), in two molecules. The horizontal bond comes first in KET order.
+function cross(horizontal: Partial<Bond> = {}, vertical: Partial<Bond> = {}) {
+  const struct = new Struct();
+  const h = addBond(struct, addAtom(struct, 0, 0), addAtom(struct, 2, 0), {
+    ...horizontal,
+  });
+  const v = addBond(struct, addAtom(struct, 1, -1), addAtom(struct, 1, 1), {
+    ...vertical,
+  });
+  return { struct, h, v };
+}
+
+describe('crossing bond rendering', () => {
+  beforeEach(mockSvgGeometry);
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('cuts the earlier bond in KET order and keeps the later bond whole', () => {
+    const { struct, h, v } = cross();
+    render(struct);
+
+    expect(pieces(struct, h)).toBe(2);
+    expect(pieces(struct, v)).toBe(1);
+  });
+
+  it('puts a Front bond in front of a later bond', () => {
+    const { struct, h, v } = cross({ crossing: BondCrossing.FRONT });
+    render(struct);
+
+    expect(pieces(struct, h)).toBe(1);
+    expect(pieces(struct, v)).toBe(2);
+  });
+
+  it('puts a Back bond behind an earlier bond', () => {
+    const { struct, h, v } = cross({}, { crossing: BondCrossing.BACK });
+    render(struct);
+
+    expect(pieces(struct, h)).toBe(1);
+    expect(pieces(struct, v)).toBe(2);
+  });
+
+  it('cuts both lines of a double back bond', () => {
+    const { struct, h } = cross({ type: Bond.PATTERN.TYPE.DOUBLE });
+    render(struct);
+
+    expect(pieces(struct, h)).toBe(4);
+  });
+
+  it('cuts every line of a triple back bond', () => {
+    const { struct, h } = cross({ type: Bond.PATTERN.TYPE.TRIPLE });
+    render(struct);
+
+    expect(pieces(struct, h)).toBe(6);
+  });
+
+  it('keeps a wedge back bond whole', () => {
+    const { struct, h, v } = cross({ stereo: Bond.PATTERN.STEREO.UP });
+    render(struct);
+
+    expect(pieces(struct, h)).toBe(1);
+    expect(pieces(struct, v)).toBe(1);
+  });
+
+  it('cuts one gap for each crossing bond', () => {
+    const struct = new Struct();
+    const h = addBond(struct, addAtom(struct, 0, 0), addAtom(struct, 4, 0));
+    addBond(struct, addAtom(struct, 1, -1), addAtom(struct, 1, 1));
+    addBond(struct, addAtom(struct, 3, -1), addAtom(struct, 3, 1));
+    render(struct);
+
+    expect(pieces(struct, h)).toBe(3);
+  });
+
+  it('leaves bonds that share an atom whole', () => {
+    const struct = new Struct();
+    const centre = addAtom(struct, 0, 0);
+    const a = addBond(struct, centre, addAtom(struct, 1, 0));
+    const b = addBond(struct, centre, addAtom(struct, 0, 1));
+    render(struct);
+
+    expect(pieces(struct, a)).toBe(1);
+    expect(pieces(struct, b)).toBe(1);
+  });
+
+  it('puts a ring bond in front of the later haptic line when the ring is above the metal', () => {
+    const struct = new Struct();
+    const ring = [
+      [0, 0],
+      [2, 0],
+      [2, 2],
+      [0, 2],
+    ].map(([x, y]) => addAtom(struct, x, y));
+    const ringBonds = ring.map((atom, index) =>
+      addBond(struct, atom, ring[(index + 1) % ring.length]),
+    );
+    const group = struct.addAttachmentGroup(
+      new AttachmentGroup({ atomIds: ring }),
+    );
+    // Page y grows downwards, so the metal is below the ring. Its line to the
+    // group centre crosses the lower ring bond.
+    const metal = addAtom(struct, 1, 4, 'Fe');
+    const haptic = addBond(struct, metal, group, {
+      type: Bond.PATTERN.TYPE.HAPTIC,
+    });
+    render(struct);
+
+    expect(pieces(struct, ringBonds[2])).toBe(1);
+    expect(pieces(struct, haptic)).toBe(2);
+  });
+
+  it('puts the haptic line in front when the ring is below the metal', () => {
+    const struct = new Struct();
+    const ring = [
+      [0, 0],
+      [2, 0],
+      [2, 2],
+      [0, 2],
+    ].map(([x, y]) => addAtom(struct, x, y));
+    const ringBonds = ring.map((atom, index) =>
+      addBond(struct, atom, ring[(index + 1) % ring.length]),
+    );
+    const group = struct.addAttachmentGroup(
+      new AttachmentGroup({ atomIds: ring }),
+    );
+    const metal = addAtom(struct, 1, -2, 'Fe');
+    const haptic = addBond(struct, metal, group, {
+      type: Bond.PATTERN.TYPE.HAPTIC,
+    });
+    render(struct);
+
+    expect(pieces(struct, ringBonds[0])).toBe(2);
+    expect(pieces(struct, haptic)).toBe(1);
+  });
+
+  it('orders the crossing bonds again when an undo moves a bond to the end of the bond order', () => {
+    const struct = new Struct();
+    const left = addAtom(struct, 0, 0);
+    const right = addAtom(struct, 2, 0);
+    const top = addAtom(struct, 1, -1);
+    const bottom = addAtom(struct, 1, 1);
+    const corner = addAtom(struct, 3, 1.5);
+    const h = addBond(struct, left, right);
+    const v = addBond(struct, top, bottom);
+    // Two more bonds join h and v in one molecule and cross neither.
+    addBond(struct, right, corner);
+    addBond(struct, corner, bottom);
+    const restruct = render(struct);
+    expect(pieces(struct, h)).toBe(2);
+    expect(pieces(struct, v)).toBe(1);
+
+    // An undo of a bond delete adds the bond again at the end of the order.
+    const horizontal = struct.bonds.get(h);
+    if (!horizontal) throw new Error('no horizontal bond');
+    struct.bonds.delete(h);
+    struct.bonds.set(h, horizontal);
+    restruct.markBond(h, 1);
+    restruct.update(false);
+
+    expect(pieces(struct, h)).toBe(1);
+    expect(pieces(struct, v)).toBe(2);
+  });
+});

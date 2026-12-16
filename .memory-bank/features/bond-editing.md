@@ -9,6 +9,7 @@ Spec: [openspec/specs/bond-editing/spec.md](../../openspec/specs/bond-editing/sp
 - This is a **molecules-mode** feature. In macromolecules mode only single (covalent) and hydrogen bonds connect monomers, via a dedicated bond flow (see [macromolecules](./macromolecules.md)).
 - Bonds inside an abbreviated group / functional group cannot be edited until the abbreviation is removed.
 - A bond crossing override persists in KET. Other formats omit the override and use automatic crossing order.
+- The editor finds the crossing gaps on each redraw. When bonds cross, the renderer uses the KET bond order and draws supported back bonds in pieces, while unsupported bond types keep their existing drawing.
 
 ## Related
 
