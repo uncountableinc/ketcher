@@ -249,31 +249,23 @@ describe('crossing bond rendering', () => {
     expect(pieces(struct, haptic)).toBe(1);
   });
 
-  it('orders the crossing bonds again when an undo moves a bond to the end of the bond order', () => {
-    const struct = new Struct();
-    const left = addAtom(struct, 0, 0);
-    const right = addAtom(struct, 2, 0);
-    const top = addAtom(struct, 1, -1);
-    const bottom = addAtom(struct, 1, 1);
-    const corner = addAtom(struct, 3, 1.5);
-    const h = addBond(struct, left, right);
-    const v = addBond(struct, top, bottom);
-    // Two more bonds join h and v in one molecule and cross neither.
-    addBond(struct, right, corner);
-    addBond(struct, corner, bottom);
+  it('redraws a bond that did not move when the bond in front moves away', () => {
+    const { struct, h, v } = cross();
     const restruct = render(struct);
     expect(pieces(struct, h)).toBe(2);
-    expect(pieces(struct, v)).toBe(1);
 
-    // An undo of a bond delete adds the bond again at the end of the order.
-    const horizontal = struct.bonds.get(h);
-    if (!horizontal) throw new Error('no horizontal bond');
-    struct.bonds.delete(h);
-    struct.bonds.set(h, horizontal);
-    restruct.markBond(h, 1);
+    const vertical = struct.bonds.get(v);
+    if (!vertical) throw new Error('no vertical bond');
+    [vertical.begin, vertical.end].forEach((atomId) => {
+      const atom = struct.atoms.get(atomId);
+      if (!atom) throw new Error('no atom');
+      atom.pp = atom.pp.add(new Vec2(5, 0));
+      restruct.markAtom(atomId, 1);
+    });
+    restruct.markBond(v, 1);
     restruct.update(false);
 
     expect(pieces(struct, h)).toBe(1);
-    expect(pieces(struct, v)).toBe(2);
+    expect(pieces(struct, v)).toBe(1);
   });
 });
