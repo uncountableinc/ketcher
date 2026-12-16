@@ -99,9 +99,9 @@ function chain(type: number, display?: BondDisplay) {
   const end = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(2, 0) }));
   const right = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(3, 1) }));
   addBond(struct, left, begin);
-  addBond(struct, begin, end, { type, display });
+  const middleBond = addBond(struct, begin, end, { type, display });
   addBond(struct, end, right);
-  return { struct, begin, end };
+  return { struct, begin, end, middleBond };
 }
 
 function lineCommands(d: string): number {
@@ -178,6 +178,30 @@ describe('explicit bold bond rendering', () => {
 
     expect(paths).toHaveLength(1);
     expect(lineCommands(paths[0].d)).toBe(3);
+  });
+
+  it('keeps the bond path stable when geometry updates before drawing', () => {
+    const { struct, begin, end, middleBond } = chain(Bond.PATTERN.TYPE.DOUBLE);
+    struct.initNeighbors();
+    struct.setImplicitHydrogen();
+    struct.markFragments();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const restruct = new ReStruct(struct, new Render(container, option));
+
+    restruct.update(true);
+    const selector = `path[data-testid="bond"][data-fromatomid="${begin}"][data-toatomid="${end}"]`;
+    const before = Array.from(container.querySelectorAll(selector)).map(
+      (path) => path.getAttribute('d'),
+    );
+
+    restruct.markBond(middleBond, 1);
+    restruct.update(false);
+    const after = Array.from(container.querySelectorAll(selector)).map((path) =>
+      path.getAttribute('d'),
+    );
+
+    expect(after).toEqual(before);
   });
 
   it('ignores bold on a stereo or triple bond', () => {
