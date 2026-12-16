@@ -44,9 +44,31 @@ function inKetOrder(restruct: ReStruct, drawn: DrawnSegment[]) {
   );
 }
 
+function sameCrossingCut(
+  first: CrossingCut | null,
+  second: CrossingCut | null,
+): boolean {
+  if (first === second) return true;
+  if (!first || !second) return false;
+
+  return (
+    first.axisBegin.x === second.axisBegin.x &&
+    first.axisBegin.y === second.axisBegin.y &&
+    first.axisDir.x === second.axisDir.x &&
+    first.axisDir.y === second.axisDir.y &&
+    first.minPieceLength === second.minPieceLength &&
+    first.gaps.length === second.gaps.length &&
+    first.gaps.every(
+      (gap, index) =>
+        gap.from === second.gaps[index].from &&
+        gap.to === second.gaps[index].to,
+    )
+  );
+}
+
 // Finds the gap of each back bond from the current drawn geometry. A moved
 // bond can open or close a gap in a bond that did not move, so the pass reads
-// every drawn bond and redraws every bond after recalculating the cuts.
+// every drawn bond and marks only bonds whose cut changed.
 export function updateBondCrossingCuts(restruct: ReStruct): void {
   const drawn: DrawnSegment[] = [];
   restruct.bonds.forEach((reBond, bondId) => {
@@ -75,7 +97,8 @@ export function updateBondCrossingCuts(restruct: ReStruct): void {
 
   restruct.bonds.forEach((reBond, bondId) => {
     const cut = cuts.get(bondId) ?? null;
+    const changed = !sameCrossingCut(reBond.crossingCut, cut);
     reBond.crossingCut = cut;
-    restruct.markBond(bondId, 1);
+    if (changed) restruct.markBond(bondId, 1);
   });
 }
