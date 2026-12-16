@@ -180,6 +180,34 @@ describe('explicit bold bond rendering', () => {
     expect(lineCommands(paths[0].d)).toBe(3);
   });
 
+  it('keeps the first-render wide end of a wedge beside a stereo-bold wedge', () => {
+    // The shared-far bond is stereo bold, because the start-shared and
+    // tail-far bonds end at its atoms. Each bond computes its geometry while
+    // the bonds draw one by one, so the wide end of the start-shared bond on
+    // the first render depends on that order. This pins the first render.
+    const struct = new Struct();
+    const start = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(0, 0) }),
+    );
+    const shared = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(1, 0.5) }),
+    );
+    const far = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(2, 0) }));
+    const tail = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(3, 0.5) }),
+    );
+    const up = { stereo: Bond.PATTERN.STEREO.UP };
+    addBond(struct, start, shared, up);
+    addBond(struct, shared, far, up);
+    addBond(struct, tail, far, up);
+
+    const paths = renderBondPaths(struct, start, shared);
+
+    expect(paths.map((path) => path.d)).toEqual([
+      'M10,5L19.10557281,11.78885438L20.89442719,8.21114562Z',
+    ]);
+  });
+
   it('ignores bold on a stereo or triple bond', () => {
     const base = {
       customQuery: null,
