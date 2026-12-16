@@ -18,6 +18,7 @@ const cut: CrossingCut = {
   axisBegin: new Vec2(0, 0),
   axisDir: new Vec2(1, 0),
   gaps: [{ from: 0.4, to: 0.6 }],
+  minPieceLength: 0,
 };
 
 const options = {
@@ -72,6 +73,33 @@ describe('crossing bond draw primitives', () => {
         [new Vec2(0, 0), new Vec2(0.4, 0)],
         [new Vec2(0.6, 0), new Vec2(1, 0)],
       ]);
+    });
+
+    it('drops a piece shorter than the minimum piece length', () => {
+      // An inner double bond line from 0.35 to 1 keeps only 0.05 before the
+      // gap. Round line caps would draw that piece as a dot.
+      expect(
+        visibleLinePieces(new Vec2(0.35, 0.1), new Vec2(1, 0.1), {
+          ...cut,
+          minPieceLength: 0.1,
+        }),
+      ).toEqual([[new Vec2(0.6, 0.1), new Vec2(1, 0.1)]]);
+    });
+
+    it('leaves no rounding sliver when a gap runs to the line end', () => {
+      // The projection of this end point is one rounding step longer than
+      // the line, so a gap that ends at the line length left a piece of
+      // length zero, which round line caps draw as a dot.
+      const end = new Vec2(3, 5);
+      const length = end.length();
+      const pieces = visibleLinePieces(new Vec2(0, 0), end, {
+        axisBegin: new Vec2(0, 0),
+        axisDir: end.normalized(),
+        gaps: [{ from: length / 2, to: length }],
+        minPieceLength: 0,
+      });
+      expect(pieces).toHaveLength(1);
+      expect(pieces[0][0]).toEqual(new Vec2(0, 0));
     });
   });
 
@@ -183,5 +211,24 @@ describe('crossing bond draw primitives', () => {
         cut,
       ),
     ).toEqual([cutStroke(0.05), cutStroke(-0.05)]);
+  });
+
+  it('cuts the dashed lines of a query aromatic bond', () => {
+    const dash = [0.1, 0.1];
+    const [dashed, solid] = draw.aromaticBondPaths(
+      new Vec2(0, 0.05),
+      new Vec2(0, -0.05),
+      new Vec2(1, 0.05),
+      new Vec2(1, -0.05),
+      1,
+      dash,
+      cut,
+    );
+    expect(solid).toBe(cutStroke(-0.05));
+    // Dashes 0 to 0.1 and 0.2 to 0.3 before the gap, 0.6 to 0.7 and 0.8 to
+    // 0.9 after it.
+    const xs = [...dashed.matchAll(/M ([\d.]+) ,/g)].map((m) => Number(m[1]));
+    expect(xs.some((x) => x > 0.4 && x < 0.6)).toBe(false);
+    expect(xs).toHaveLength(4);
   });
 });

@@ -8,6 +8,9 @@ const HAPTIC_LEVEL_TOLERANCE = 0.05;
 const ENDPOINT_TOLERANCE = 0.01;
 const PARALLEL_SINE = 1e-6;
 const MAX_CELLS_PER_SEGMENT = 16;
+// The share of a line below which a visible piece is rounding error from the
+// projection onto the bond axis.
+const ROUNDING_PIECE_SHARE = 1e-9;
 
 export interface CrossingSegment {
   begin: Vec2;
@@ -29,11 +32,15 @@ export interface CrossingGap {
 }
 
 // The gaps of one drawn bond, as distances along the axis that starts at
-// axisBegin and runs along the unit vector axisDir.
+// axisBegin and runs along the unit vector axisDir. The gaps are sorted and do
+// not overlap, as findCrossingGaps returns them. A visible piece shorter than
+// minPieceLength is dropped, because round line caps draw it as a dot. Use
+// the line width.
 export interface CrossingCut {
   axisBegin: Vec2;
   axisDir: Vec2;
   gaps: CrossingGap[];
+  minPieceLength: number;
 }
 
 export function crossingRank(crossing: BondCrossing | null | undefined) {
@@ -233,13 +240,19 @@ export function visibleLinePieces(
     return Vec2.lc2(first, 1 - f, last, f);
   };
 
+  // The pieces of an inner double bond line can be much shorter than those
+  // of the centre line that the crossing rule sized.
+  const minPiece = Math.max(
+    cut.minPieceLength,
+    ROUNDING_PIECE_SHARE * (s1 - s0),
+  );
   const pieces: [Vec2, Vec2][] = [];
   let start = s0;
   cut.gaps.forEach((gap) => {
     if (gap.to <= start || gap.from >= s1) return;
-    if (gap.from > start) pieces.push([at(start), at(gap.from)]);
+    if (gap.from - start > minPiece) pieces.push([at(start), at(gap.from)]);
     start = gap.to;
   });
-  if (start < s1) pieces.push([at(start), last]);
+  if (s1 - start > minPiece) pieces.push([at(start), last]);
   return pieces;
 }

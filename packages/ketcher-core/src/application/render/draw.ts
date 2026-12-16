@@ -1656,7 +1656,17 @@ function makeStroke(point1: Vec2, point2: Vec2, cut?: CrossingCut | null) {
   );
 }
 
-function dashedPath(point1: Vec2, point2: Vec2, dash: number[]) {
+function dashedPath(
+  point1: Vec2,
+  point2: Vec2,
+  dash: number[],
+  cut?: CrossingCut | null,
+): string {
+  if (cut?.gaps.length) {
+    return visibleLinePieces(point1, point2, cut)
+      .map(([from, to]) => dashedPath(from, to, dash))
+      .join('');
+  }
   let t0 = 0;
   const t1 = Vec2.dist(point1, point2);
   const d = Vec2.diff(point2, point1).normalized();
@@ -1691,9 +1701,9 @@ function aromaticBondPaths(
   cut?: CrossingCut | null,
 ) {
   const l1 =
-    dash && mask & 1 ? dashedPath(a2, b2, dash) : makeStroke(a2, b2, cut);
+    dash && mask & 1 ? dashedPath(a2, b2, dash, cut) : makeStroke(a2, b2, cut);
   const l2 =
-    dash && mask & 2 ? dashedPath(a3, b3, dash) : makeStroke(a3, b3, cut);
+    dash && mask & 2 ? dashedPath(a3, b3, dash, cut) : makeStroke(a3, b3, cut);
 
   return [l1, l2];
 }
