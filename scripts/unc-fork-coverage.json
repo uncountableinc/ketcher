@@ -663,20 +663,6 @@
       ]
     },
     {
-      "key": "bond-crossing-render",
-      "summary": "Draw the back bond of each crossing in pieces in the editor, with the gap of the crossing rule, and keep unsupported bond types unchanged.",
-      "verdict": "reapply",
-      "covered": "jest __tests__/unc-regression/crossing-bond-render.test.ts",
-      "commits": [],
-      "files": [
-        "packages/ketcher-core/src/application/render/draw.ts",
-        "packages/ketcher-core/src/application/render/restruct/bondCrossingLayout.ts",
-        "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts",
-        "packages/ketcher-core/src/application/render/restruct/rebond.ts",
-        "packages/ketcher-core/src/application/render/restruct/restruct.ts"
-      ]
-    },
-    {
       "key": "bond-crossing-cut-draw",
       "summary": "Draw each line of a single, double, triple, aromatic, Any, or haptic bond in visible pieces around the gaps of an optional crossing cut, and keep the bond path unchanged when no cut is passed.",
       "verdict": "reapply",
