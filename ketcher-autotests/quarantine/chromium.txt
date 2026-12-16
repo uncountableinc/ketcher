@@ -212,6 +212,8 @@ locator-timeout	specs/Structure-Creating-&-Editing/Atom/Charge-Tool/charge-tool.
 locator-timeout	specs/Structure-Creating-&-Editing/Atom/Charge-Tool/charge-tool.spec.ts	["Charge tool"]	Check that pressing the hot button Charge Plus on an atom applies the correct charge
 locator-timeout	specs/Structure-Creating-&-Editing/Chain-Tool/chain-tool-actions.spec.ts	["Chain Tool verification"]	Chain tool - edit saved file
 locator-timeout	specs/Structure-Creating-&-Editing/SMARTS-attributes/Bond-attributes/bond-attributes.spec.ts	["Checking bond attributes in SMARTS format"]	Setting custom query - any OR double
+locator-timeout	specs/Structure-Creating-&-Editing/Simple-Objects/simple-objects-draw-line.spec.ts	["draw and highlight line"]	Simple Objects - Edit Line - Moving
+locator-timeout	specs/Structure-Creating-&-Editing/Simple-Objects/simple-objects-draw-line.spec.ts	["draw and highlight line"]	drawing and highlighting
 locator-timeout	specs/Structure-Creating-&-Editing/Text-Tool/text-tools-modification-and-manipulation.spec.ts	["Text tools test cases"]	 Selection of a text object and a structure
 locator-timeout	specs/Templates/Custom-Templates/custom-templates.spec.ts	["Open Ketcher"]	Case - Custom Templates scroll reveals later tiles
 locator-timeout	specs/Templates/Custom-Templates/custom-templates.spec.ts	["Open Ketcher"]	Custom Templates - Window UI
@@ -1083,3 +1085,4 @@ value	specs/Structure-Creating-&-Editing/Text-Tool/text-tools.spec.ts	["Text too
 value	specs/Templates/Template-Manipulations/Template-manipulations.spec.ts	["Template Manupulations"]	Save as *.mol file
 value	specs/Templates/Template-Manipulations/Template-manipulations.spec.ts	["Template Manupulations"]	Save as *.rxn file
 value	specs/User-Interface/Left-toolbar/left-toolbar-ui.spec.ts	["Left toolbar UI tests"]	left toolbar bonds verification
+value	specs/User-Interface/Left-toolbar/left-toolbar-ui.spec.ts	["Left toolbar UI tests"]	left toolbar selection tool verification
