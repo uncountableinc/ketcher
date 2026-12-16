@@ -410,8 +410,8 @@ class ReBond extends ReObject {
     return rect.attr(highlightStyle);
   }
 
-  // Computes the geometry that show() reads. ReStruct.showBonds calls it for
-  // each changed bond before it draws the bond.
+  // Computes the geometry that show() reads. show() calls it before it draws
+  // the bond.
   updateGeometry(
     restruct: ReStruct,
     bid: number,
@@ -429,6 +429,8 @@ class ReBond extends ReObject {
     const struct = restruct.molecule;
     const bond = restruct.molecule.bonds.get(bid);
     if (!bond || isBondHidden(struct, bond)) return;
+
+    this.updateGeometry(restruct, bid, options);
 
     const paper = render.paper;
     const hb1Id = this.b.hb1;
