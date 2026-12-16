@@ -291,4 +291,31 @@ describe('crossing bond rendering', () => {
 
     expect(pieces(struct, h)).toBe(1);
   });
+
+  it('redraws only bonds affected by a crossing move', () => {
+    const { struct, h, v } = cross();
+    const unrelatedBegin = addAtom(struct, 10, 0);
+    const unrelatedEnd = addAtom(struct, 12, 0);
+    const unrelated = addBond(struct, unrelatedBegin, unrelatedEnd);
+    const show = jest.spyOn(ReBond.prototype, 'show');
+    const restruct = render(struct);
+    show.mockClear();
+
+    const vertical = struct.bonds.get(v);
+    if (!vertical) throw new Error('no vertical bond');
+    [vertical.begin, vertical.end].forEach((atomId) => {
+      const atom = struct.atoms.get(atomId);
+      if (!atom) throw new Error('no atom');
+      atom.pp = atom.pp.add(new Vec2(5, 0));
+      restruct.markAtom(atomId, 1);
+    });
+    restruct.markBond(v, 1);
+    restruct.update(false);
+
+    expect(show).toHaveBeenCalledTimes(2);
+    const shownBondIds = show.mock.calls.map((call) => call[1]);
+    expect(shownBondIds).toEqual(expect.arrayContaining([h, v]));
+    expect(shownBondIds).not.toContain(unrelated);
+    show.mockRestore();
+  });
 });
