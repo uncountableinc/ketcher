@@ -105,6 +105,7 @@ class ReStruct {
   public crossingKetOrder: Map<number, number> | null = null;
 
   private structChanged = false;
+  private bondCrossingChanged = false;
   public needRecalculateVisibleAtomsAndBonds = false;
 
   // TWIMC, Those maps are accessed via dynamic names, using static maps field + 'Changed' string
@@ -399,10 +400,12 @@ class ReStruct {
     });
 
     this.structChanged = false;
+    this.bondCrossingChanged = false;
   }
 
-  markItemRemoved(): void {
+  markItemRemoved(bondCrossingChanged = false): void {
     this.structChanged = true;
+    this.bondCrossingChanged ||= bondCrossingChanged;
   }
 
   markBond(bid: number, mark: number): void {
@@ -998,19 +1001,12 @@ class ReStruct {
   showBonds(): void {
     const options = this.render.options;
 
-    if (this.bondsChanged.size > 0) {
+    if (this.bondsChanged.size > 0 || this.bondCrossingChanged) {
       this.bondsChanged.forEach((_value, bid) => {
         this.bonds.get(bid)?.updateGeometry(this, bid, options);
       });
       updateBondCrossingCuts(this);
     }
-
-    this.bondsChanged.forEach((_value, bid) => {
-      const bond = this.bonds.get(bid);
-      if (bond) {
-        bond.updateGeometry(this, bid, options);
-      }
-    });
 
     this.bondsChanged.forEach((_value, bid) => {
       const bond = this.bonds.get(bid);
