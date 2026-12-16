@@ -5,7 +5,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *    http://www.apache.org/licenses/LICENSE-2.0
+ *    https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -22,8 +22,10 @@ import {
 import { KetSerializer } from 'domain/serializers/ket/ketSerializer';
 import type { MolSerializerOptions } from 'domain/serializers/mol/mol.types';
 import type { StructService, StructServiceOptions } from 'domain/services';
+import type { Struct } from 'domain/entities/struct';
 import { KetFormatter } from './ketFormatter';
 import { ServerFormatter } from './serverFormatter';
+import { isMolfileV2000LimitExceeded } from './constants';
 
 export class FormatterFactory {
   readonly #structService: StructService;
@@ -66,17 +68,33 @@ export class FormatterFactory {
   create(
     format: SupportedFormat,
     options?: FormatterFactoryOptions,
-    // Accepted for upstream's callers only. server-format-routing sends every
-    // format except KET to the Indigo server, so the local molfile formatter
-    // this flag configured is gone and the value has nothing to affect.
-    _queryPropertiesAreUsed?: boolean,
+    _hasQueryProperties?: boolean,
+    struct?: Struct,
   ): StructFormatter {
     const [, structServiceOptions] = this.separateOptions(options);
 
     let formatter: StructFormatter;
+
     switch (format) {
       case SupportedFormat.ket: {
         formatter = new KetFormatter(new KetSerializer());
+        break;
+      }
+      case SupportedFormat.mol: {
+        // server-format-routing: the fork converts MOL on the Indigo server at
+        // every size, where upstream uses its JS V2000 formatter. V2000 cannot
+        // address more than 999 atoms/bonds, so an oversized structure goes to
+        // Indigo in auto mode, which upgrades it to V3000. A plain V2000
+        // request carries the query-property and dearomatize-on-load cases
+        // that upstream also sends to Indigo.
+        const isOversized =
+          struct !== undefined && isMolfileV2000LimitExceeded(struct);
+        formatter = new ServerFormatter(
+          this.#structService,
+          new KetSerializer(),
+          isOversized ? SupportedFormat.molAuto : format,
+          structServiceOptions,
+        );
         break;
       }
       default:

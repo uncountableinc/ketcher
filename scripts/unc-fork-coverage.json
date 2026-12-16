@@ -1,7 +1,7 @@
 {
-  "mergeBase": "f4f013e1855b71b0cbd37fc79d55b0cbe51c2371",
+  "mergeBase": "8e9e420e853e1570ec0b77ee4f260728d38e6d6f",
   "forkRef": "master",
-  "upstreamTag": "v3.18.0",
+  "upstreamTag": "v3.22.0-rc.1",
   "behaviours": [
     {
       "key": "cip-descriptors",
@@ -18,6 +18,7 @@
       "key": "contracted-abbreviation-anchor",
       "summary": "Draw a contracted abbreviation at its group centre (MAT-77406).",
       "verdict": "reapply",
+      "verdictNote": "upstream converged at the v3.19.0-rc.1 merge: #5857 (21a558872) makes getContractedPosition return the group centre for every contracted group, and ReBond draws a bond to a contracted group from that position. The fork's sgroup.ts change is gone, because upstream's centre covers the standalone case MAT-77406 fixed. The test's two bonded cases now assert the centre, which is where the bond ends. reatom.ts keeps only the null guard that replaces upstream's sgroup! assertion.",
       "covered": "jest __tests__/unc-regression/contracted-abbreviation-anchor.test.ts",
       "commits": ["9f488c2d0", "7ac136ed9", "1edf96074", "1fa3d4cb4"],
       "files": [
@@ -57,18 +58,18 @@
         "packages/ketcher-core/src/domain/serializers/ket/toKet/moleculeToKet.ts",
         "packages/ketcher-core/src/domain/serializers/mol/molfile.ts",
         "packages/ketcher-react/src/script/ui/data/schema/struct-schema.ts",
-        "packages/ketcher-react/src/script/ui/state/constants.ts"
+        "packages/ketcher-react/src/script/ui/state/constants.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/types.ts"
       ]
     },
     {
       "key": "ket-rgroup-refs",
       "summary": "Keep R-group references through a KET round trip.",
-      "verdict": "reapply",
+      "verdict": "drop",
       "covered": "jest __tests__/unc-regression/ket-rgroup-refs.test.ts",
       "commits": ["270480fe0"],
-      "files": [
-        "packages/ketcher-core/src/domain/serializers/ket/fromKet/moleculeToStruct.ts"
-      ]
+      "files": [],
+      "verdictNote": "dropped at the v3.22.0-rc.1 merge: upstream now reads (source.$refs ?? []) in rglabelToStruct, so the merge takes upstream's line. moleculeToStruct.ts still differs from upstream through sgroup-com-mix-mon. Measured, not assumed: jest __tests__/unc-regression/ket-rgroup-refs.test.ts passes with upstream's line."
     },
     {
       "key": "indigo-hydrogen-label-default",
@@ -76,7 +77,10 @@
       "verdict": "reapply",
       "covered": "jest __tests__/unc-regression/indigo-hydrogen-label-default.test.ts",
       "commits": ["446e1cf11", "b9a5d436d"],
-      "files": ["packages/ketcher-core/src/infrastructure/services/helpers.ts"]
+      "files": [
+        "packages/ketcher-core/src/infrastructure/services/helpers.ts",
+        "packages/ketcher-core/src/infrastructure/services/__tests__/helpers.test.ts"
+      ]
     },
     {
       "key": "data-sgroup-bracket-pos",
@@ -94,9 +98,10 @@
       "covered": "jest __tests__/unc-regression/server-format-routing.test.ts",
       "commits": ["6576cd745", "52fc7376a", "b53ffb290"],
       "files": [
-        "packages/ketcher-core/src/application/formatters/formatterFactory.ts"
+        "packages/ketcher-core/src/application/formatters/formatterFactory.ts",
+        "packages/ketcher-core/src/application/formatters/formatProperties.ts"
       ],
-      "verdictNote": "reapply: measured 0/9 on vanilla v3.18.0. Vanilla converts MOL in the browser."
+      "verdictNote": "reapply: measured 0/9 on vanilla v3.18.0. Vanilla converts MOL in the browser. At the v3.20.0-rc.1 merge, upstream (#6142) sends a MOL structure above the V2000 limit to Indigo in auto mode. The fork keeps that rule and sends every other MOL request to Indigo as plain V2000. Upstream's two tests that expect the JS formatter for a structure within the limit now expect the server conversion, with a comment that names this behaviour. At the v3.22.0-rc.1 merge upstream checks the V2000 limit before the query-property and dearomatize-on-load delegation, so an oversized structure with query properties also goes to Indigo in auto mode. The fork follows that order, which leaves the delegation flags unused, so the fork drops them and keeps the query-property parameter as _hasQueryProperties. Upstream #6533 (v3.22.0-rc.1) also gives the mol format a fixed molfile-saving-mode of 2000. The fork leaves that mode off for mol, so Indigo still picks the version and V3000-only content such as haptic bonds survives a save; rxn, rdf, and sdf take upstream's fixed V2000 mode."
     },
     {
       "key": "external-zoom-scale",
@@ -119,9 +124,10 @@
       "files": [
         "packages/ketcher-core/src/application/editor/actions/action.ts",
         "packages/ketcher-core/src/application/editor/operations/CanvasLoad.ts",
-        "packages/ketcher-core/src/application/editor/operations/BaseOperation.ts"
+        "packages/ketcher-core/src/application/editor/operations/BaseOperation.ts",
+        "packages/ketcher-react/src/script/editor/Editor.history.test.ts"
       ],
-      "verdictNote": "reapply: the suite cannot load on vanilla because upstream moved operations/base.ts, so this verdict is from source inspection - isInvertible appears nowhere in v3.18.0."
+      "verdictNote": "reapply: the suite cannot load on vanilla because upstream moved operations/base.ts, so this verdict is from source inspection - isInvertible appears nowhere in v3.18.0. At v3.21.0-rc.1 upstream's mode-history test seeds the molecule with a canvas load, which the fork keeps off the undo stack, so the fork's copy of that test adds the atom as an edit."
     },
     {
       "key": "indigo-stereo-style",
@@ -216,8 +222,8 @@
       "covered": "playwright tests/specs/unc-regression/settings-state.spec.ts",
       "commits": ["4e21564a4", "8799f4afc", "6304e0cc4", "5b2e28010"],
       "files": [
-        "packages/ketcher-react/src/script/ui/state/options/index.js",
-        "packages/ketcher-react/src/script/ui/state/index.js"
+        "packages/ketcher-react/src/script/ui/state/options/index.ts",
+        "packages/ketcher-react/src/script/ui/state/index.ts"
       ]
     },
     {
@@ -328,17 +334,11 @@
         "54064df25"
       ],
       "files": [
-        "packages/ketcher-core/src/application/render/util.ts",
-        "packages/ketcher-core/src/application/render/restruct/reImage.ts",
         "packages/ketcher-core/src/application/render/restruct/rebond.ts",
-        "packages/ketcher-core/src/application/render/restruct/restruct.ts",
         "packages/ketcher-core/src/application/render/restruct/retext.ts",
-        "packages/ketcher-core/src/application/render/restruct/reatom.ts",
-        "packages/ketcher-react/src/script/editor/tool/arrow/commonArrow.ts",
-        "packages/ketcher-react/src/script/editor/tool/image.ts",
-        "packages/ketcher-react/src/script/editor/tool/reactionplus.ts"
+        "packages/ketcher-core/src/application/render/restruct/reatom.ts"
       ],
-      "verdictNote": "shrank at the v3.17.0 merge: upstream's typing now covers render.paper.canvas at the handleMovingPosibilityCursor call, so select.ts needs no @ts-ignore. Measured, not assumed: the pair was left out of the merge and npm run test:types passes."
+      "verdictNote": "shrank at the v3.17.0 merge: upstream's typing now covers render.paper.canvas at the handleMovingPosibilityCursor call, so select.ts needs no @ts-ignore. Measured, not assumed: the pair was left out of the merge and npm run test:types passes. Shrank again at the v3.21.0-rc.1 merge: upstream's raphael typing covers util.ts, restruct.ts, reImage.ts, commonArrow.ts, image.ts, and reactionplus.ts, so the merge takes upstream's files, and reatom.ts needs no @ts-ignore; npm run test:types passes. Shrank again at the v3.22.0-rc.1 merge: upstream now writes the stereo label colour through aamPath.node.firstChild, so reatom.ts takes upstream's lines there and keeps only the string font-weight."
     },
     {
       "key": "lodash-fp-entrypoints",
@@ -352,20 +352,20 @@
         "packages/ketcher-react/src/script/editor/Editor.ts",
         "packages/ketcher-react/src/script/editor/tool/select/select.helpers.ts",
         "packages/ketcher-react/src/script/editor/tool/sgroup.ts",
-        "packages/ketcher-react/src/script/ui/action/zoom.js",
+        "packages/ketcher-react/src/script/ui/action/zoom.ts",
         "packages/ketcher-react/src/script/ui/component/form/buttonlist.tsx",
         "packages/ketcher-react/src/script/ui/data/convert/structconv.ts",
         "packages/ketcher-react/src/script/ui/data/schema/struct-schema.ts",
         "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
         "packages/ketcher-react/src/script/ui/dialog/toolbox/labeledit.tsx",
         "packages/ketcher-react/src/script/ui/state/action/index.ts",
-        "packages/ketcher-react/src/script/ui/state/editor/index.js",
+        "packages/ketcher-react/src/script/ui/state/editor/index.ts",
         "packages/ketcher-react/src/script/ui/state/hotkeys.ts",
-        "packages/ketcher-react/src/script/ui/state/index.js",
-        "packages/ketcher-react/src/script/ui/state/options/index.js",
-        "packages/ketcher-react/src/script/ui/state/server/index.js",
+        "packages/ketcher-react/src/script/ui/state/index.ts",
+        "packages/ketcher-react/src/script/ui/state/options/index.ts",
+        "packages/ketcher-react/src/script/ui/state/server/index.ts",
         "packages/ketcher-react/src/script/ui/state/templates/index.ts",
-        "packages/ketcher-react/src/script/ui/state/toolbar/index.js",
+        "packages/ketcher-react/src/script/ui/state/toolbar/index.ts",
         "packages/ketcher-react/src/script/ui/utils/index.ts",
         "packages/ketcher-react/src/script/ui/views/components/StructEditor/StructEditor.tsx",
         "packages/ketcher-react/src/script/ui/views/modal/Modal.container.ts",
@@ -396,8 +396,7 @@
         "336054dcd"
       ],
       "files": [
-        "packages/ketcher-react/src/Editor.tsx",
-        "packages/ketcher-react/src/script/ui/state/editor/index.js",
+        "packages/ketcher-react/src/script/ui/state/editor/index.ts",
         "packages/ketcher-react/src/script/ui/views/components/StructEditor/StructEditor.tsx"
       ]
     },
@@ -468,12 +467,349 @@
       "key": "no-valence-mode-server-option",
       "summary": "Stop sending the valence-mode option on server conversions, and hide the Settings selector that sets it.",
       "verdict": "reapply",
-      "verdictNote": "interim, and removable on a known condition. Upstream added valence-mode at v3.18.0 (application/settings/schema.ts) and pickStandardServerOptions puts it in every convert request. The indigo-service deployed against this fork reports indigo 1.34.0 and answers that option with 500 {\"error\": \"'NoneType' object has no attribute 'loadMonomerLibrary'\"}, which fails every server-side conversion: getSmiles, every export, and the drawer's To Experiment path. The error names the monomer library and that is a red herring; monomerLibrary is sent by v3.10.0 too and removing it does not help. Measured by replaying the real 1.5MB request against the service and dropping one option at a time: struct alone returns 200, valence-mode alone reproduces the 500, and the full request with only valence-mode removed returns 200. REMOVE THIS DELTA once the deployed indigo-service reaches 1.45.0 or newer. valence-mode was added to indigo in 1.45.0: the option string is absent from the indigo-ketcher wasm at 1.38.0, 1.42.0 and 1.44.0, and present at 1.45.0, 1.45.1 and 1.46.0, which is the version ketcher v3.18.0 itself pins. Verify with the saved request before restoring the line. The Settings selector that sets this option was removed while the option is dropped, because a user could change it and nothing happened; restore the selector and the request line together.",
+      "verdictNote": "interim, and removable on a known condition. Upstream added valence-mode at v3.18.0 (application/settings/schema.ts) and pickStandardServerOptions puts it in every convert request. The indigo-service deployed against this fork reports indigo 1.34.0 and answers that option with 500 {\"error\": \"'NoneType' object has no attribute 'loadMonomerLibrary'\"}, which fails every server-side conversion: getSmiles, every export, and the drawer's To Experiment path. The error names the monomer library and that is a red herring; monomerLibrary is sent by v3.10.0 too and removing it does not help. Measured by replaying the real 1.5MB request against the service and dropping one option at a time: struct alone returns 200, valence-mode alone reproduces the 500, and the full request with only valence-mode removed returns 200. REMOVE THIS DELTA once the deployed indigo-service reaches 1.45.0 or newer. valence-mode was added to indigo in 1.45.0: the option string is absent from the indigo-ketcher wasm at 1.38.0, 1.42.0 and 1.44.0, and present at 1.45.0, 1.45.1 and 1.46.0, which is the version ketcher v3.18.0 itself pins. Verify with the saved request before restoring the line. The Settings selector that sets this option was removed while the option is dropped, because a user could change it and nothing happened; restore the selector and the request line together. At the v3.22.0-rc.1 merge upstream removed the valence-mode selector from the Settings dialog itself, so Settings.tsx is byte-identical to upstream and the claim keeps only remoteStructService.ts.",
       "covered": "none: proving this needs a live indigo-service, which neither the fork suite nor main's vitest talks to; replay a captured convert request against the running service instead",
       "commits": [],
       "files": [
-        "packages/ketcher-core/src/infrastructure/services/struct/remoteStructService.ts",
-        "packages/ketcher-react/src/script/ui/views/modal/components/meta/Settings/Settings.tsx"
+        "packages/ketcher-core/src/infrastructure/services/struct/remoteStructService.ts"
+      ]
+    },
+    {
+      "key": "release-branch-dragctx-fix",
+      "summary": "Keep upstream's v3.18.0 release-branch fix for the Reaction Plus tool console errors (#11335).",
+      "verdict": "drop",
+      "verdictNote": "not a fork behaviour: upstream fixed #11335 on the v3.18.0 release branch after v3.19.0-rc.1 was cut, so the v3.19.0-rc.1 merge kept the release-branch form of both files. Dropped at the v3.20.0-rc.1 merge: upstream master carries the same fix, so bond.ts and reactionmap.ts are now byte-identical to upstream.",
+      "covered": "none: an upstream fix, which upstream's own tests cover",
+      "commits": ["16fd54cf4"],
+      "files": []
+    },
+    {
+      "key": "resin-bead-render",
+      "summary": "Draw a Resin pseudo atom as a shaded bead with a round selection contour.",
+      "verdict": "reapply",
+      "verdictNote": "Restored from the platform's ketcher-core 3.18.0-unc68 patch (main #281467), which the 3.22.0-unc70 release did not carry. The platform's Resin Bead import adds a Resin pseudo atom, and saved structures hold them, so without this each one draws as a text label.",
+      "covered": "none: SVG drawing with no model or serializer output, and no fork test exists yet",
+      "commits": ["42365b002"],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/reatom.ts"
+      ]
+    },
+    {
+      "key": "template-name-messages",
+      "summary": "Name the failed rule in the template name message: empty, longer than 128 characters, or a duplicate User Templates name.",
+      "verdict": "reapply",
+      "verdictNote": "Restored from the platform's ketcher-react 3.18.0-unc68 patch (main #198413, MAT-91454), which the 3.22.0-unc70 release did not carry.",
+      "covered": "jest packages/ketcher-react/src/script/ui/data/schema/struct-schema.test.ts",
+      "commits": ["42365b002"],
+      "files": [
+        "packages/ketcher-react/src/script/ui/data/schema/struct-schema.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/template-attach.tsx",
+        "packages/ketcher-react/src/script/ui/data/schema/struct-schema.test.ts",
+        "packages/ketcher-react/src/locales/en/dialogs.json",
+        "packages/ketcher-react/src/locales/es/dialogs.json",
+        "packages/ketcher-react/src/locales/zh-CN/dialogs.json"
+      ]
+    },
+    {
+      "key": "template-library-virtual-window",
+      "summary": "Render only template rows near the scroll viewport, and send the previews of the mounted rows to the batched render.",
+      "verdict": "reapply",
+      "verdictNote": "The platform keeps User Templates in browser local storage, so the complete collection remains available for search while the dialog mounts only rows near the viewport.",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx and Playwright ketcher-autotests/tests/specs/Templates/Custom-Templates/custom-templates.spec.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/useSaltsAndSolvets.ts"
+      ]
+    },
+    {
+      "key": "load-fragment-commit",
+      "summary": "Commit a loaded fragment that is not a paste at the canvas centre, and dispatch the change event after every load that is not a fragment.",
+      "verdict": "reapply",
+      "verdictNote": "Restored from the platform's ketcher-react 3.18.0-unc68 patch (main #270447, MAT-98529), which the 3.22.0-unc70 release did not carry. Upstream starts the paste tool for every fragment, so the platform's addFragment import waits for a canvas click. The change event extends indigo-transform-persist from Indigo functions to every load that is not a fragment, so the host saves a structure that setMolecule loads.",
+      "covered": "playwright tests/specs/unc-regression/indigo-transform-change-event.spec.ts for the Indigo-function change event; the fragment placement has no fork test yet",
+      "commits": ["42365b002"],
+      "files": ["packages/ketcher-react/src/script/ui/state/shared.ts"]
+    },
+    {
+      "key": "dialog-key-target-and-text-focus",
+      "summary": "Close a dialog on Escape or Enter when the key event starts inside it, and keep focus in the Text Editor field when its dialog opens.",
+      "verdict": "reapply",
+      "verdictNote": "Restored from the platform's ketcher-react 3.18.0-unc68 patch (main #271382), which the 3.22.0-unc70 release did not carry. Lexical blurs the Text Editor on Escape before the dialog keydown handler runs, so a check of document.activeElement saw focus outside the dialog. The dialog also focused itself after Lexical's AutoFocusPlugin focused the field, so typed text did not land; the Text Editor opts out of dialog focus as the atom label edit dialog does.",
+      "covered": "none: both depend on browser focus order between Lexical and the dialog open timeout, which jest does not model, and no ketcher-autotests spec exists yet",
+      "commits": ["42365b002"],
+      "files": [
+        "packages/ketcher-react/src/components/Dialog/Dialog.tsx",
+        "packages/ketcher-react/src/script/ui/views/modal/components/Text/Text.tsx"
+      ]
+    },
+    {
+      "key": "aromatic-ring-ellipse",
+      "summary": "Fit aromatic ring markers to flattened ring geometry while keeping the existing circle for regular rings.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/aromatic-ring-ellipse.test.ts",
+      "commits": ["48588fa77b"],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/reloop.ts",
+        "packages/ketcher-core/src/application/render/restruct/ringMarkerEllipse.ts"
+      ]
+    },
+    {
+      "key": "bond-bold-tool",
+      "summary": "Toggle the bold display from the bond bold tool and the bond context menu: set bold with no stereo and keep a type 1 to 4, or clear bold on a bold bond, one bond at a time so a multi-bond selection keeps each bond type.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/unc-regression/bond-bold-tool.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/editor/actions/bond.ts",
+        "packages/ketcher-react/src/script/editor/tool/bond.ts",
+        "packages/ketcher-react/src/script/ui/views/components/ContextMenu/hooks/useBondTypeChange.ts"
+      ]
+    },
+    {
+      "key": "bond-bold-toolbar",
+      "summary": "Expose the bold bond action in the Ketcher bond toolbar with its icon and translated label.",
+      "verdict": "reapply",
+      "covered": "none: the toolbar registration is verified in the standalone app, and no fork UI test exists for this configuration-only path",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/components/Icon/utils/iconNameToIcon.ts",
+        "packages/ketcher-react/src/script/ui/action/action.types.ts",
+        "packages/ketcher-react/src/script/ui/action/tools.ts",
+        "packages/ketcher-react/src/script/ui/views/toolbars/LeftToolbar/Bond/options.ts",
+        "packages/ketcher-react/src/script/ui/views/toolbars/toolbar.types.ts",
+        "packages/ketcher-react/src/assets/icons/files/bond-bold.svg",
+        "packages/ketcher-react/src/locales/en/toolbar.json",
+        "packages/ketcher-react/src/locales/es/toolbar.json",
+        "packages/ketcher-react/src/locales/zh-CN/toolbar.json"
+      ]
+    },
+    {
+      "key": "bond-display",
+      "summary": "Store a display-only bold value on normal bonds, round-trip it through KET as display: bold, and clear it when a bond edit or an atom merge bond replacement adds stereo or an unsupported type.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/src/domain/serializers/ket/__tests__/bondDisplay.test.ts and packages/ketcher-core/__tests__/application/editor/actions/bondDisplay.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/editor/actions/atomMerge.ts",
+        "packages/ketcher-core/src/application/editor/actions/bond.ts",
+        "packages/ketcher-core/src/domain/entities/bond.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/__tests__/bondDisplay.test.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/fromKet/atomBondToStruct.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/schema.json",
+        "packages/ketcher-core/src/domain/serializers/ket/toKet/moleculeToKet.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/types.ts"
+      ]
+    },
+    {
+      "key": "bond-display-render",
+      "summary": "Draw an explicit bold single, double, or aromatic bond with the stereo-bold bar geometry, without stereo.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/bond-display-render.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/boldBondGeometry.ts",
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts",
+        "packages/ketcher-core/src/application/render/restruct/restruct.ts"
+      ]
+    },
+    {
+      "key": "bundled-library-preview-artifact",
+      "summary": "Generate deterministic previews for all bundled structure library records.",
+      "verdict": "reapply",
+      "covered": "scripts/codemods/generate-library-previews.mjs",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/templates/generated-library-previews.ts"
+      ]
+    },
+    {
+      "key": "template-tile-contract",
+      "summary": "Use one fixed 98x98 render contract for template previews.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/templateRenderOptions.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx"
+      ]
+    },
+    {
+      "key": "bond-crossing-value",
+      "summary": "Persist manual Front and Back crossing values in KET and expose them in Bond Properties.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-value.test.ts",
+      "commits": ["7b5f446fc5"],
+      "files": [
+        "packages/ketcher-core/src/domain/entities/bond.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/fromKet/atomBondToStruct.ts",
+        "packages/ketcher-react/src/script/ui/views/modal/components/toolbox/Bond/Bond.tsx"
+      ]
+    },
+    {
+      "key": "bond-crossing-rule",
+      "summary": "Find crossing bonds and the gap of each back bond by Crossing rank, the haptic rule, and KET order, as the Indigo renderer does.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-rule.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
+      ]
+    },
+    {
+      "key": "bond-crossing-cut-draw",
+      "summary": "Draw each line of a single, double, triple, aromatic, Any, or haptic bond in visible pieces around the gaps of an optional crossing cut, and keep the bond path unchanged when no cut is passed.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-draw.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/draw.ts",
+        "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
+      ]
+    },
+    {
+      "key": "render-cache-key-and-lru",
+      "summary": "Key rendered structures by an explicit list of their fields and their options, and evict old entries from the bounded cache.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderCacheKey.test.ts packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderCacheKey.ts",
+        "packages/ketcher-core/src/application/render/renderStruct.ts"
+      ]
+    },
+    {
+      "key": "render-struct-batched-metrics",
+      "summary": "Collect the text labels of a struct, measure uncached labels in one hidden SVG pass, and serve dy-adjusted boxes for batched Raphael papers. The session metric cache keeps at most 5,000 entries and evicts the least recently used.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/batchedTextMetrics.test.ts packages/ketcher-core/__tests__/application/render/collectStructTextSpecs.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/batchedTextMetrics.ts",
+        "packages/ketcher-core/src/application/render/collectStructTextSpecs.ts",
+        "packages/ketcher-core/src/application/render/raphael-ext.ts"
+      ]
+    },
+    {
+      "key": "persistent-render-cache",
+      "summary": "Store rendered preview SVGs in a bounded IndexedDB cache with atomic writes, eviction by last access, version clear, a disabled session on an open failure or a transaction error, and a miss for only the current call when a transaction passes its time bound.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/persistentRenderCache.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/persistentRenderCache.ts"
+      ]
+    },
+    {
+      "key": "render-cache-hydration",
+      "summary": "Hydrate the in-memory render cache from the IndexedDB render cache in one read per request, touch the hits, and drop a late read after an abort.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderStruct.ts",
+        "packages/ketcher-core/src/application/render/renderCacheKey.ts"
+      ]
+    },
+    {
+      "key": "template-preview-hydration",
+      "summary": "Hydrate the render cache for the pending mounted template previews without a generated image before the batched render starts, and abort hydration with the batch.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx"
+      ]
+    },
+    {
+      "key": "render-batch-contract",
+      "summary": "Expose the typed request, progress, and result contracts for batched structure rendering and render cache hydration.",
+      "verdict": "reapply",
+      "covered": "none: the type-only contract has no runtime behavior; package type validation and test:circ are the checks",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderStruct.types.ts",
+        "packages/ketcher-core/src/application/render/index.ts",
+        "packages/ketcher-core/src/index.ts"
+      ]
+    },
+    {
+      "key": "render-batch-offscreen",
+      "summary": "Render the mounted template previews that have no generated image through one batched off-screen render with one label measurement pass, chunked delivery, and abort on tab change.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/renderStruct.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/templateRenderOptions.ts"
+      ]
+    },
+    {
+      "key": "render-batch-persistence",
+      "summary": "Write the new SVGs of each finished render batch chunk to the IndexedDB render cache in one call, so finished chunks persist after an abort, and keep single renders in memory only.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/application/render/renderStruct.test.ts",
+      "commits": [],
+      "files": ["packages/ketcher-core/src/application/render/renderStruct.ts"]
+    },
+    {
+      "key": "library-preview-identity",
+      "summary": "Register bundled library items by family and source ordinal, and resolve their generated preview when the tile render signature matches.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.ts",
+        "packages/ketcher-react/src/script/ui/dialog/template/libraryPreviews.test.ts",
+        "packages/ketcher-react/src/script/ui/state/templates/init-lib.ts",
+        "packages/ketcher-react/src/script/ui/state/functionalGroups/index.ts",
+        "packages/ketcher-react/src/script/ui/state/saltsAndSolvents/index.ts"
+      ]
+    },
+    {
+      "key": "template-image-previews",
+      "summary": "Show the generated library preview as a tile image when the dialog loaded the preview module and the render signature matches, and keep the structure render for every other case.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateDialog.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateItem.test.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/template/TemplateTable.module.less"
+      ]
+    },
+    {
+      "key": "ket-bond-sequence",
+      "summary": "Return the original bond ids in the order the KET serializer writes them, so the crossing renderer breaks ties by KET order.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/ket-bond-sequence.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/domain/serializers/ket/toKet/bondSequence.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/toKet/prepare.ts"
+      ]
+    },
+    {
+      "key": "rna-preset-toolbar-comment",
+      "summary": "Keep the RNA preset toolbar style comment ASCII so the production chunk contains no non-ASCII bytes.",
+      "verdict": "reapply",
+      "covered": "none: this edit changes only a CSS comment, so the generated CSS and editor behavior are unchanged",
+      "commits": [],
+      "files": [
+        "packages/ketcher-macromolecules/src/components/monomerLibrary/RnaBuilder/RnaElementsView/styles.ts"
       ]
     },
     {

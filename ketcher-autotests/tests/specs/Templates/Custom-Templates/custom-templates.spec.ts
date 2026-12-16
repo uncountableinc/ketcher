@@ -14,7 +14,9 @@ import { BottomToolbar } from '@tests/pages/molecules/BottomToolbar';
 import { StructureLibraryDialog } from '@tests/pages/molecules/canvas/StructureLibraryDialog';
 import {
   AromaticsTemplate,
+  BicyclesTemplate,
   FunctionalGroupsTabItems,
+  SaltsAndSolventsTabItems,
   TabSection,
   TemplateLibraryTab,
 } from '@tests/pages/constants/structureLibraryDialog/Constants';
@@ -54,6 +56,32 @@ test.describe('Open Ketcher', () => {
     await takeEditorScreenshot(page);
   });
 
+  test('Case - Custom Templates scroll reveals later tiles', async ({
+    page,
+  }) => {
+    /*
+     * Test task: https://uncount.atlassian.net/browse/MAT-113022
+     * Description: Scrolling the Template Library mounts tiles beyond the initial viewport
+     * Scenario:
+     * 1. Open the Structure Library
+     * 2. Open the Bicycles section
+     * 3. Scroll to a later row
+     * 4. Verify that a later template tile is visible
+     *
+     * Version 3.22.0
+     */
+    await BottomToolbar(page).structureLibrary();
+    await StructureLibraryDialog(page).openTemplateLibrarySection(
+      TemplateLibraryTab.Bicycles,
+    );
+    await StructureLibraryDialog(page).revealTile(6);
+    await expect(
+      StructureLibraryDialog(page).templateTile(
+        BicyclesTemplate.Bicyclo542Tridecane,
+      ),
+    ).toBeVisible();
+  });
+
   test('Custom Templates - Window UI', async ({ page }) => {
     /*
     Test case: EPMLSOPKET-2887 
@@ -67,6 +95,9 @@ test.describe('Open Ketcher', () => {
     await StructureLibraryDialog(page).openTab(TabSection.SaltsAndSolvents);
     await PasteFromClipboardDialog(page).closeWindowButton.click();
     await BottomToolbar(page).structureLibrary();
+    await expect(
+      page.getByTestId(SaltsAndSolventsTabItems.TwoEthylhexanol).locator('svg'),
+    ).toBeVisible();
     await takeEditorScreenshot(page);
   });
 

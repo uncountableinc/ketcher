@@ -1,4 +1,3 @@
-/* eslint-disable no-magic-numbers */
 import { Page, Locator } from '@playwright/test';
 import { waitForRender } from '@utils/index';
 import {
@@ -69,7 +68,7 @@ export const MacromoleculesTopToolbar = (page: Page) => {
           state: 'visible',
           timeout: 5000,
         });
-      } catch (error) {
+      } catch (_error) {
         console.warn(
           "Create Antisense Strand Tools Section didn't appeared after click in 5 seconds, trying one more time...",
         );
@@ -135,7 +134,7 @@ export const MacromoleculesTopToolbar = (page: Page) => {
           state: 'visible',
           timeout: 5000,
         });
-      } catch (error) {
+      } catch (_error) {
         console.warn(
           "Layout Mode Dropdown Section didn't appeared after click in 5 seconds, trying one more time...",
         );
@@ -160,6 +159,24 @@ export const MacromoleculesTopToolbar = (page: Page) => {
           state: 'hidden',
         });
       }
+    },
+
+    /** Returns the active layout mode by expanding the layout-mode dropdown. */
+    async getActiveLayoutMode(): Promise<LayoutMode | null> {
+      await this.expandSwitchLayoutModeDropdown();
+      for (const mode of [
+        LayoutMode.Flex,
+        LayoutMode.Snake,
+        LayoutMode.Sequence,
+      ]) {
+        const item = page.getByTestId(mode).first();
+        if ((await item.getAttribute('class'))?.includes('active')) {
+          await page.keyboard.press('Escape');
+          return mode;
+        }
+      }
+      await page.keyboard.press('Escape');
+      return null;
     },
 
     async rna() {
