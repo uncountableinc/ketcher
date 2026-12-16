@@ -8,12 +8,6 @@ import {
 import type { HalfBond } from 'domain/entities/halfBond';
 import { Vec2 } from 'domain/entities/vec2';
 
-/*
- * The bond draw primitives take an optional crossing cut. With a cut, each
- * line of the bond loses the gap interval along the bond axis. Without a cut,
- * each primitive builds the same path as before.
- */
-
 const cut: CrossingCut = {
   axisBegin: new Vec2(0, 0),
   axisDir: new Vec2(1, 0),
@@ -76,8 +70,6 @@ describe('crossing bond draw primitives', () => {
     });
 
     it('drops a piece shorter than the minimum piece length', () => {
-      // An inner double bond line from 0.35 to 1 keeps only 0.05 before the
-      // gap. Round line caps would draw that piece as a dot.
       expect(
         visibleLinePieces(new Vec2(0.35, 0.1), new Vec2(1, 0.1), {
           ...cut,
@@ -87,9 +79,7 @@ describe('crossing bond draw primitives', () => {
     });
 
     it('leaves no rounding sliver when a gap runs to the line end', () => {
-      // The projection of this end point is one rounding step longer than
-      // the line, so a gap that ends at the line length left a piece of
-      // length zero, which round line caps draw as a dot.
+      // The projected end of this line is one rounding step past its length.
       const end = new Vec2(3, 5);
       const length = end.length();
       const pieces = visibleLinePieces(new Vec2(0, 0), end, {
@@ -225,8 +215,6 @@ describe('crossing bond draw primitives', () => {
       cut,
     );
     expect(solid).toBe(cutStroke(-0.05));
-    // Dashes 0 to 0.1 and 0.2 to 0.3 before the gap, 0.6 to 0.7 and 0.8 to
-    // 0.9 after it.
     const xs = [...dashed.matchAll(/M ([\d.]+) ,/g)].map((m) => Number(m[1]));
     expect(xs.some((x) => x > 0.4 && x < 0.6)).toBe(false);
     expect(xs).toHaveLength(4);

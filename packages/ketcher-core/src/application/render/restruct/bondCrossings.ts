@@ -8,8 +8,6 @@ const HAPTIC_LEVEL_TOLERANCE = 0.05;
 const ENDPOINT_TOLERANCE = 0.01;
 const PARALLEL_SINE = 1e-6;
 const MAX_CELLS_PER_SEGMENT = 16;
-// The share of a line below which a visible piece is rounding error from the
-// projection onto the bond axis.
 const ROUNDING_PIECE_SHARE = 1e-9;
 
 export interface CrossingSegment {
@@ -31,11 +29,8 @@ export interface CrossingGap {
   to: number;
 }
 
-// The gaps of one drawn bond, as distances along the axis that starts at
-// axisBegin and runs along the unit vector axisDir. The gaps are sorted and do
-// not overlap, as findCrossingGaps returns them. A visible piece shorter than
-// minPieceLength is dropped, because round line caps draw it as a dot. Use
-// the line width.
+// Sorted gaps along the unit axis from axisBegin. minPieceLength is the line
+// width, because round caps draw a shorter piece as a dot.
 export interface CrossingCut {
   axisBegin: Vec2;
   axisDir: Vec2;
@@ -217,9 +212,8 @@ export function findCrossingGaps(
   return gaps.map(mergeGaps);
 }
 
-// Returns the visible pieces of the line from a to b. Each line of a double,
-// triple, or aromatic bond projects onto the bond axis, so all of them lose
-// the same interval, as in the Indigo drawLineWithGaps.
+// As in the Indigo drawLineWithGaps, each line of a bond loses the same axis
+// interval.
 export function visibleLinePieces(
   a: Vec2,
   b: Vec2,
@@ -240,8 +234,6 @@ export function visibleLinePieces(
     return Vec2.lc2(first, 1 - f, last, f);
   };
 
-  // The pieces of an inner double bond line can be much shorter than those
-  // of the centre line that the crossing rule sized.
   const minPiece = Math.max(
     cut.minPieceLength,
     ROUNDING_PIECE_SHARE * (s1 - s0),
