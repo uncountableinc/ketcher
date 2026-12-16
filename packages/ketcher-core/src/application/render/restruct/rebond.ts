@@ -51,6 +51,20 @@ type FragmentSelectionPreviewOptions = {
   disabled?: boolean;
 };
 
+// Bonds that show() does not draw.
+function isBondHidden(struct: Struct, bond: Bond): boolean {
+  return (
+    Bond.isBondToHiddenLeavingGroup(struct, bond) ||
+    FunctionalGroup.isBondInContractedFunctionalGroup(
+      bond,
+      struct.sgroups,
+      struct.functionalGroups,
+    ) ||
+    (bond.type === Bond.PATTERN.TYPE.HYDROGEN &&
+      Bond.isBondToExpandedMonomer(struct, bond))
+  );
+}
+
 class ReBond extends ReObject {
   b: Bond;
   doubleBondShift: number;
@@ -61,6 +75,8 @@ class ReBond extends ReObject {
   neihbid2 = -1;
   boldStereo?: boolean;
   rbb?: RelativeBox;
+  // The canvas positions of the two endpoint centres, before label clipping.
+  centerline?: [Vec2, Vec2];
   cip?: {
     // Raphael paths
     path: RaphaelSet;
@@ -94,6 +110,7 @@ class ReBond extends ReObject {
     options: RenderOptions,
   ): void {
     const render = restruct.render;
+    bond.centerline = undefined;
     const sgroup1 = restruct.molecule.getGroupFromAtomId(bond.b.begin);
     const sgroup2 = restruct.molecule.getGroupFromAtomId(bond.b.end);
     const beginAtom = restruct.getBondEndpoint(
@@ -133,10 +150,12 @@ class ReBond extends ReObject {
     if (!hb1?.dir || !hb2?.dir) return;
 
     bond.b.center = Vec2.lc2(p1, 0.5, p2, 0.5);
-    bond.b.len = Vec2.dist(
+    const centerline: [Vec2, Vec2] = [
       Scale.modelToCanvas(p1, render.options),
       Scale.modelToCanvas(p2, render.options),
-    );
+    ];
+    bond.centerline = centerline;
+    bond.b.len = Vec2.dist(centerline[0], centerline[1]);
 
     hb1.p = beginAtom.getShiftedSegmentPosition(
       options,
@@ -391,34 +410,25 @@ class ReBond extends ReObject {
     return rect.attr(highlightStyle);
   }
 
+  // Computes the geometry that show() reads. ReStruct.showBonds calls it for
+  // each changed bond before it draws the bond.
+  updateGeometry(
+    restruct: ReStruct,
+    bid: number,
+    options: RenderOptions,
+  ): void {
+    const bond = restruct.molecule.bonds.get(bid);
+    if (!bond || isBondHidden(restruct.molecule, bond)) return;
+    checkStereoBold(bid, this, restruct);
+    ReBond.bondRecalc(this, restruct, options);
+    setDoubleBondShift(this, restruct.molecule);
+  }
+
   show(restruct: ReStruct, bid: number, options: RenderOptions): void {
     const render = restruct.render;
     const struct = restruct.molecule;
     const bond = restruct.molecule.bonds.get(bid);
-    if (!bond) return;
-    const sgroups = restruct.molecule.sgroups;
-    const functionalGroups = restruct.molecule.functionalGroups;
-
-    if (Bond.isBondToHiddenLeavingGroup(struct, bond)) {
-      return;
-    }
-
-    if (
-      FunctionalGroup.isBondInContractedFunctionalGroup(
-        bond,
-        sgroups,
-        functionalGroups,
-      )
-    ) {
-      return;
-    }
-
-    if (
-      bond.type === Bond.PATTERN.TYPE.HYDROGEN &&
-      Bond.isBondToExpandedMonomer(struct, bond)
-    ) {
-      return;
-    }
+    if (!bond || isBondHidden(struct, bond)) return;
 
     const paper = render.paper;
     const hb1Id = this.b.hb1;
@@ -426,9 +436,6 @@ class ReBond extends ReObject {
     const hb1 = hb1Id === undefined ? null : struct.halfBonds.get(hb1Id);
     const hb2 = hb2Id === undefined ? null : struct.halfBonds.get(hb2Id);
 
-    checkStereoBold(bid, this, restruct);
-    ReBond.bondRecalc(this, restruct, options);
-    setDoubleBondShift(this, struct);
     if (hb1Id === undefined || hb2Id === undefined || !hb1 || !hb2) return;
     const isSnapping = restruct.isSnappingBond(bid);
     this.path = getBondPath(restruct, this, hb1, hb2, isSnapping);
@@ -936,12 +943,10 @@ function getBondPath(
       );
       break;
     case Bond.PATTERN.TYPE.AROMATIC: {
-      const isInAromaticLoop =
-        (hb1.loop >= 0 && struct.loops.get(hb1.loop)?.aromatic) ||
-        (hb2.loop >= 0 && struct.loops.get(hb2.loop)?.aromatic);
+      const aromaticLoop = isInAromaticLoop(struct, bond.b);
       if (isExplicitBoldBond(bond.b)) {
         findIncomingUpBonds(hb1.bid, bond, restruct);
-        path = isInAromaticLoop
+        path = aromaticLoop
           ? getBondSingleStereoBoldPath(
               render,
               hb1,
@@ -962,7 +967,7 @@ function getBondPath(
             );
         break;
       }
-      path = isInAromaticLoop
+      path = aromaticLoop
         ? draw.bondSingle(render.paper, hb1, hb2, render.options, isSnapping)
         : getBondAromaticPath(
             render,
@@ -1139,6 +1144,15 @@ function getStereoBondColor(
   }
 
   return getColorFromStereoLabel(options, stereoLabel) ?? defaultColor;
+}
+
+function isInAromaticLoop(struct: Struct, bond: Bond): boolean {
+  return [bond.hb1, bond.hb2].some((id) => {
+    const loop = id === undefined ? -1 : struct.halfBonds.get(id)?.loop;
+    return (
+      loop !== undefined && loop >= 0 && !!struct.loops.get(loop)?.aromatic
+    );
+  });
 }
 
 function getBondSingleStereoBoldPath(

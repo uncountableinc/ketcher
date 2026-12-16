@@ -997,6 +997,13 @@ class ReStruct {
     this.bondsChanged.forEach((_value, bid) => {
       const bond = this.bonds.get(bid);
       if (bond) {
+        bond.updateGeometry(this, bid, options);
+      }
+    });
+
+    this.bondsChanged.forEach((_value, bid) => {
+      const bond = this.bonds.get(bid);
+      if (bond) {
         bond.show(this, bid, options);
       }
     });
