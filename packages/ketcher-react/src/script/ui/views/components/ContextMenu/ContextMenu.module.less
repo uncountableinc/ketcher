@@ -31,7 +31,8 @@
   --contexify-arrow-color: @color-text-primary;
   --contexify-activeArrow-color: @color-text-primary;
   --contexify-menu-shadow: 0 2px 5px 0 rgb(@main-color, 0.54);
-  --contexify-zIndex: 1;
+  /* The fork portals the menu into document.body (context-menu-capture), so it must stack above a host dialog such as MUI Dialog (1300). */
+  --contexify-zIndex: 1301;
   --contexify-menu-minWidth: 0px;
   --contexify-menu-padding: 4px 4px 4px 4px;
   --contexify-menu-radius: 4px;
