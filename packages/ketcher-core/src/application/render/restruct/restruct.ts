@@ -400,12 +400,9 @@ class ReStruct {
     this.bondCrossingChanged = false;
   }
 
-  markItemRemoved(): void {
+  markItemRemoved(bondCrossingChanged = false): void {
     this.structChanged = true;
-  }
-
-  markBondCrossingChanged(): void {
-    this.bondCrossingChanged = true;
+    this.bondCrossingChanged ||= bondCrossingChanged;
   }
 
   markBond(bid: number, mark: number): void {
