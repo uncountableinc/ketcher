@@ -268,4 +268,54 @@ describe('crossing bond rendering', () => {
     expect(pieces(struct, h)).toBe(1);
     expect(pieces(struct, v)).toBe(1);
   });
+
+  it('keeps the drawn back bond when a drag step elsewhere changes B a little', () => {
+    const { struct, h } = cross();
+    const far = addBond(struct, addAtom(struct, 10, 0), addAtom(struct, 11, 0));
+    const restruct = render(struct);
+    const bond = struct.bonds.get(h);
+    if (!bond) throw new Error('no horizontal bond');
+    const drawn = document.querySelector<SVGPathElement>(
+      `path[data-testid="bond"][data-fromatomid="${bond.begin}"][data-toatomid="${bond.end}"]`,
+    );
+    if (!drawn) throw new Error('no drawn horizontal bond');
+    expect(pieces(struct, h)).toBe(2);
+
+    const farBond = struct.bonds.get(far);
+    const farEnd = farBond && struct.atoms.get(farBond.end);
+    if (!farBond || !farEnd) throw new Error('no far bond');
+    farEnd.pp = farEnd.pp.add(new Vec2(0.01, 0));
+    restruct.markAtom(farBond.end, 1);
+    restruct.markBond(far, 1);
+    restruct.update(false);
+
+    expect(document.body.contains(drawn)).toBe(true);
+    expect(pieces(struct, h)).toBe(2);
+  });
+
+  it('orders the crossing bonds again when an undo moves a bond to the end of the bond order', () => {
+    const struct = new Struct();
+    const left = addAtom(struct, 0, 0);
+    const right = addAtom(struct, 2, 0);
+    const top = addAtom(struct, 1, -1);
+    const bottom = addAtom(struct, 1, 1);
+    const corner = addAtom(struct, 3, 1.5);
+    const h = addBond(struct, left, right);
+    const v = addBond(struct, top, bottom);
+    addBond(struct, right, corner);
+    addBond(struct, corner, bottom);
+    const restruct = render(struct);
+    expect(pieces(struct, h)).toBe(2);
+    expect(pieces(struct, v)).toBe(1);
+
+    const horizontal = struct.bonds.get(h);
+    if (!horizontal) throw new Error('no horizontal bond');
+    struct.bonds.delete(h);
+    struct.bonds.set(h, horizontal);
+    restruct.markBond(h, 1);
+    restruct.update(false);
+
+    expect(pieces(struct, h)).toBe(1);
+    expect(pieces(struct, v)).toBe(2);
+  });
 });

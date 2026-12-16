@@ -101,6 +101,9 @@ class ReStruct {
   public connectedComponents: Pool<Pile<number>> = new Pool();
   private readonly ccFragmentType: Pool<number> = new Pool();
 
+  public crossingKetOrderTopology: string | null = null;
+  public crossingKetOrder: Map<number, number> | null = null;
+
   private structChanged = false;
   public needRecalculateVisibleAtomsAndBonds = false;
 
