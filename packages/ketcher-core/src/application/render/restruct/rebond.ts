@@ -75,8 +75,6 @@ class ReBond extends ReObject {
   neihbid2 = -1;
   boldStereo?: boolean;
   rbb?: RelativeBox;
-  // The canvas positions of the two endpoint centres, before label clipping.
-  centerline?: [Vec2, Vec2];
   cip?: {
     // Raphael paths
     path: RaphaelSet;
@@ -110,7 +108,6 @@ class ReBond extends ReObject {
     options: RenderOptions,
   ): void {
     const render = restruct.render;
-    bond.centerline = undefined;
     const sgroup1 = restruct.molecule.getGroupFromAtomId(bond.b.begin);
     const sgroup2 = restruct.molecule.getGroupFromAtomId(bond.b.end);
     const beginAtom = restruct.getBondEndpoint(
@@ -150,12 +147,10 @@ class ReBond extends ReObject {
     if (!hb1?.dir || !hb2?.dir) return;
 
     bond.b.center = Vec2.lc2(p1, 0.5, p2, 0.5);
-    const centerline: [Vec2, Vec2] = [
+    bond.b.len = Vec2.dist(
       Scale.modelToCanvas(p1, render.options),
       Scale.modelToCanvas(p2, render.options),
-    ];
-    bond.centerline = centerline;
-    bond.b.len = Vec2.dist(centerline[0], centerline[1]);
+    );
 
     hb1.p = beginAtom.getShiftedSegmentPosition(
       options,
@@ -410,8 +405,8 @@ class ReBond extends ReObject {
     return rect.attr(highlightStyle);
   }
 
-  // Computes the geometry that show() reads. ReStruct.showBonds calls it for
-  // each changed bond before it draws the bond.
+  // Computes the geometry that show() reads. show() calls it before it draws
+  // the bond.
   updateGeometry(
     restruct: ReStruct,
     bid: number,
@@ -428,6 +423,8 @@ class ReBond extends ReObject {
     const struct = restruct.molecule;
     const bond = restruct.molecule.bonds.get(bid);
     if (!bond || isBondHidden(struct, bond)) return;
+
+    this.updateGeometry(restruct, bid, options);
 
     const paper = render.paper;
     const hb1Id = this.b.hb1;

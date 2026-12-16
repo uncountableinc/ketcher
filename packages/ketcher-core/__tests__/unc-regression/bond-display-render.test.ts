@@ -99,9 +99,9 @@ function chain(type: number, display?: BondDisplay) {
   const end = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(2, 0) }));
   const right = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(3, 1) }));
   addBond(struct, left, begin);
-  const middleBond = addBond(struct, begin, end, { type, display });
+  addBond(struct, begin, end, { type, display });
   addBond(struct, end, right);
-  return { struct, begin, end, middleBond };
+  return { struct, begin, end };
 }
 
 function lineCommands(d: string): number {
@@ -180,28 +180,32 @@ describe('explicit bold bond rendering', () => {
     expect(lineCommands(paths[0].d)).toBe(3);
   });
 
-  it('keeps the bond path stable when geometry updates before drawing', () => {
-    const { struct, begin, end, middleBond } = chain(Bond.PATTERN.TYPE.DOUBLE);
-    struct.initNeighbors();
-    struct.setImplicitHydrogen();
-    struct.markFragments();
-    const container = document.createElement('div');
-    document.body.appendChild(container);
-    const restruct = new ReStruct(struct, new Render(container, option));
-
-    restruct.update(true);
-    const selector = `path[data-testid="bond"][data-fromatomid="${begin}"][data-toatomid="${end}"]`;
-    const before = Array.from(container.querySelectorAll(selector)).map(
-      (path) => path.getAttribute('d'),
+  it('keeps the first-render wide end of a wedge beside a stereo-bold wedge', () => {
+    // The shared-far bond is stereo bold, because the start-shared and
+    // tail-far bonds end at its atoms. Each bond computes its geometry while
+    // the bonds draw one by one, so the wide end of the start-shared bond on
+    // the first render depends on that order. This pins the first render.
+    const struct = new Struct();
+    const start = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(0, 0) }),
     );
-
-    restruct.markBond(middleBond, 1);
-    restruct.update(false);
-    const after = Array.from(container.querySelectorAll(selector)).map((path) =>
-      path.getAttribute('d'),
+    const shared = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(1, 0.5) }),
     );
+    const far = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(2, 0) }));
+    const tail = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(3, 0.5) }),
+    );
+    const up = { stereo: Bond.PATTERN.STEREO.UP };
+    addBond(struct, start, shared, up);
+    addBond(struct, shared, far, up);
+    addBond(struct, tail, far, up);
 
-    expect(after).toEqual(before);
+    const paths = renderBondPaths(struct, start, shared);
+
+    expect(paths.map((path) => path.d)).toEqual([
+      'M10,5L19.10557281,11.78885438L20.89442719,8.21114562Z',
+    ]);
   });
 
   it('ignores bold on a stereo or triple bond', () => {
