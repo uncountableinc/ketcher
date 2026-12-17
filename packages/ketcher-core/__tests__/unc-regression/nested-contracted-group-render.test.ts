@@ -8,6 +8,7 @@ function nestedGroup(
   label = 'SO3',
   expanded = false,
   secondGroup = false,
+  offAxis = false,
 ) {
   const outer = {
     type: outerType,
@@ -25,7 +26,7 @@ function nestedGroup(
       atoms: [
         { label: 'C', location: [0, 0, 0] },
         { label: 'S', location: [1, 0, 0] },
-        { label: 'O', location: [2, 0, 0] },
+        { label: 'O', location: offAxis ? [1, 2, 0] : [2, 0, 0] },
         ...(secondGroup
           ? [
               { label: 'N', location: [-1, 0, 0] },
@@ -129,6 +130,19 @@ describe('contracted group inside a mixture', () => {
     expect(rendered.visibleAtoms.has(1)).toBe(true);
     expect(rendered.visibleAtoms.has(2)).toBe(true);
   });
+
+  it.each([true, false])(
+    'directs the bond toward an off-axis label, outer first: %s',
+    (outerFirst) => {
+      const struct = nestedGroup(outerFirst, 'MIX', 'SO3', false, false, true);
+      renderStruct(struct);
+      const bond = struct.bonds.get(0);
+      if (bond?.hb1 === undefined) throw new Error('missing half bond');
+      const direction = struct.halfBonds.get(bond.hb1)?.dir;
+      expect(direction?.x).toBeCloseTo(Math.SQRT1_2);
+      expect(direction?.y).toBeCloseTo(-Math.SQRT1_2);
+    },
+  );
 
   it('draws two contracted groups inside one mixture', () => {
     renderStruct(nestedGroup(true, 'MIX', 'SO3', false, true));

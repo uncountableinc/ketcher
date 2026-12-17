@@ -61,7 +61,6 @@ import { VALENCE_MAP } from 'application/render/restruct/constants';
 import { getAttachmentPointTooltip } from 'domain/helpers/attachmentPointTooltips';
 import { ShowHydrogenLabels } from './showHydrogenLabels';
 import type { ReBondEndpoint } from './rebondEndpoint';
-import { getRenderSGroup } from './renderSGroup';
 
 interface ElemAttr {
   text: string;
@@ -538,7 +537,7 @@ class ReAtom extends ReObject implements ReBondEndpoint {
     const functionalGroups = struct.functionalGroups;
     const render = restruct.render;
     const ps = Scale.modelToCanvas(this.a.pp, render.options);
-    const sgroup = getRenderSGroup(restruct.molecule, aid);
+    const sgroup = restruct.molecule.getGroupForAtomGeometry(aid);
 
     if (
       FunctionalGroup.isAtomInContractedFunctionalGroup(

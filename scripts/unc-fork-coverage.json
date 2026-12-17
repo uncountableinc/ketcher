@@ -13,7 +13,7 @@
         "packages/ketcher-core/src/application/render/restruct/reatom.ts",
         "packages/ketcher-core/src/application/render/restruct/rebond.ts",
         "packages/ketcher-core/src/application/render/restruct/restruct.ts",
-        "packages/ketcher-core/src/application/render/restruct/renderSGroup.ts"
+        "packages/ketcher-core/src/domain/entities/struct.ts"
       ]
     },
     {

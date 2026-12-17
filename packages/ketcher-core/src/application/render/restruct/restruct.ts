@@ -48,7 +48,6 @@ import { ReRGroupAttachmentPoint } from './rergroupAttachmentPoint';
 import { ReImage } from 'application/render/restruct/reImage';
 import { IMAGE_KEY, MULTITAIL_ARROW_KEY } from 'domain/constants';
 import { ReMultitailArrow } from './remultitailArrow';
-import { getRenderSGroup } from './renderSGroup';
 
 class ReStruct {
   public static readonly maps = {
@@ -559,9 +558,9 @@ class ReStruct {
           this.molecule.sgroups,
           this.molecule.functionalGroups,
         ) ||
-          getRenderSGroup(this.molecule, aid)?.getContractedPosition(
-            this.molecule,
-          ).atomId === aid) &&
+          this.molecule
+            .getGroupForAtomGeometry(aid)
+            ?.getContractedPosition(this.molecule).atomId === aid) &&
         !Atom.isHiddenLeavingGroupAtom(this.molecule, aid)
       ) {
         this.visibleAtoms.set(aid, atom);
@@ -975,7 +974,7 @@ class ReStruct {
       }
 
       const attachedAtomId = rgroupAttachmentPoint?.item.atomId;
-      const sgroup = getRenderSGroup(this.molecule, attachedAtomId);
+      const sgroup = this.molecule.getGroupForAtomGeometry(attachedAtomId);
       const isInsideContractedSGroup = Boolean(sgroup?.isContracted());
       if (isInsideContractedSGroup) {
         return;
