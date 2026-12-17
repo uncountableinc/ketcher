@@ -30,7 +30,10 @@ const getTemplateNames = (group: string) =>
 const getNumberedNames = (prefix: string, count: number) =>
   Array.from({ length: count }, (_, index) => `${prefix} ${index + 1}`);
 
-const HAPTIC_3D_TEMPLATE_NAMES = ['Ferrocene_haptic'];
+const HAPTIC_3D_TEMPLATE_NAMES = [
+  'Ferrocene_haptic',
+  'bis(benzene)chromium_haptic',
+];
 
 const assertDefined = <T>(value: T | undefined): T => {
   if (value === undefined) throw new Error('Expected a value');
@@ -97,6 +100,22 @@ describe('bundled organometallic template groups', () => {
     for (const name of HAPTIC_3D_TEMPLATE_NAMES) {
       const template = templates.find(({ struct }) => struct.name === name);
       expectTwoHapticBonds(assertDefined(template).struct);
+    }
+  });
+
+  // The three near edges of each benzene ring are bold, for perspective.
+  it('draws the near edges of the bis(benzene)chromium rings bold', () => {
+    const { struct } = assertDefined(
+      getTemplates('3D Templates').find(
+        (template) => template.struct.name === 'bis(benzene)chromium_haptic',
+      ),
+    );
+    const boldBonds = [...struct.bonds.values()].filter(
+      (bond) => bond.display === Bond.PATTERN.DISPLAY.BOLD,
+    );
+    expect(boldBonds).toHaveLength(6);
+    for (const bond of boldBonds) {
+      expect(bond.type).toBe(Bond.PATTERN.TYPE.AROMATIC);
     }
   });
 });

@@ -814,7 +814,7 @@
     },
     {
       "key": "organometallic-template-library",
-      "summary": "Bundle organometallic template groups in the Template Library: Cyclopentadienyl Rings and Phenyl Rings drawn with perspective, and Metallocenes with haptic bonds. The haptic 3D Templates use haptic bonds too (MAT-118887).",
+      "summary": "Bundle organometallic template groups in the Template Library: Cyclopentadienyl Rings and Phenyl Rings drawn with perspective, and Metallocenes with haptic bonds. The haptic 3D Templates use haptic bonds too, and the bis(benzene)chromium rings have bold near edges (MAT-118887).",
       "verdict": "reapply",
       "covered": "jest packages/ketcher-react/src/templates/organometallicTemplates.test.ts",
       "commits": [],

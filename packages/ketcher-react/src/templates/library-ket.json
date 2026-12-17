@@ -1400,5 +1400,87 @@
       "ket_version": "2.0.0",
       "header": { "moleculeName": "Ferrocene_haptic" }
     }
+  },
+  {
+    "props": { "group": "3D Templates", "abbreviation": "Cr(C6H6)2" },
+    "struct": {
+      "root": {
+        "nodes": [{ "$ref": "mol0" }],
+        "connections": [
+          {
+            "type": "haptic",
+            "endpoint1": { "moleculeId": "mol0", "atomId": "24" },
+            "endpoint2": { "moleculeId": "mol0", "attachmentGroupId": "0" }
+          },
+          {
+            "type": "haptic",
+            "endpoint1": { "moleculeId": "mol0", "atomId": "24" },
+            "endpoint2": { "moleculeId": "mol0", "attachmentGroupId": "1" }
+          }
+        ]
+      },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "H", "location": [-1.742, 1.5316, 0] },
+          { "label": "H", "location": [1.7836, 1.6184, 0] },
+          { "label": "H", "location": [-0.9648, 2.1286, 0] },
+          { "label": "H", "location": [1.0374, 0.9488, 0] },
+          { "label": "H", "location": [0.773, 2.2041, 0] },
+          { "label": "H", "location": [-0.8315, 0.8535, 0] },
+          { "label": "C", "location": [0.9865, 1.5254, 0] },
+          { "label": "C", "location": [-0.5528, 1.8279, 0] },
+          { "label": "C", "location": [0.4295, 1.8567, 0] },
+          { "label": "C", "location": [-0.9805, 1.472, 0] },
+          { "label": "C", "location": [0.5607, 1.17, 0] },
+          { "label": "C", "location": [-0.4212, 1.1429, 0] },
+          { "label": "H", "location": [-1.7771, -1.5984, 0] },
+          { "label": "H", "location": [1.8045, -1.5861, 0] },
+          { "label": "H", "location": [-0.8705, -2.1821, 0] },
+          { "label": "H", "location": [0.9212, -0.929, 0] },
+          { "label": "H", "location": [0.8995, -2.2081, 0] },
+          { "label": "H", "location": [-0.9852, -0.8853, 0] },
+          { "label": "C", "location": [0.994, -1.5165, 0] },
+          { "label": "C", "location": [-0.5006, -1.8651, 0] },
+          { "label": "C", "location": [0.4969, -1.8651, 0] },
+          { "label": "C", "location": [-1.0023, -1.5165, 0] },
+          { "label": "C", "location": [0.4945, -1.1668, 0] },
+          { "label": "C", "location": [-0.5017, -1.1669, 0] },
+          { "label": "Cr", "location": [0.0, 0.0, 0] }
+        ],
+        "bonds": [
+          { "type": 1, "atoms": [0, 9] },
+          { "type": 1, "atoms": [1, 6] },
+          { "type": 1, "atoms": [2, 7] },
+          { "type": 1, "atoms": [3, 10] },
+          { "type": 1, "atoms": [4, 8] },
+          { "type": 1, "atoms": [5, 11] },
+          { "type": 4, "atoms": [6, 8] },
+          { "type": 4, "atoms": [6, 10], "display": "bold" },
+          { "type": 4, "atoms": [7, 8] },
+          { "type": 4, "atoms": [7, 9] },
+          { "type": 4, "atoms": [9, 11], "display": "bold" },
+          { "type": 4, "atoms": [10, 11], "display": "bold" },
+          { "type": 1, "atoms": [12, 21] },
+          { "type": 1, "atoms": [13, 18] },
+          { "type": 1, "atoms": [14, 19] },
+          { "type": 1, "atoms": [15, 22] },
+          { "type": 1, "atoms": [16, 20] },
+          { "type": 1, "atoms": [17, 23] },
+          { "type": 4, "atoms": [18, 20], "display": "bold" },
+          { "type": 4, "atoms": [18, 22] },
+          { "type": 4, "atoms": [19, 21], "display": "bold" },
+          { "type": 4, "atoms": [21, 23] },
+          { "type": 4, "atoms": [22, 23] },
+          { "type": 4, "atoms": [19, 20], "display": "bold" }
+        ],
+        "attachmentGroups": [
+          { "id": "0", "atoms": [6, 7, 8, 9, 10, 11] },
+          { "id": "1", "atoms": [18, 19, 20, 21, 22, 23] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "bis(benzene)chromium_haptic" }
+    }
   }
 ]
