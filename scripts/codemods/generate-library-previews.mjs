@@ -30,7 +30,7 @@ const TEMPLATE_TILE_STYLES = join(
 const RAW_BYTE_LIMIT = 13_000_000;
 const GZIP_BYTE_LIMIT = 700_000;
 const EXPECTED_RECORD_COUNTS = {
-  templateLibrary: 317,
+  templateLibrary: 327,
   functionalGroups: 62,
   saltsAndSolvents: 135,
 };

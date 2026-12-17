@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { KetSerializer, SdfSerializer, type SdfItem } from 'ketcher-core';
+import { Bond, KetSerializer, SdfSerializer, type SdfItem } from 'ketcher-core';
 
 interface KetLibraryTemplate {
   props: { group: string };
@@ -51,6 +51,32 @@ describe('bundled organometallic template groups', () => {
         .map((atom) => atom.stereoLabel)
         .filter((stereoLabel) => stereoLabel?.startsWith('&'));
       expect(andLabels).toEqual([]);
+    }
+  });
+
+  it('adds the Metallocenes group in source order', () => {
+    expect(getTemplateNames('Metallocenes')).toEqual([
+      'Sandwich M (a)',
+      'Sandwich M (b)',
+      'Sandwich M (c)',
+      'Sandwich M (d)',
+      'Ferrocene',
+      'Cp2MCl2 (bent)',
+      'ansa-Cp2M (X bridge)',
+      'ansa-bis(indenyl)M (X bridge)',
+      'Cp2TiMe2',
+      'Ferrocene (tilted)',
+    ]);
+  });
+
+  it('keeps two haptic bonds to two attachment groups in each metallocene', () => {
+    for (const { struct } of getTemplates('Metallocenes')) {
+      expect(struct.attachmentGroups.size).toBe(2);
+      expect(
+        [...struct.bonds.values()].filter(
+          (bond) => bond.type === Bond.PATTERN.TYPE.HAPTIC,
+        ),
+      ).toHaveLength(2);
     }
   });
 });
