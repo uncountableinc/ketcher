@@ -72,6 +72,21 @@ describe('settingsFormatters', () => {
       });
     });
 
+    it('restores the form value of explicit hydrogen labels', () => {
+      expect(
+        normalizeSettingsForForm({ showHydrogenLabels: 'On' })
+          .showHydrogenLabels,
+      ).toBe('all');
+    });
+
+    it('round-trips explicit hydrogen labels through core values', () => {
+      expect(
+        normalizeSettingsForForm(
+          normalizeSettingsForCore({ showHydrogenLabels: 'all' }),
+        ).showHydrogenLabels,
+      ).toBe('all');
+    });
+
     it('removes core-only fields when requested for Redux compatibility', () => {
       const formSettings = normalizeSettingsForForm(getDefaultSettings(), {
         removeCoreOnlyFields: true,

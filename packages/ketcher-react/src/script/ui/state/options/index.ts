@@ -43,9 +43,14 @@ import type {
 } from './types';
 
 function readSettings(): SettingsFormValue {
+  const storedSettings = storage.getItem(KETCHER_SAVED_OPTIONS_KEY);
   return Object.assign(
     getDefaultOptions(),
-    validation(storage.getItem(KETCHER_SAVED_OPTIONS_KEY)),
+    validation(
+      typeof storedSettings === 'object' && storedSettings !== null
+        ? normalizeSettingsForForm(storedSettings as Partial<Settings>)
+        : storedSettings,
+    ),
   ) as SettingsFormValue;
 }
 

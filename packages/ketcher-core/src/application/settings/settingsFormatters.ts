@@ -145,6 +145,10 @@ export function normalizeSettingsForForm(
     transformed.imageResolution = settings.imageResolution.toString();
   }
 
+  if (settings.showHydrogenLabels === 'On') {
+    transformed.showHydrogenLabels = 'all';
+  }
+
   if (options.removeCoreOnlyFields) {
     CORE_ONLY_SETTING_FIELDS.forEach((field) => {
       delete transformed[field];
