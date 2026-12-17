@@ -103,7 +103,6 @@ class ReStruct {
 
   private structChanged = false;
   private bondCrossingChanged = false;
-  // Bonds whose drawing a move translated without redrawing it.
   private readonly bondsMoved = new Set<number>();
   public needRecalculateVisibleAtomsAndBonds = false;
 
@@ -407,15 +406,12 @@ class ReStruct {
     this.structChanged = true;
   }
 
-  // A removed bond leaves no changed bond behind, but it can close a gap in
-  // the bonds it crossed, so the next update reruns the crossing pass.
+  // Removed and moved bonds can open or close gaps in bonds that did not change.
   markBondRemoved(): void {
     this.markItemRemoved();
     this.bondCrossingChanged = true;
   }
 
-  // A moved bond keeps its translated drawing, but its new position can open
-  // or close gaps, so the next update reruns the crossing pass with it.
   markBondMoved(bid: number): void {
     this.bondsMoved.add(bid);
   }

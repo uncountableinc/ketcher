@@ -13,8 +13,7 @@ interface DrawnSegment {
   segment: CrossingSegment;
 }
 
-// B in the crossing rule: the mean length of the drawn bonds, without the
-// haptic lines, as Indigo computes it. One model unit is one standard bond.
+// B in the crossing rule: the mean drawn bond length without haptic lines.
 function meanBondLength(restruct: ReStruct, drawn: DrawnSegment[]) {
   let total = 0;
   let count = 0;
@@ -27,9 +26,7 @@ function meanBondLength(restruct: ReStruct, drawn: DrawnSegment[]) {
   return count > 0 ? total / count : restruct.render.options.microModeScale;
 }
 
-// Whether any two drawn bonds cross. The real pass needs the KET bond order,
-// which prepares a KET serialization of the structure, so this cheap check
-// skips that work on the usual redraw where nothing crosses.
+// Cheap check that skips building the KET bond order when nothing crosses.
 function hasCrossing(drawn: DrawnSegment[], bondLength: number) {
   const segments = drawn.map(({ segment }) => ({ ...segment, cut: true }));
   return findCrossingGaps(segments, bondLength).some((gaps) => gaps.length);
@@ -69,9 +66,6 @@ function sameCrossingCut(
   );
 }
 
-// Finds the gap of each back bond from the current drawn geometry. A moved
-// bond can open or close a gap in a bond that did not move, so the pass reads
-// every drawn bond and marks only bonds whose cut changed.
 export function updateBondCrossingCuts(restruct: ReStruct): void {
   const drawn: DrawnSegment[] = [];
   restruct.bonds.forEach((reBond, bondId) => {

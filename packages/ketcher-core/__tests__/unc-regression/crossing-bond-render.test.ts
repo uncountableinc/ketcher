@@ -16,13 +16,6 @@ import {
   renderStruct,
 } from './renderFixtures';
 
-/*
- * The editor draws the back bond of each crossing in pieces, with the gap the
- * crossing rule finds (crossing-bond-rule.test.ts), so it matches the Indigo
- * thumbnails and exports.
- */
-
-// The number of separate pieces each line of the bond is drawn in.
 function pieces(struct: Struct, bondId: number): number {
   const bond = struct.bonds.get(bondId);
   if (!bond) throw new Error(`no bond ${bondId}`);
@@ -81,8 +74,7 @@ function expectShortEndpointPiece(
   expect(shortPiece).toBeDefined();
 }
 
-// A horizontal bond from (0, 0) to (2, 0) and a vertical bond from (1, -1)
-// to (1, 1), in two molecules. The horizontal bond comes first in KET order.
+// Two crossing bonds in two molecules; the horizontal one is first in KET order.
 function cross(horizontal: Partial<Bond> = {}, vertical: Partial<Bond> = {}) {
   const struct = new Struct();
   const h = addBond(struct, addAtom(struct, 0, 0), addAtom(struct, 2, 0), {
@@ -94,8 +86,7 @@ function cross(horizontal: Partial<Bond> = {}, vertical: Partial<Bond> = {}) {
   return { struct, h, v };
 }
 
-// Drags the molecule of a bond by d, as the select tool does: the move
-// translates the drawn bond instead of redrawing it.
+// Moves the molecule as the select tool does, by translating its drawing.
 function dragMolecule(
   restruct: ReStruct,
   struct: Struct,
@@ -104,13 +95,12 @@ function dragMolecule(
 ) {
   const bond = struct.bonds.get(bondId);
   if (!bond) throw new Error(`no bond ${bondId}`);
-  // fromMultipleMove performs the move and returns its undo.
+  // fromMultipleMove performs the move itself and returns the undo.
   const undo = fromMultipleMove(restruct, { atoms: [bond.begin, bond.end] }, d);
   restruct.update(false);
   return undo;
 }
 
-// The x coordinate where the first drawn line of the bond starts.
 function drawnStartX(struct: Struct, bondId: number): number {
   const d = bondPaths(struct, bondId)[0]?.getAttribute('d') ?? '';
   return Number(d.match(/M\s*(-?[\d.]+)/)?.[1]);
@@ -150,8 +140,7 @@ describe('crossing bond rendering', () => {
   });
 
   it('keeps a short piece of a double back bond between two front bonds', () => {
-    // The two front bonds leave a piece of each line that is longer than the
-    // line width but shorter than the double bond is wide.
+    // The middle piece is longer than the line but shorter than the bond width.
     const struct = new Struct();
     const h = addBond(struct, addAtom(struct, 0, 0), addAtom(struct, 2, 0), {
       type: Bond.PATTERN.TYPE.DOUBLE,
@@ -210,8 +199,7 @@ describe('crossing bond rendering', () => {
     const group = struct.addAttachmentGroup(
       new AttachmentGroup({ atomIds: ring }),
     );
-    // Page y grows downwards, so the metal is below the ring. Its line to the
-    // group centre crosses the lower ring bond.
+    // Page y grows downwards, so the metal is below the ring.
     const metal = addAtom(struct, 1, 4, 'Fe');
     const haptic = addBond(struct, metal, group, {
       type: Bond.PATTERN.TYPE.HAPTIC,
@@ -220,26 +208,6 @@ describe('crossing bond rendering', () => {
 
     expect(pieces(struct, ringBonds[2])).toBe(1);
     expect(pieces(struct, haptic)).toBe(2);
-  });
-
-  it('redraws a bond that did not move when the bond in front moves away', () => {
-    const { struct, h, v } = cross();
-    const restruct = renderStruct(struct);
-    expect(pieces(struct, h)).toBe(2);
-
-    const vertical = struct.bonds.get(v);
-    if (!vertical) throw new Error('no vertical bond');
-    [vertical.begin, vertical.end].forEach((atomId) => {
-      const atom = struct.atoms.get(atomId);
-      if (!atom) throw new Error('no atom');
-      atom.pp = atom.pp.add(new Vec2(5, 0));
-      restruct.markAtom(atomId, 1);
-    });
-    restruct.markBond(v, 1);
-    restruct.update(false);
-
-    expect(pieces(struct, h)).toBe(1);
-    expect(pieces(struct, v)).toBe(1);
   });
 
   it('updates bond geometry once before drawing crossing gaps', () => {
@@ -263,7 +231,7 @@ describe('crossing bond rendering', () => {
     expect(pieces(struct, h)).toBe(1);
   });
 
-  it('redraws only bonds affected by a crossing move', () => {
+  it('redraws only the bonds whose gaps change when the front bond moves away', () => {
     const { struct, h, v } = cross();
     const unrelatedBegin = addAtom(struct, 10, 0);
     const unrelatedEnd = addAtom(struct, 12, 0);
@@ -283,6 +251,7 @@ describe('crossing bond rendering', () => {
     restruct.markBond(v, 1);
     restruct.update(false);
 
+    expect(pieces(struct, h)).toBe(1);
     expect(show).toHaveBeenCalledTimes(2);
     const shownBondIds = show.mock.calls.map((call) => call[1]);
     expect(shownBondIds).toEqual(expect.arrayContaining([h, v]));

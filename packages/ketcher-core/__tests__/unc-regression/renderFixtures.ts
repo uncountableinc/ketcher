@@ -2,12 +2,7 @@ import { ReStruct, Render } from 'application/render';
 import type { RenderOptions } from 'application/render/render.types';
 import { Atom, Bond, Struct, Vec2 } from 'domain/entities';
 
-/*
- * Shared builders for the regression tests that render a Struct in jsdom.
- *
- * Local to this directory for the reason fixtures.ts gives: the suite must run
- * on a vanilla upstream checkout.
- */
+// Render helpers for this suite, kept local for the reason fixtures.ts gives.
 
 type SvgSvgElementWithRaphaelMethods = SVGSVGElement & {
   createSVGMatrix: () => DOMMatrix;

@@ -56,12 +56,10 @@ type FragmentSelectionPreviewOptions = {
   disabled?: boolean;
 };
 
-// The half width of a wedge, hashed, or bold bond at its wide end, as a share
-// of the stereo bond width.
+// Half width of a wedge or bold bond, in stereo bond widths.
 const STEREO_BOND_HALF_WIDTH_RATIO = 0.7;
 
-// The distance from the bold bar of a bold double bond to its thin line, as a
-// share of the stereo bond width.
+// Bold bar to thin line distance of a bold double bond, in stereo bond widths.
 const BOLD_DOUBLE_LINE_SPACE_RATIO = 1.5;
 
 // Bonds that show() does not draw.
@@ -88,9 +86,8 @@ class ReBond extends ReObject {
   neihbid2 = -1;
   boldStereo?: boolean;
   rbb?: RelativeBox;
-  // The canvas positions of the two endpoint centres, before label clipping.
+  // Endpoint centres before label clipping.
   centerline?: [Vec2, Vec2];
-  // The gaps this bond draws behind crossing bonds, set by the crossing pass.
   crossingCut: CrossingCut | null = null;
   cip?: {
     // Raphael paths
@@ -424,8 +421,8 @@ class ReBond extends ReObject {
     return rect.attr(highlightStyle);
   }
 
-  // Computes the geometry that show() and the crossing pass read. ReStruct.showBonds
-  // calls it for each changed bond before it draws the bond and crossing gaps.
+  // Computes the geometry that show() reads. ReStruct.showBonds calls it for
+  // each changed bond before it draws the bond.
   updateGeometry(
     restruct: ReStruct,
     bid: number,
@@ -438,8 +435,6 @@ class ReBond extends ReObject {
     setDoubleBondShift(this, restruct.molecule);
   }
 
-  // The input of this bond to the crossing rule, or null when the bond is
-  // not drawn.
   getCrossingSegment(restruct: ReStruct): CrossingSegment | null {
     const struct = restruct.molecule;
     const bond = this.b;
@@ -455,7 +450,6 @@ class ReBond extends ReObject {
       end,
       beginAtom: struct.atoms.has(bond.begin) ? bond.begin : -1,
       endAtom: struct.atoms.has(bond.end) ? bond.end : -1,
-      // A haptic bond has no Crossing value, so the haptic rule orders it.
       rank: isHaptic ? 0 : crossingRank(bond.crossing),
       halfWidth: this.getCrossingHalfWidth(restruct),
       cut: this.drawsCrossingGap(),
@@ -475,8 +469,7 @@ class ReBond extends ReObject {
     return segment;
   }
 
-  // The distance from the centreline to the outer edge of the outermost drawn
-  // line. Each case follows the path that getBondPath draws for the bond.
+  // Distance from the centreline to the outer edge of what getBondPath draws.
   private getCrossingHalfWidth(restruct: ReStruct): number {
     const options = restruct.render.options;
     const bond = this.b;
@@ -517,9 +510,7 @@ class ReBond extends ReObject {
     }
   }
 
-  // Whether the bond draws a gap when it is the back bond. Wedge, hashed,
-  // wavy, bold, dative, and hydrogen bonds and the query bonds other than Any
-  // keep their drawing, as in the Indigo renderer.
+  // Which bond types draw a gap when they are the back bond, as in Indigo.
   private drawsCrossingGap(): boolean {
     const bond = this.b;
     const { TYPE, STEREO } = Bond.PATTERN;
@@ -1127,7 +1118,6 @@ function getBondPath(
         shouldShiftA,
         shouldShiftB,
         isSnapping,
-        null,
       );
       break;
     case Bond.PATTERN.TYPE.DOUBLE_OR_AROMATIC:
@@ -1140,7 +1130,6 @@ function getBondPath(
         shouldShiftA,
         shouldShiftB,
         isSnapping,
-        null,
       );
       break;
     case Bond.PATTERN.TYPE.ANY:
@@ -1326,8 +1315,7 @@ function getBondSingleStereoBoldPath(
   );
 }
 
-// Whether getBondPath draws the double bond as a bold bar and a thin line.
-// boldStereo implies that both neihbid values are set.
+// The bold double branch of getBondPath. boldStereo implies both neihbids.
 function drawsBoldDouble(bond: ReBond): boolean {
   return (
     isExplicitBoldBond(bond.b) ||
@@ -1335,14 +1323,10 @@ function drawsBoldDouble(bond: ReBond): boolean {
   );
 }
 
-// The side of the thin line of a bold double bond, in steps of
-// BOLD_DOUBLE_LINE_SPACE_RATIO stereo bond widths from the bold bar.
 function getBoldDoubleLineShift(bond: ReBond): number {
   return bond.doubleBondShift || (isExplicitBoldBond(bond.b) ? 1 : 0);
 }
 
-// The shift of the two lines of a plain double bond. A crossed (cis/trans)
-// double bond draws its lines about the centreline.
 function getDoubleBondLineShift(bond: ReBond): number {
   return bond.b.stereo === Bond.PATTERN.STEREO.CIS_TRANS
     ? 0
@@ -1612,7 +1596,7 @@ function getBondAromaticPath(
   shouldShiftA: boolean,
   shouldShiftB: boolean,
   isSnapping: boolean,
-  cut: CrossingCut | null,
+  cut: CrossingCut | null = null,
 ) {
   const dashdotPattern = [0.125, 0.125, 0.005, 0.125];
   let mask = 0;
