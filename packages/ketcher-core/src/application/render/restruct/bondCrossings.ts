@@ -52,6 +52,7 @@ export interface CrossingCut {
   gaps: CrossingGap[];
   minPieceLength: number;
 }
+
 export function crossingRank(crossing: BondCrossing | null | undefined) {
   if (crossing === BondCrossing.FRONT) return 1;
   if (crossing === BondCrossing.BACK) return -1;

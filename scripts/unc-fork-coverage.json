@@ -669,6 +669,7 @@
       "covered": "jest __tests__/unc-regression/crossing-bond-render.test.ts",
       "commits": [],
       "files": [
+        "packages/ketcher-core/src/application/editor/operations/bond/BondDelete.ts",
         "packages/ketcher-core/src/application/render/draw.ts",
         "packages/ketcher-core/src/application/render/restruct/bondCrossingLayout.ts",
         "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts",
