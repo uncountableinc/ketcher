@@ -77,6 +77,7 @@ export function updateBondCrossingCuts(restruct: ReStruct): void {
   });
 
   const bondLength = meanBondLength(restruct, drawn);
+  const { lineWidth } = restruct.render.options;
   const cuts = new Map<number, CrossingCut>();
   if (hasCrossing(drawn, bondLength)) {
     const ordered = inKetOrder(restruct, drawn);
@@ -90,7 +91,7 @@ export function updateBondCrossingCuts(restruct: ReStruct): void {
         axisBegin: segment.begin,
         axisDir: segment.end.sub(segment.begin).normalized(),
         gaps: gaps[index],
-        minPieceLength: 2 * segment.halfWidth,
+        minPieceLength: lineWidth,
       });
     });
   }

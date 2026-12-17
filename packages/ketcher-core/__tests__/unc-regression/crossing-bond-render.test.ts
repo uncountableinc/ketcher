@@ -165,6 +165,21 @@ describe('crossing bond rendering', () => {
     expect(pieces(struct, h)).toBe(4);
   });
 
+  it('keeps a short piece of a double back bond between two front bonds', () => {
+    // The two front bonds leave a piece of each line that is longer than the
+    // line width but shorter than the double bond is wide.
+    const struct = new Struct();
+    const h = addBond(struct, addAtom(struct, 0, 0), addAtom(struct, 2, 0), {
+      type: Bond.PATTERN.TYPE.DOUBLE,
+    });
+    [0.8, 1.425].forEach((x) =>
+      addBond(struct, addAtom(struct, x, -1), addAtom(struct, x, 1)),
+    );
+    render(struct);
+
+    expect(pieces(struct, h)).toBe(6);
+  });
+
   it('cuts every line of a triple back bond', () => {
     const { struct, h } = cross({ type: Bond.PATTERN.TYPE.TRIPLE });
     render(struct);

@@ -60,6 +60,10 @@ type FragmentSelectionPreviewOptions = {
 // of the stereo bond width.
 const STEREO_BOND_HALF_WIDTH_RATIO = 0.7;
 
+// The distance from the bold bar of a bold double bond to its thin line, as a
+// share of the stereo bond width.
+const BOLD_DOUBLE_LINE_SPACE_RATIO = 1.5;
+
 // Bonds that show() does not draw.
 function isBondHidden(struct: Struct, bond: Bond): boolean {
   return (
@@ -451,6 +455,7 @@ class ReBond extends ReObject {
       end,
       beginAtom: struct.atoms.has(bond.begin) ? bond.begin : -1,
       endAtom: struct.atoms.has(bond.end) ? bond.end : -1,
+      // A haptic bond has no Crossing value, so the haptic rule orders it.
       rank: isHaptic ? 0 : crossingRank(bond.crossing),
       halfWidth: this.getCrossingHalfWidth(restruct),
       cut: this.drawsCrossingGap(),
@@ -470,16 +475,22 @@ class ReBond extends ReObject {
     return segment;
   }
 
-  // The distance from the centreline to the outermost drawn line.
+  // The distance from the centreline to the outer edge of the outermost drawn
+  // line. Each case follows the path that getBondPath draws for the bond.
   private getCrossingHalfWidth(restruct: ReStruct): number {
     const options = restruct.render.options;
     const bond = this.b;
     const line = options.lineWidth / 2;
     const parallel =
-      (options.bondSpace / 2) * (1 + Math.abs(this.doubleBondShift)) + line;
-    const stereo = Math.max(
-      line,
-      STEREO_BOND_HALF_WIDTH_RATIO * options.stereoBond,
+      (options.bondSpace / 2) * (1 + Math.abs(getDoubleBondLineShift(this))) +
+      line;
+    const stereo = STEREO_BOND_HALF_WIDTH_RATIO * options.stereoBond + line;
+    const boldDouble = Math.max(
+      stereo,
+      BOLD_DOUBLE_LINE_SPACE_RATIO *
+        options.stereoBond *
+        Math.abs(getBoldDoubleLineShift(this)) +
+        line,
     );
     const { TYPE, STEREO } = Bond.PATTERN;
     switch (bond.type) {
@@ -488,15 +499,16 @@ class ReBond extends ReObject {
           ? stereo
           : line;
       case TYPE.DOUBLE:
-        return isExplicitBoldBond(bond) || this.boldStereo
-          ? Math.max(parallel, stereo)
-          : parallel;
+        return drawsBoldDouble(this) ? boldDouble : parallel;
       case TYPE.TRIPLE:
         return options.bondSpace + line;
-      case TYPE.AROMATIC:
-        if (isExplicitBoldBond(bond)) return Math.max(parallel, stereo);
-        return isInAromaticLoop(restruct.molecule, bond) ? line : parallel;
+      case TYPE.AROMATIC: {
+        const inLoop = isInAromaticLoop(restruct.molecule, bond);
+        if (isExplicitBoldBond(bond)) return inLoop ? stereo : boldDouble;
+        return inLoop ? line : parallel;
+      }
       case TYPE.SINGLE_OR_DOUBLE:
+        return options.bondSpace / 2 + line;
       case TYPE.SINGLE_OR_AROMATIC:
       case TYPE.DOUBLE_OR_AROMATIC:
         return parallel;
@@ -516,7 +528,7 @@ class ReBond extends ReObject {
       case TYPE.SINGLE:
         return bond.stereo === STEREO.NONE;
       case TYPE.DOUBLE:
-        return !this.boldStereo;
+        return !drawsBoldDouble(this);
       case TYPE.TRIPLE:
       case TYPE.AROMATIC:
       case TYPE.ANY:
@@ -1036,6 +1048,7 @@ function getBondPath(
           shouldShiftA,
           shouldShiftB,
           isSnapping,
+          cut,
         );
       break;
     case Bond.PATTERN.TYPE.TRIPLE:
@@ -1092,6 +1105,7 @@ function getBondPath(
             shouldShiftA,
             shouldShiftB,
             isSnapping,
+            cut,
           );
       break;
     }
@@ -1113,6 +1127,7 @@ function getBondPath(
         shouldShiftA,
         shouldShiftB,
         isSnapping,
+        null,
       );
       break;
     case Bond.PATTERN.TYPE.DOUBLE_OR_AROMATIC:
@@ -1125,6 +1140,7 @@ function getBondPath(
         shouldShiftA,
         shouldShiftB,
         isSnapping,
+        null,
       );
       break;
     case Bond.PATTERN.TYPE.ANY:
@@ -1310,6 +1326,29 @@ function getBondSingleStereoBoldPath(
   );
 }
 
+// Whether getBondPath draws the double bond as a bold bar and a thin line.
+// boldStereo implies that both neihbid values are set.
+function drawsBoldDouble(bond: ReBond): boolean {
+  return (
+    isExplicitBoldBond(bond.b) ||
+    (bond.b.stereo === Bond.PATTERN.STEREO.NONE && Boolean(bond.boldStereo))
+  );
+}
+
+// The side of the thin line of a bold double bond, in steps of
+// BOLD_DOUBLE_LINE_SPACE_RATIO stereo bond widths from the bold bar.
+function getBoldDoubleLineShift(bond: ReBond): number {
+  return bond.doubleBondShift || (isExplicitBoldBond(bond.b) ? 1 : 0);
+}
+
+// The shift of the two lines of a plain double bond. A crossed (cis/trans)
+// double bond draws its lines about the centreline.
+function getDoubleBondLineShift(bond: ReBond): number {
+  return bond.b.stereo === Bond.PATTERN.STEREO.CIS_TRANS
+    ? 0
+    : bond.doubleBondShift;
+}
+
 function getBondDoubleStereoBoldPath(
   render: Render,
   hb1: HalfBond,
@@ -1323,8 +1362,8 @@ function getBondDoubleStereoBoldPath(
   const a = hb1.p;
   const b = hb2.p;
   const n = hb1.norm;
-  const shift = bond.doubleBondShift || (isExplicitBoldBond(bond.b) ? 1 : 0);
-  const bsp = 1.5 * render.options.stereoBond;
+  const shift = getBoldDoubleLineShift(bond);
+  const bsp = BOLD_DOUBLE_LINE_SPACE_RATIO * render.options.stereoBond;
   let b1 = a.addScaled(n, bsp * shift);
   let b2 = b.addScaled(n, bsp * shift);
   if (shift > 0) {
@@ -1482,13 +1521,14 @@ function getBondDoublePath(
   shouldShiftA: boolean,
   shouldShiftB: boolean,
   isSnapping: boolean,
+  cut: CrossingCut | null,
 ) {
   const isCisTrans = bond.b.stereo === Bond.PATTERN.STEREO.CIS_TRANS;
 
   const a = hb1.p;
   const b = hb2.p;
   const n = hb1.norm;
-  const shift = isCisTrans ? 0 : bond.doubleBondShift;
+  const shift = getDoubleBondLineShift(bond);
 
   const options = render.options;
   const bsp = options.bondSpace / 2;
@@ -1537,7 +1577,7 @@ function getBondDoublePath(
     isCisTrans,
     options,
     isSnapping,
-    bond.crossingCut,
+    cut,
   );
 }
 
@@ -1572,6 +1612,7 @@ function getBondAromaticPath(
   shouldShiftA: boolean,
   shouldShiftB: boolean,
   isSnapping: boolean,
+  cut: CrossingCut | null,
 ) {
   const dashdotPattern = [0.125, 0.125, 0.005, 0.125];
   let mask = 0;
@@ -1596,7 +1637,7 @@ function getBondAromaticPath(
     options.bondSpace,
     mask,
     dash,
-    bond.crossingCut,
+    cut,
   );
   return draw.bondAromatic(render.paper, paths, bondShift, options, isSnapping);
 }
