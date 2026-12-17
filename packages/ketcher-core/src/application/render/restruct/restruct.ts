@@ -106,6 +106,8 @@ class ReStruct {
 
   private structChanged = false;
   private bondCrossingChanged = false;
+  // Bonds whose drawing a move translated without redrawing it.
+  private readonly bondsMoved = new Set<number>();
   public needRecalculateVisibleAtomsAndBonds = false;
 
   // TWIMC, Those maps are accessed via dynamic names, using static maps field + 'Changed' string
@@ -401,6 +403,7 @@ class ReStruct {
 
     this.structChanged = false;
     this.bondCrossingChanged = false;
+    this.bondsMoved.clear();
   }
 
   markItemRemoved(): void {
@@ -412,6 +415,12 @@ class ReStruct {
   markBondRemoved(): void {
     this.markItemRemoved();
     this.bondCrossingChanged = true;
+  }
+
+  // A moved bond keeps its translated drawing, but its new position can open
+  // or close gaps, so the next update reruns the crossing pass with it.
+  markBondMoved(bid: number): void {
+    this.bondsMoved.add(bid);
   }
 
   markBond(bid: number, mark: number): void {
@@ -1007,8 +1016,13 @@ class ReStruct {
   showBonds(): void {
     const options = this.render.options;
 
-    if (this.bondsChanged.size > 0 || this.bondCrossingChanged) {
-      this.bondsChanged.forEach((_value, bid) => {
+    if (
+      this.bondsChanged.size > 0 ||
+      this.bondsMoved.size > 0 ||
+      this.bondCrossingChanged
+    ) {
+      const stale = new Set([...this.bondsChanged.keys(), ...this.bondsMoved]);
+      stale.forEach((bid) => {
         this.bonds.get(bid)?.updateGeometry(this, bid, options);
       });
       updateBondCrossingCuts(this);
