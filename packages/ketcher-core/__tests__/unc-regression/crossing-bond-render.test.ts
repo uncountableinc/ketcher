@@ -104,14 +104,59 @@ function render(struct: Struct) {
 function pieces(struct: Struct, bondId: number): number {
   const bond = struct.bonds.get(bondId);
   if (!bond) throw new Error(`no bond ${bondId}`);
-  return Array.from(
-    document.querySelectorAll(
-      `path[data-testid="bond"][data-fromatomid="${bond.begin}"][data-toatomid="${bond.end}"]`,
-    ),
-  ).reduce(
+  return bondPaths(struct, bondId).reduce(
     (count, path) => count + (path.getAttribute('d')?.match(/M/g)?.length ?? 0),
     0,
   );
+}
+
+function bondPaths(struct: Struct, bondId: number): SVGPathElement[] {
+  const bond = struct.bonds.get(bondId);
+  if (!bond) throw new Error(`no bond ${bondId}`);
+  return Array.from(
+    document.querySelectorAll<SVGPathElement>(
+      `path[data-testid="bond"][data-fromatomid="${bond.begin}"][data-toatomid="${bond.end}"]`,
+    ),
+  );
+}
+
+function bondLineLengths(struct: Struct, bondId: number): number[] {
+  return bondPaths(struct, bondId).flatMap((path) => {
+    const coordinates =
+      path
+        .getAttribute('d')
+        ?.match(/-?\d+(?:\.\d+)?/g)
+        ?.map(Number) ?? [];
+    const lengths: number[] = [];
+    for (let index = 0; index + 3 < coordinates.length; index += 4) {
+      lengths.push(
+        Math.hypot(
+          coordinates[index + 2] - coordinates[index],
+          coordinates[index + 3] - coordinates[index + 1],
+        ),
+      );
+    }
+    return lengths;
+  });
+}
+
+function expectShortEndpointPiece(
+  restruct: ReStruct,
+  struct: Struct,
+  bondId: number,
+) {
+  const reBond = restruct.bonds.get(bondId);
+  if (!reBond) throw new Error(`no rendered bond ${bondId}`);
+  const segment = reBond.getCrossingSegment(restruct);
+  const cut = reBond.crossingCut;
+  if (!segment || !cut) throw new Error(`no crossing cut for bond ${bondId}`);
+
+  const shortPiece = bondLineLengths(struct, bondId).find(
+    (length) =>
+      length > restruct.render.options.lineWidth &&
+      length < 2 * segment.halfWidth,
+  );
+  expect(shortPiece).toBeDefined();
 }
 
 // A horizontal bond from (0, 0) to (2, 0) and a vertical bond from (1, -1)
@@ -178,6 +223,30 @@ describe('crossing bond rendering', () => {
     render(struct);
 
     expect(pieces(struct, h)).toBe(6);
+  });
+
+  it('keeps a short endpoint piece of a shifted double back bond', () => {
+    const struct = new Struct();
+    const endpoint = addAtom(struct, 0, 0);
+    const h = addBond(struct, endpoint, addAtom(struct, 2, 0), {
+      type: Bond.PATTERN.TYPE.DOUBLE,
+    });
+    addBond(struct, endpoint, addAtom(struct, 1, 1));
+    addBond(struct, addAtom(struct, 0.52, -1), addAtom(struct, 0.52, 1));
+    const restruct = render(struct);
+
+    expectShortEndpointPiece(restruct, struct, h);
+  });
+
+  it('keeps a short endpoint piece of a triple back bond', () => {
+    const struct = new Struct();
+    const h = addBond(struct, addAtom(struct, 0, 0), addAtom(struct, 2, 0), {
+      type: Bond.PATTERN.TYPE.TRIPLE,
+    });
+    addBond(struct, addAtom(struct, 0.53, -1), addAtom(struct, 0.53, 1));
+    const restruct = render(struct);
+
+    expectShortEndpointPiece(restruct, struct, h);
   });
 
   it('cuts every line of a triple back bond', () => {
