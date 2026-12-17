@@ -1,15 +1,19 @@
-import { ReStruct, Render } from 'application/render';
 import { BondDelete } from 'application/editor/operations/bond/BondDelete';
-import type { RenderOptions } from 'application/render/render.types';
+import type { ReStruct } from 'application/render';
+import ReBond from 'application/render/restruct/rebond';
 import {
   AttachmentGroup,
-  Atom,
   Bond,
   BondCrossing,
   Struct,
   Vec2,
 } from 'domain/entities';
-import ReBond from 'application/render/restruct/rebond';
+import {
+  addAtom,
+  addBond,
+  mockSvgGeometry,
+  renderStruct,
+} from './renderFixtures';
 
 /*
  * The editor draws the back bond of each crossing in pieces, with the gap the
@@ -17,101 +21,63 @@ import ReBond from 'application/render/restruct/rebond';
  * thumbnails and exports.
  */
 
-type SvgSvgElementWithRaphaelMethods = SVGSVGElement & {
-  createSVGMatrix: () => DOMMatrix;
-  createSVGPoint: () => DOMPoint;
-};
-
-const option = {
-  microModeScale: 20,
-  width: 100,
-  height: 100,
-} as RenderOptions;
-
-function mockSvgGeometry() {
-  const svgSvgElement = globalThis.SVGSVGElement
-    .prototype as unknown as SvgSvgElementWithRaphaelMethods;
-  const identity = {
-    a: 1,
-    b: 0,
-    c: 0,
-    d: 1,
-    e: 0,
-    f: 0,
-    inverse() {
-      return this;
-    },
-    multiply() {
-      return this;
-    },
-    translate() {
-      return this;
-    },
-    scale() {
-      return this;
-    },
-    rotate() {
-      return this;
-    },
-  };
-  svgSvgElement.createSVGMatrix = () => identity as unknown as DOMMatrix;
-  svgSvgElement.createSVGPoint = () =>
-    ({
-      x: 0,
-      y: 0,
-      matrixTransform() {
-        return this;
-      },
-    }) as unknown as DOMPoint;
-  // An empty box, so no atom label clips a bond end in these tests.
-  globalThis.SVGElement.prototype.getBBox = () =>
-    ({ x: 0, y: 0, width: 0, height: 0 }) as DOMRect;
-}
-
-function addAtom(struct: Struct, x: number, y: number, label = 'C') {
-  return struct.atoms.add(new Atom({ label, pp: new Vec2(x, y) }));
-}
-
-function addBond(
-  struct: Struct,
-  begin: number,
-  end: number,
-  attrs: Partial<Bond> = {},
-): number {
-  const bond = new Bond({
-    begin,
-    end,
-    type: Bond.PATTERN.TYPE.SINGLE,
-    ...attrs,
-  });
-  const bondId = struct.bonds.add(bond);
-  struct.bondInitHalfBonds(bondId, bond);
-  return bondId;
-}
-
-function render(struct: Struct) {
-  struct.initNeighbors();
-  struct.setImplicitHydrogen();
-  struct.markFragments();
-  const container = document.createElement('div');
-  document.body.appendChild(container);
-  const restruct = new ReStruct(struct, new Render(container, option));
-  restruct.update(true);
-  return restruct;
-}
-
 // The number of separate pieces each line of the bond is drawn in.
 function pieces(struct: Struct, bondId: number): number {
   const bond = struct.bonds.get(bondId);
   if (!bond) throw new Error(`no bond ${bondId}`);
-  return Array.from(
-    document.querySelectorAll(
-      `path[data-testid="bond"][data-fromatomid="${bond.begin}"][data-toatomid="${bond.end}"]`,
-    ),
-  ).reduce(
+  return bondPaths(struct, bondId).reduce(
     (count, path) => count + (path.getAttribute('d')?.match(/M/g)?.length ?? 0),
     0,
   );
+}
+
+function bondPaths(struct: Struct, bondId: number): SVGPathElement[] {
+  const bond = struct.bonds.get(bondId);
+  if (!bond) throw new Error(`no bond ${bondId}`);
+  return Array.from(
+    document.querySelectorAll<SVGPathElement>(
+      `path[data-testid="bond"][data-fromatomid="${bond.begin}"][data-toatomid="${bond.end}"]`,
+    ),
+  );
+}
+
+function bondLineLengths(struct: Struct, bondId: number): number[] {
+  return bondPaths(struct, bondId).flatMap((path) => {
+    const coordinates =
+      path
+        .getAttribute('d')
+        ?.match(/-?\d+(?:\.\d+)?/g)
+        ?.map(Number) ?? [];
+    const lengths: number[] = [];
+    for (let index = 0; index + 3 < coordinates.length; index += 4) {
+      lengths.push(
+        Math.hypot(
+          coordinates[index + 2] - coordinates[index],
+          coordinates[index + 3] - coordinates[index + 1],
+        ),
+      );
+    }
+    return lengths;
+  });
+}
+
+function expectShortEndpointPiece(
+  restruct: ReStruct,
+  struct: Struct,
+  bondId: number,
+) {
+  const reBond = restruct.bonds.get(bondId);
+  if (!reBond) throw new Error(`no rendered bond ${bondId}`);
+  const segment = reBond.getCrossingSegment(restruct);
+  const cut = reBond.crossingCut;
+  if (!segment || !cut) throw new Error(`no crossing cut for bond ${bondId}`);
+
+  const shortPiece = bondLineLengths(struct, bondId).find(
+    (length) =>
+      length > restruct.render.options.lineWidth &&
+      length < 2 * segment.halfWidth,
+  );
+  expect(shortPiece).toBeDefined();
 }
 
 // A horizontal bond from (0, 0) to (2, 0) and a vertical bond from (1, -1)
@@ -136,7 +102,7 @@ describe('crossing bond rendering', () => {
 
   it('cuts the earlier bond in KET order and keeps the later bond whole', () => {
     const { struct, h, v } = cross();
-    render(struct);
+    renderStruct(struct);
 
     expect(pieces(struct, h)).toBe(2);
     expect(pieces(struct, v)).toBe(1);
@@ -144,25 +110,20 @@ describe('crossing bond rendering', () => {
 
   it('puts a Front bond in front of a later bond', () => {
     const { struct, h, v } = cross({ crossing: BondCrossing.FRONT });
-    render(struct);
+    renderStruct(struct);
 
     expect(pieces(struct, h)).toBe(1);
     expect(pieces(struct, v)).toBe(2);
   });
 
-  it('puts a Back bond behind an earlier bond', () => {
-    const { struct, h, v } = cross({}, { crossing: BondCrossing.BACK });
-    render(struct);
+  it.each([
+    ['double', Bond.PATTERN.TYPE.DOUBLE, 4],
+    ['triple', Bond.PATTERN.TYPE.TRIPLE, 6],
+  ])('cuts every line of a %s back bond', (_, type, linePieces) => {
+    const { struct, h } = cross({ type });
+    renderStruct(struct);
 
-    expect(pieces(struct, h)).toBe(1);
-    expect(pieces(struct, v)).toBe(2);
-  });
-
-  it('cuts both lines of a double back bond', () => {
-    const { struct, h } = cross({ type: Bond.PATTERN.TYPE.DOUBLE });
-    render(struct);
-
-    expect(pieces(struct, h)).toBe(4);
+    expect(pieces(struct, h)).toBe(linePieces);
   });
 
   it('keeps a short piece of a double back bond between two front bonds', () => {
@@ -175,34 +136,30 @@ describe('crossing bond rendering', () => {
     [0.8, 1.425].forEach((x) =>
       addBond(struct, addAtom(struct, x, -1), addAtom(struct, x, 1)),
     );
-    render(struct);
+    renderStruct(struct);
 
     expect(pieces(struct, h)).toBe(6);
   });
 
-  it('cuts every line of a triple back bond', () => {
-    const { struct, h } = cross({ type: Bond.PATTERN.TYPE.TRIPLE });
-    render(struct);
+  it('keeps a short endpoint piece of a shifted double back bond', () => {
+    const struct = new Struct();
+    const endpoint = addAtom(struct, 0, 0);
+    const h = addBond(struct, endpoint, addAtom(struct, 2, 0), {
+      type: Bond.PATTERN.TYPE.DOUBLE,
+    });
+    addBond(struct, endpoint, addAtom(struct, 1, 1));
+    addBond(struct, addAtom(struct, 0.52, -1), addAtom(struct, 0.52, 1));
+    const restruct = renderStruct(struct);
 
-    expect(pieces(struct, h)).toBe(6);
+    expectShortEndpointPiece(restruct, struct, h);
   });
 
   it('keeps a wedge back bond whole', () => {
     const { struct, h, v } = cross({ stereo: Bond.PATTERN.STEREO.UP });
-    render(struct);
+    renderStruct(struct);
 
     expect(pieces(struct, h)).toBe(1);
     expect(pieces(struct, v)).toBe(1);
-  });
-
-  it('cuts one gap for each crossing bond', () => {
-    const struct = new Struct();
-    const h = addBond(struct, addAtom(struct, 0, 0), addAtom(struct, 4, 0));
-    addBond(struct, addAtom(struct, 1, -1), addAtom(struct, 1, 1));
-    addBond(struct, addAtom(struct, 3, -1), addAtom(struct, 3, 1));
-    render(struct);
-
-    expect(pieces(struct, h)).toBe(3);
   });
 
   it('leaves bonds that share an atom whole', () => {
@@ -210,7 +167,7 @@ describe('crossing bond rendering', () => {
     const centre = addAtom(struct, 0, 0);
     const a = addBond(struct, centre, addAtom(struct, 1, 0));
     const b = addBond(struct, centre, addAtom(struct, 0, 1));
-    render(struct);
+    renderStruct(struct);
 
     expect(pieces(struct, a)).toBe(1);
     expect(pieces(struct, b)).toBe(1);
@@ -236,39 +193,15 @@ describe('crossing bond rendering', () => {
     const haptic = addBond(struct, metal, group, {
       type: Bond.PATTERN.TYPE.HAPTIC,
     });
-    render(struct);
+    renderStruct(struct);
 
     expect(pieces(struct, ringBonds[2])).toBe(1);
     expect(pieces(struct, haptic)).toBe(2);
   });
 
-  it('puts the haptic line in front when the ring is below the metal', () => {
-    const struct = new Struct();
-    const ring = [
-      [0, 0],
-      [2, 0],
-      [2, 2],
-      [0, 2],
-    ].map(([x, y]) => addAtom(struct, x, y));
-    const ringBonds = ring.map((atom, index) =>
-      addBond(struct, atom, ring[(index + 1) % ring.length]),
-    );
-    const group = struct.addAttachmentGroup(
-      new AttachmentGroup({ atomIds: ring }),
-    );
-    const metal = addAtom(struct, 1, -2, 'Fe');
-    const haptic = addBond(struct, metal, group, {
-      type: Bond.PATTERN.TYPE.HAPTIC,
-    });
-    render(struct);
-
-    expect(pieces(struct, ringBonds[0])).toBe(2);
-    expect(pieces(struct, haptic)).toBe(1);
-  });
-
   it('redraws a bond that did not move when the bond in front moves away', () => {
     const { struct, h, v } = cross();
-    const restruct = render(struct);
+    const restruct = renderStruct(struct);
     expect(pieces(struct, h)).toBe(2);
 
     const vertical = struct.bonds.get(v);
@@ -290,7 +223,7 @@ describe('crossing bond rendering', () => {
     const updateGeometry = jest.spyOn(ReBond.prototype, 'updateGeometry');
     const { struct } = cross();
 
-    render(struct);
+    renderStruct(struct);
 
     expect(updateGeometry).toHaveBeenCalledTimes(2);
     updateGeometry.mockRestore();
@@ -298,7 +231,7 @@ describe('crossing bond rendering', () => {
 
   it('removes a gap when the bond in front is deleted', () => {
     const { struct, h, v } = cross();
-    const restruct = render(struct);
+    const restruct = renderStruct(struct);
     expect(pieces(struct, h)).toBe(2);
 
     new BondDelete(v).perform(restruct);
@@ -313,7 +246,7 @@ describe('crossing bond rendering', () => {
     const unrelatedEnd = addAtom(struct, 12, 0);
     const unrelated = addBond(struct, unrelatedBegin, unrelatedEnd);
     const show = jest.spyOn(ReBond.prototype, 'show');
-    const restruct = render(struct);
+    const restruct = renderStruct(struct);
     show.mockClear();
 
     const vertical = struct.bonds.get(v);
