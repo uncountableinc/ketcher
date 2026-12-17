@@ -484,6 +484,21 @@
       "files": []
     },
     {
+      "key": "repeat-unit-notation",
+      "summary": "When the embedder sets repeatUnitNotation to standard, draw repeat-unit brackets across exactly two crossing bonds and show no head-to-tail label and lower-case hh or eu, and keep embedder-set render options across a settings rebuild.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/repeat-unit-notation.test.ts and packages/ketcher-react/src/script/editor/Editor.test.ts",
+      "commits": ["df3778cf4", "30adc5e0e"],
+      "files": [
+        "packages/ketcher-core/src/application/render/hostRenderOptions.ts",
+        "packages/ketcher-core/src/application/render/index.ts",
+        "packages/ketcher-core/src/application/render/render.types.ts",
+        "packages/ketcher-core/src/application/render/restruct/resgroup.ts",
+        "packages/ketcher-react/src/script/editor/Editor.ts",
+        "packages/ketcher-react/src/script/editor/Editor.test.ts"
+      ]
+    },
+    {
       "key": "resin-bead-render",
       "summary": "Draw a Resin pseudo atom as a shaded bead with a round selection contour.",
       "verdict": "reapply",
