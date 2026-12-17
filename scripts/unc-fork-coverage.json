@@ -613,7 +613,8 @@
       "commits": [],
       "files": [
         "packages/ketcher-core/src/application/render/restruct/boldBondGeometry.ts",
-        "packages/ketcher-core/src/application/render/restruct/rebond.ts"
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts",
+        "packages/ketcher-core/src/application/render/restruct/restruct.ts"
       ]
     },
     {
@@ -658,6 +659,31 @@
       "covered": "jest __tests__/unc-regression/crossing-bond-rule.test.ts",
       "commits": [],
       "files": [
+        "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
+      ]
+    },
+    {
+      "key": "bond-crossing-render",
+      "summary": "Draw the back bond of each crossing in pieces in the editor, with a gap as wide as the drawn front bond, and keep the drawing of bond types that the crossing rule leaves whole.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/unc-regression/crossing-bond-render.test.ts packages/ketcher-core/__tests__/unc-regression/crossing-bond-segment.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/editor/operations/bond/BondDelete.ts",
+        "packages/ketcher-core/src/application/editor/operations/bond/BondMove.ts",
+        "packages/ketcher-core/src/application/render/restruct/bondCrossingLayout.ts",
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts",
+        "packages/ketcher-core/src/application/render/restruct/restruct.ts"
+      ]
+    },
+    {
+      "key": "bond-crossing-cut-draw",
+      "summary": "Draw each line of a single, double, triple, aromatic, Any, or haptic bond in visible pieces around the gaps of an optional crossing cut, and keep the bond path unchanged when no cut is passed.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-draw.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/draw.ts",
         "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
       ]
     },
@@ -788,6 +814,16 @@
       "files": [
         "packages/ketcher-core/src/domain/serializers/ket/toKet/bondSequence.ts",
         "packages/ketcher-core/src/domain/serializers/ket/toKet/prepare.ts"
+      ]
+    },
+    {
+      "key": "rna-preset-toolbar-comment",
+      "summary": "Keep the RNA preset toolbar style comment ASCII so the production chunk contains no non-ASCII bytes.",
+      "verdict": "reapply",
+      "covered": "none: this edit changes only a CSS comment, so the generated CSS and editor behavior are unchanged",
+      "commits": [],
+      "files": [
+        "packages/ketcher-macromolecules/src/components/monomerLibrary/RnaBuilder/RnaElementsView/styles.ts"
       ]
     }
   ]

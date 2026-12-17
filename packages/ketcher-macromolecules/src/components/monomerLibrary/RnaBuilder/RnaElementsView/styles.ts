@@ -46,7 +46,7 @@ export const StyledAccordionWrapper = styled.div`
    *
    * Override these so the popup can escape vertically. Vertical scrolling for
    * long preset lists is moved to PresetsScrollArea below, which sits
-   * **after** the toolbar — the toolbar (and its popup) is therefore outside
+   * **after** the toolbar - the toolbar (and its popup) is therefore outside
    * the scroll area and never clipped.
    */
   > div {

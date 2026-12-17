@@ -180,6 +180,52 @@ describe('explicit bold bond rendering', () => {
     expect(lineCommands(paths[0].d)).toBe(3);
   });
 
+  it('computes bond geometry before drawing so a wedge beside a stereo-bold wedge matches redraw', () => {
+    // The shared-far bond is stereo bold, because the start-shared and
+    // tail-far bonds end at its atoms. Every bond computes its geometry before
+    // drawing, so the wide end of the start-shared bond on the first render
+    // matches its redraw.
+    const struct = new Struct();
+    const start = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(0, 0) }),
+    );
+    const shared = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(1, 0.5) }),
+    );
+    const far = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(2, 0) }));
+    const tail = struct.atoms.add(
+      new Atom({ label: 'C', pp: new Vec2(3, 0.5) }),
+    );
+    const up = { stereo: Bond.PATTERN.STEREO.UP };
+    const firstBond = addBond(struct, start, shared, up);
+    addBond(struct, shared, far, up);
+    addBond(struct, tail, far, up);
+
+    struct.initNeighbors();
+    struct.setImplicitHydrogen();
+    struct.markFragments();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const render = new Render(container, option);
+    const restruct = new ReStruct(struct, render);
+
+    restruct.update(true);
+    const selector = `path[data-testid="bond"][data-fromatomid="${start}"][data-toatomid="${shared}"]`;
+    const firstRenderPaths = Array.from(
+      container.querySelectorAll(selector),
+    ).map((path) => path.getAttribute('d'));
+
+    expect(firstRenderPaths).toEqual(['M10,5L20,8.32555721L20,11.67444279Z']);
+
+    restruct.markBond(firstBond, 1);
+    restruct.update(false);
+    const redrawPaths = Array.from(container.querySelectorAll(selector)).map(
+      (path) => path.getAttribute('d'),
+    );
+
+    expect(redrawPaths).toEqual(firstRenderPaths);
+  });
+
   it('ignores bold on a stereo or triple bond', () => {
     const base = {
       customQuery: null,

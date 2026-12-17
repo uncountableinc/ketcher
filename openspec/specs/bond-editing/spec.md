@@ -60,6 +60,12 @@ The system SHALL omit the Crossing value for haptic bonds.
 - **THEN** the bond retains that value
 - **AND** other structure formats omit the crossing value
 
+#### Scenario: Draw the back bond with a gap
+
+- **WHEN** two drawn bonds cross at an interior point and share no atom
+- **THEN** the editor draws the back bond with a gap around the front bond: the bond with the higher Crossing value is in front, then the haptic rule, then the later bond in KET order
+- **AND** a wedge, hashed, wavy, bold, dative, hydrogen, or query bond other than Any keeps its drawing when it is the back bond
+
 ## User interaction
 
 - **Bond tool** — open the _Bond tool_ drop-down to pick a bond type, then click empty canvas to draw a standalone bond, or click an atom to attach a bond at a 120° angle.
