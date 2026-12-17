@@ -16,6 +16,7 @@
 
 import {
   type SdfItem,
+  type StructAssociatedData,
   KetcherLogger,
   KetSerializer,
   SdfSerializer,
@@ -26,12 +27,22 @@ import { appUpdate } from '../options/actions';
 import { storage } from '../../storage-ext';
 import { registerLibraryPreviewIdentities } from '../../dialog/template/libraryPreviews';
 import templatesRawData from '../../../../templates/library.sdf';
+import ketTemplatesData from '../../../../templates/library-ket.json';
 import type { AnyAction, Dispatch } from 'redux';
 
 let cachedInitData: [Dispatch<AnyAction>, string, Element];
 let shouldReinitializeTemplateLibrary = false;
 const USER_TEMPLATE_BATCH_SIZE = 32;
 const USER_TEMPLATE_YIELD_TIMEOUT_MS = 100;
+
+interface KetLibraryTemplate {
+  props: StructAssociatedData;
+  struct: unknown;
+}
+
+// MOL records in library.sdf cannot hold haptic bonds or attachment groups,
+// so the templates that need them are bundled as KET.
+const ketLibraryTemplates: readonly KetLibraryTemplate[] = ketTemplatesData;
 
 interface TemplateLibrary {
   type: string;
@@ -45,7 +56,15 @@ export function initLib(lib: SdfItem[]): TemplateLibrary {
   };
 }
 
-const deserializeSdfTemplates = (
+function deserializeKetTemplates(): SdfItem[] {
+  const ketSerializer = new KetSerializer();
+  return ketLibraryTemplates.map(({ props, struct }) => ({
+    struct: ketSerializer.deserialize(JSON.stringify(struct)),
+    props,
+  }));
+}
+
+const deserializeBundledTemplates = (
   baseUrl: string,
   cacheEl: Element,
   _fileName: string,
@@ -55,7 +74,10 @@ const deserializeSdfTemplates = (
   };
 
   const sdfSerializer = new SdfSerializer(options);
-  const tmpls = sdfSerializer.deserialize(templatesRawData);
+  const tmpls = [
+    ...sdfSerializer.deserialize(templatesRawData),
+    ...deserializeKetTemplates(),
+  ];
   if (!options.ignoreChiralFlag) {
     registerLibraryPreviewIdentities(tmpls, 'templateLibrary');
   }
@@ -81,7 +103,7 @@ export default async function initTmplLib(
 
   const fileName = 'library.sdf';
 
-  return deserializeSdfTemplates(baseUrl, cacheEl, fileName).then(
+  return deserializeBundledTemplates(baseUrl, cacheEl, fileName).then(
     async (res) => {
       const lib = [...res, ...(await userTmpls())];
       dispatch(initLib(lib));
