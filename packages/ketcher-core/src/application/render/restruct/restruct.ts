@@ -403,9 +403,15 @@ class ReStruct {
     this.bondCrossingChanged = false;
   }
 
-  markItemRemoved(bondCrossingChanged = false): void {
+  markItemRemoved(): void {
     this.structChanged = true;
-    this.bondCrossingChanged ||= bondCrossingChanged;
+  }
+
+  // A removed bond leaves no changed bond behind, but it can close a gap in
+  // the bonds it crossed, so the next update reruns the crossing pass.
+  markBondRemoved(): void {
+    this.markItemRemoved();
+    this.bondCrossingChanged = true;
   }
 
   markBond(bid: number, mark: number): void {

@@ -664,15 +664,13 @@
     },
     {
       "key": "bond-crossing-render",
-      "summary": "Draw the back bond of each crossing in pieces in the editor, with the gap of the crossing rule, and keep unsupported bond types unchanged.",
+      "summary": "Draw the back bond of each crossing in pieces in the editor, with a gap as wide as the drawn front bond, and keep the drawing of bond types that the crossing rule leaves whole.",
       "verdict": "reapply",
-      "covered": "jest __tests__/unc-regression/crossing-bond-render.test.ts",
+      "covered": "jest packages/ketcher-core/__tests__/unc-regression/crossing-bond-render.test.ts packages/ketcher-core/__tests__/unc-regression/crossing-bond-segment.test.ts",
       "commits": [],
       "files": [
         "packages/ketcher-core/src/application/editor/operations/bond/BondDelete.ts",
-        "packages/ketcher-core/src/application/render/draw.ts",
         "packages/ketcher-core/src/application/render/restruct/bondCrossingLayout.ts",
-        "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts",
         "packages/ketcher-core/src/application/render/restruct/rebond.ts",
         "packages/ketcher-core/src/application/render/restruct/restruct.ts"
       ]
@@ -686,16 +684,6 @@
       "files": [
         "packages/ketcher-core/src/application/render/draw.ts",
         "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
-      ]
-    },
-    {
-      "key": "bond-crossing-segment",
-      "summary": "Give the crossing rule the centreline of each drawn bond, the half width to the outer edge of its outermost drawn line, and whether it draws a gap when it is the back bond.",
-      "verdict": "reapply",
-      "covered": "jest __tests__/unc-regression/crossing-bond-segment.test.ts",
-      "commits": [],
-      "files": [
-        "packages/ketcher-core/src/application/render/restruct/rebond.ts"
       ]
     },
     {

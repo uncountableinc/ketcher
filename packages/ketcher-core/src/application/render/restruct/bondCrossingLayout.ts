@@ -55,6 +55,9 @@ function meanBondLength(restruct: ReStruct, drawn: DrawnSegment[]) {
   return count > 0 ? total / count : restruct.render.options.microModeScale;
 }
 
+// Whether any two drawn bonds cross. The real pass needs the KET bond order,
+// which prepares a KET serialization of the structure, so this cheap check
+// skips that work on the usual redraw where nothing crosses.
 function hasCrossing(drawn: DrawnSegment[], bondLength: number) {
   const segments = drawn.map(({ segment }) => ({ ...segment, cut: true }));
   return findCrossingGaps(segments, bondLength).some((gaps) => gaps.length);
