@@ -76,6 +76,7 @@ function buildRestruct(stereo: number, stereoLabel: string | null = null) {
     markAttachmentGroup: jest.fn(),
     markItem: jest.fn(),
     markItemRemoved: jest.fn(),
+    markBondRemoved: jest.fn(),
     clearVisel: jest.fn(),
     loopRemove: jest.fn(),
     connectedComponents: new Map(),
