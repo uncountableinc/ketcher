@@ -1,3 +1,4 @@
+import { fromMultipleMove } from 'application/editor/actions/fragment';
 import { BondDelete } from 'application/editor/operations/bond/BondDelete';
 import type { ReStruct } from 'application/render';
 import ReBond from 'application/render/restruct/rebond';
@@ -91,6 +92,28 @@ function cross(horizontal: Partial<Bond> = {}, vertical: Partial<Bond> = {}) {
     ...vertical,
   });
   return { struct, h, v };
+}
+
+// Drags the molecule of a bond by d, as the select tool does: the move
+// translates the drawn bond instead of redrawing it.
+function dragMolecule(
+  restruct: ReStruct,
+  struct: Struct,
+  bondId: number,
+  d: Vec2,
+) {
+  const bond = struct.bonds.get(bondId);
+  if (!bond) throw new Error(`no bond ${bondId}`);
+  // fromMultipleMove performs the move and returns its undo.
+  const undo = fromMultipleMove(restruct, { atoms: [bond.begin, bond.end] }, d);
+  restruct.update(false);
+  return undo;
+}
+
+// The x coordinate where the first drawn line of the bond starts.
+function drawnStartX(struct: Struct, bondId: number): number {
+  const d = bondPaths(struct, bondId)[0]?.getAttribute('d') ?? '';
+  return Number(d.match(/M\s*(-?[\d.]+)/)?.[1]);
 }
 
 describe('crossing bond rendering', () => {
@@ -265,5 +288,32 @@ describe('crossing bond rendering', () => {
     expect(shownBondIds).toEqual(expect.arrayContaining([h, v]));
     expect(shownBondIds).not.toContain(unrelated);
     show.mockRestore();
+  });
+
+  it('removes the gap when the back bond is dragged away', () => {
+    const { struct, h } = cross();
+    const restruct = renderStruct(struct);
+    const startX = drawnStartX(struct, h);
+    expect(pieces(struct, h)).toBe(2);
+
+    dragMolecule(restruct, struct, h, new Vec2(5, 0));
+
+    expect(pieces(struct, h)).toBe(1);
+    expect(drawnStartX(struct, h)).toBeGreaterThan(startX);
+  });
+
+  it('cuts a bond when another molecule is dragged across it', () => {
+    const struct = new Struct();
+    const h = addBond(struct, addAtom(struct, 0, 0), addAtom(struct, 2, 0));
+    const v = addBond(struct, addAtom(struct, 4, -1), addAtom(struct, 4, 1));
+    const restruct = renderStruct(struct);
+    expect(pieces(struct, h)).toBe(1);
+
+    const undo = dragMolecule(restruct, struct, v, new Vec2(-3, 0));
+    expect(pieces(struct, h)).toBe(2);
+
+    undo.perform(restruct);
+    restruct.update(false);
+    expect(pieces(struct, h)).toBe(1);
   });
 });
