@@ -51,7 +51,7 @@ function mockSandwichTemplate() {
     endpoint2: { moleculeId: 'mol0', attachmentGroupId },
   });
   return {
-    props: { group: 'Sandwich Complexes' },
+    props: { group: 'Sandwich Complexes', abbreviation: 'Cp2M' },
     struct: {
       root: {
         nodes: [{ $ref: 'mol0' }],
@@ -90,7 +90,10 @@ describe('initTmplLib', () => {
       'Methane',
       'Sandwich',
     ]);
-    expect(library[1].props.group).toBe('Sandwich Complexes');
+    expect(library[1].props).toEqual({
+      group: 'Sandwich Complexes',
+      abbreviation: 'Cp2M',
+    });
   });
 
   it('keeps the haptic bonds and attachment groups of a KET template', async () => {

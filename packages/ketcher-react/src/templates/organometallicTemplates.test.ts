@@ -30,6 +30,22 @@ const getTemplateNames = (group: string) =>
 const getNumberedNames = (prefix: string, count: number) =>
   Array.from({ length: count }, (_, index) => `${prefix} ${index + 1}`);
 
+const HAPTIC_3D_TEMPLATE_NAMES = ['Ferrocene_haptic'];
+
+const assertDefined = <T>(value: T | undefined): T => {
+  if (value === undefined) throw new Error('Expected a value');
+  return value;
+};
+
+const expectTwoHapticBonds = (struct: SdfItem['struct']) => {
+  expect(struct.attachmentGroups.size).toBe(2);
+  expect(
+    [...struct.bonds.values()].filter(
+      (bond) => bond.type === Bond.PATTERN.TYPE.HAPTIC,
+    ),
+  ).toHaveLength(2);
+};
+
 describe('bundled organometallic template groups', () => {
   it('adds the Cyclopentadienyl Rings group in source order', () => {
     expect(getTemplateNames('Cyclopentadienyl Rings')).toEqual(
@@ -71,12 +87,16 @@ describe('bundled organometallic template groups', () => {
 
   it('keeps two haptic bonds to two attachment groups in each metallocene', () => {
     for (const { struct } of getTemplates('Metallocenes')) {
-      expect(struct.attachmentGroups.size).toBe(2);
-      expect(
-        [...struct.bonds.values()].filter(
-          (bond) => bond.type === Bond.PATTERN.TYPE.HAPTIC,
-        ),
-      ).toHaveLength(2);
+      expectTwoHapticBonds(struct);
+    }
+  });
+
+  it('draws the haptic 3D Templates with haptic bonds', () => {
+    const templates = getTemplates('3D Templates');
+    expect(templates).toHaveLength(22);
+    for (const name of HAPTIC_3D_TEMPLATE_NAMES) {
+      const template = templates.find(({ struct }) => struct.name === name);
+      expectTwoHapticBonds(assertDefined(template).struct);
     }
   });
 });

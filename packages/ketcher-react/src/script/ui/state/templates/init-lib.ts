@@ -36,7 +36,7 @@ const USER_TEMPLATE_BATCH_SIZE = 32;
 const USER_TEMPLATE_YIELD_TIMEOUT_MS = 100;
 
 interface KetLibraryTemplate {
-  props: StructAssociatedData;
+  props: { group: string; abbreviation?: string };
   struct: unknown;
 }
 
@@ -58,10 +58,16 @@ export function initLib(lib: SdfItem[]): TemplateLibrary {
 
 function deserializeKetTemplates(): SdfItem[] {
   const ketSerializer = new KetSerializer();
-  return ketLibraryTemplates.map(({ props, struct }) => ({
-    struct: ketSerializer.deserialize(JSON.stringify(struct)),
-    props,
-  }));
+  return ketLibraryTemplates.map(
+    ({ props: { group, abbreviation }, struct }) => {
+      const props: StructAssociatedData = { group };
+      if (abbreviation !== undefined) props.abbreviation = abbreviation;
+      return {
+        struct: ketSerializer.deserialize(JSON.stringify(struct)),
+        props,
+      };
+    },
+  );
 }
 
 const deserializeBundledTemplates = (

@@ -1326,5 +1326,79 @@
       "ket_version": "2.0.0",
       "header": { "moleculeName": "Ferrocene (tilted)" }
     }
+  },
+  {
+    "props": { "group": "3D Templates", "abbreviation": "Cp2Fe" },
+    "struct": {
+      "root": {
+        "nodes": [{ "$ref": "mol0" }],
+        "connections": [
+          {
+            "type": "haptic",
+            "endpoint1": { "moleculeId": "mol0", "atomId": "10" },
+            "endpoint2": { "moleculeId": "mol0", "attachmentGroupId": "0" }
+          },
+          {
+            "type": "haptic",
+            "endpoint1": { "moleculeId": "mol0", "atomId": "10" },
+            "endpoint2": { "moleculeId": "mol0", "attachmentGroupId": "1" }
+          }
+        ]
+      },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "H", "location": [1.2566, 1.9597, 0] },
+          { "label": "H", "location": [1.5326, 1.5076, 0] },
+          { "label": "H", "location": [-0.1081, 1.3527, 0] },
+          { "label": "H", "location": [-1.4948, 1.7129, 0] },
+          { "label": "H", "location": [-0.7113, 2.0942, 0] },
+          { "label": "C", "location": [-0.8383, 1.6524, 0] },
+          { "label": "C", "location": [-0.3521, 1.8786, 0] },
+          { "label": "C", "location": [0.7659, 1.8006, 0] },
+          { "label": "C", "location": [0.9629, 1.5301, 0] },
+          { "label": "C", "location": [-0.025, 1.4375, 0] },
+          { "label": "Fe", "location": [0.0, 0.0, 0] },
+          { "label": "H", "location": [-1.6114, -1.4988, 0] },
+          { "label": "H", "location": [-1.1367, -1.9384, 0] },
+          { "label": "H", "location": [0.6998, -2.0498, 0] },
+          { "label": "H", "location": [1.4696, -1.6945, 0] },
+          { "label": "H", "location": [0.0643, -1.3175, 0] },
+          { "label": "C", "location": [0.8246, -1.6376, 0] },
+          { "label": "C", "location": [-0.0057, -1.442, 0] },
+          { "label": "C", "location": [-0.9659, -1.532, 0] },
+          { "label": "C", "location": [-0.7217, -1.7871, 0] },
+          { "label": "C", "location": [0.3817, -1.8517, 0] }
+        ],
+        "bonds": [
+          { "type": 1, "atoms": [0, 7] },
+          { "type": 1, "atoms": [1, 8] },
+          { "type": 1, "atoms": [2, 9] },
+          { "type": 1, "atoms": [3, 5] },
+          { "type": 1, "atoms": [4, 6] },
+          { "type": 4, "atoms": [5, 6] },
+          { "type": 4, "atoms": [5, 9] },
+          { "type": 4, "atoms": [7, 8] },
+          { "type": 4, "atoms": [8, 9] },
+          { "type": 4, "atoms": [6, 7] },
+          { "type": 1, "atoms": [11, 18] },
+          { "type": 1, "atoms": [12, 19] },
+          { "type": 1, "atoms": [13, 20] },
+          { "type": 1, "atoms": [14, 16] },
+          { "type": 1, "atoms": [15, 17] },
+          { "type": 4, "atoms": [16, 17] },
+          { "type": 4, "atoms": [16, 20] },
+          { "type": 4, "atoms": [17, 18] },
+          { "type": 4, "atoms": [18, 19] },
+          { "type": 4, "atoms": [19, 20] }
+        ],
+        "attachmentGroups": [
+          { "id": "0", "atoms": [5, 6, 7, 8, 9] },
+          { "id": "1", "atoms": [16, 17, 18, 19, 20] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Ferrocene_haptic" }
+    }
   }
 ]
