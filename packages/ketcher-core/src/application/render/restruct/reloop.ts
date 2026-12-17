@@ -21,7 +21,10 @@ import { toFixed } from 'utilities';
 
 import { LayerMap } from './generalEnumTypes';
 import ReObject from './reobject';
-import { getRingMarkerGeometry } from './ringMarkerEllipse';
+import {
+  getRingMarkerEllipsePath,
+  getRingMarkerGeometry,
+} from './ringMarkerEllipse';
 
 import type { Loop } from 'domain/entities/loop';
 import type { Struct } from 'domain/entities/struct';
@@ -133,21 +136,11 @@ class ReLoop extends ReObject {
     if (loop.convex && options.aromaticCircle) {
       if (ringGeometry.ellipse) {
         path = paper
-          .ellipse(
-            this.centre.x,
-            this.centre.y,
-            ringGeometry.ellipse.radiusX,
-            ringGeometry.ellipse.radiusY,
-          )
+          .path(getRingMarkerEllipsePath(this.centre, ringGeometry.ellipse))
           .attr({
             stroke: '#000',
             'stroke-width': options.lineattr['stroke-width'],
           });
-        path.rotate(
-          Vec2.radiansToDegrees(ringGeometry.ellipse.rotation),
-          this.centre.x,
-          this.centre.y,
-        );
       } else {
         path = paper.circle(this.centre.x, this.centre.y, this.radius).attr({
           stroke: '#000',

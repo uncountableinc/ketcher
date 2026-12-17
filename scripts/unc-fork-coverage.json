@@ -549,7 +549,7 @@
     },
     {
       "key": "aromatic-ring-ellipse",
-      "summary": "Fit aromatic ring markers to flattened ring geometry while keeping the existing circle for regular rings.",
+      "summary": "Fit aromatic ring markers to flattened and tilted ring geometry, with the tilt in the marker path coordinates, while keeping the existing circle for regular rings.",
       "verdict": "reapply",
       "covered": "jest __tests__/unc-regression/aromatic-ring-ellipse.test.ts",
       "commits": ["48588fa77b"],
