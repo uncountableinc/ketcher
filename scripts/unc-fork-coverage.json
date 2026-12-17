@@ -4,6 +4,19 @@
   "upstreamTag": "v3.22.0-rc.1",
   "behaviours": [
     {
+      "key": "nested-contracted-group-rendering",
+      "summary": "Render contracted group labels and bond endpoints inside enclosing S-groups (MAT-117688).",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/nested-contracted-group-render.test.ts",
+      "commits": ["a932209302"],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/reatom.ts",
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts",
+        "packages/ketcher-core/src/application/render/restruct/restruct.ts",
+        "packages/ketcher-core/src/application/render/restruct/renderSGroup.ts"
+      ]
+    },
+    {
       "key": "cip-descriptors",
       "summary": "Accept the RS, M and P CIP descriptors Indigo emits.",
       "verdict": "reapply",
