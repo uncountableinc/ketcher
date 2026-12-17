@@ -2,13 +2,22 @@ import { KetSerializer } from 'domain/serializers';
 import { micromoleculeKet } from './fixtures';
 import { mockSvgGeometry, renderStruct } from './renderFixtures';
 
-function nestedGroup(outerFirst: boolean) {
-  const outer = { type: 'MIX', atoms: [0, 1, 2] };
+function nestedGroup(
+  outerFirst: boolean,
+  outerType = 'MIX',
+  label = 'SO3',
+  expanded = false,
+  secondGroup = false,
+) {
+  const outer = {
+    type: outerType,
+    atoms: secondGroup ? [0, 1, 2, 3, 4] : [0, 1, 2],
+  };
   const inner = {
     type: 'SUP',
     atoms: [1, 2],
-    name: 'SO3',
-    expanded: false,
+    name: label,
+    expanded,
     attachmentPoints: [{ attachmentAtom: 1, attachmentId: '1' }],
   };
   const struct = new KetSerializer().deserializeMicromolecules(
@@ -17,12 +26,37 @@ function nestedGroup(outerFirst: boolean) {
         { label: 'C', location: [0, 0, 0] },
         { label: 'S', location: [1, 0, 0] },
         { label: 'O', location: [2, 0, 0] },
+        ...(secondGroup
+          ? [
+              { label: 'N', location: [-1, 0, 0] },
+              { label: 'C', location: [-2, 0, 0] },
+            ]
+          : []),
       ],
       bonds: [
         { type: 1, atoms: [0, 1] },
         { type: 1, atoms: [1, 2] },
+        ...(secondGroup
+          ? [
+              { type: 1, atoms: [0, 3] },
+              { type: 1, atoms: [3, 4] },
+            ]
+          : []),
       ],
-      sgroups: outerFirst ? [outer, inner] : [inner, outer],
+      sgroups: [
+        ...(outerFirst ? [outer, inner] : [inner, outer]),
+        ...(secondGroup
+          ? [
+              {
+                type: 'SUP',
+                atoms: [3, 4],
+                name: 'NMe3+',
+                expanded: false,
+                attachmentPoints: [{ attachmentAtom: 3, attachmentId: '1' }],
+              },
+            ]
+          : []),
+      ],
     }),
   );
   struct.bindSGroupsToFunctionalGroups();
@@ -49,4 +83,59 @@ describe('contracted group inside a mixture', () => {
       ).not.toBeNull();
     },
   );
+
+  it.each(['MIX', 'GEN', 'SRU'])(
+    'draws a contracted group inside %s',
+    (outerType) => {
+      renderStruct(nestedGroup(true, outerType));
+      expect(document.querySelector('[data-label-text="SO3"]')).not.toBeNull();
+    },
+  );
+
+  it.each(['SO3-', 'CO2-', 'PO3 2-', 'NMe3+'])(
+    'draws the contracted label %s',
+    (label) => {
+      renderStruct(nestedGroup(true, 'MIX', label));
+      expect(
+        document
+          .querySelector('[data-label-text]')
+          ?.getAttribute('data-label-text'),
+      ).toBe(label);
+    },
+  );
+
+  it('keeps the bond endpoint at the contracted group centre', () => {
+    const struct = nestedGroup(true);
+    const rendered = renderStruct(struct);
+    const bond = rendered.bonds.get(0);
+    const group = Array.from(struct.sgroups.values()).find(
+      (item) => item.type === 'SUP',
+    );
+    if (!bond?.centerline || !group) throw new Error('missing bond or group');
+    const center = group.getContractedPosition(struct).position;
+    expect(bond.centerline[1].x).toBeCloseTo(
+      center.x * rendered.render.options.microModeScale,
+    );
+    expect(bond.centerline[1].y).toBeCloseTo(
+      -center.y * rendered.render.options.microModeScale,
+    );
+    expect(rendered.visibleAtoms.has(1)).toBe(true);
+    expect(rendered.visibleAtoms.has(2)).toBe(false);
+  });
+
+  it('shows the atoms when the group is expanded', () => {
+    const rendered = renderStruct(nestedGroup(true, 'MIX', 'SO3', true));
+    expect(document.querySelector('[data-label-text="SO3"]')).toBeNull();
+    expect(rendered.visibleAtoms.has(1)).toBe(true);
+    expect(rendered.visibleAtoms.has(2)).toBe(true);
+  });
+
+  it('draws two contracted groups inside one mixture', () => {
+    renderStruct(nestedGroup(true, 'MIX', 'SO3', false, true));
+    const labels = Array.from(
+      document.querySelectorAll('[data-testid="s-group-label"]'),
+    ).map((element) => element.getAttribute('data-label-text'));
+    expect(labels).toEqual(expect.arrayContaining(['SO3', 'NMe3+']));
+    expect(labels).toHaveLength(2);
+  });
 });
