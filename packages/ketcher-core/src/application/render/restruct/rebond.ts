@@ -28,6 +28,11 @@ import {
 } from './generalEnumTypes';
 import { getColorFromStereoLabel } from './reatom';
 import { getBoldBarEndCorners, isExplicitBoldBond } from './boldBondGeometry';
+import {
+  crossingRank,
+  type CrossingCut,
+  type CrossingSegment,
+} from './bondCrossings';
 
 import ReObject from './reobject';
 import type ReStruct from './restruct';
@@ -50,6 +55,12 @@ import type { Element, RaphaelPaper, RaphaelSet } from 'raphael';
 type FragmentSelectionPreviewOptions = {
   disabled?: boolean;
 };
+
+// Half width of a wedge or bold bond, in stereo bond widths.
+const STEREO_BOND_HALF_WIDTH_RATIO = 0.7;
+
+// Bold bar to thin line distance of a bold double bond, in stereo bond widths.
+const BOLD_DOUBLE_LINE_SPACE_RATIO = 1.5;
 
 // Bonds that show() does not draw.
 function isBondHidden(struct: Struct, bond: Bond): boolean {
@@ -75,6 +86,9 @@ class ReBond extends ReObject {
   neihbid2 = -1;
   boldStereo?: boolean;
   rbb?: RelativeBox;
+  // Endpoint centres before label clipping.
+  centerline?: [Vec2, Vec2];
+  crossingCut: CrossingCut | null = null;
   cip?: {
     // Raphael paths
     path: RaphaelSet;
@@ -108,6 +122,7 @@ class ReBond extends ReObject {
     options: RenderOptions,
   ): void {
     const render = restruct.render;
+    bond.centerline = undefined;
     const sgroup1 = restruct.molecule.getGroupFromAtomId(bond.b.begin);
     const sgroup2 = restruct.molecule.getGroupFromAtomId(bond.b.end);
     const beginAtom = restruct.getBondEndpoint(
@@ -147,10 +162,11 @@ class ReBond extends ReObject {
     if (!hb1?.dir || !hb2?.dir) return;
 
     bond.b.center = Vec2.lc2(p1, 0.5, p2, 0.5);
-    bond.b.len = Vec2.dist(
+    bond.centerline = [
       Scale.modelToCanvas(p1, render.options),
       Scale.modelToCanvas(p2, render.options),
-    );
+    ];
+    bond.b.len = Vec2.dist(bond.centerline[0], bond.centerline[1]);
 
     hb1.p = beginAtom.getShiftedSegmentPosition(
       options,
@@ -417,6 +433,101 @@ class ReBond extends ReObject {
     checkStereoBold(bid, this, restruct);
     ReBond.bondRecalc(this, restruct, options);
     setDoubleBondShift(this, restruct.molecule);
+  }
+
+  getCrossingSegment(restruct: ReStruct): CrossingSegment | null {
+    const struct = restruct.molecule;
+    const bond = this.b;
+    if (!this.centerline || isBondHidden(struct, bond)) return null;
+    const hb1 = bond.hb1 === undefined ? null : struct.halfBonds.get(bond.hb1);
+    const hb2 = bond.hb2 === undefined ? null : struct.halfBonds.get(bond.hb2);
+    if (!hb1?.p || !hb2?.p) return null;
+
+    const [begin, end] = this.centerline;
+    const isHaptic = bond.type === Bond.PATTERN.TYPE.HAPTIC;
+    const segment: CrossingSegment = {
+      begin,
+      end,
+      beginAtom: struct.atoms.has(bond.begin) ? bond.begin : -1,
+      endAtom: struct.atoms.has(bond.end) ? bond.end : -1,
+      rank: isHaptic ? 0 : crossingRank(bond.crossing),
+      halfWidth: this.getCrossingHalfWidth(restruct),
+      cut: this.drawsCrossingGap(),
+      hiddenBegin: Vec2.dist(begin, hb1.p),
+      hiddenEnd: Vec2.dist(end, hb2.p),
+    };
+    if (isHaptic) {
+      const groupAtEnd = struct.attachmentGroups.has(bond.end);
+      const group = struct.attachmentGroups.get(
+        groupAtEnd ? bond.end : bond.begin,
+      );
+      if (group) {
+        segment.groupAtoms = group.atomIds;
+        segment.groupAtEnd = groupAtEnd;
+      }
+    }
+    return segment;
+  }
+
+  // Distance from the centreline to the outer edge of what getBondPath draws.
+  private getCrossingHalfWidth(restruct: ReStruct): number {
+    const options = restruct.render.options;
+    const bond = this.b;
+    const line = options.lineWidth / 2;
+    const parallel =
+      (options.bondSpace / 2) * (1 + Math.abs(getDoubleBondLineShift(this))) +
+      line;
+    const stereo = STEREO_BOND_HALF_WIDTH_RATIO * options.stereoBond + line;
+    const boldDouble = Math.max(
+      stereo,
+      BOLD_DOUBLE_LINE_SPACE_RATIO *
+        options.stereoBond *
+        Math.abs(getBoldDoubleLineShift(this)) +
+        line,
+    );
+    const { TYPE, STEREO } = Bond.PATTERN;
+    switch (bond.type) {
+      case TYPE.SINGLE:
+        return bond.stereo !== STEREO.NONE || isExplicitBoldBond(bond)
+          ? stereo
+          : line;
+      case TYPE.DOUBLE:
+        return drawsBoldDouble(this) ? boldDouble : parallel;
+      case TYPE.TRIPLE:
+        return options.bondSpace + line;
+      case TYPE.AROMATIC: {
+        const inLoop = isInAromaticLoop(restruct.molecule, bond);
+        if (isExplicitBoldBond(bond)) return inLoop ? stereo : boldDouble;
+        return inLoop ? line : parallel;
+      }
+      case TYPE.SINGLE_OR_DOUBLE:
+        return options.bondSpace / 2 + line;
+      case TYPE.SINGLE_OR_AROMATIC:
+      case TYPE.DOUBLE_OR_AROMATIC:
+        return parallel;
+      default:
+        return line;
+    }
+  }
+
+  // Which bond types draw a gap when they are the back bond, as in Indigo.
+  private drawsCrossingGap(): boolean {
+    const bond = this.b;
+    const { TYPE, STEREO } = Bond.PATTERN;
+    if (isExplicitBoldBond(bond)) return false;
+    switch (bond.type) {
+      case TYPE.SINGLE:
+        return bond.stereo === STEREO.NONE;
+      case TYPE.DOUBLE:
+        return !drawsBoldDouble(this);
+      case TYPE.TRIPLE:
+      case TYPE.AROMATIC:
+      case TYPE.ANY:
+      case TYPE.HAPTIC:
+        return true;
+      default:
+        return false;
+    }
   }
 
   show(restruct: ReStruct, bid: number, options: RenderOptions): void {
@@ -828,6 +939,7 @@ function getBondPath(
   const shouldShiftA = !restruct.getBondEndpoint(hb1.begin)?.showLabel;
   const shouldShiftB = !restruct.getBondEndpoint(hb2.begin)?.showLabel;
   let newHalfBonds: [HalfBond, HalfBond];
+  const cut = bond.crossingCut;
   const xShiftMinus1 = -1;
   const xShiftPlus1 = 1;
   switch (bond.b.type) {
@@ -894,6 +1006,7 @@ function getBondPath(
             render.options,
             isSnapping,
             getStereoBondColor(render.options, bond, struct),
+            cut,
           );
           break;
       }
@@ -926,6 +1039,7 @@ function getBondPath(
           shouldShiftA,
           shouldShiftB,
           isSnapping,
+          cut,
         );
       break;
     case Bond.PATTERN.TYPE.TRIPLE:
@@ -935,6 +1049,8 @@ function getBondPath(
         hb2,
         render.options,
         isSnapping,
+        undefined,
+        cut,
       );
       break;
     case Bond.PATTERN.TYPE.AROMATIC: {
@@ -963,7 +1079,15 @@ function getBondPath(
         break;
       }
       path = aromaticLoop
-        ? draw.bondSingle(render.paper, hb1, hb2, render.options, isSnapping)
+        ? draw.bondSingle(
+            render.paper,
+            hb1,
+            hb2,
+            render.options,
+            isSnapping,
+            undefined,
+            cut,
+          )
         : getBondAromaticPath(
             render,
             hb1,
@@ -972,6 +1096,7 @@ function getBondPath(
             shouldShiftA,
             shouldShiftB,
             isSnapping,
+            cut,
           );
       break;
     }
@@ -1015,6 +1140,7 @@ function getBondPath(
         newHalfBonds[1],
         render.options,
         isSnapping,
+        cut,
       );
       break;
     case Bond.PATTERN.TYPE.HYDROGEN:
@@ -1043,6 +1169,8 @@ function getBondPath(
         hb2,
         render.options,
         isSnapping,
+        undefined,
+        cut,
       );
       break;
     default:
@@ -1187,6 +1315,24 @@ function getBondSingleStereoBoldPath(
   );
 }
 
+// The bold double branch of getBondPath. boldStereo implies both neihbids.
+function drawsBoldDouble(bond: ReBond): boolean {
+  return (
+    isExplicitBoldBond(bond.b) ||
+    (bond.b.stereo === Bond.PATTERN.STEREO.NONE && Boolean(bond.boldStereo))
+  );
+}
+
+function getBoldDoubleLineShift(bond: ReBond): number {
+  return bond.doubleBondShift || (isExplicitBoldBond(bond.b) ? 1 : 0);
+}
+
+function getDoubleBondLineShift(bond: ReBond): number {
+  return bond.b.stereo === Bond.PATTERN.STEREO.CIS_TRANS
+    ? 0
+    : bond.doubleBondShift;
+}
+
 function getBondDoubleStereoBoldPath(
   render: Render,
   hb1: HalfBond,
@@ -1200,8 +1346,8 @@ function getBondDoubleStereoBoldPath(
   const a = hb1.p;
   const b = hb2.p;
   const n = hb1.norm;
-  const shift = bond.doubleBondShift || (isExplicitBoldBond(bond.b) ? 1 : 0);
-  const bsp = 1.5 * render.options.stereoBond;
+  const shift = getBoldDoubleLineShift(bond);
+  const bsp = BOLD_DOUBLE_LINE_SPACE_RATIO * render.options.stereoBond;
   let b1 = a.addScaled(n, bsp * shift);
   let b2 = b.addScaled(n, bsp * shift);
   if (shift > 0) {
@@ -1359,13 +1505,14 @@ function getBondDoublePath(
   shouldShiftA: boolean,
   shouldShiftB: boolean,
   isSnapping: boolean,
+  cut: CrossingCut | null,
 ) {
   const isCisTrans = bond.b.stereo === Bond.PATTERN.STEREO.CIS_TRANS;
 
   const a = hb1.p;
   const b = hb2.p;
   const n = hb1.norm;
-  const shift = isCisTrans ? 0 : bond.doubleBondShift;
+  const shift = getDoubleBondLineShift(bond);
 
   const options = render.options;
   const bsp = options.bondSpace / 2;
@@ -1414,6 +1561,7 @@ function getBondDoublePath(
     isCisTrans,
     options,
     isSnapping,
+    cut,
   );
 }
 
@@ -1448,6 +1596,7 @@ function getBondAromaticPath(
   shouldShiftA: boolean,
   shouldShiftB: boolean,
   isSnapping: boolean,
+  cut: CrossingCut | null = null,
 ) {
   const dashdotPattern = [0.125, 0.125, 0.005, 0.125];
   let mask = 0;
@@ -1472,6 +1621,7 @@ function getBondAromaticPath(
     options.bondSpace,
     mask,
     dash,
+    cut,
   );
   return draw.bondAromatic(render.paper, paths, bondShift, options, isSnapping);
 }
@@ -1485,6 +1635,7 @@ function getAromaticBondPaths(
   bondSpace: number,
   mask: number,
   dash: number[] | null,
+  cut: CrossingCut | null,
 ) {
   const a = hb1.p;
   const b = hb2.p;
@@ -1523,7 +1674,7 @@ function getAromaticBondPaths(
       );
     }
   }
-  return draw.aromaticBondPaths(a2, a3, b2, b3, mask, dash);
+  return draw.aromaticBondPaths(a2, a3, b2, b3, mask, dash, cut);
 }
 
 function getReactingCenterPath(

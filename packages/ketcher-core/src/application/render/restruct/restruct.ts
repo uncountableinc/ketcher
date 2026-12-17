@@ -29,6 +29,7 @@ import { LayerMap } from './generalEnumTypes';
 import ReAtom from './reatom';
 import { ReAttachmentGroup } from './reattachmentGroup';
 import ReBond from './rebond';
+import { updateBondCrossingCuts } from './bondCrossingLayout';
 import ReDataSGroupData from './redatasgroupdata';
 import ReEnhancedFlag from './reenhancedFlag';
 import ReFrag from './refrag';
@@ -101,6 +102,8 @@ class ReStruct {
   private readonly ccFragmentType: Pool<number> = new Pool();
 
   private structChanged = false;
+  private bondCrossingChanged = false;
+  private readonly bondsMoved = new Set<number>();
   public needRecalculateVisibleAtomsAndBonds = false;
 
   // TWIMC, Those maps are accessed via dynamic names, using static maps field + 'Changed' string
@@ -395,10 +398,22 @@ class ReStruct {
     });
 
     this.structChanged = false;
+    this.bondCrossingChanged = false;
+    this.bondsMoved.clear();
   }
 
   markItemRemoved(): void {
     this.structChanged = true;
+  }
+
+  // Removed and moved bonds can open or close gaps in bonds that did not change.
+  markBondRemoved(): void {
+    this.markItemRemoved();
+    this.bondCrossingChanged = true;
+  }
+
+  markBondMoved(bid: number): void {
+    this.bondsMoved.add(bid);
   }
 
   markBond(bid: number, mark: number): void {
@@ -994,12 +1009,17 @@ class ReStruct {
   showBonds(): void {
     const options = this.render.options;
 
-    this.bondsChanged.forEach((_value, bid) => {
-      const bond = this.bonds.get(bid);
-      if (bond) {
-        bond.updateGeometry(this, bid, options);
-      }
-    });
+    if (
+      this.bondsChanged.size > 0 ||
+      this.bondsMoved.size > 0 ||
+      this.bondCrossingChanged
+    ) {
+      const stale = new Set([...this.bondsChanged.keys(), ...this.bondsMoved]);
+      stale.forEach((bid) => {
+        this.bonds.get(bid)?.updateGeometry(this, bid, options);
+      });
+      updateBondCrossingCuts(this);
+    }
 
     this.bondsChanged.forEach((_value, bid) => {
       const bond = this.bonds.get(bid);
