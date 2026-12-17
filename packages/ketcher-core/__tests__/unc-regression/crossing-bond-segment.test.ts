@@ -1,6 +1,10 @@
-import { ReStruct, Render } from 'application/render';
-import type { RenderOptions } from 'application/render/render.types';
-import { Atom, Bond, BondDisplay, Struct, Vec2 } from 'domain/entities';
+import { Bond, BondDisplay, Struct, Vec2 } from 'domain/entities';
+import {
+  addAtom,
+  addBond,
+  mockSvgGeometry,
+  renderStruct,
+} from './renderFixtures';
 
 /*
  * The crossing rule reads the half width of each bond from getCrossingSegment
@@ -10,90 +14,7 @@ import { Atom, Bond, BondDisplay, Struct, Vec2 } from 'domain/entities';
  * draw a gap when they are the back bond.
  */
 
-type SvgSvgElementWithRaphaelMethods = SVGSVGElement & {
-  createSVGMatrix: () => DOMMatrix;
-  createSVGPoint: () => DOMPoint;
-};
-
 type DrawnPath = { node?: Element; items?: DrawnPath[] };
-
-const option = {
-  microModeScale: 20,
-  width: 100,
-  height: 100,
-} as RenderOptions;
-
-function mockSvgGeometry() {
-  const svgSvgElement = globalThis.SVGSVGElement
-    .prototype as unknown as SvgSvgElementWithRaphaelMethods;
-  const identity = {
-    a: 1,
-    b: 0,
-    c: 0,
-    d: 1,
-    e: 0,
-    f: 0,
-    inverse() {
-      return this;
-    },
-    multiply() {
-      return this;
-    },
-    translate() {
-      return this;
-    },
-    scale() {
-      return this;
-    },
-    rotate() {
-      return this;
-    },
-  };
-  svgSvgElement.createSVGMatrix = () => identity as unknown as DOMMatrix;
-  svgSvgElement.createSVGPoint = () =>
-    ({
-      x: 0,
-      y: 0,
-      matrixTransform() {
-        return this;
-      },
-    }) as unknown as DOMPoint;
-  // An empty box, so no atom label clips a bond end in these tests.
-  globalThis.SVGElement.prototype.getBBox = () =>
-    ({ x: 0, y: 0, width: 0, height: 0 }) as DOMRect;
-}
-
-function addAtom(struct: Struct, x: number, y: number) {
-  return struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(x, y) }));
-}
-
-function addBond(
-  struct: Struct,
-  begin: number,
-  end: number,
-  attrs: Partial<Bond> = {},
-): number {
-  const bond = new Bond({
-    begin,
-    end,
-    type: Bond.PATTERN.TYPE.SINGLE,
-    ...attrs,
-  });
-  const bondId = struct.bonds.add(bond);
-  struct.bondInitHalfBonds(bondId, bond);
-  return bondId;
-}
-
-function render(struct: Struct) {
-  struct.initNeighbors();
-  struct.setImplicitHydrogen();
-  struct.markFragments();
-  const container = document.createElement('div');
-  document.body.appendChild(container);
-  const restruct = new ReStruct(struct, new Render(container, option));
-  restruct.update(true);
-  return restruct;
-}
 
 // The bond from (1, 0) to (2, 0), with a neighbour bond at each end on the
 // same side, so a double bond shifts its second line to that side.
@@ -137,7 +58,7 @@ function pathData(path: DrawnPath): string[] {
 }
 
 function segmentOf({ struct, bondId }: { struct: Struct; bondId: number }) {
-  const restruct = render(struct);
+  const restruct = renderStruct(struct);
   const reBond = restruct.bonds.get(bondId);
   if (!reBond) throw new Error(`no bond ${bondId}`);
   const segment = reBond.getCrossingSegment(restruct);
