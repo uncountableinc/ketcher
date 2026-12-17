@@ -10,6 +10,10 @@ on:
       - 'release/**'
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
 env:
   # Warnings breaks build on CI
   # See: https://github.com/orgs/community/discussions/25228#discussioncomment-3246960
