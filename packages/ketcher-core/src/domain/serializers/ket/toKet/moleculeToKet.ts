@@ -247,6 +247,10 @@ function sgroupToKet(struct: Struct, source: SGroup): KetSGroupNode {
     case 'COM': {
       ifDef(result, 'subscript', source.data.subscript || 'c');
       ifDef(result, 'compno', source.data.compno);
+      // Indigo 1.50 reads the component number only from componentOrder
+      if (source.data.compno) {
+        result.componentOrder = Number(source.data.compno);
+      }
       break;
     }
     case 'SUP': {

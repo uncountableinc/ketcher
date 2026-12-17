@@ -105,5 +105,15 @@ describe('formulation S-groups survive a KET round trip', () => {
     expect(sgroups[0].type).toBe('COM');
     expect(sgroups[0].subscript).toBe('comp');
     expect(sgroups[0].compno).toBe('2');
+    expect(sgroups[0].componentOrder).toBe(2);
+  });
+
+  it('writes no component number when the group has none', () => {
+    const serializer = new KetSerializer();
+    const struct = serializer.deserializeMicromolecules(
+      ketWithSGroup({ type: 'COM', subscript: 'c' }),
+    );
+
+    expect(serializer.serialize(struct)).not.toContain('componentOrder');
   });
 });
