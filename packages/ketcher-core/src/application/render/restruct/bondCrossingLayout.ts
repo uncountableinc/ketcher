@@ -1,8 +1,10 @@
 import { Bond } from 'domain/entities/bond';
+import type { Struct } from 'domain/entities/struct';
 import { Vec2 } from 'domain/entities/vec2';
 import { getKetBondSequence } from 'domain/serializers/ket/toKet/bondSequence';
 import {
   findCrossingGaps,
+  sameCrossingGaps,
   type CrossingCut,
   type CrossingSegment,
 } from './bondCrossings';
@@ -11,6 +13,32 @@ import type ReStruct from './restruct';
 interface DrawnSegment {
   bondId: number;
   segment: CrossingSegment;
+}
+
+// A gap end that moves less than this share of B keeps the drawn pieces of
+// its bond. Each step of a drag changes B, and so every gap, by a fraction of
+// a pixel, and a redraw of every back bond on each step costs more than the
+// shift it shows.
+const GAP_REDRAW_TOLERANCE = 1e-3;
+
+// Lists each input of the KET bond order. The cache skips a structure clone
+// during drag steps and is replaced when the structure topology changes.
+function topologyKey(struct: Struct) {
+  const parts: string[] = [];
+  struct.frags.forEach((_fragment, fragmentId) => parts.push(`f${fragmentId}`));
+  struct.atoms.forEach((atom, atomId) =>
+    parts.push(`a${atomId}:${atom.fragment}:${[...atom.sgs].join('.')}`),
+  );
+  struct.bonds.forEach((bond, bondId) =>
+    parts.push(`b${bondId}:${bond.begin}:${bond.end}:${bond.type}`),
+  );
+  struct.rgroups.forEach((rgroup, rgroupId) =>
+    parts.push(`r${rgroupId}:${[...rgroup.frags].join('.')}`),
+  );
+  struct.attachmentGroups.forEach((group, groupId) =>
+    parts.push(`g${groupId}:${group.atomIds.join('.')}`),
+  );
+  return parts.join(' ');
 }
 
 // B in the crossing rule: the mean drawn bond length without haptic lines.
@@ -33,10 +61,21 @@ function hasCrossing(drawn: DrawnSegment[], bondLength: number) {
 }
 
 function inKetOrder(restruct: ReStruct, drawn: DrawnSegment[]) {
-  const position = new Map<number, number>();
-  getKetBondSequence(restruct.molecule).forEach((bondId, index) =>
-    position.set(bondId, index),
-  );
+  const topology = topologyKey(restruct.molecule);
+  let position: Map<number, number>;
+  if (
+    restruct.crossingKetOrderTopology === topology &&
+    restruct.crossingKetOrder !== null
+  ) {
+    position = restruct.crossingKetOrder;
+  } else {
+    position = new Map<number, number>();
+    getKetBondSequence(restruct.molecule).forEach((bondId, index) =>
+      position.set(bondId, index),
+    );
+    restruct.crossingKetOrderTopology = topology;
+    restruct.crossingKetOrder = position;
+  }
   const last = position.size;
   return [...drawn].sort(
     (a, b) =>
@@ -44,25 +83,16 @@ function inKetOrder(restruct: ReStruct, drawn: DrawnSegment[]) {
   );
 }
 
-function sameCrossingCut(
-  first: CrossingCut | null,
-  second: CrossingCut | null,
-): boolean {
-  if (first === second) return true;
-  if (!first || !second) return false;
-
+function keepsDrawnCut(
+  drawn: CrossingCut | null,
+  cut: CrossingCut | null,
+  tolerance: number,
+) {
+  if (!drawn || !cut) return !drawn && !cut;
   return (
-    first.axisBegin.x === second.axisBegin.x &&
-    first.axisBegin.y === second.axisBegin.y &&
-    first.axisDir.x === second.axisDir.x &&
-    first.axisDir.y === second.axisDir.y &&
-    first.minPieceLength === second.minPieceLength &&
-    first.gaps.length === second.gaps.length &&
-    first.gaps.every(
-      (gap, index) =>
-        gap.from === second.gaps[index].from &&
-        gap.to === second.gaps[index].to,
-    )
+    drawn.axisBegin.equals(cut.axisBegin) &&
+    drawn.axisDir.equals(cut.axisDir) &&
+    sameCrossingGaps(drawn.gaps, cut.gaps, tolerance)
   );
 }
 
@@ -93,10 +123,11 @@ export function updateBondCrossingCuts(restruct: ReStruct): void {
     });
   }
 
+  const tolerance = GAP_REDRAW_TOLERANCE * bondLength;
   restruct.bonds.forEach((reBond, bondId) => {
     const cut = cuts.get(bondId) ?? null;
-    const changed = !sameCrossingCut(reBond.crossingCut, cut);
+    if (keepsDrawnCut(reBond.crossingCut, cut, tolerance)) return;
     reBond.crossingCut = cut;
-    if (changed) restruct.markBond(bondId, 1);
+    restruct.markBond(bondId, 1);
   });
 }
