@@ -188,6 +188,82 @@ describe('SRU S-Group defaults', () => {
 
     expect(screen.getByLabelText('Polymer label')).toHaveValue('n');
   });
+
+  it.each([
+    ['Mixture', 'mix'],
+    ['Component', 'c'],
+  ])(
+    'should reset the label when changing from SRU to %s',
+    (optionName, expectedLabel) => {
+      renderWithMockStore(<SGroup type="SRU" />, {
+        modal: {
+          name: '',
+          prop: null,
+          parentModal: null,
+          form: {
+            errors: {},
+            result: {
+              type: 'SRU',
+              subscript: 'n',
+              connectivity: 'ht',
+            },
+          },
+        },
+      });
+
+      const typeSelect = screen.getAllByRole('combobox')[0];
+      fireEvent.mouseDown(typeSelect);
+      fireEvent.click(screen.getByRole('option', { name: optionName }));
+
+      expect(screen.getByLabelText('Label')).toHaveValue(expectedLabel);
+    },
+  );
+
+  it('should reset the default label when changing from Mixture to SRU', () => {
+    renderWithMockStore(<SGroup type="MIX" />, {
+      modal: {
+        name: '',
+        prop: null,
+        parentModal: null,
+        form: {
+          errors: {},
+          result: {
+            type: 'MIX',
+            subscript: 'mix',
+          },
+        },
+      },
+    });
+
+    const typeSelect = screen.getAllByRole('combobox')[0];
+    fireEvent.mouseDown(typeSelect);
+    fireEvent.click(screen.getByRole('option', { name: 'SRU polymer' }));
+
+    expect(screen.getByLabelText('Polymer label')).toHaveValue('n');
+  });
+
+  it('should preserve a custom label when changing the S-Group type', () => {
+    renderWithMockStore(<SGroup type="MIX" subscript="blend" />, {
+      modal: {
+        name: '',
+        prop: null,
+        parentModal: null,
+        form: {
+          errors: {},
+          result: {
+            type: 'MIX',
+            subscript: 'blend',
+          },
+        },
+      },
+    });
+
+    const typeSelect = screen.getAllByRole('combobox')[0];
+    fireEvent.mouseDown(typeSelect);
+    fireEvent.click(screen.getByRole('option', { name: 'SRU polymer' }));
+
+    expect(screen.getByLabelText('Polymer label')).toHaveValue('blend');
+  });
 });
 
 const reducer = combineReducers({
