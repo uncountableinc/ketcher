@@ -43,7 +43,7 @@ Uses **Redux** (via `react-redux`). Key slices in `src/script/ui/state/`:
 - `options/` — settings/options dialog state
 - `modal/` — open dialogs
 - `server/` — async request state (debounce/cancel on structure service calls)
-- `templates/` — template library
+- `templates/` — template library. It loads the bundled `src/templates/library.sdf` records, then the bundled KET templates of `src/templates/library-ket.json` (templates with haptic bonds or attachment groups, which MOL records cannot hold), then user templates.
 - `toolbar/` — toolbar item enabled/disabled state
 
 ## Dependencies

@@ -822,6 +822,18 @@
         "packages/ketcher-react/src/templates/library.sdf",
         "packages/ketcher-react/src/templates/organometallicTemplates.test.ts"
       ]
+    },
+    {
+      "key": "bundled-ket-library-templates",
+      "summary": "Load bundled KET templates after the library.sdf records, so a Template Library template can keep haptic bonds and attachment groups, and give them preview ordinals after the SDF records (MAT-118887).",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/state/templates/init-lib.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/state/templates/init-lib.ts",
+        "packages/ketcher-react/src/script/ui/state/templates/init-lib.test.ts",
+        "packages/ketcher-react/src/templates/library-ket.json"
+      ]
     }
   ]
 }
