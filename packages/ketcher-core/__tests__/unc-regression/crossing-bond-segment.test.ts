@@ -6,18 +6,11 @@ import {
   renderStruct,
 } from './renderFixtures';
 
-/*
- * The crossing rule reads the half width of each bond from getCrossingSegment
- * and makes the gap in the back bond clear that width. The half width must
- * reach the outer edge of the outermost line that the bond draws, or the back
- * bond runs into the front bond. The cut flag tells the rule which bonds
- * draw a gap when they are the back bond.
- */
+// The crossing half width of each bond type must match its drawn path.
 
 type DrawnPath = { node?: Element; items?: DrawnPath[] };
 
-// The bond from (1, 0) to (2, 0), with a neighbour bond at each end on the
-// same side, so a double bond shifts its second line to that side.
+// Neighbours on one side, so a double bond shifts its second line there.
 function inChain(attrs: Partial<Bond>) {
   const struct = new Struct();
   const begin = addAtom(struct, 1, 0);
@@ -39,7 +32,6 @@ function alone(attrs: Partial<Bond>) {
   return { struct, bondId };
 }
 
-// A benzene ring of bonds of the given kind. Returns its first bond.
 function inRing(attrs: Partial<Bond>) {
   const struct = new Struct();
   const atoms = Array.from({ length: 6 }, (_, index) => {
@@ -64,7 +56,6 @@ function segmentOf({ struct, bondId }: { struct: Struct; bondId: number }) {
   const segment = reBond.getCrossingSegment(restruct);
   if (!segment) throw new Error(`bond ${bondId} has no crossing segment`);
 
-  // The largest distance from the centreline to a point of the drawn path.
   const axis = segment.end.sub(segment.begin).normalized();
   let drawnOffset = 0;
   pathData(reBond.path).forEach((d) => {
