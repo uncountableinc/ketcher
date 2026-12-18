@@ -16,6 +16,9 @@ module.exports = {
     '\\.ket': '<rootDir>/textFileTransformer.ts',
   },
   moduleNameMapper: {
+    // Jest transforms this relative JSON import before its JSON loader parses it.
+    '^[.][.]/[.][.]/[.][.]/package[.]json$':
+      '<rootDir>/test-package-version.ts',
     '^application(.*)$': '<rootDir>/src/application/$1',
     '^domain(.*)$': '<rootDir>/src/domain/$1',
     '^infrastructure(.*)$': '<rootDir>/src/infrastructure/$1',
