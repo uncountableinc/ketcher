@@ -5,13 +5,14 @@
   "behaviours": [
     {
       "key": "nested-contracted-group-rendering",
-      "summary": "Render contracted group labels and bond endpoints inside enclosing S-groups (MAT-117688).",
+      "summary": "Render contracted group labels, bond endpoints, and aromatic ring markers inside enclosing S-groups (MAT-117688).",
       "verdict": "reapply",
       "covered": "jest __tests__/unc-regression/nested-contracted-group-render.test.ts",
-      "commits": ["a932209302"],
+      "commits": ["a932209302", "bbd2e4b063"],
       "files": [
         "packages/ketcher-core/src/application/render/restruct/reatom.ts",
         "packages/ketcher-core/src/application/render/restruct/rebond.ts",
+        "packages/ketcher-core/src/application/render/restruct/reloop.ts",
         "packages/ketcher-core/src/application/render/restruct/restruct.ts",
         "packages/ketcher-core/src/domain/entities/struct.ts"
       ]

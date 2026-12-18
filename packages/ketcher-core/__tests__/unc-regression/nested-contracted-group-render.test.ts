@@ -65,6 +65,47 @@ function nestedGroup(
   return struct;
 }
 
+function phenylGroup(order: 'mixture first' | 'ring first' | 'no mixture') {
+  const ring = [1, 2, 3, 4, 5, 6];
+  const ringAtoms = ring.map((_, index) => {
+    const angle = Math.PI - (index * Math.PI) / 3;
+    return { label: 'C', location: [2 + Math.cos(angle), Math.sin(angle), 0] };
+  });
+  const ringGroup = {
+    type: 'SUP',
+    atoms: ring,
+    name: 'Ph',
+    expanded: false,
+    attachmentPoints: [{ attachmentAtom: 1, attachmentId: '1' }],
+  };
+  const mixture = { type: 'MIX', atoms: [0, ...ring, 7] };
+  const sgroups = {
+    'mixture first': [mixture, ringGroup],
+    'ring first': [ringGroup, mixture],
+    'no mixture': [ringGroup],
+  }[order];
+  const struct = new KetSerializer().deserializeMicromolecules(
+    micromoleculeKet({
+      atoms: [
+        { label: 'C', location: [0, 0, 0] },
+        ...ringAtoms,
+        { label: 'Na', location: [5, 0, 0], charge: 1 },
+      ],
+      bonds: [
+        { type: 1, atoms: [0, 1] },
+        ...ring.map((atom, index) => ({
+          type: 4,
+          atoms: [atom, ring[(index + 1) % ring.length]],
+        })),
+      ],
+      sgroups,
+    }),
+  );
+  struct.bindSGroupsToFunctionalGroups();
+  struct.bonds.forEach((bond, id) => struct.bondInitHalfBonds(id, bond));
+  return struct;
+}
+
 describe('contracted group inside a mixture', () => {
   beforeEach(mockSvgGeometry);
   afterEach(() => {
@@ -152,4 +193,15 @@ describe('contracted group inside a mixture', () => {
     expect(labels).toEqual(expect.arrayContaining(['SO3', 'NMe3+']));
     expect(labels).toHaveLength(2);
   });
+  it.each(['mixture first', 'ring first', 'no mixture'] as const)(
+    'hides the aromatic marker of a contracted ring, %s',
+    (order) => {
+      const rendered = renderStruct(phenylGroup(order));
+      const markerPaths = Array.from(rendered.reloops.values()).flatMap(
+        (reloop) => reloop.visel.paths,
+      );
+      expect(document.querySelector('[data-label-text="Ph"]')).not.toBeNull();
+      expect(markerPaths).toHaveLength(0);
+    },
+  );
 });

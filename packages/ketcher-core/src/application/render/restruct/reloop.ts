@@ -119,10 +119,10 @@ class ReLoop extends ReObject {
     if (firstAtomId === undefined) {
       return;
     }
-    const sgroup = molecule.getGroupFromAtomId(firstAtomId);
+    const sgroup = molecule.getGroupForAtomGeometry(firstAtomId);
     if (sgroup?.isContracted()) {
       const isEntireLoopInSameSgroup = [...atomIds].every(
-        (atomId) => molecule.getGroupFromAtomId(atomId) === sgroup,
+        (atomId) => molecule.getGroupForAtomGeometry(atomId) === sgroup,
       );
       if (isEntireLoopInSameSgroup) {
         return;
