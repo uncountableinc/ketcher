@@ -18,7 +18,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { createInstance } from 'i18next';
 import { I18nextProvider } from 'react-i18next';
 import { Provider } from 'react-redux';
-import { createStore } from 'redux';
+import { applyMiddleware, createStore, type Middleware } from 'redux';
 
 import i18n from 'src/i18n/i18n';
 import { getDefaultOptions } from 'src/script/ui/data/schema/options-schema';
@@ -48,35 +48,41 @@ beforeAll(async () => {
   });
 });
 
-const createTestStore = () =>
-  createStore(() => ({
-    options: {
-      app: {
-        server: false,
-        version: 'test',
-        buildDate: '',
-        buildNumber: '',
-        indigoVersion: '',
-        imagoVersions: [],
-        templates: false,
+const createTestStore = (
+  formResult = initState,
+  middleware: Middleware[] = [],
+) =>
+  createStore(
+    () => ({
+      options: {
+        app: {
+          server: false,
+          version: 'test',
+          buildDate: '',
+          buildNumber: '',
+          indigoVersion: '',
+          imagoVersions: [],
+          templates: false,
+        },
+        settings: initState,
       },
-      settings: initState,
-    },
-    modal: {
-      form: {
-        result: initState,
-        valid: true,
-        errors: {},
-        onUpdate: jest.fn(),
+      modal: {
+        form: {
+          result: formResult,
+          valid: true,
+          errors: {},
+          onUpdate: jest.fn(),
+        },
       },
-    },
-    server: null,
-  }));
+      server: null,
+    }),
+    applyMiddleware(...middleware),
+  );
 
-const renderSettings = () =>
+const renderSettings = (store = createTestStore()) =>
   render(
     <I18nextProvider i18n={testI18n}>
-      <Provider store={createTestStore()}>
+      <Provider store={store}>
         <Settings
           className=""
           ketcherId="settings-language-test"
@@ -108,5 +114,47 @@ describe('Settings language selector', () => {
     fireEvent.click(screen.getByTestId('简体中文-option'));
 
     expect(i18n.changeLanguage).toHaveBeenCalledWith('zh-CN');
+  });
+});
+
+describe('Settings apply layout notice', () => {
+  const applySettings = (formResult: typeof initState) => {
+    const dispatchedActions: unknown[] = [];
+    const recordActions: Middleware = () => () => (action) => {
+      if (typeof action !== 'function') {
+        dispatchedActions.push(action);
+      }
+      return undefined;
+    };
+    renderSettings(createTestStore(formResult, [recordActions]));
+    fireEvent.click(screen.getByTestId('settings-panel-apply'));
+    return dispatchedActions;
+  };
+
+  it('opens a titled notice that tells the user to apply Layout when the reaction component margin size changes', () => {
+    const dispatchedActions = applySettings({
+      ...initState,
+      reactionComponentMarginSize: initState.reactionComponentMarginSize + 1,
+    });
+
+    expect(dispatchedActions).toContainEqual({
+      type: 'MODAL_OPEN',
+      data: {
+        name: 'info-modal',
+        prop: {
+          title: 'dialogs:meta.settings.applyLayoutNoticeTitle',
+          customText: 'dialogs:meta.settings.applyLayoutNotice',
+          button: 'OK',
+        },
+      },
+    });
+  });
+
+  it('opens no notice when the reaction component margin size is unchanged', () => {
+    const dispatchedActions = applySettings(initState);
+
+    expect(dispatchedActions).not.toContainEqual(
+      expect.objectContaining({ type: 'MODAL_OPEN' }),
+    );
   });
 });
