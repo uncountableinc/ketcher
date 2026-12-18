@@ -122,6 +122,17 @@ export class SGroup {
     nucleotideComponent: 'nucleotideComponent',
   };
 
+  private static readonly TYPES_WITH_BRACKETS = new Set([
+    'MUL',
+    'SRU',
+    'SUP',
+    'GEN',
+    'COP',
+    'MIX',
+    'COM',
+    'queryComponent',
+  ]);
+
   type: string;
   id: number;
   label: number;
@@ -638,6 +649,31 @@ export class SGroup {
       attachmentPointsVBox && braketBox
         ? Box2Abs.union(braketBox, attachmentPointsVBox)
         : braketBox;
+    if (braketBox) {
+      let enclosingBracketBox = braketBox;
+      const atomSet = new Set(atoms);
+      const sgroups = (mol as { sgroups?: unknown }).sgroups;
+      if (sgroups instanceof Map) {
+        for (const nestedSGroup of sgroups.values()) {
+          if (!(nestedSGroup instanceof SGroup)) continue;
+          if (
+            nestedSGroup !== sGroup &&
+            this.isBracketed(nestedSGroup) &&
+            nestedSGroup.atoms.length < atoms.length &&
+            nestedSGroup.atoms.every((atomId) => atomSet.has(atomId))
+          ) {
+            this.bracketPos(nestedSGroup, mol, remol, render);
+            if (nestedSGroup.bracketBox) {
+              enclosingBracketBox = Box2Abs.union(
+                enclosingBracketBox,
+                nestedSGroup.bracketBox,
+              );
+            }
+          }
+        }
+      }
+      braketBox = enclosingBracketBox;
+    }
     if (braketBox) braketBox = braketBox.extend(PADDING_VECTOR, PADDING_VECTOR);
     sGroup.bracketBox = braketBox;
   }
@@ -911,6 +947,10 @@ export class SGroup {
       return false;
     }
     return sGroup?.type === this.TYPES.SUP;
+  }
+
+  static isBracketed(sGroup: SGroup): boolean {
+    return this.TYPES_WITH_BRACKETS.has(sGroup.type);
   }
 
   static isDataSGroup(sGroup: SGroup): boolean {

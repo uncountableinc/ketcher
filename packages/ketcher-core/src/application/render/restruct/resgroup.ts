@@ -150,18 +150,8 @@ class ReSGroup extends ReObject {
       }
 
       // DAT S-Groups do not have brackets
-      const sgroupTypesWithBrackets = [
-        'MUL',
-        'SRU',
-        'SUP',
-        'GEN',
-        'COP',
-        'MIX',
-        'COM',
-        'queryComponent',
-      ];
       if (
-        sgroupTypesWithBrackets.includes(sgroup.type) &&
+        SGroup.isBracketed(sgroup) &&
         !sgroup.isSuperatomWithoutLabel &&
         !(sgroup instanceof MonomerMicromolecule)
       ) {

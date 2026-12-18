@@ -79,6 +79,23 @@ function nestedSGroupFixture() {
   return { mixture, components, restruct };
 }
 
+function singleSGroupFixture(type: 'MIX' | 'COM') {
+  const struct = new Struct();
+  const atomIds = [0, 4].map((x) =>
+    struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(x, 0) })),
+  );
+  const mixture = new SGroup(type);
+  mixture.atoms = atomIds;
+  const mixtureId = struct.sgroups.add(mixture);
+  atomIds.forEach((atomId) => struct.atomAddToSGroup(mixtureId, atomId));
+
+  const render = new Render(document.createElement('div'), renderOptions);
+  const restruct = new ReStruct(struct, render);
+  render.ctab = restruct;
+
+  return { mixture, restruct };
+}
+
 describe('nested formulation S-group rendering', () => {
   afterEach(() => {
     jest.restoreAllMocks();
@@ -104,4 +121,18 @@ describe('nested formulation S-group rendering', () => {
       Math.max(...componentBoxes.map((box) => box?.p1.x ?? -Infinity)),
     );
   });
+
+  it.each(['MIX', 'COM'] as const)(
+    'keeps the single-level %s bracket geometry unchanged',
+    (type) => {
+      const { mixture, restruct } = singleSGroupFixture(type);
+
+      new ReSGroup(mixture).draw(restruct, mixture);
+
+      expect(mixture.bracketBox?.p0.x).toBeCloseTo(-0.35);
+      expect(mixture.bracketBox?.p0.y).toBeCloseTo(-0.55);
+      expect(mixture.bracketBox?.p1.x).toBeCloseTo(4.35);
+      expect(mixture.bracketBox?.p1.y).toBeCloseTo(0.55);
+    },
+  );
 });
