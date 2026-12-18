@@ -1,4 +1,5 @@
 import { ServerFormatter } from 'application/formatters/serverFormatter';
+import { KetFormatter } from 'application/formatters/ketFormatter';
 import { SupportedFormat } from 'application/formatters/structFormatter.types';
 import {
   Atom,
@@ -10,7 +11,7 @@ import {
 import type { StructService } from 'domain/services';
 import type { KetSerializer } from 'domain/serializers/ket/ketSerializer';
 
-function createAromaticRingWithEllipses() {
+function createRingWithEllipses(bondType = Bond.PATTERN.TYPE.AROMATIC) {
   const struct = new Struct();
   const atomLocations = [
     { x: 1, y: 0 },
@@ -27,7 +28,7 @@ function createAromaticRingWithEllipses() {
       new Bond({
         begin: index,
         end: (index + 1) % atomLocations.length,
-        type: Bond.PATTERN.TYPE.AROMATIC,
+        type: bondType,
       }),
     );
   });
@@ -35,7 +36,7 @@ function createAromaticRingWithEllipses() {
     new SimpleObject({
       mode: SimpleObjectMode.ellipse,
       pos: [
-        { x: 0, y: 0 },
+        { x: -1, y: -1 },
         { x: 1, y: 1 },
       ],
     }),
@@ -60,7 +61,7 @@ describe('normalize imported structures', () => {
       layout: jest.fn(),
     } as unknown as StructService;
     const ketSerializer = {
-      deserialize: jest.fn().mockReturnValue(createAromaticRingWithEllipses()),
+      deserialize: jest.fn().mockReturnValue(createRingWithEllipses()),
     } as unknown as KetSerializer;
     const formatter = new ServerFormatter(
       structService,
@@ -72,9 +73,43 @@ describe('normalize imported structures', () => {
       await formatter.getStructureFromStringAsync('<CDXML />');
 
     expect(parsedStruct.simpleObjects.size).toBe(1);
-    expect([...parsedStruct.simpleObjects][0].center()).toMatchObject({
-      x: 10,
-      y: 10,
-    });
+    expect([...parsedStruct.simpleObjects.values()][0].pos).toEqual([
+      expect.objectContaining({ x: 10, y: 10 }),
+      expect.objectContaining({ x: 11, y: 11 }),
+    ]);
+  });
+
+  it('keeps an ellipse that matches a non-aromatic ring', async () => {
+    const structService = {
+      convert: jest.fn().mockResolvedValue({ struct: 'converted ket' }),
+      layout: jest.fn(),
+    } as unknown as StructService;
+    const ketSerializer = {
+      deserialize: jest
+        .fn()
+        .mockReturnValue(createRingWithEllipses(Bond.PATTERN.TYPE.SINGLE)),
+    } as unknown as KetSerializer;
+    const formatter = new ServerFormatter(
+      structService,
+      ketSerializer,
+      SupportedFormat.cdxml,
+    );
+
+    const parsedStruct =
+      await formatter.getStructureFromStringAsync('<CDXML />');
+
+    expect(parsedStruct.simpleObjects.size).toBe(2);
+  });
+
+  it('keeps ellipses when the input is already KET', async () => {
+    const struct = createRingWithEllipses();
+    const ketSerializer = {
+      deserialize: jest.fn().mockReturnValue(struct),
+    } as unknown as KetSerializer;
+    const formatter = new KetFormatter(ketSerializer);
+
+    const parsedStruct = await formatter.getStructureFromStringAsync('{}');
+
+    expect(parsedStruct.simpleObjects.size).toBe(2);
   });
 });
