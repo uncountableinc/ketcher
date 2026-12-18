@@ -1,4 +1,4 @@
-import { test } from '@fixtures';
+import { expect, test } from '@fixtures';
 import { LeftToolbar } from '@tests/pages/molecules/LeftToolbar';
 import {
   waitForPageInit,
@@ -23,8 +23,12 @@ test.describe('Reaction Tools', () => {
   });
 
   test('Icons for Reaction Mapping tools', async ({ page }) => {
-    await LeftToolbar(page).expandReactionMappingToolsDropdown();
-    await takeMultitoolDropdownScreenshot(page);
+    // A debounced editor update can close the dropdown after it opens, so
+    // reopen the dropdown until the screenshot passes.
+    await expect(async () => {
+      await LeftToolbar(page).expandReactionMappingToolsDropdown();
+      await takeMultitoolDropdownScreenshot(page);
+    }).toPass({ timeout: 40_000 });
   });
 
   test('Icons for Arrow Tools', async ({ page }) => {
