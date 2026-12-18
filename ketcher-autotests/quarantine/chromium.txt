@@ -612,6 +612,7 @@ screenshot	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-a
 screenshot	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify that Multi-Tailed Arrow with head positioned less than 0.01 to top tail cannot be added from KET file - no longer applicable since 0.01 is the new limit
 screenshot	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify that Verify that Multi-Tailed Arrow with head thats positioned at 0.01 to bottom tail can be added from KET file to Canvas
 screenshot	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify that adding to selected place on Canvas Multi-Tailed Arrows using "Multi-Tailed Arrow Tool" can be deleted using "Clear Canvas" (or Ctrl+Delete)
+screenshot	specs/Reactions/Reaction-tools/Multi-Tailed-Arrow-Tool/multi-tailed-arrow-tool.spec.ts	["Multi-Tailed Arrow Tool"]	Verify the cascade reaction after Hydrogens action
 screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 1. reaction-arrow-open-angle check
 screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 10. reaction-arrow-equilibrium-open-angle check
 screenshot	specs/Reactions/Reaction-tools/Plus-and-Arrow-tools/plus-and-arrows-tools.spec.ts	["Plus and Arrows tools ","Create reactions"]	 11. reaction-arrow-unbalanced-equilibrium-filled-half-bow check
@@ -760,7 +761,9 @@ screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-To
 screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Copy/Paste structure with Superatom S-Group
 screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Delete whole Chain with Superatom S-Group and Undo/Redo
 screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Edit Superatom S-Group
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/Lasso-Selection-Tool/lasso-tool.spec.ts	["Lasso Selection tool"]	Fuse bonds together
 screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/Lasso-Selection-Tool/lasso-tool.spec.ts	["Lasso Selection tool"]	Select the reaction components
+screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/Lasso-Selection-Tool/lasso-tool.spec.ts	["Lasso Selection tool"]	UndoRedo moving of structures
 screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(100px to Down with Shift key) Structure Movement with Arrow Keys (10px move)
 screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(100px to Left with Shift key) Structure Movement with Arrow Keys (10px move)
 screenshot	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	(100px to Right with Shift key) Structure Movement with Arrow Keys (10px move)
@@ -844,6 +847,7 @@ screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-g
 screenshot	specs/Templates/Functional-Groups/Functional-Group-Tools/functional-group-tools.spec.ts	["Templates - Functional Group Tools3"]	Filtering Functional Groups
 screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Add a custom structure to a canvas with an expanded functional group and contract it
 screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Attach functional group to the molecule
+screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Check that expanded Functional Groups not overlap each other
 screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Copy/Paste action with contracted functional group
 screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Copy/Paste action with expanded functional group
 screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Expand/Contract unknown superatom
@@ -855,6 +859,8 @@ screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functio
 screenshot	specs/Templates/Functional-Groups/functional-groups.spec.ts	["Functional Groups"]	Paste from Clipboard with contracted and expanded functional groups
 screenshot	specs/Templates/S-Groups/s-groups.spec.ts	["S-Groups"]	Open file with several s-groups and check brackets
 screenshot	specs/Templates/Template-Library/template-library.spec.ts	["Templates - Template Library"]	Functional groups tab
+screenshot	specs/Templates/Template-Manipulations/Manipulations-rings.spec.ts	["Templates – Rings manipulations"]	Ring: Cycloheptane
+screenshot	specs/Templates/Template-Manipulations/Manipulations-rings.spec.ts	["Templates – Rings manipulations"]	Ring: Cyclopropane
 screenshot	specs/Templates/Template-Manipulations/Template-manipulations.spec.ts	["Open Ketcher"]	The different templates are attached to the atoms of existing benzene-1
 screenshot	specs/User-Interface/Clear-Canvas/clear-canvas.spec.ts	["Clear canvas"]	Clear Canvas - Hotkeys
 screenshot	specs/User-Interface/Clear-Canvas/clear-canvas.spec.ts	["Clear canvas"]	Clear Canvas - Structure is opened from ket-file 
@@ -863,6 +869,7 @@ screenshot	specs/User-Interface/Editing-Tools/3D-Viewer/three-d-viewer.spec.ts	[
 screenshot	specs/User-Interface/Editing-Tools/3D-Viewer/three-d-viewer.spec.ts	["3D Viewer"]	Structure with Heteroatoms without Save Position
 screenshot	specs/User-Interface/Editing-Tools/3D-Viewer/three-d-viewer.spec.ts	["3D Viewer"]	Structure with a Stereobonds without Save Position
 screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste All kinds of bonds
+screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste Aromatic structure
 screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste R-Group structure
 screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste Stereo structure with Chiral flag
 screenshot	specs/User-Interface/Editing-Tools/Copy-Cut-Paste/copy-cut-paste.spec.ts	["Copy/Cut/Paste Actions"]	Copy and paste Structure with Simple objects and text
@@ -1106,6 +1113,9 @@ value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/SR
 value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Add S-Group Query component properties to structure and atom
 value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Add S-Group properties to structure and atom
 value	specs/Structure-Creating-&-Editing/Actions-With-Structures/S-Group-Tool/Superatom-S-Group-Tool/superatom-s-group-tool.spec.ts	["Superatom S-Group tool"]	Save/Open Superatom S-Group
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Verify flipping horizontally of more than one expanded monomers in a structure
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Verify flipping horizontally of more than one expanded monomers in a structure and save/paste in KET format
+value	specs/Structure-Creating-&-Editing/Actions-With-Structures/Selection-Tool/selection-tool.spec.ts	["Selection tools"]	Verify flipping horizontally of more than one expanded monomers in a structure and save/paste in MOL V3000 format
 value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	All atom properties information saved as *.mol file
 value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	All atom properties information saved as *.rxn file
 value	specs/Structure-Creating-&-Editing/Atom/Atom-Properties/atom-properties.spec.ts	["Atom Properties"]	Reaction flags information saved as *.mol file
