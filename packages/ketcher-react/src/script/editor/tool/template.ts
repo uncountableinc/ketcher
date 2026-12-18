@@ -30,8 +30,6 @@ import {
   fromSgroupDeletion,
   Action,
   vectorUtils,
-  BondAttr,
-  AtomAttr,
   MonomerMicromolecule,
   CoordinateTransformation,
 } from 'ketcher-core';
@@ -41,6 +39,7 @@ import { MODES } from 'src/constants';
 import type { Tool } from './Tool';
 import TemplatePreview from './templatePreview';
 import {
+  commitPreviewItems,
   getAngleFromEvent,
   getBondFlipSign,
   getSign,
@@ -587,13 +586,7 @@ class TemplateTool implements Tool {
         return;
       }
     }
-    for (const id of restruct.molecule.bonds.keys()) {
-      new BondAttr(id, 'isPreview', false).perform(restruct);
-    }
-
-    for (const id of restruct.molecule.atoms.keys()) {
-      new AtomAttr(id, 'isPreview', false).perform(restruct);
-    }
+    commitPreviewItems(restruct);
     const completeAction = dragCtx.action;
     if (completeAction && !completeAction.isDummy(restruct)) {
       this.editor.update(completeAction);

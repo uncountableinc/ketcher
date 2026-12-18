@@ -4,6 +4,19 @@
   "upstreamTag": "v3.22.0-rc.1",
   "behaviours": [
     {
+      "key": "template-preview-incremental-redraw",
+      "summary": "Redraw only the template preview items when the floating template preview shows and when a placed template is committed. Upstream forces a full redraw of the canvas each time the preview shows, and marks every atom and bond on the canvas as committed on placement, so each placement redraws every label on the canvas (MAT-119208).",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/editor/tool/templatePreview.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/editor/tool/template.helpers.ts",
+        "packages/ketcher-react/src/script/editor/tool/template.ts",
+        "packages/ketcher-react/src/script/editor/tool/templatePreview.ts",
+        "packages/ketcher-react/src/script/editor/tool/templatePreview.test.ts"
+      ]
+    },
+    {
       "key": "nested-formulation-sgroup-brackets",
       "summary": "Draw an enclosing S-group bracket outside its nested bracketed S-groups, and nest a Component under the Mixture that covers the same atoms (MAT-105858).",
       "verdict": "reapply",
