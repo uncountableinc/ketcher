@@ -23,7 +23,12 @@ import { getOptionsWithConvertedUnits } from './options';
 import Raphael from './raphael-ext';
 import svgPath from 'svgpath';
 import util from './util';
-import type { ArrowItem, RelativeBox, RenderOptions } from './render.types';
+import {
+  HapticBondStyle,
+  type ArrowItem,
+  type RelativeBox,
+  type RenderOptions,
+} from './render.types';
 import { toFixed } from 'utilities';
 import { PathBuilder } from './pathBuilder';
 import { type CrossingCut, visibleLinePieces } from './restruct/bondCrossings';
@@ -1455,6 +1460,11 @@ function bondHaptic(
       fill: color,
       stroke: color,
     })
+    .attr(
+      options.hapticBondStyle === HapticBondStyle.Dashed
+        ? { 'stroke-dasharray': '- ' }
+        : {},
+    )
     .attr(isSnapping ? options.bondSnappingStyle : {});
 }
 
