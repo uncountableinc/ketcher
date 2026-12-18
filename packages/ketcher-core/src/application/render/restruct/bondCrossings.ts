@@ -29,6 +29,21 @@ export interface CrossingGap {
   to: number;
 }
 
+export function sameCrossingGaps(
+  a: CrossingGap[],
+  b: CrossingGap[],
+  tolerance: number,
+) {
+  const close = (x: number, y: number) => Math.abs(x - y) <= tolerance;
+  return (
+    a.length === b.length &&
+    a.every(
+      (gap, index) =>
+        close(gap.from, b[index].from) && close(gap.to, b[index].to),
+    )
+  );
+}
+
 // Sorted gaps along the unit axis from axisBegin. minPieceLength is the line
 // width, because round caps draw a shorter piece as a dot.
 export interface CrossingCut {

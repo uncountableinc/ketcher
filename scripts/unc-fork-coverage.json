@@ -40,7 +40,7 @@
       "key": "sgroup-com-mix-mon",
       "summary": "Read and write the COM, MIX and MON formulation S-groups.",
       "verdict": "reapply",
-      "covered": "jest __tests__/unc-regression/sgroup-com-mix-mon.test.ts",
+      "covered": "jest __tests__/unc-regression/sgroup-com-mix-mon.test.ts and packages/ketcher-react/src/script/ui/dialog/toolbox/sgroup.test.tsx",
       "commits": [
         "843206bc0",
         "6ce75702d",
@@ -59,7 +59,9 @@
         "packages/ketcher-core/src/domain/serializers/mol/molfile.ts",
         "packages/ketcher-react/src/script/ui/data/schema/struct-schema.ts",
         "packages/ketcher-react/src/script/ui/state/constants.ts",
-        "packages/ketcher-core/src/domain/serializers/ket/types.ts"
+        "packages/ketcher-core/src/domain/serializers/ket/types.ts",
+        "packages/ketcher-react/src/script/ui/dialog/toolbox/sgroup.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/toolbox/sgroup.test.tsx"
       ]
     },
     {
@@ -660,6 +662,20 @@
       "commits": [],
       "files": [
         "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
+      ]
+    },
+    {
+      "key": "bond-crossing-render",
+      "summary": "Draw the back bond of each crossing in pieces in the editor, with a gap as wide as the drawn front bond, and keep the drawing of bond types that the crossing rule leaves whole.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/unc-regression/crossing-bond-render.test.ts packages/ketcher-core/__tests__/unc-regression/crossing-bond-segment.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/editor/operations/bond/BondDelete.ts",
+        "packages/ketcher-core/src/application/editor/operations/bond/BondMove.ts",
+        "packages/ketcher-core/src/application/render/restruct/bondCrossingLayout.ts",
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts",
+        "packages/ketcher-core/src/application/render/restruct/restruct.ts"
       ]
     },
     {
