@@ -4,6 +4,18 @@
   "upstreamTag": "v3.22.0-rc.1",
   "behaviours": [
     {
+      "key": "decimal-render-settings",
+      "summary": "Keep the decimals of the bond thickness, stereo bond width, and font size settings when they convert to px, so 1.5 px draws as 1.5 px and not 2 px.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/decimal-render-settings.test.ts",
+      "commits": ["424596f3c2"],
+      "files": [
+        "packages/ketcher-core/src/application/render/__tests__/options.test.ts",
+        "packages/ketcher-core/src/application/render/options.ts"
+      ],
+      "verdictNote": "an upstream backport: a cherry-pick of epam/ketcher 8c2fbb68ed from #10853, which v3.23.0-rc.1 carries. Drop it at the v3.23.0-rc.1 merge, when options.ts becomes byte-identical to upstream."
+    },
+    {
       "key": "nested-contracted-group-rendering",
       "summary": "Render contracted group labels, bond endpoints, and aromatic ring markers inside enclosing S-groups (MAT-117688).",
       "verdict": "reapply",
