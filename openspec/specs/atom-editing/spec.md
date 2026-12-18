@@ -53,6 +53,15 @@ The system SHALL ensure that the atom's charge increases or decreases by one and
 - **WHEN** the user clicks an atom with the _Charge Plus_ or _Charge Minus_ tool
 - **THEN** the atom's charge increases or decreases by one and implicit hydrogens are recalculated
 
+### Requirement: Hydrogen count of an aromatic ring atom is not shown as a query feature
+
+The system SHALL hide the implicit H count label (`h<n>`) of an aromatic ring atom when the value equals the hydrogen count of that atom, because the value then only keeps the hydrogen count that valence cannot give. An implicit H count that differs from that hydrogen count, and an implicit H count on any other atom, stays visible.
+
+#### Scenario: Loading an aromatic ring that needs a stored hydrogen count
+
+- **WHEN** a structure such as pyrrole (`c1cc[nH]c1`) or the cyclopentadienyl anion loads with an implicit H count on a ring atom
+- **THEN** the ring atom keeps its hydrogen count, and no `h<n>` label shows next to it
+
 ## User interaction
 
 - **Place / replace an atom** — select an element on the _Atoms_ toolbar and click empty canvas to place it, or click an existing atom to change its element.
