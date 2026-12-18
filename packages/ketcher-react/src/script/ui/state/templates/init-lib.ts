@@ -25,6 +25,7 @@ import {
 import { appUpdate } from '../options/actions';
 import { storage } from '../../storage-ext';
 import { registerLibraryPreviewIdentities } from '../../dialog/template/libraryPreviews';
+import { initBundledLib } from './hostTemplateLibrary';
 import templatesRawData from '../../../../templates/library.sdf';
 import type { AnyAction, Dispatch } from 'redux';
 
@@ -83,8 +84,7 @@ export default async function initTmplLib(
 
   return deserializeSdfTemplates(baseUrl, cacheEl, fileName).then(
     async (res) => {
-      const lib = [...res, ...(await userTmpls())];
-      dispatch(initLib(lib));
+      dispatch(initBundledLib(res, await userTmpls()));
       dispatch(appUpdate({ templates: true }) as unknown as AnyAction);
       if (shouldReinitializeTemplateLibrary) {
         reinitializeTemplateLibrary();

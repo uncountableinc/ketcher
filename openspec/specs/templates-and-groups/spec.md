@@ -68,6 +68,25 @@ The system SHALL ensure that the fragment becomes an R-Group member linked to th
 - **WHEN** the user assigns a fragment to an R-Group label and defines its attachment point(s)
 - **THEN** the fragment becomes an R-Group member linked to the corresponding R-Group position(s)
 
+### Requirement: Host application replaces the Template Library
+
+The system SHALL let the host application replace the bundled templates of the Template Library with its own templates, and restore the bundled templates, while the _User Templates_ group stays.
+
+#### Scenario: Host replaces the bundled templates
+
+- **WHEN** the host application gives a list of templates, each with a name, a group, and a KET structure
+- **THEN** the Template Library shows those templates in place of the bundled templates, and keeps the _User Templates_ group
+
+#### Scenario: Host restores the bundled templates
+
+- **WHEN** the host application restores the Template Library after a replacement
+- **THEN** the Template Library shows the bundled templates again, and keeps the _User Templates_ group
+
+#### Scenario: Host gives an invalid template
+
+- **WHEN** a template from the host application uses the _User Templates_ group or has a KET structure that cannot be read
+- **THEN** the Template Library does not change, and the host application gets an error
+
 ## User interaction
 
 - **Templates** — the _Templates_ toolbar and the _Structure Library_ (`Shift+t`) provide rings and predefined structures. Click canvas to place, click an atom for a fused structure, or click/drag on a bond for bond-to-bond fusion. Users can save custom templates (name + default attachment atom/bond) into _User Templates_.

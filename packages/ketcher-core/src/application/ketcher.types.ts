@@ -23,6 +23,28 @@ export type UpdateMonomersLibraryParams = {
   needDispatchLibraryUpdateEvent?: boolean;
 };
 
+/**
+ * One template that the host application gives to
+ * `Ketcher.replaceTemplateLibrary`.
+ */
+export type TemplateLibraryTemplate = {
+  /** Name shown on the template tile. */
+  name: string;
+  /** Template Library group that lists the template. */
+  group: string;
+  /** Structure of the template as a KET string. */
+  ket: string;
+};
+
+/**
+ * The Template Library operations of the editor UI. The UI package registers
+ * them on the Ketcher instance with `Ketcher.setTemplateLibraryController`.
+ */
+export interface TemplateLibraryController {
+  replace(templates: readonly TemplateLibraryTemplate[]): Promise<void>;
+  restore(): Promise<void>;
+}
+
 type PublicApiSettingsValueMap = {
   'general.dearomatize-on-load': RenderOptions['dearomatize-on-load'];
   ignoreChiralFlag: RenderOptions['ignoreChiralFlag'];

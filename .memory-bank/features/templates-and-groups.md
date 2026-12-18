@@ -10,6 +10,8 @@ Spec: [openspec/specs/templates-and-groups/spec.md](../../openspec/specs/templat
 - _Aromatize_ / _Dearomatize_ do not apply to rings that are part of a functional group.
 - Individual atoms/bonds of an abbreviation are inaccessible until the abbreviation is removed.
 - A neighbouring fragment that itself contains further abbreviations is repositioned by an approximate row-based heuristic rather than by exact bond geometry, so expanding or contracting a chain of abbreviations can still distort the bonds between them.
+- A host application can replace the bundled Template Library templates. Ketcher does not save that choice: the host repeats the replacement each time it mounts the editor.
+- A template from the host application carries no default attachment atom or bond and no pre-rendered preview.
 - This is a **molecules-mode** feature.
 
 ## Related

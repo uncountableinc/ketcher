@@ -65,6 +65,8 @@ import {
   type KetcherFunctionality,
   type SupportedImageFormats,
   type SupportedModes,
+  type TemplateLibraryController,
+  type TemplateLibraryTemplate,
   type UpdateMonomersLibraryParams,
   BlobTypes,
   ModeTypes,
@@ -112,6 +114,7 @@ export class Ketcher {
   readonly #eventBus: EventEmitter;
   readonly #settingsService?: ISettingsService;
   readonly #disabledFunctionality: ReadonlySet<KetcherFunctionality>;
+  #templateLibraryController: TemplateLibraryController | null = null;
   changeEvent: Subscription;
   libraryUpdateEvent: Subscription;
 
@@ -226,6 +229,17 @@ export class Ketcher {
 
   addEditor(editor: Editor) {
     this.#editor = editor;
+  }
+
+  /**
+   * Registers the Template Library operations of the editor UI, the way
+   * `addEditor` registers the editor. ketcher-react calls it when it creates
+   * the UI of this instance, and passes `null` when the UI unmounts.
+   */
+  setTemplateLibraryController(
+    controller: TemplateLibraryController | null,
+  ): void {
+    this.#templateLibraryController = controller;
   }
 
   setSettings(settings: KetcherApiSettings): void {
@@ -976,6 +990,42 @@ export class Ketcher {
     }
 
     editor.events.updateMonomersLibrary.dispatch();
+  }
+
+  /**
+   * Replaces the bundled templates of the Template Library with the given
+   * templates. The "User Templates" group stays. The given templates have no
+   * pre-rendered preview, so the Template Library draws them like user
+   * templates. The replacement lasts until `restoreTemplateLibrary` is called
+   * or the editor unmounts.
+   *
+   * @throws {Error} When the editor UI is not mounted, when a template uses the
+   *   "User Templates" group, or when a KET string cannot be read. The Template
+   *   Library does not change then.
+   */
+  public async replaceTemplateLibrary(
+    templates: readonly TemplateLibraryTemplate[],
+  ): Promise<void> {
+    await this.#getTemplateLibraryController().replace(templates);
+  }
+
+  /**
+   * Puts the bundled templates back in the Template Library after
+   * `replaceTemplateLibrary`. The "User Templates" group stays.
+   *
+   * @throws {Error} When the editor UI is not mounted.
+   */
+  public async restoreTemplateLibrary(): Promise<void> {
+    await this.#getTemplateLibraryController().restore();
+  }
+
+  #getTemplateLibraryController(): TemplateLibraryController {
+    if (!this.#templateLibraryController) {
+      throw new Error(
+        'Template Library is not available. Call this method after the editor is initialized.',
+      );
+    }
+    return this.#templateLibraryController;
   }
 
   public switchToMacromoleculesMode() {
