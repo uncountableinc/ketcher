@@ -11,6 +11,7 @@ import {
   REMOTE_POPUP_URL,
 } from './constants';
 import path from 'node:path';
+import { quarantineGrepInvert } from './quarantine/manifest.cjs';
 
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
@@ -39,6 +40,13 @@ function baseURLPopup(): string {
 
 const MAX_NUMBER_OF_RETRIES = 2;
 const isCI = process.env.CI_ENVIRONMENT === 'true';
+const chromiumGrepInvert =
+  process.env.PLAYWRIGHT_QUARANTINE === 'on'
+    ? quarantineGrepInvert(
+        path.resolve(__dirname, 'quarantine/chromium.txt'),
+        'chromium',
+      )
+    : undefined;
 let numWorkers = os.cpus().length;
 if (process.env.NUM_WORKERS) {
   numWorkers = Number(process.env.NUM_WORKERS);
@@ -69,6 +77,7 @@ const config: PlaywrightTestConfig = {
     {
       name: 'chromium',
       testIgnore: '**/Chromium-popup/**/*.ts',
+      grepInvert: chromiumGrepInvert,
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1280, height: 720 },
