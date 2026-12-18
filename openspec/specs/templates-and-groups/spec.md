@@ -35,6 +35,11 @@ The system SHALL ensure that the group's internal atoms/bonds are shown and then
 - **WHEN** the user chooses _Expand_ on a contracted functional group and later _Contract_
 - **THEN** the group's internal atoms/bonds are shown and then re-collapsed to the label, preserving chemistry
 
+#### Scenario: Contracted group inside an enclosing S-group
+
+- **WHEN** a contracted functional group is inside another S-group
+- **THEN** the editor draws the contracted label at its group position and connects its bonds to that position
+
 ### Requirement: Neighbour structures follow an expanding or contracting abbreviation
 
 The system SHALL ensure that each neighbouring fragment is shifted as a rigid piece so that its bonds to the abbreviation keep the length and angle they had before, whether they end on the collapsed label or on the attachment atom; and expanding and then contracting again returns every neighbouring atom to its original position.

@@ -559,7 +559,7 @@ class ReStruct {
           this.molecule.functionalGroups,
         ) ||
           this.molecule
-            .getGroupFromAtomId(aid)
+            .getGroupForAtomGeometry(aid)
             ?.getContractedPosition(this.molecule).atomId === aid) &&
         !Atom.isHiddenLeavingGroupAtom(this.molecule, aid)
       ) {
@@ -974,7 +974,7 @@ class ReStruct {
       }
 
       const attachedAtomId = rgroupAttachmentPoint?.item.atomId;
-      const sgroup = this.molecule.getGroupFromAtomId(attachedAtomId);
+      const sgroup = this.molecule.getGroupForAtomGeometry(attachedAtomId);
       const isInsideContractedSGroup = Boolean(sgroup?.isContracted());
       if (isInsideContractedSGroup) {
         return;

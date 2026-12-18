@@ -123,8 +123,8 @@ class ReBond extends ReObject {
   ): void {
     const render = restruct.render;
     bond.centerline = undefined;
-    const sgroup1 = restruct.molecule.getGroupFromAtomId(bond.b.begin);
-    const sgroup2 = restruct.molecule.getGroupFromAtomId(bond.b.end);
+    const sgroup1 = restruct.molecule.getGroupForAtomGeometry(bond.b.begin);
+    const sgroup2 = restruct.molecule.getGroupForAtomGeometry(bond.b.end);
     const beginAtom = restruct.getBondEndpoint(
       this.getAtomPositionForBond(restruct.molecule, bond.b.begin, sgroup1),
     );
