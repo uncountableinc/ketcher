@@ -75,7 +75,14 @@ class ReSGroup extends ReObject {
   draw(remol: ReStruct, sgroup: SGroup): RaphaelSet {
     this.render = remol.render;
     let set = this.render.paper.set();
-    SGroup.bracketPos(sgroup, remol.molecule, remol, this.render);
+    sgroup.bracketLabelBox = null;
+    SGroup.bracketPos(
+      sgroup,
+      remol.molecule,
+      remol,
+      this.render,
+      remol.molecule,
+    );
     const bracketBox = sgroup.bracketBox;
     if (!bracketBox) {
       return set;
@@ -150,22 +157,10 @@ class ReSGroup extends ReObject {
       }
 
       // DAT S-Groups do not have brackets
-      const sgroupTypesWithBrackets = [
-        'MUL',
-        'SRU',
-        'SUP',
-        'GEN',
-        'COP',
-        'MIX',
-        'COM',
-        'queryComponent',
-      ];
-      if (
-        sgroupTypesWithBrackets.includes(sgroup.type) &&
-        !sgroup.isSuperatomWithoutLabel &&
-        !(sgroup instanceof MonomerMicromolecule)
-      ) {
-        SGroupdrawBrackets(SGroupdrawBracketsOptions);
+      if (SGroup.canRenderBrackets(sgroup)) {
+        const labelBox = SGroupdrawBrackets(SGroupdrawBracketsOptions);
+        sgroup.bracketLabelBox =
+          labelBox?.transform(Scale.canvasToModel, this.render.options) ?? null;
       }
     }
     return set;
@@ -360,9 +355,10 @@ function SGroupdrawBrackets({
   upperIndexText,
   indexAttribute,
   superatomClass,
-}: SGroupdrawBracketsOptions): void {
+}: SGroupdrawBracketsOptions): Box2Abs | null {
   const brackets = getBracketParameters(bracketBox, direction);
   let rightBracketIndex = -1;
+  let labelBox: Box2Abs | null = null;
 
   for (let i = 0; i < brackets.length; ++i) {
     const bracket = brackets[i];
@@ -491,17 +487,21 @@ function SGroupdrawBrackets({
         ),
         3,
       ) + (icon ? iconOffsetFromBracket : textOffsetFromBracket);
-    indexPath.translateAbs(
+    const shift = new Vec2(
       t * bracketR.bracketAngleDirection.x +
         (icon ? iconSize + iconOffsetFromBracket / 2 : 0),
       t * bracketR.bracketAngleDirection.y,
     );
+    indexPath.translateAbs(shift.x, shift.y);
     set.push(indexPath);
+    const placedBox = indexBox.translate(shift);
+    labelBox = labelBox ? Box2Abs.union(labelBox, placedBox) : placedBox;
   }
   if (lowerIndexText) {
     renderIndex(lowerIndexText, true, superatomClass);
   }
   if (upperIndexText) renderIndex(upperIndexText);
+  return labelBox;
 }
 
 function showValue(
