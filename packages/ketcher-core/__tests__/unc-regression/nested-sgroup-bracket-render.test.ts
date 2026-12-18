@@ -52,6 +52,35 @@ beforeAll(() => {
     ({ x: 0, y: 0, width: 0, height: 0 }) as DOMRect;
 });
 
+function registerInForest(struct: Struct) {
+  struct.sgroups.forEach((sgroup, id) => {
+    sgroup.id = id;
+  });
+  struct.sgroups.forEach((sgroup) => struct.sGroupForest.insert(sgroup));
+}
+
+function mixtureWithOneComponentFixture() {
+  const struct = new Struct();
+  const atomIds = [0, 4].map((x) =>
+    struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(x, 0) })),
+  );
+  const mixture = new SGroup('MIX');
+  mixture.atoms = [...atomIds];
+  const mixtureId = struct.sgroups.add(mixture);
+  const component = new SGroup('COM');
+  component.atoms = [...atomIds];
+  const componentId = struct.sgroups.add(component);
+  atomIds.forEach((atomId) => {
+    struct.atomAddToSGroup(mixtureId, atomId);
+    struct.atomAddToSGroup(componentId, atomId);
+  });
+  registerInForest(struct);
+  const render = new Render(document.createElement('div'), renderOptions);
+  const restruct = new ReStruct(struct, render);
+  render.ctab = restruct;
+  return { mixture, component, restruct, struct };
+}
+
 function nestedSGroupFixture() {
   const struct = new Struct();
   const atomIds = [0, 4].map((x) =>
@@ -71,12 +100,13 @@ function nestedSGroupFixture() {
     return component;
   });
   atomIds.forEach((atomId) => struct.atomAddToSGroup(mixtureId, atomId));
+  registerInForest(struct);
 
   const render = new Render(document.createElement('div'), renderOptions);
   const restruct = new ReStruct(struct, render);
   render.ctab = restruct;
 
-  return { mixture, components, restruct };
+  return { mixture, components, restruct, struct };
 }
 
 function singleSGroupFixture(type: 'MIX' | 'COM') {
@@ -111,6 +141,7 @@ function mixtureWithUnlabelledSuperatomFixture() {
   superatom.atoms = [atomIds[0]];
   const superatomId = struct.sgroups.add(superatom);
   struct.atomAddToSGroup(superatomId, atomIds[0]);
+  registerInForest(struct);
 
   const render = new Render(document.createElement('div'), renderOptions);
   const restruct = new ReStruct(struct, render);
@@ -163,6 +194,26 @@ describe('nested formulation S-group rendering', () => {
     const { mixture, restruct } = mixtureWithUnlabelledSuperatomFixture();
 
     new ReSGroup(mixture).draw(restruct, mixture);
+
+    expect(mixture.bracketBox?.p0.x).toBeCloseTo(-0.35);
+    expect(mixture.bracketBox?.p1.x).toBeCloseTo(4.35);
+  });
+
+  it('spaces a mixture outside a component that covers the same atoms', () => {
+    const { mixture, component, restruct } = mixtureWithOneComponentFixture();
+
+    new ReSGroup(mixture).draw(restruct, mixture);
+    new ReSGroup(component).draw(restruct, component);
+
+    expect(mixture.bracketBox?.p0.x).toBeLessThan(
+      component.bracketBox?.p0.x ?? -Infinity,
+    );
+  });
+
+  it('keeps nesting out of the molfile bracket box', () => {
+    const { mixture, struct, restruct } = nestedSGroupFixture();
+
+    SGroup.bracketPos(mixture, struct, restruct, restruct.render);
 
     expect(mixture.bracketBox?.p0.x).toBeCloseTo(-0.35);
     expect(mixture.bracketBox?.p1.x).toBeCloseTo(4.35);

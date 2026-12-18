@@ -75,7 +75,13 @@ class ReSGroup extends ReObject {
   draw(remol: ReStruct, sgroup: SGroup): RaphaelSet {
     this.render = remol.render;
     let set = this.render.paper.set();
-    SGroup.bracketPos(sgroup, remol.molecule, remol, this.render);
+    SGroup.bracketPos(
+      sgroup,
+      remol.molecule,
+      remol,
+      this.render,
+      remol.molecule,
+    );
     const bracketBox = sgroup.bracketBox;
     if (!bracketBox) {
       return set;

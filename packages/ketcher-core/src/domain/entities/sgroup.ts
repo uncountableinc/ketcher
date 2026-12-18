@@ -602,6 +602,7 @@ export class SGroup {
     mol: StructAtomsAccess,
     remol?: ReStruct,
     render?: Render,
+    nestedIn?: Pick<Struct, 'sgroups' | 'sGroupForest'>,
   ): void {
     const BORDER_EXT = new Vec2(0.05 * 3, 0.05 * 3);
     const PADDING_VECTOR = this.isCOPGroup(sGroup)
@@ -651,25 +652,16 @@ export class SGroup {
         : braketBox;
     if (braketBox) {
       let enclosingBracketBox = braketBox;
-      const atomSet = new Set(atoms);
-      const sgroups = (mol as { sgroups?: unknown }).sgroups;
-      if (sgroups instanceof Map) {
-        for (const nestedSGroup of sgroups.values()) {
-          if (!(nestedSGroup instanceof SGroup)) continue;
-          if (
-            nestedSGroup !== sGroup &&
-            this.canRenderBrackets(nestedSGroup) &&
-            nestedSGroup.atoms.length < atoms.length &&
-            nestedSGroup.atoms.every((atomId) => atomSet.has(atomId))
-          ) {
-            this.bracketPos(nestedSGroup, mol, remol, render);
-            if (nestedSGroup.bracketBox) {
-              enclosingBracketBox = Box2Abs.union(
-                enclosingBracketBox,
-                nestedSGroup.bracketBox,
-              );
-            }
-          }
+      const childIds = nestedIn?.sGroupForest.children.get(sGroup.id) ?? [];
+      for (const childId of childIds) {
+        const child = nestedIn?.sgroups.get(childId);
+        if (!child || !this.canRenderBrackets(child)) continue;
+        this.bracketPos(child, mol, remol, render, nestedIn);
+        if (child.bracketBox) {
+          enclosingBracketBox = Box2Abs.union(
+            enclosingBracketBox,
+            child.bracketBox,
+          );
         }
       }
       braketBox = enclosingBracketBox;
