@@ -14,7 +14,7 @@ export const DEFAULT_SETTINGS: Settings = {
   rotationStep: 15, // degrees
 
   // General render settings
-  showValenceWarnings: true,
+  showValenceWarnings: false, // Uncountable default. Upstream: true.
   atomColoring: true,
   font: '30px Arial',
   fontsz: 13,
@@ -34,13 +34,14 @@ export const DEFAULT_SETTINGS: Settings = {
   andFlagLabel: 'AND Enantiomer',
   orFlagLabel: 'OR Enantiomer',
   mixedFlagLabel: 'Mixed',
-  ignoreChiralFlag: false,
+  ignoreChiralFlag: true, // Uncountable default. Upstream: false.
 
   // Atoms
   carbonExplicitly: false,
   showCharge: true,
   showValence: true,
-  showHydrogenLabels: 'Terminal and Hetero', // 'off', 'Hetero', 'Terminal', 'Terminal and Hetero', 'On'
+  // 'off', 'Hetero', 'Terminal', 'Terminal and Hetero', 'On'
+  showHydrogenLabels: 'Hetero', // Uncountable default. Upstream: 'Terminal and Hetero'.
 
   // Bonds
   aromaticCircle: true,
