@@ -45,8 +45,9 @@ function mockSvgGeometry() {
         return this;
       },
     }) as unknown as DOMPoint;
-  globalThis.SVGElement.prototype.getBBox = () =>
-    ({ x: 0, y: 0, width: 0, height: 0 }) as DOMRect;
+  const svgElement = globalThis.SVGElement
+    .prototype as unknown as SVGGraphicsElement;
+  svgElement.getBBox = () => ({ x: 0, y: 0, width: 0, height: 0 }) as DOMRect;
 }
 
 // A ring of six labeled atoms, so each atom draws a label.
