@@ -1096,9 +1096,7 @@ class ReAtom extends ReObject implements ReBondEndpoint {
 
     const stereoLabel = this.a.stereoLabel; // Enhanced Stereo
     const aamText = getAamText(this);
-    const customQueryText = checkIsSmartPropertiesExist(this.a)
-      ? getOnlyQueryAttributesCustomQuery(this.a)
-      : getQueryAttrsText(this);
+    const customQueryText = getRenderedQueryText(this, restruct.molecule);
     let shortenCustomQueryText = customQueryText;
     let customQueryTooltipText: string | undefined;
 
@@ -1704,10 +1702,38 @@ function getVisibleNeighborHalfBondIds(struct: Struct, atom: ReAtom): number[] {
   });
 }
 
-function getOnlyQueryAttributesCustomQuery(atom: Atom) {
+function getOnlyQueryAttributesCustomQuery(
+  atom: AtomQueryInput & Pick<Atom, 'queryProperties'>,
+) {
   const queryText =
     atom.queryProperties.customQuery ?? getAtomCustomQuery(atom, true);
   return queryText;
+}
+
+/**
+ * Indigo and the atom edit action store the hydrogen count of an aromatic
+ * ring atom in implicitHCount, because the valence of an aromatic atom does
+ * not give that count. Such a value restates the hydrogen count of the atom,
+ * so the atom label does not show it as an `h<n>` query feature.
+ */
+export function isAromaticHydrogenCountOnly(
+  struct: Struct,
+  atom: Atom,
+): boolean {
+  if (atom.implicitHCount === null || atom.implicitHCount !== atom.implicitH) {
+    return false;
+  }
+  const [, isAromatic] = struct.calcConn(atom);
+  return isAromatic;
+}
+
+function getRenderedQueryText(reAtom: ReAtom, struct: Struct): string {
+  const atom = isAromaticHydrogenCountOnly(struct, reAtom.a)
+    ? { ...reAtom.a, implicitHCount: null }
+    : reAtom.a;
+  return checkIsSmartPropertiesExist(atom)
+    ? getOnlyQueryAttributesCustomQuery(atom)
+    : getQueryAttrsText(reAtom);
 }
 
 function addTooltip(node: SVGElement, text: string) {
@@ -2466,7 +2492,9 @@ export function getAtomType(atom: Atom) {
   return 'single';
 }
 
-export function checkIsSmartPropertiesExist(atom: Atom) {
+export function checkIsSmartPropertiesExist(
+  atom: Pick<Atom, 'implicitHCount' | 'queryProperties'>,
+) {
   const smartsSpecificProperties = [
     'ringMembership',
     'ringSize',

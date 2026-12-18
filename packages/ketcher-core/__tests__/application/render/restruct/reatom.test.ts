@@ -3,6 +3,7 @@ import type { RenderOptions } from 'application/render/render.types';
 import { KetSerializer } from 'domain/serializers';
 import {
   checkIsSmartPropertiesExist,
+  isAromaticHydrogenCountOnly,
   getAtomCustomQuery,
 } from 'application/render/restruct';
 import ReAtom from 'application/render/restruct/reatom';
@@ -164,5 +165,87 @@ describe('atom query properties rendering', () => {
         ...atom.queryProperties,
       }),
     ).toBe(attributes.expected);
+  });
+});
+
+function aromaticFiveRingKet(atoms: Record<string, unknown>[]): string {
+  return JSON.stringify({
+    root: { nodes: [{ $ref: 'mol0' }] },
+    mol0: {
+      type: 'molecule',
+      atoms,
+      bonds: [0, 1, 2, 3, 4].map((index) => ({
+        type: 4,
+        atoms: [index, (index + 1) % 5],
+      })),
+    },
+  });
+}
+
+const RING_LOCATIONS = [
+  [0, 1.2, 0],
+  [1.1, 0.4, 0],
+  [0.7, -0.9, 0],
+  [-0.7, -0.9, 0],
+  [-1.1, 0.4, 0],
+];
+
+function ringAtoms(firstAtom: Record<string, unknown>) {
+  return RING_LOCATIONS.map((location, index) =>
+    index === 0 ? { ...firstAtom, location } : { label: 'C', location },
+  );
+}
+
+describe('implicit hydrogen count of an aromatic ring atom', () => {
+  it.each([
+    { name: 'the NH of pyrrole', firstAtom: { label: 'N', implicitHCount: 1 } },
+    {
+      name: 'the CH of the cyclopentadienyl anion',
+      firstAtom: { label: 'C', charge: -1, implicitHCount: 1 },
+    },
+    {
+      name: 'a neutral ring CH',
+      firstAtom: { label: 'C', implicitHCount: 1 },
+    },
+  ])('hides the h label for $name', ({ firstAtom }) => {
+    const restruct = renderStruct(aromaticFiveRingKet(ringAtoms(firstAtom)));
+    const atom = restruct.molecule.atoms.get(0);
+
+    expect(atom).toBeDefined();
+    expect(isAromaticHydrogenCountOnly(restruct.molecule, atom as Atom)).toBe(
+      true,
+    );
+  });
+
+  it('keeps the h label when the count differs from the ring CH', () => {
+    const restruct = renderStruct(
+      aromaticFiveRingKet(ringAtoms({ label: 'C', implicitHCount: 0 })),
+    );
+    const atom = restruct.molecule.atoms.get(0);
+
+    expect(isAromaticHydrogenCountOnly(restruct.molecule, atom as Atom)).toBe(
+      false,
+    );
+  });
+
+  it('keeps the h label on an atom outside an aromatic ring', () => {
+    const restruct = renderStruct(
+      JSON.stringify({
+        root: { nodes: [{ $ref: 'mol0' }] },
+        mol0: {
+          type: 'molecule',
+          atoms: [
+            { label: 'C', location: [0, 0, 0], implicitHCount: 3 },
+            { label: 'C', location: [1, 0, 0] },
+          ],
+          bonds: [{ type: 1, atoms: [0, 1] }],
+        },
+      }),
+    );
+    const atom = restruct.molecule.atoms.get(0);
+
+    expect(isAromaticHydrogenCountOnly(restruct.molecule, atom as Atom)).toBe(
+      false,
+    );
   });
 });
