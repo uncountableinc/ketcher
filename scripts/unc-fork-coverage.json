@@ -8,7 +8,7 @@
       "summary": "Redraw only the template preview items when the floating template preview shows and when a placed template is committed. Upstream forces a full redraw of the canvas each time the preview shows, and marks every atom and bond on the canvas as committed on placement, so each placement redraws every label on the canvas (MAT-119208).",
       "verdict": "reapply",
       "covered": "jest packages/ketcher-react/src/script/editor/tool/templatePreview.test.ts",
-      "commits": [],
+      "commits": ["543bd07fb"],
       "files": [
         "packages/ketcher-react/src/script/editor/tool/template.helpers.ts",
         "packages/ketcher-react/src/script/editor/tool/template.ts",
