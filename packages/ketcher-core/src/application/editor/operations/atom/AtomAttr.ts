@@ -49,6 +49,10 @@ export class AtomAttr extends BaseOperation {
         value: Reflect.get(atom, attribute),
       };
 
+      if (Reflect.get(atom, attribute) === value) {
+        return;
+      }
+
       Reflect.set(atom, attribute, value);
       BaseOperation.invalidateAtom(restruct, aid);
     }

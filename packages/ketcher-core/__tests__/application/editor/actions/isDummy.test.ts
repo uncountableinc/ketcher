@@ -21,6 +21,26 @@ const makeRestruct = (molecule: Record<string, unknown> = {}): ReStruct =>
     },
   }) as unknown as ReStruct;
 
+const makeInvalidationRestruct = (): ReStruct => {
+  const atom = { a: { neighbors: [], fragment: 1 } };
+  const bond = { b: { begin: 1, end: 1 } };
+  return {
+    molecule: {
+      atoms: new Map([[1, { isPreview: false }]]),
+      bonds: new Map([[1, { isPreview: false }]]),
+      halfBonds: new Map(),
+    },
+    atoms: new Map([[1, atom]]),
+    bonds: new Map([[1, bond]]),
+    attachmentGroups: new Map(),
+    render: { options: {} },
+    getBondEndpoint: () => atom,
+    markAtom: jest.fn(),
+    markBond: jest.fn(),
+    loopRemove: jest.fn(),
+  } as unknown as ReStruct;
+};
+
 describe('BaseOperation.isDummy()', () => {
   it('returns false by default (operation is treated as a real change)', () => {
     const operation = new BaseOperation('Add atom' as never);
@@ -56,6 +76,23 @@ describe('attribute operations isDummy()', () => {
     const restruct = makeRestruct({ bonds: new Map() });
     expect(() => new BondAttr(1, 'type', 1).isDummy(restruct)).not.toThrow();
     expect(new BondAttr(1, 'type', 1).isDummy(restruct)).toBe(false);
+  });
+
+  it('does not invalidate an atom when the attribute already has the value', () => {
+    const restruct = makeInvalidationRestruct();
+
+    new AtomAttr(1, 'isPreview', false).execute(restruct);
+
+    expect(restruct.markAtom).not.toHaveBeenCalled();
+  });
+
+  it('does not invalidate a bond when the attribute already has the value', () => {
+    const restruct = makeInvalidationRestruct();
+
+    new BondAttr(1, 'isPreview', false).execute(restruct);
+
+    expect(restruct.markAtom).not.toHaveBeenCalled();
+    expect(restruct.markBond).not.toHaveBeenCalled();
   });
 
   it('BondAttr execute does not throw when the bond is gone', () => {

@@ -33,6 +33,7 @@ import { notifyRenderComplete } from './notifyRenderComplete';
 import type { AttachmentPointName, MonomerItemType } from 'domain/types';
 import type { KetMonomerClass } from 'application/formatters/types/ket';
 import type { RnaPresetComponentKey } from 'application/editor/shared/customEvents';
+import { enableBatchedTextMetrics } from './batchedTextMetrics';
 
 export type EditAllInstancesPresetRequirements = {
   type: KetMonomerClass;
@@ -116,6 +117,7 @@ export class Render {
     options: Partial<RenderOptions>,
     currentRender?: Render,
     shouldReuseRestructIfExist?: boolean,
+    useBatchedTextMetrics = false,
   ) {
     this.userOpts = options;
     this.clientArea = clientArea;
@@ -124,6 +126,9 @@ export class Render {
       options.width ?? '100%',
       options.height ?? '100%',
     );
+    if (useBatchedTextMetrics) {
+      enableBatchedTextMetrics(this.paper);
+    }
     this.sz = this.getCanvasSizeVector();
     this.options = defaultOptions(this.userOpts);
     if (shouldReuseRestructIfExist && currentRender?.ctab) {
