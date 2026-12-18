@@ -944,72 +944,31 @@ function getBondPath(
   const xShiftPlus1 = 1;
   switch (bond.b.type) {
     case Bond.PATTERN.TYPE.SINGLE:
-      switch (bond.b.stereo) {
-        case Bond.PATTERN.STEREO.UP:
-          findIncomingUpBonds(hb1.bid, bond, restruct);
-          if (bond.boldStereo && bond.neihbid1 >= 0 && bond.neihbid2 >= 0) {
-            path = getBondSingleStereoBoldPath(
-              render,
-              hb1,
-              hb2,
-              bond,
-              struct,
-              isSnapping,
-            );
-          } else
-            path = getBondSingleUpPath(
-              render,
-              hb1,
-              hb2,
-              bond,
-              struct,
-              isSnapping,
-            );
-          break;
-        case Bond.PATTERN.STEREO.DOWN:
-          path = getBondSingleDownPath(
-            render,
-            hb1,
-            hb2,
-            bond,
-            struct,
-            isSnapping,
-          );
-          break;
-        case Bond.PATTERN.STEREO.EITHER:
-          path = getBondSingleEitherPath(
-            render,
-            hb1,
-            hb2,
-            bond,
-            struct,
-            isSnapping,
-          );
-          break;
-        default:
-          if (isExplicitBoldBond(bond.b)) {
-            findIncomingUpBonds(hb1.bid, bond, restruct);
-            path = getBondSingleStereoBoldPath(
-              render,
-              hb1,
-              hb2,
-              bond,
-              struct,
-              isSnapping,
-            );
-            break;
-          }
-          path = draw.bondSingle(
-            render.paper,
-            hb1,
-            hb2,
-            render.options,
-            isSnapping,
-            getStereoBondColor(render.options, bond, struct),
-            cut,
-          );
-          break;
+      if (isWedgeStereo(bond.b.stereo)) {
+        path = getBondStereoPath(restruct, bond, hb1, hb2, isSnapping);
+        break;
       }
+      if (isExplicitBoldBond(bond.b)) {
+        findIncomingUpBonds(hb1.bid, bond, restruct);
+        path = getBondSingleStereoBoldPath(
+          render,
+          hb1,
+          hb2,
+          bond,
+          struct,
+          isSnapping,
+        );
+        break;
+      }
+      path = draw.bondSingle(
+        render.paper,
+        hb1,
+        hb2,
+        render.options,
+        isSnapping,
+        getStereoBondColor(render.options, bond, struct),
+        cut,
+      );
       break;
     case Bond.PATTERN.TYPE.DOUBLE:
       findIncomingUpBonds(hb1.bid, bond, restruct);
@@ -1055,6 +1014,10 @@ function getBondPath(
       break;
     case Bond.PATTERN.TYPE.AROMATIC: {
       const aromaticLoop = isInAromaticLoop(struct, bond.b);
+      if (isWedgeStereo(bond.b.stereo)) {
+        path = getBondStereoPath(restruct, bond, hb1, hb2, isSnapping);
+        break;
+      }
       if (isExplicitBoldBond(bond.b)) {
         findIncomingUpBonds(hb1.bid, bond, restruct);
         path = aromaticLoop
@@ -1181,6 +1144,54 @@ function getBondPath(
     path.attr({ opacity: bond.b.isPreview ? previewOpacity : 1 });
   }
   return path;
+}
+
+function isWedgeStereo(stereo: number): boolean {
+  return (
+    stereo === Bond.PATTERN.STEREO.UP ||
+    stereo === Bond.PATTERN.STEREO.DOWN ||
+    stereo === Bond.PATTERN.STEREO.EITHER
+  );
+}
+
+function getBondStereoPath(
+  restruct: ReStruct,
+  bond: ReBond,
+  hb1: HalfBond,
+  hb2: HalfBond,
+  isSnapping: boolean,
+): RenderPath | null {
+  const render = restruct.render;
+  const struct = restruct.molecule;
+
+  switch (bond.b.stereo) {
+    case Bond.PATTERN.STEREO.UP:
+      findIncomingUpBonds(hb1.bid, bond, restruct);
+      if (bond.boldStereo && bond.neihbid1 >= 0 && bond.neihbid2 >= 0) {
+        return getBondSingleStereoBoldPath(
+          render,
+          hb1,
+          hb2,
+          bond,
+          struct,
+          isSnapping,
+        );
+      }
+      return getBondSingleUpPath(render, hb1, hb2, bond, struct, isSnapping);
+    case Bond.PATTERN.STEREO.DOWN:
+      return getBondSingleDownPath(render, hb1, hb2, bond, struct, isSnapping);
+    case Bond.PATTERN.STEREO.EITHER:
+      return getBondSingleEitherPath(
+        render,
+        hb1,
+        hb2,
+        bond,
+        struct,
+        isSnapping,
+      );
+    default:
+      return null;
+  }
 }
 
 /*

@@ -138,6 +138,30 @@ describe('explicit bold bond rendering', () => {
     expect(lineCommands(paths[0].d)).toBe(3);
   });
 
+  it('draws an aromatic wedge bond as a wedge', () => {
+    const struct = new Struct();
+    const ids = [0, 1, 2, 3, 4, 5].map((index) => {
+      const angle = (Math.PI / 3) * index;
+      return struct.atoms.add(
+        new Atom({
+          label: 'C',
+          pp: new Vec2(Math.cos(angle), Math.sin(angle)),
+        }),
+      );
+    });
+    ids.forEach((id, index) => {
+      addBond(struct, id, ids[(index + 1) % ids.length], {
+        type: Bond.PATTERN.TYPE.AROMATIC,
+        stereo: index === 0 ? Bond.PATTERN.STEREO.UP : undefined,
+      });
+    });
+
+    const paths = renderBondPaths(struct, ids[0], ids[1]);
+
+    expect(paths).toHaveLength(1);
+    expect(paths[0].d).toMatch(/Z$/i);
+  });
+
   it('computes bond geometry before drawing so a wedge beside a stereo-bold wedge matches redraw', () => {
     // The shared-far bond is stereo bold, because the start-shared and
     // tail-far bonds end at its atoms. Every bond computes its geometry before
