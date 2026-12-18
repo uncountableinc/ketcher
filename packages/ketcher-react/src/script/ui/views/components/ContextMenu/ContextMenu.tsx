@@ -110,14 +110,22 @@ const ContextMenu: FC = () => {
   const [isFullScreenActive, setIsFullScreenActive] = useState(isFullScreen);
 
   useEffect(() => {
-    const handleFullScreenChange = () => setIsFullScreenActive(isFullScreen());
+    const handleFullScreenChange = () => {
+      setIsFullScreenActive(isFullScreen());
+      // The new state moves the menus to another container, so React mounts
+      // them again, hidden, and onVisibilityChange(false) never runs for a
+      // menu that was open. The editor ignores canvas events while a menu
+      // flag is set, so clear the flags here.
+      const editor = ketcherProvider.getKetcher(ketcherId).editor as Editor;
+      editor.contextMenu = {};
+    };
 
     document.addEventListener('fullscreenchange', handleFullScreenChange);
 
     return () => {
       document.removeEventListener('fullscreenchange', handleFullScreenChange);
     };
-  }, []);
+  }, [ketcherId]);
 
   useEffect(() => {
     const handleEscapeKeyDown = (event: KeyboardEvent) => {
