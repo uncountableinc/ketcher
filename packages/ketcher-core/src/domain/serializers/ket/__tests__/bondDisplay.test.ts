@@ -31,6 +31,25 @@ function createKetFile(bond: KetBondNode) {
 }
 
 describe('KET bond display', () => {
+  it('serializes and deserializes aromatic stereo metadata', () => {
+    const source = createBondStruct(
+      Bond.PATTERN.TYPE.AROMATIC,
+      undefined,
+      Bond.PATTERN.STEREO.UP,
+    );
+    const serialized = moleculeToKet(source);
+    const bond = serialized.bonds?.[0];
+
+    expect(bond).toMatchObject({
+      type: Bond.PATTERN.TYPE.AROMATIC,
+      stereo: Bond.PATTERN.STEREO.UP,
+    });
+    expect(bondToStruct(bond)).toMatchObject({
+      type: Bond.PATTERN.TYPE.AROMATIC,
+      stereo: Bond.PATTERN.STEREO.UP,
+    });
+  });
+
   it('serializes and deserializes bold display metadata', () => {
     const source = createBondStruct(Bond.PATTERN.TYPE.DOUBLE, BondDisplay.BOLD);
     const serialized = moleculeToKet(source);

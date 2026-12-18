@@ -427,14 +427,23 @@ export function bondChangingAction(
     return fromBondBoldToggle(restruct, itemID, bond);
   }
 
+  const normalizedBondProps =
+    bond.type === Bond.PATTERN.TYPE.AROMATIC &&
+    bondProps.type === Bond.PATTERN.TYPE.SINGLE &&
+    bondProps.stereo !== undefined &&
+    bondProps.stereo !== Bond.PATTERN.STEREO.NONE
+      ? { ...bondProps, type: bond.type }
+      : bondProps;
+  const isStereoBondTool =
+    bondProps.stereo !== Bond.PATTERN.STEREO.NONE &&
+    bondProps.type === Bond.PATTERN.TYPE.SINGLE;
+
   const action = new Action();
   let newItemId = itemID;
   if (
-    ((bondProps.stereo !== Bond.PATTERN.STEREO.NONE && //
-      bondProps.type === Bond.PATTERN.TYPE.SINGLE) ||
-      bond.type === Bond.PATTERN.TYPE.DATIVE) &&
-    bond.type === bondProps.type &&
-    bond.stereo === bondProps.stereo
+    (isStereoBondTool || bond.type === Bond.PATTERN.TYPE.DATIVE) &&
+    bond.type === normalizedBondProps.type &&
+    bond.stereo === normalizedBondProps.stereo
   ) {
     action.mergeWith(fromBondFlipping(restruct, itemID));
     newItemId = (action.operations[1] as BondAdd).data.bid as number;
@@ -442,20 +451,23 @@ export function bondChangingAction(
   // if bondTool is stereo and equal to bond for change
 
   const loop =
-    bondProps.type !== undefined && plainBondTypes.includes(bondProps.type)
+    normalizedBondProps.type !== undefined &&
+    plainBondTypes.includes(normalizedBondProps.type)
       ? plainBondTypes
       : null;
   if (
     loop &&
-    bondProps.stereo === Bond.PATTERN.STEREO.NONE &&
-    bondProps.type === Bond.PATTERN.TYPE.SINGLE &&
+    normalizedBondProps.stereo === Bond.PATTERN.STEREO.NONE &&
+    normalizedBondProps.type === Bond.PATTERN.TYPE.SINGLE &&
     bond.stereo === Bond.PATTERN.STEREO.NONE
   ) {
     // if `Single bond` tool is chosen and bond for change in `plainBondTypes`
     bondProps.type = loop[(loop.indexOf(bond.type) + 1) % loop.length];
   }
 
-  return fromBondsAttrs(restruct, newItemId, bondProps).mergeWith(action);
+  return fromBondsAttrs(restruct, newItemId, normalizedBondProps).mergeWith(
+    action,
+  );
 }
 
 export function fromBondsBoldToggle(

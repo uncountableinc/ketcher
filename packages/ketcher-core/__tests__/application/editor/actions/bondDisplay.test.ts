@@ -1,5 +1,6 @@
 import { fromAtomMerge } from 'application/editor/actions/atomMerge';
 import {
+  bondChangingAction,
   fromBondFlipping,
   fromBondsAttrs,
 } from 'application/editor/actions/bond';
@@ -47,6 +48,30 @@ function addBoldBond(struct: Struct, begin: number, end: number) {
 }
 
 describe('bond display lifecycle', () => {
+  it('preserves aromatic type when a stereo bond tool is applied', () => {
+    const struct = new Struct();
+    const begin = addAtom(struct, 0, 0);
+    const end = addAtom(struct, 1, 0);
+    const bondId = struct.bonds.add(
+      new Bond({
+        begin,
+        end,
+        type: Bond.PATTERN.TYPE.AROMATIC,
+      }),
+    );
+    const restruct = createReStruct(struct);
+
+    bondChangingAction(restruct, bondId, struct.bonds.get(bondId) as Bond, {
+      type: Bond.PATTERN.TYPE.SINGLE,
+      stereo: Bond.PATTERN.STEREO.UP,
+    });
+
+    expect(struct.bonds.get(bondId)).toMatchObject({
+      type: Bond.PATTERN.TYPE.AROMATIC,
+      stereo: Bond.PATTERN.STEREO.UP,
+    });
+  });
+
   it('preserves display through add, clear and delete undo', () => {
     const struct = new Struct();
     const begin = addAtom(struct, 0, 0);
