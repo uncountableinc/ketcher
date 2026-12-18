@@ -150,11 +150,7 @@ class ReSGroup extends ReObject {
       }
 
       // DAT S-Groups do not have brackets
-      if (
-        SGroup.isBracketed(sgroup) &&
-        !sgroup.isSuperatomWithoutLabel &&
-        !(sgroup instanceof MonomerMicromolecule)
-      ) {
+      if (SGroup.canRenderBrackets(sgroup)) {
         SGroupdrawBrackets(SGroupdrawBracketsOptions);
       }
     }

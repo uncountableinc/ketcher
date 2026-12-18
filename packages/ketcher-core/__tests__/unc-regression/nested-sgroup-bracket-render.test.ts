@@ -96,6 +96,29 @@ function singleSGroupFixture(type: 'MIX' | 'COM') {
   return { mixture, restruct };
 }
 
+function mixtureWithUnlabelledSuperatomFixture() {
+  const struct = new Struct();
+  const atomIds = [0, 4].map((x) =>
+    struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(x, 0) })),
+  );
+
+  const mixture = new SGroup('MIX');
+  mixture.atoms = atomIds;
+  const mixtureId = struct.sgroups.add(mixture);
+  atomIds.forEach((atomId) => struct.atomAddToSGroup(mixtureId, atomId));
+
+  const superatom = new SGroup('SUP');
+  superatom.atoms = [atomIds[0]];
+  const superatomId = struct.sgroups.add(superatom);
+  struct.atomAddToSGroup(superatomId, atomIds[0]);
+
+  const render = new Render(document.createElement('div'), renderOptions);
+  const restruct = new ReStruct(struct, render);
+  render.ctab = restruct;
+
+  return { mixture, restruct };
+}
+
 describe('nested formulation S-group rendering', () => {
   afterEach(() => {
     jest.restoreAllMocks();
@@ -135,4 +158,13 @@ describe('nested formulation S-group rendering', () => {
       expect(mixture.bracketBox?.p1.y).toBeCloseTo(0.55);
     },
   );
+
+  it('ignores an unlabelled superatom when expanding a mixture bracket', () => {
+    const { mixture, restruct } = mixtureWithUnlabelledSuperatomFixture();
+
+    new ReSGroup(mixture).draw(restruct, mixture);
+
+    expect(mixture.bracketBox?.p0.x).toBeCloseTo(-0.35);
+    expect(mixture.bracketBox?.p1.x).toBeCloseTo(4.35);
+  });
 });

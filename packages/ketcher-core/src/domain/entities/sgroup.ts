@@ -658,7 +658,7 @@ export class SGroup {
           if (!(nestedSGroup instanceof SGroup)) continue;
           if (
             nestedSGroup !== sGroup &&
-            this.isBracketed(nestedSGroup) &&
+            this.canRenderBrackets(nestedSGroup) &&
             nestedSGroup.atoms.length < atoms.length &&
             nestedSGroup.atoms.every((atomId) => atomSet.has(atomId))
           ) {
@@ -951,6 +951,15 @@ export class SGroup {
 
   static isBracketed(sGroup: SGroup): boolean {
     return this.TYPES_WITH_BRACKETS.has(sGroup.type);
+  }
+
+  static canRenderBrackets(sGroup: SGroup): boolean {
+    return (
+      sGroup.isExpanded() &&
+      this.isBracketed(sGroup) &&
+      !sGroup.isSuperatomWithoutLabel &&
+      !sGroup.isMonomer
+    );
   }
 
   static isDataSGroup(sGroup: SGroup): boolean {
