@@ -148,7 +148,7 @@ test.describe('Atom Tool', () => {
       PeriodicTableElement.In,
       PeriodicTableElement.Am,
     ]);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).click({
       force: true,
     });
     await CommonLeftToolbar(page).areaSelectionTool();
@@ -183,7 +183,7 @@ test.describe('Atom Tool', () => {
       PeriodicTableElement.Ti,
       PeriodicTableElement.Cs,
     ]);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).click({
       force: true,
     });
     await CommonLeftToolbar(page).areaSelectionTool();
@@ -213,7 +213,7 @@ test.describe('Atom Tool', () => {
       'Molfiles-V2000/structure-list-notlist.mol',
     );
     await selectAllStructuresOnCanvas(page);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).hover({
       force: true,
     });
     await dragMouseTo(page, 300, 300);

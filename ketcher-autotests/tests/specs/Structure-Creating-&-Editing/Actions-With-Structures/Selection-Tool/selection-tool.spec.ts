@@ -861,7 +861,7 @@ test.describe('Selection tools', () => {
     const pointy1 = 300;
     await openFileAndAddToCanvas(page, 'KET/two-benzene-with-atoms.ket');
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 16 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -926,7 +926,7 @@ test.describe('Selection tools', () => {
     await CommonLeftToolbar(page).areaSelectionTool(
       SelectionToolType.Structure,
     );
-    await getAtomLocator(page, { atomLabel: 'N', atomId: 22 }).click({
+    await getAtomLocator(page, { atomLabel: 'N', atomId: 6 }).click({
       force: true,
     });
     await page.keyboard.down('Shift');
@@ -946,7 +946,7 @@ test.describe('Selection tools', () => {
     await CommonLeftToolbar(page).areaSelectionTool(
       SelectionToolType.Structure,
     );
-    await getAtomLocator(page, { atomLabel: 'N', atomId: 22 }).click({
+    await getAtomLocator(page, { atomLabel: 'N', atomId: 6 }).click({
       force: true,
     });
     await page.keyboard.down('Shift');
@@ -966,7 +966,7 @@ test.describe('Selection tools', () => {
     await CommonLeftToolbar(page).areaSelectionTool(
       SelectionToolType.Structure,
     );
-    await getAtomLocator(page, { atomLabel: 'N', atomId: 22 }).click({
+    await getAtomLocator(page, { atomLabel: 'N', atomId: 6 }).click({
       force: true,
     });
     await page.keyboard.down('Shift');
@@ -986,7 +986,7 @@ test.describe('Selection tools', () => {
     await CommonLeftToolbar(page).areaSelectionTool(
       SelectionToolType.Structure,
     );
-    await getAtomLocator(page, { atomLabel: 'N', atomId: 22 }).click({
+    await getAtomLocator(page, { atomLabel: 'N', atomId: 6 }).click({
       force: true,
     });
     await page.keyboard.down('Shift');
@@ -1007,7 +1007,7 @@ test.describe('Selection tools', () => {
     await CommonLeftToolbar(page).areaSelectionTool(
       SelectionToolType.Structure,
     );
-    await getAtomLocator(page, { atomLabel: 'N', atomId: 22 }).click({
+    await getAtomLocator(page, { atomLabel: 'N', atomId: 6 }).click({
       force: true,
     });
     await page.keyboard.down('Shift');

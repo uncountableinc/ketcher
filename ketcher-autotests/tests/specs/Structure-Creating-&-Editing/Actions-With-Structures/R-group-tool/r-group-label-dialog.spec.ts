@@ -308,7 +308,7 @@ test.describe('R-Group Label Tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/reaction-with-arrow-and-plus.ket');
     await LeftToolbar(page).selectRGroupTool(RGroupType.RGroupLabel);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).click({
       force: true,
     });
     await RGroupDialog(page).setRGroupLabels(RGroup.R8);
@@ -332,7 +332,7 @@ test.describe('R-Group Label Tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/reaction-with-arrow-and-plus.ket');
     await LeftToolbar(page).selectRGroupTool(RGroupType.RGroupLabel);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).click({
       force: true,
     });
     await RGroupDialog(page).setRGroupLabels(RGroup.R8);

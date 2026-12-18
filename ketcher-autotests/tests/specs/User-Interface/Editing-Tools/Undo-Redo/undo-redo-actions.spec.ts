@@ -635,7 +635,7 @@ test.describe('Undo/Redo Actions', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true, secondary: true },
     );
     await CommonTopLeftToolbar(page).undo();
@@ -654,17 +654,17 @@ test.describe('Undo/Redo Actions', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 9 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 2 }),
       { primary: true },
     );
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { secondary: true },
     );
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 11 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 4 }),
       { primary: true, secondary: true },
     );
 
@@ -687,7 +687,7 @@ test.describe('Undo/Redo Actions', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true, secondary: true },
     );
     await copyAndPaste(page);
@@ -710,7 +710,7 @@ test.describe('Undo/Redo Actions', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true, secondary: true },
     );
     await cutAndPaste(page);
@@ -733,7 +733,7 @@ test.describe('Undo/Redo Actions', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true, secondary: true },
     );
     for (let i = 0; i < 2; i++) {
@@ -754,7 +754,7 @@ test.describe('Undo/Redo Actions', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true, secondary: true },
     );
     await zoomOutByKeyboard(page, { repeat: 5 });

@@ -2,21 +2,21 @@
 <cml>
     <molecule>
         <atomArray>
-            <atom id="a0" elementType="C" x2="7.446" y2="-6.37949"/>
-            <atom id="a1" elementType="C" x2="8.312" y2="-5.87949"/>
-            <atom id="a2" elementType="C" x2="9.178" y2="-6.37949"/>
-            <atom id="a3" elementType="C" x2="10.0441" y2="-5.87949"/>
-            <atom id="a4" elementType="C" x2="10.9101" y2="-6.37949"/>
-            <atom id="a5" elementType="Br" x2="11.4862" y2="-9.87704"/>
-            <atom id="a6" elementType="Br" x2="11.4825" y2="-8.88194"/>
-            <atom id="a7" elementType="S" x2="10.4743" y2="-9.86413"/>
-            <atom id="a8" elementType="Br" x2="10.4718" y2="-8.88194"/>
-            <atom id="a9" elementType="C" x2="21.954" y2="-9.2045"/>
-            <atom id="a10" elementType="S" x2="21.454" y2="-8.33846"/>
-            <atom id="a11" elementType="C" x2="20.454" y2="-8.33845"/>
-            <atom id="a12" elementType="C" x2="19.954" y2="-9.20448"/>
-            <atom id="a13" elementType="C" x2="20.454" y2="-10.0705"/>
-            <atom id="a14" elementType="S" x2="21.454" y2="-10.0705"/>
+            <atom id="a0" elementType="C" x2="7.72577" y2="-6.28574"/>
+            <atom id="a1" elementType="C" x2="8.59177" y2="-5.78574"/>
+            <atom id="a2" elementType="C" x2="9.45777" y2="-6.28574"/>
+            <atom id="a3" elementType="C" x2="10.3239" y2="-5.78574"/>
+            <atom id="a4" elementType="C" x2="11.1899" y2="-6.28574"/>
+            <atom id="a5" elementType="Br" x2="11.766" y2="-9.78329"/>
+            <atom id="a6" elementType="Br" x2="11.7623" y2="-8.78819"/>
+            <atom id="a7" elementType="S" x2="10.7541" y2="-9.77038"/>
+            <atom id="a8" elementType="Br" x2="10.7516" y2="-8.78819"/>
+            <atom id="a9" elementType="C" x2="22.2338" y2="-9.11075"/>
+            <atom id="a10" elementType="S" x2="21.7338" y2="-8.24471"/>
+            <atom id="a11" elementType="C" x2="20.7338" y2="-8.2447"/>
+            <atom id="a12" elementType="C" x2="20.2338" y2="-9.11073"/>
+            <atom id="a13" elementType="C" x2="20.7338" y2="-9.97676"/>
+            <atom id="a14" elementType="S" x2="21.7338" y2="-9.97676"/>
         </atomArray>
         <bondArray>
             <bond atomRefs2="a0 a1" order="1"/>

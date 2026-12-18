@@ -69,7 +69,7 @@ test.describe('Right-click menu', () => {
      * Version 3.6
      */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    const point = await getBondLocator(page, { bondId: 6 });
+    const point = await getBondLocator(page, { bondId: 0 });
     await ContextMenu(page, point).open();
     await takeElementScreenshot(page, ContextMenu(page, point).contextMenuBody);
   });
@@ -80,7 +80,7 @@ test.describe('Right-click menu', () => {
     Description: The menu has appeared and contains the list of Query Bonds.
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    const point = await getBondLocator(page, { bondId: 6 });
+    const point = await getBondLocator(page, { bondId: 0 });
     await ContextMenu(page, point).hover(MicroBondOption.QueryBonds);
     await takeEditorScreenshot(page);
   });
@@ -91,7 +91,7 @@ test.describe('Right-click menu', () => {
     Description: Single Bond changes on Double Bond.
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    const point = await getBondLocator(page, { bondId: 6 });
+    const point = await getBondLocator(page, { bondId: 0 });
     await ContextMenu(page, point).click(MicroBondOption.Edit);
     await BondPropertiesDialog(page).selectBondType(BondTypeOption.Double);
     await BondPropertiesDialog(page).apply();
@@ -104,7 +104,7 @@ test.describe('Right-click menu', () => {
     Description: Single Bond changes on Double Bond.
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    const point = await getBondLocator(page, { bondId: 6 });
+    const point = await getBondLocator(page, { bondId: 0 });
     await ContextMenu(page, point).click(MicroBondOption.Double);
     await takeEditorScreenshot(page);
   });
@@ -115,7 +115,7 @@ test.describe('Right-click menu', () => {
     Description: Bond is deleted
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    const point = await getBondLocator(page, { bondId: 6 });
+    const point = await getBondLocator(page, { bondId: 0 });
     await ContextMenu(page, point).click(MicroBondOption.Delete);
     await takeEditorScreenshot(page);
   });
@@ -128,12 +128,12 @@ test.describe('Right-click menu', () => {
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
     await RightToolbar(page).clickAtom(Atom.Oxygen);
     await waitForRender(page, async () => {
-      const point = getBondLocator(page, { bondId: 6 });
+      const point = getBondLocator(page, { bondId: 0 });
       await ContextMenu(page, point).click(MicroBondOption.Double);
     });
 
     await waitForRender(page, async () => {
-      await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).click({
+      await getAtomLocator(page, { atomLabel: 'C', atomId: 1 }).click({
         force: true,
       });
     });
@@ -386,7 +386,7 @@ test.describe('Right-click menu', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
     await LeftToolbar(page).sGroup();
-    const point = await getBondLocator(page, { bondId: 6 });
+    const point = await getBondLocator(page, { bondId: 0 });
     await ContextMenu(page, point).open();
     await takeEditorScreenshot(page);
   });
@@ -397,7 +397,7 @@ test.describe('Right-click menu', () => {
     Description: S-Group for Bond is attached.
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    const point = await getBondLocator(page, { bondId: 6 });
+    const point = await getBondLocator(page, { bondId: 0 });
     await ContextMenu(page, point).click(MicroBondOption.AttachSGroup);
     await SGroupPropertiesDialog(page).setOptions({
       Type: TypeOption.Data,
@@ -437,16 +437,16 @@ test.describe('Right-click menu', () => {
     Description: Three selected Single Bonds changed to Double Bonds.
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    await getBondLocator(page, { bondId: 7 });
+    await getBondLocator(page, { bondId: 1 });
     await page.keyboard.down('Shift');
-    await getBondLocator(page, { bondId: 7 }).click({ force: true });
-    await getBondLocator(page, { bondId: 8 });
-    await getBondLocator(page, { bondId: 8 }).click({ force: true });
-    await getBondLocator(page, { bondId: 9 });
-    await getBondLocator(page, { bondId: 9 }).click({ force: true });
+    await getBondLocator(page, { bondId: 1 }).click({ force: true });
+    await getBondLocator(page, { bondId: 2 });
+    await getBondLocator(page, { bondId: 2 }).click({ force: true });
+    await getBondLocator(page, { bondId: 3 });
+    await getBondLocator(page, { bondId: 3 }).click({ force: true });
     await page.keyboard.up('Shift');
 
-    const point = await getBondLocator(page, { bondId: 7 });
+    const point = await getBondLocator(page, { bondId: 1 });
     await ContextMenu(page, point).click(MicroBondOption.Double);
     await takeEditorScreenshot(page);
   });

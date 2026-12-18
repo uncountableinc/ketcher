@@ -104,7 +104,7 @@ test.describe('Templates - Functional Group Tools', () => {
     await CommonLeftToolbar(page).areaSelectionTool(
       SelectionToolType.Structure,
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 18 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 8 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -226,7 +226,7 @@ test.describe('Templates - Functional Group Tools', () => {
     await LeftToolbar(page).chain();
     await clickInTheMiddleOfTheCanvas(page);
     await EditAbbreviationDialog(page).removeAbbreviation();
-    await getAtomLocator(page, { atomLabel: 'O', atomId: 7 }).click({
+    await getAtomLocator(page, { atomLabel: 'O', atomId: 2 }).click({
       force: true,
     });
     await dragMouseTo(page, 650, 650);
@@ -900,7 +900,7 @@ test.describe('Templates - Functional Group Tools3', () => {
     Description: Structure on canvas remains unchanged
    */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).hover({
       force: true,
     });
     await page.keyboard.press('Shift+f');
@@ -969,7 +969,7 @@ test.describe('Templates - Functional Group Tools3', () => {
     await cutToClipboardByKeyboard(page);
     await pasteFromClipboardByKeyboard(page);
     await waitForRender(page, async () => {
-      await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).click({
+      await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).click({
         force: true,
       });
     });

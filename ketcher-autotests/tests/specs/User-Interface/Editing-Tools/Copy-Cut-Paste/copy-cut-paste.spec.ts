@@ -180,7 +180,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     */
     await openFileAndAddToCanvas(page, 'Rxn-V2000/reaction-dif-prop.rxn');
     await waitForRender(page, async () => {
-      await getAtomLocator(page, { atomLabel: 'C', atomId: 24 }).click({
+      await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
         force: true,
       });
     });
@@ -204,7 +204,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     */
     await openFileAndAddToCanvas(page, 'Rxn-V2000/reaction-dif-prop.rxn');
     await waitForRender(page, async () => {
-      await getBondLocator(page, { bondId: 18 }).click({ force: true });
+      await getBondLocator(page, { bondId: 0 }).click({ force: true });
     });
     await cutToClipboardByKeyboard(page, { delay: INPUT_DELAY });
     await pasteFromClipboardByKeyboard(page, { delay: INPUT_DELAY });
@@ -270,7 +270,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     Description: After the clicking the Copy button, the selected object not disappears.
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/query-features.mol');
-    await getBondLocator(page, { bondId: 30 }).click({ force: true });
+    await getBondLocator(page, { bondId: 0 }).click({ force: true });
     await MoleculesTopToolbar(page).copy();
     await takeEditorScreenshot(page);
   });
@@ -303,7 +303,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     await pasteFromClipboardByKeyboard(page);
     await clickOnCanvas(page, 400, 300, { from: 'pageTopLeft' });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 63 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 45 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -330,7 +330,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     */
     await openFileAndAddToCanvas(page, 'Rxn-V2000/reaction-dif-prop.rxn');
     await waitForRender(page, async () => {
-      await getAtomLocator(page, { atomLabel: 'C', atomId: 23 }).click({
+      await getAtomLocator(page, { atomLabel: 'C', atomId: 4 }).click({
         force: true,
       });
     });
@@ -348,7 +348,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     */
     await openFileAndAddToCanvas(page, 'Rxn-V2000/reaction-dif-prop.rxn');
     await waitForRender(page, async () => {
-      await getBondLocator(page, { bondId: 31 }).click({ force: true });
+      await getBondLocator(page, { bondId: 13 }).click({ force: true });
     });
 
     await copyToClipboardByKeyboard(page);
@@ -418,7 +418,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     await pasteFromClipboardByKeyboard(page);
     await clickOnCanvas(page, 500, 200, { from: 'pageTopLeft' });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 98 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 68 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -436,7 +436,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     await pasteFromClipboardByKeyboard(page);
     await clickAfterItemsToMergeInitialization(page, 300, 200);
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 95 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 65 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -455,7 +455,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     await pasteFromClipboardByKeyboard(page);
     await clickOnCanvas(page, 300, 200, { from: 'pageTopLeft' });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 95 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 65 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -490,7 +490,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     await clickOnCanvas(page, 500, 300, { from: 'pageTopLeft' });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
     await waitForRender(page, async () => {
-      await getAtomLocator(page, { atomLabel: 'C', atomId: 41 }).click({
+      await getAtomLocator(page, { atomLabel: 'C', atomId: 29 }).click({
         force: true,
       });
     });
@@ -525,7 +525,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     await pasteFromClipboardByKeyboard(page);
     await clickOnCanvas(page, 500, 300, { from: 'pageTopLeft' });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 127 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 90 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -561,7 +561,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 166 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 120 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -595,7 +595,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 83 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 58 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -630,7 +630,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 77 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 55 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -660,7 +660,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 223 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 150 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -699,7 +699,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 39 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 27 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -737,7 +737,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 57 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 39 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -778,7 +778,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 121 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 81 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -809,7 +809,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
     await pasteFromClipboardByKeyboard(page);
     await clickOnCanvas(page, 300, 200, { from: 'pageTopLeft' });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 39 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 27 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -858,7 +858,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 67 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 47 }).click({
       force: true,
     });
     await CommonLeftToolbar(page).areaSelectionTool();
@@ -902,7 +902,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 137 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 97 }).click({
       force: true,
     });
     await CommonLeftToolbar(page).areaSelectionTool();
@@ -946,7 +946,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 44 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 30 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -987,7 +987,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Oxygen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 261 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 193 }).click({
       force: true,
     });
     await CommonLeftToolbar(page).areaSelectionTool();
@@ -1023,7 +1023,7 @@ test.describe('Copy/Cut/Paste Actions', () => {
       from: 'pageTopLeft',
     });
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 79 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 57 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);

@@ -50,7 +50,7 @@ test.describe('CDXML Enhanced Stereochemistry', () => {
     'Mixed AND' label added to structure.
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/stereo-test.mol');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 22 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {
@@ -66,7 +66,7 @@ test.describe('CDXML Enhanced Stereochemistry', () => {
     'Mixed OR' label added to structure.
     */
     await openFileAndAddToCanvas(page, 'Molfiles-V2000/stereo-test.mol');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 22 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
       force: true,
     });
     await applyEnhancedStereochemistry(page, {

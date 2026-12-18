@@ -16,12 +16,12 @@
         <color r="1" g="0" b="1"/>
         <color r="0.5" g="0.5" b="0.5"/>
     </colortable>
-    <page HeightPages="1" WidthPages="1" BoundingBox="-71.560600 191.865112 137.372833 -247.897736">
+    <page HeightPages="1" WidthPages="1" BoundingBox="60.945648 288.062683 269.879059 -151.700195">
         <fragment id="4">
             <n id="653" NodeType="Fragment">
                 <fragment id="743">
-                    <n id="110" Element="1" p="550.978699 408.936829">
-                        <t p="550.978699 408.936829" LabelJustification="Left">
+                    <n id="110" Element="1" p="550.978699 408.936859">
+                        <t p="550.978699 408.936859" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -92,8 +92,8 @@
             </n>
             <n id="658" NodeType="Fragment" BondOrdering="757 753 767 761 749">
                 <fragment id="763" ConnectionOrder="764 765 766 768 769">
-                    <n id="22" Element="7" NumHydrogens="0" p="711.557556 275.895477">
-                        <t p="711.557556 275.895477" LabelJustification="Left">
+                    <n id="22" Element="7" NumHydrogens="0" p="711.557617 275.895477">
+                        <t p="711.557617 275.895477" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
@@ -101,33 +101,33 @@
                     <n id="24" p="703.854309 247.146408"/>
                     <n id="764" NodeType="ExternalConnectionPoint"/>
                     <n id="25" p="654.059509 260.488892"/>
-                    <n id="26" p="690.511780 296.941284"/>
+                    <n id="26" p="690.511841 296.941284"/>
                     <n id="765" NodeType="ExternalConnectionPoint"/>
-                    <n id="27" Element="7" NumHydrogens="0" p="661.762756 289.238007">
-                        <t p="661.762756 289.238007" LabelJustification="Left">
+                    <n id="27" Element="7" NumHydrogens="0" p="661.762817 289.238007">
+                        <t p="661.762817 289.238007" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="28" Element="7" NumHydrogens="0" p="661.593018 212.923874">
-                        <t p="661.593018 212.923874" LabelJustification="Left">
+                    <n id="28" Element="7" NumHydrogens="0" p="661.593079 212.923874">
+                        <t p="661.593079 212.923874" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="29" Element="7" NumHydrogens="0" p="627.540222 246.976654">
-                        <t p="627.540222 246.976654" LabelJustification="Left">
+                    <n id="29" Element="7" NumHydrogens="0" p="627.540283 246.976654">
+                        <t p="627.540283 246.976654" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
                     <n id="30" p="632.196228 217.579849"/>
-                    <n id="31" p="601.020935 260.488861" Geometry="Tetrahedral" BondOrdering="29 35 32 5" EnhancedStereoType="Absolute"/>
+                    <n id="31" p="601.020996 260.488861" Geometry="Tetrahedral" BondOrdering="29 35 32 5" EnhancedStereoType="Absolute"/>
                     <n id="32" Element="8" NumHydrogens="0" p="574.501770 246.976608">
                         <t p="574.501770 246.976608" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
                     <n id="33" p="553.455933 268.022400" Geometry="Tetrahedral" BondOrdering="32 34 36 5" EnhancedStereoType="Absolute"/>
-                    <n id="34" p="566.968140 294.541656" Geometry="Tetrahedral" BondOrdering="33 38 35 5" EnhancedStereoType="Absolute"/>
-                    <n id="35" p="596.364868 289.885681"/>
+                    <n id="34" p="566.968201 294.541656" Geometry="Tetrahedral" BondOrdering="33 38 35 5" EnhancedStereoType="Absolute"/>
+                    <n id="35" p="596.364929 289.885681"/>
                     <n id="36" p="524.059143 263.366364"/>
                     <n id="37" Element="8" NumHydrogens="0" p="513.392944 235.580002">
                         <t p="513.392944 235.580002" LabelJustification="Left">
@@ -135,8 +135,8 @@
                         </t>
                     </n>
                     <n id="766" NodeType="ExternalConnectionPoint"/>
-                    <n id="38" Element="8" NumHydrogens="0" p="553.455872 321.060883">
-                        <t p="553.455872 321.060883" LabelJustification="Left">
+                    <n id="38" Element="8" NumHydrogens="0" p="553.455933 321.060883">
+                        <t p="553.455933 321.060883" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
@@ -185,8 +185,8 @@
             </n>
             <n id="659" NodeType="Fragment">
                 <fragment id="775">
-                    <n id="67" Element="1" p="552.311157 383.614746">
-                        <t p="552.311157 383.614746" LabelJustification="Left">
+                    <n id="67" Element="1" p="552.311218 383.614777">
+                        <t p="552.311218 383.614777" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -199,8 +199,8 @@
             </n>
             <n id="660" NodeType="Fragment">
                 <fragment id="779">
-                    <n id="65" Element="7" NumHydrogens="2" p="759.651184 385.466064">
-                        <t p="759.651184 385.466064" LabelJustification="Left">
+                    <n id="65" Element="7" NumHydrogens="2" p="759.651245 385.466064">
+                        <t p="759.651245 385.466064" LabelJustification="Left">
                             <s font="3" size="10" face="96">NH</s>
                             <s font="3" size="10" face="32">2</s>
                         </t>
@@ -214,8 +214,8 @@
             </n>
             <n id="661" NodeType="Fragment">
                 <fragment id="783">
-                    <n id="64" Element="7" NumHydrogens="2" p="786.336182 285.876343">
-                        <t p="786.336182 285.876343" LabelJustification="Left">
+                    <n id="64" Element="7" NumHydrogens="2" p="786.336243 285.876343">
+                        <t p="786.336243 285.876343" LabelJustification="Left">
                             <s font="3" size="10" face="96">NH</s>
                             <s font="3" size="10" face="32">2</s>
                         </t>
@@ -229,8 +229,8 @@
             </n>
             <n id="662" NodeType="Fragment">
                 <fragment id="787">
-                    <n id="63" Element="8" NumHydrogens="1" p="564.376038 407.762512">
-                        <t p="564.376038 407.762512" LabelJustification="Left">
+                    <n id="63" Element="8" NumHydrogens="1" p="564.376099 407.762543">
+                        <t p="564.376099 407.762543" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -243,63 +243,63 @@
             </n>
             <n id="663" NodeType="Fragment" BondOrdering="785 781 795 789 777">
                 <fragment id="791" ConnectionOrder="792 793 794 796 797">
-                    <n id="5" Element="7" NumHydrogens="0" p="772.993713 335.671173">
-                        <t p="772.993713 335.671173" LabelJustification="Left">
+                    <n id="5" Element="7" NumHydrogens="0" p="772.993774 335.671173">
+                        <t p="772.993774 335.671173" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="44" p="736.541321 299.218811"/>
-                    <n id="46" p="765.290405 306.922089"/>
+                    <n id="44" p="736.541382 299.218811"/>
+                    <n id="46" p="765.290466 306.922119"/>
                     <n id="792" NodeType="ExternalConnectionPoint"/>
-                    <n id="47" p="715.495544 320.264587"/>
-                    <n id="48" p="751.947876 356.716980"/>
+                    <n id="47" p="715.495605 320.264618"/>
+                    <n id="48" p="751.947937 356.716980"/>
                     <n id="793" NodeType="ExternalConnectionPoint"/>
-                    <n id="49" Element="7" NumHydrogens="0" p="723.198853 349.013702">
-                        <t p="723.198853 349.013702" LabelJustification="Left">
+                    <n id="49" Element="7" NumHydrogens="0" p="723.198914 349.013733">
+                        <t p="723.198914 349.013733" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="50" Element="7" NumHydrogens="0" p="723.029114 272.699585">
-                        <t p="723.029114 272.699585" LabelJustification="Left">
+                    <n id="50" Element="7" NumHydrogens="0" p="723.029175 272.699615">
+                        <t p="723.029175 272.699615" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="51" Element="7" NumHydrogens="0" p="688.976318 306.752350">
-                        <t p="688.976318 306.752350" LabelJustification="Left">
+                    <n id="51" Element="7" NumHydrogens="0" p="688.976379 306.752350">
+                        <t p="688.976379 306.752350" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="52" p="693.632324 277.355560"/>
-                    <n id="53" p="662.457031 320.264557" Geometry="Tetrahedral" BondOrdering="51 57 54 5" EnhancedStereoType="Absolute"/>
-                    <n id="54" Element="8" NumHydrogens="0" p="635.937805 306.752289">
-                        <t p="635.937805 306.752289" LabelJustification="Left">
+                    <n id="52" p="693.632324 277.355591"/>
+                    <n id="53" p="662.457092 320.264557" Geometry="Tetrahedral" BondOrdering="51 57 54 5" EnhancedStereoType="Absolute"/>
+                    <n id="54" Element="8" NumHydrogens="0" p="635.937866 306.752289">
+                        <t p="635.937866 306.752289" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="55" p="614.892029 327.798096" Geometry="Tetrahedral" BondOrdering="54 56 58 5" EnhancedStereoType="Absolute"/>
-                    <n id="56" p="628.404236 354.317352" Geometry="Tetrahedral" BondOrdering="55 60 57 5" EnhancedStereoType="Absolute"/>
-                    <n id="57" p="657.801025 349.661377"/>
-                    <n id="58" p="585.495178 323.142059"/>
-                    <n id="59" Element="8" NumHydrogens="0" p="574.828979 295.355713">
-                        <t p="574.828979 295.355713" LabelJustification="Left">
+                    <n id="55" p="614.892090 327.798096" Geometry="Tetrahedral" BondOrdering="54 56 58 5" EnhancedStereoType="Absolute"/>
+                    <n id="56" p="628.404297 354.317383" Geometry="Tetrahedral" BondOrdering="55 60 57 5" EnhancedStereoType="Absolute"/>
+                    <n id="57" p="657.801086 349.661407"/>
+                    <n id="58" p="585.495239 323.142059"/>
+                    <n id="59" Element="8" NumHydrogens="0" p="574.829041 295.355713">
+                        <t p="574.829041 295.355713" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
                     <n id="794" NodeType="ExternalConnectionPoint"/>
-                    <n id="60" Element="8" NumHydrogens="0" p="614.891968 380.836578">
-                        <t p="614.891968 380.836578" LabelJustification="Left">
+                    <n id="60" Element="8" NumHydrogens="0" p="614.892029 380.836609">
+                        <t p="614.892029 380.836609" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="61" Element="15" NumHydrogens="0" p="585.169495 382.394257">
-                        <t p="585.169495 382.394257" LabelJustification="Left">
+                    <n id="61" Element="15" NumHydrogens="0" p="585.169556 382.394257">
+                        <t p="585.169556 382.394257" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="796" NodeType="ExternalConnectionPoint"/>
                     <n id="797" NodeType="ExternalConnectionPoint"/>
-                    <n id="62" Element="8" NumHydrogens="0" p="601.379761 407.355804">
-                        <t p="601.379761 407.355804" LabelJustification="Left">
+                    <n id="62" Element="8" NumHydrogens="0" p="601.379822 407.355835">
+                        <t p="601.379822 407.355835" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
@@ -336,8 +336,8 @@
             </n>
             <n id="664" NodeType="Fragment">
                 <fragment id="803">
-                    <n id="89" Element="1" p="485.427246 448.114746">
-                        <t p="485.427246 448.114746" LabelJustification="Left">
+                    <n id="89" Element="1" p="485.427307 448.114746">
+                        <t p="485.427307 448.114746" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -350,8 +350,8 @@
             </n>
             <n id="665" NodeType="Fragment">
                 <fragment id="807">
-                    <n id="87" Element="7" NumHydrogens="2" p="692.767273 449.966064">
-                        <t p="692.767273 449.966064" LabelJustification="Left">
+                    <n id="87" Element="7" NumHydrogens="2" p="692.767334 449.966095">
+                        <t p="692.767334 449.966095" LabelJustification="Left">
                             <s font="3" size="10" face="96">NH</s>
                             <s font="3" size="10" face="32">2</s>
                         </t>
@@ -365,8 +365,8 @@
             </n>
             <n id="666" NodeType="Fragment">
                 <fragment id="811">
-                    <n id="86" Element="7" NumHydrogens="2" p="719.452271 350.376312">
-                        <t p="719.452271 350.376312" LabelJustification="Left">
+                    <n id="86" Element="7" NumHydrogens="2" p="719.452332 350.376312">
+                        <t p="719.452332 350.376312" LabelJustification="Left">
                             <s font="3" size="10" face="96">NH</s>
                             <s font="3" size="10" face="32">2</s>
                         </t>
@@ -380,8 +380,8 @@
             </n>
             <n id="667" NodeType="Fragment">
                 <fragment id="815">
-                    <n id="85" Element="8" NumHydrogens="1" p="497.492126 472.262543">
-                        <t p="497.492126 472.262543" LabelJustification="Left">
+                    <n id="85" Element="8" NumHydrogens="1" p="497.492188 472.262543">
+                        <t p="497.492188 472.262543" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -394,63 +394,63 @@
             </n>
             <n id="668" NodeType="Fragment" BondOrdering="813 809 823 817 805">
                 <fragment id="819" ConnectionOrder="820 821 822 824 825">
-                    <n id="6" Element="7" NumHydrogens="0" p="706.109802 400.171173">
-                        <t p="706.109802 400.171173" LabelJustification="Left">
+                    <n id="6" Element="7" NumHydrogens="0" p="706.109863 400.171204">
+                        <t p="706.109863 400.171204" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="66" p="669.657471 363.718811"/>
-                    <n id="68" p="698.406494 371.422119"/>
+                    <n id="66" p="669.657471 363.718842"/>
+                    <n id="68" p="698.406555 371.422119"/>
                     <n id="820" NodeType="ExternalConnectionPoint"/>
-                    <n id="69" p="648.611633 384.764618"/>
-                    <n id="70" p="685.063965 421.216980"/>
+                    <n id="69" p="648.611694 384.764618"/>
+                    <n id="70" p="685.064026 421.216980"/>
                     <n id="821" NodeType="ExternalConnectionPoint"/>
-                    <n id="71" Element="7" NumHydrogens="0" p="656.314941 413.513733">
-                        <t p="656.314941 413.513733" LabelJustification="Left">
+                    <n id="71" Element="7" NumHydrogens="0" p="656.315002 413.513733">
+                        <t p="656.315002 413.513733" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="72" Element="7" NumHydrogens="0" p="656.145203 337.199585">
-                        <t p="656.145203 337.199585" LabelJustification="Left">
+                    <n id="72" Element="7" NumHydrogens="0" p="656.145264 337.199585">
+                        <t p="656.145264 337.199585" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="73" Element="7" NumHydrogens="0" p="622.092407 371.252350">
-                        <t p="622.092407 371.252350" LabelJustification="Left">
+                    <n id="73" Element="7" NumHydrogens="0" p="622.092468 371.252380">
+                        <t p="622.092468 371.252380" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="74" p="626.748413 341.855560"/>
-                    <n id="75" p="595.573120 384.764557" Geometry="Tetrahedral" BondOrdering="73 79 76 5" EnhancedStereoType="Absolute"/>
-                    <n id="76" Element="8" NumHydrogens="0" p="569.053894 371.252289">
-                        <t p="569.053894 371.252289" LabelJustification="Left">
+                    <n id="74" p="626.748474 341.855560"/>
+                    <n id="75" p="595.573181 384.764587" Geometry="Tetrahedral" BondOrdering="73 79 76 5" EnhancedStereoType="Absolute"/>
+                    <n id="76" Element="8" NumHydrogens="0" p="569.053955 371.252319">
+                        <t p="569.053955 371.252319" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="77" p="548.008118 392.298096" Geometry="Tetrahedral" BondOrdering="76 78 80 5" EnhancedStereoType="Absolute"/>
-                    <n id="78" p="561.520325 418.817383" Geometry="Tetrahedral" BondOrdering="77 82 79 5" EnhancedStereoType="Absolute"/>
-                    <n id="79" p="590.917114 414.161407"/>
-                    <n id="80" p="518.611267 387.642059"/>
-                    <n id="81" Element="8" NumHydrogens="0" p="507.945099 359.855682">
-                        <t p="507.945099 359.855682" LabelJustification="Left">
+                    <n id="77" p="548.008179 392.298126" Geometry="Tetrahedral" BondOrdering="76 78 80 5" EnhancedStereoType="Absolute"/>
+                    <n id="78" p="561.520386 418.817383" Geometry="Tetrahedral" BondOrdering="77 82 79 5" EnhancedStereoType="Absolute"/>
+                    <n id="79" p="590.917175 414.161407"/>
+                    <n id="80" p="518.611328 387.642090"/>
+                    <n id="81" Element="8" NumHydrogens="0" p="507.945160 359.855713">
+                        <t p="507.945160 359.855713" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
                     <n id="822" NodeType="ExternalConnectionPoint"/>
-                    <n id="82" Element="8" NumHydrogens="0" p="548.008057 445.336578">
-                        <t p="548.008057 445.336578" LabelJustification="Left">
+                    <n id="82" Element="8" NumHydrogens="0" p="548.008118 445.336578">
+                        <t p="548.008118 445.336578" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="83" Element="15" NumHydrogens="0" p="518.285583 446.894257">
-                        <t p="518.285583 446.894257" LabelJustification="Left">
+                    <n id="83" Element="15" NumHydrogens="0" p="518.285645 446.894287">
+                        <t p="518.285645 446.894287" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="824" NodeType="ExternalConnectionPoint"/>
                     <n id="825" NodeType="ExternalConnectionPoint"/>
-                    <n id="84" Element="8" NumHydrogens="0" p="534.495850 471.855804">
-                        <t p="534.495850 471.855804" LabelJustification="Left">
+                    <n id="84" Element="8" NumHydrogens="0" p="534.495911 471.855804">
+                        <t p="534.495911 471.855804" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
@@ -487,8 +487,8 @@
             </n>
             <n id="669" NodeType="Fragment">
                 <fragment id="831">
-                    <n id="132" Element="1" p="480.414795 459.712555">
-                        <t p="480.414795 459.712555" LabelJustification="Left">
+                    <n id="132" Element="1" p="480.414856 459.712555">
+                        <t p="480.414856 459.712555" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -501,8 +501,8 @@
             </n>
             <n id="670" NodeType="Fragment">
                 <fragment id="835">
-                    <n id="109" Element="7" NumHydrogens="2" p="765.197632 503.703247">
-                        <t p="765.197632 503.703247" LabelJustification="Left">
+                    <n id="109" Element="7" NumHydrogens="2" p="765.197693 503.703247">
+                        <t p="765.197693 503.703247" LabelJustification="Left">
                             <s font="3" size="10" face="96">NH</s>
                             <s font="3" size="10" face="32">2</s>
                         </t>
@@ -516,8 +516,8 @@
             </n>
             <n id="671" NodeType="Fragment">
                 <fragment id="839">
-                    <n id="108" Element="7" NumHydrogens="2" p="791.882629 404.113495">
-                        <t p="791.882629 404.113495" LabelJustification="Left">
+                    <n id="108" Element="7" NumHydrogens="2" p="791.882690 404.113495">
+                        <t p="791.882690 404.113495" LabelJustification="Left">
                             <s font="3" size="10" face="96">NH</s>
                             <s font="3" size="10" face="32">2</s>
                         </t>
@@ -531,8 +531,8 @@
             </n>
             <n id="672" NodeType="Fragment">
                 <fragment id="843">
-                    <n id="107" Element="8" NumHydrogens="1" p="569.922485 525.999634">
-                        <t p="569.922485 525.999634" LabelJustification="Left">
+                    <n id="107" Element="8" NumHydrogens="1" p="569.922546 525.999634">
+                        <t p="569.922546 525.999634" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -550,58 +550,58 @@
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="88" p="742.087769 417.455994"/>
-                    <n id="90" p="770.836853 425.159241"/>
+                    <n id="88" p="742.087830 417.455994"/>
+                    <n id="90" p="770.836914 425.159241"/>
                     <n id="848" NodeType="ExternalConnectionPoint"/>
-                    <n id="91" p="721.041992 438.501740"/>
-                    <n id="92" p="757.494324 474.954132"/>
+                    <n id="91" p="721.042053 438.501740"/>
+                    <n id="92" p="757.494385 474.954132"/>
                     <n id="849" NodeType="ExternalConnectionPoint"/>
-                    <n id="93" Element="7" NumHydrogens="0" p="728.745300 467.250854">
-                        <t p="728.745300 467.250854" LabelJustification="Left">
+                    <n id="93" Element="7" NumHydrogens="0" p="728.745361 467.250854">
+                        <t p="728.745361 467.250854" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="94" Element="7" NumHydrogens="0" p="728.575562 390.936737">
-                        <t p="728.575562 390.936737" LabelJustification="Left">
+                    <n id="94" Element="7" NumHydrogens="0" p="728.575623 390.936737">
+                        <t p="728.575623 390.936737" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="95" Element="7" NumHydrogens="0" p="694.522766 424.989502">
-                        <t p="694.522766 424.989502" LabelJustification="Left">
+                    <n id="95" Element="7" NumHydrogens="0" p="694.522827 424.989502">
+                        <t p="694.522827 424.989502" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="96" p="699.178711 395.592712"/>
-                    <n id="97" p="668.003479 438.501709" Geometry="Tetrahedral" BondOrdering="95 101 98 5" EnhancedStereoType="Absolute"/>
-                    <n id="98" Element="8" NumHydrogens="0" p="641.484253 424.989441">
-                        <t p="641.484253 424.989441" LabelJustification="Left">
+                    <n id="96" p="699.178772 395.592712"/>
+                    <n id="97" p="668.003540 438.501709" Geometry="Tetrahedral" BondOrdering="95 101 98 5" EnhancedStereoType="Absolute"/>
+                    <n id="98" Element="8" NumHydrogens="0" p="641.484314 424.989441">
+                        <t p="641.484314 424.989441" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="99" p="620.438477 446.035248" Geometry="Tetrahedral" BondOrdering="98 100 102 5" EnhancedStereoType="Absolute"/>
-                    <n id="100" p="633.950684 472.554504" Geometry="Tetrahedral" BondOrdering="99 104 101 5" EnhancedStereoType="Absolute"/>
-                    <n id="101" p="663.347473 467.898529"/>
-                    <n id="102" p="591.041626 441.379211"/>
-                    <n id="103" Element="8" NumHydrogens="0" p="580.375427 413.592865">
-                        <t p="580.375427 413.592865" LabelJustification="Left">
+                    <n id="99" p="620.438538 446.035248" Geometry="Tetrahedral" BondOrdering="98 100 102 5" EnhancedStereoType="Absolute"/>
+                    <n id="100" p="633.950745 472.554504" Geometry="Tetrahedral" BondOrdering="99 104 101 5" EnhancedStereoType="Absolute"/>
+                    <n id="101" p="663.347534 467.898529"/>
+                    <n id="102" p="591.041687 441.379211"/>
+                    <n id="103" Element="8" NumHydrogens="0" p="580.375488 413.592865">
+                        <t p="580.375488 413.592865" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
                     <n id="850" NodeType="ExternalConnectionPoint"/>
-                    <n id="104" Element="8" NumHydrogens="0" p="620.438416 499.073761">
-                        <t p="620.438416 499.073761" LabelJustification="Left">
+                    <n id="104" Element="8" NumHydrogens="0" p="620.438477 499.073761">
+                        <t p="620.438477 499.073761" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="105" Element="15" NumHydrogens="0" p="590.715942 500.631409">
-                        <t p="590.715942 500.631409" LabelJustification="Left">
+                    <n id="105" Element="15" NumHydrogens="0" p="590.716003 500.631409">
+                        <t p="590.716003 500.631409" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="851" NodeType="ExternalConnectionPoint"/>
                     <n id="852" NodeType="ExternalConnectionPoint"/>
-                    <n id="106" Element="8" NumHydrogens="0" p="606.926208 525.592896">
-                        <t p="606.926208 525.592896" LabelJustification="Left">
+                    <n id="106" Element="8" NumHydrogens="0" p="606.926270 525.592896">
+                        <t p="606.926270 525.592896" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
@@ -652,8 +652,8 @@
             </n>
             <n id="675" NodeType="Fragment">
                 <fragment id="863">
-                    <n id="131" Element="7" NumHydrogens="2" p="694.633789 554.478943">
-                        <t p="694.633789 554.478943" LabelJustification="Left">
+                    <n id="131" Element="7" NumHydrogens="2" p="694.633850 554.478943">
+                        <t p="694.633850 554.478943" LabelJustification="Left">
                             <s font="3" size="10" face="96">NH</s>
                             <s font="3" size="10" face="32">2</s>
                         </t>
@@ -667,8 +667,8 @@
             </n>
             <n id="676" NodeType="Fragment">
                 <fragment id="867">
-                    <n id="130" Element="7" NumHydrogens="2" p="721.318787 454.889160">
-                        <t p="721.318787 454.889160" LabelJustification="Left">
+                    <n id="130" Element="7" NumHydrogens="2" p="721.318848 454.889160">
+                        <t p="721.318848 454.889160" LabelJustification="Left">
                             <s font="3" size="10" face="96">NH</s>
                             <s font="3" size="10" face="32">2</s>
                         </t>
@@ -682,8 +682,8 @@
             </n>
             <n id="677" NodeType="Fragment">
                 <fragment id="871">
-                    <n id="129" Element="8" NumHydrogens="1" p="499.358582 576.775391">
-                        <t p="499.358582 576.775391" LabelJustification="Left">
+                    <n id="129" Element="8" NumHydrogens="1" p="499.358643 576.775391">
+                        <t p="499.358643 576.775391" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -696,63 +696,63 @@
             </n>
             <n id="678" NodeType="Fragment" BondOrdering="869 865 833 873 881">
                 <fragment id="875" ConnectionOrder="876 877 878 879 880">
-                    <n id="8" Element="7" NumHydrogens="0" p="707.976257 504.684052">
-                        <t p="707.976257 504.684052" LabelJustification="Left">
+                    <n id="8" Element="7" NumHydrogens="0" p="707.976318 504.684052">
+                        <t p="707.976318 504.684052" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="111" p="671.523926 468.231689"/>
-                    <n id="112" p="700.272949 475.934937"/>
+                    <n id="111" p="671.523987 468.231689"/>
+                    <n id="112" p="700.273010 475.934967"/>
                     <n id="876" NodeType="ExternalConnectionPoint"/>
-                    <n id="113" p="650.478088 489.277496"/>
-                    <n id="114" p="686.930481 525.729858"/>
+                    <n id="113" p="650.478149 489.277496"/>
+                    <n id="114" p="686.930542 525.729858"/>
                     <n id="877" NodeType="ExternalConnectionPoint"/>
-                    <n id="115" Element="7" NumHydrogens="0" p="658.181396 518.026550">
-                        <t p="658.181396 518.026550" LabelJustification="Left">
+                    <n id="115" Element="7" NumHydrogens="0" p="658.181458 518.026550">
+                        <t p="658.181458 518.026550" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="116" Element="7" NumHydrogens="0" p="658.011719 441.712402">
-                        <t p="658.011719 441.712402" LabelJustification="Left">
+                    <n id="116" Element="7" NumHydrogens="0" p="658.011780 441.712433">
+                        <t p="658.011780 441.712433" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="117" Element="7" NumHydrogens="0" p="623.958862 475.765228">
-                        <t p="623.958862 475.765228" LabelJustification="Left">
+                    <n id="117" Element="7" NumHydrogens="0" p="623.958923 475.765228">
+                        <t p="623.958923 475.765228" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="118" p="628.614868 446.368378"/>
-                    <n id="119" p="597.439636 489.277435" Geometry="Tetrahedral" BondOrdering="117 123 120 5" EnhancedStereoType="Absolute"/>
-                    <n id="120" Element="8" NumHydrogens="0" p="570.920410 475.765167">
-                        <t p="570.920410 475.765167" LabelJustification="Left">
+                    <n id="118" p="628.614929 446.368408"/>
+                    <n id="119" p="597.439697 489.277435" Geometry="Tetrahedral" BondOrdering="117 123 120 5" EnhancedStereoType="Absolute"/>
+                    <n id="120" Element="8" NumHydrogens="0" p="570.920471 475.765167">
+                        <t p="570.920471 475.765167" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="121" p="549.874573 496.810974" Geometry="Tetrahedral" BondOrdering="120 122 124 5" EnhancedStereoType="Absolute"/>
-                    <n id="122" p="563.386780 523.330200" Geometry="Tetrahedral" BondOrdering="121 126 123 5" EnhancedStereoType="Absolute"/>
-                    <n id="123" p="592.783569 518.674255"/>
+                    <n id="121" p="549.874634 496.810974" Geometry="Tetrahedral" BondOrdering="120 122 124 5" EnhancedStereoType="Absolute"/>
+                    <n id="122" p="563.386841 523.330200" Geometry="Tetrahedral" BondOrdering="121 126 123 5" EnhancedStereoType="Absolute"/>
+                    <n id="123" p="592.783630 518.674255"/>
                     <n id="124" p="520.477783 492.154938"/>
-                    <n id="125" Element="8" NumHydrogens="0" p="509.811584 464.368561">
-                        <t p="509.811584 464.368561" LabelJustification="Left">
+                    <n id="125" Element="8" NumHydrogens="0" p="509.811646 464.368561">
+                        <t p="509.811646 464.368561" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
                     <n id="878" NodeType="ExternalConnectionPoint"/>
-                    <n id="126" Element="8" NumHydrogens="0" p="549.874512 549.849487">
-                        <t p="549.874512 549.849487" LabelJustification="Left">
+                    <n id="126" Element="8" NumHydrogens="0" p="549.874573 549.849487">
+                        <t p="549.874573 549.849487" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="127" Element="15" NumHydrogens="0" p="520.152039 551.407104">
-                        <t p="520.152039 551.407104" LabelJustification="Left">
+                    <n id="127" Element="15" NumHydrogens="0" p="520.152100 551.407104">
+                        <t p="520.152100 551.407104" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="879" NodeType="ExternalConnectionPoint"/>
                     <n id="880" NodeType="ExternalConnectionPoint"/>
-                    <n id="128" Element="8" NumHydrogens="0" p="536.362305 576.368652">
-                        <t p="536.362305 576.368652" LabelJustification="Left">
+                    <n id="128" Element="8" NumHydrogens="0" p="536.362366 576.368652">
+                        <t p="536.362366 576.368652" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
@@ -789,8 +789,8 @@
             </n>
             <n id="679" NodeType="Fragment">
                 <fragment id="887">
-                    <n id="176" Element="1" p="474.185547 568.686829">
-                        <t p="474.185547 568.686829" LabelJustification="Left">
+                    <n id="176" Element="1" p="474.185516 568.686829">
+                        <t p="474.185516 568.686829" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -803,8 +803,8 @@
             </n>
             <n id="680" NodeType="Fragment">
                 <fragment id="891">
-                    <n id="153" Element="7" NumHydrogens="2" p="773.249878 606.228882">
-                        <t p="773.249878 606.228882" LabelJustification="Left">
+                    <n id="153" Element="7" NumHydrogens="2" p="773.249878 606.228943">
+                        <t p="773.249878 606.228943" LabelJustification="Left">
                             <s font="3" size="10" face="96">NH</s>
                             <s font="3" size="10" face="32">2</s>
                         </t>
@@ -852,7 +852,7 @@
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="133" p="750.140015 519.981628"/>
+                    <n id="133" p="750.140015 519.981689"/>
                     <n id="134" p="778.889038 527.684937"/>
                     <n id="904" NodeType="ExternalConnectionPoint"/>
                     <n id="135" p="729.094238 541.027466"/>
@@ -868,8 +868,8 @@
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="139" Element="7" NumHydrogens="0" p="702.575012 527.515198">
-                        <t p="702.575012 527.515198" LabelJustification="Left">
+                    <n id="139" Element="7" NumHydrogens="0" p="702.575012 527.515259">
+                        <t p="702.575012 527.515259" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
@@ -895,8 +895,8 @@
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="149" Element="15" NumHydrogens="0" p="598.768188 603.157104">
-                        <t p="598.768188 603.157104" LabelJustification="Left">
+                    <n id="149" Element="15" NumHydrogens="0" p="598.768188 603.157166">
+                        <t p="598.768188 603.157166" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
@@ -954,8 +954,8 @@
             </n>
             <n id="685" NodeType="Fragment">
                 <fragment id="919">
-                    <n id="198" Element="1" p="555.871643 617.962524">
-                        <t p="555.871643 617.962524" LabelJustification="Left">
+                    <n id="198" Element="1" p="555.871704 617.962524">
+                        <t p="555.871704 617.962524" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -1006,7 +1006,7 @@
                     <n id="156" p="694.043701 584.909241"/>
                     <n id="932" NodeType="ExternalConnectionPoint"/>
                     <n id="157" p="644.248840 598.251770"/>
-                    <n id="158" p="680.701233 634.704102"/>
+                    <n id="158" p="680.701233 634.704163"/>
                     <n id="159" Element="7" NumHydrogens="0" p="651.952148 627.000854">
                         <t p="651.952148 627.000854" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
@@ -1023,19 +1023,19 @@
                         </t>
                     </n>
                     <n id="162" p="622.385620 555.342712"/>
-                    <n id="163" p="591.210388 598.251709" Geometry="Tetrahedral" BondOrdering="161 167 164 5" EnhancedStereoType="Absolute"/>
-                    <n id="164" Element="8" NumHydrogens="0" p="564.691162 584.739441">
-                        <t p="564.691162 584.739441" LabelJustification="Left">
+                    <n id="163" p="591.210388 598.251770" Geometry="Tetrahedral" BondOrdering="161 167 164 5" EnhancedStereoType="Absolute"/>
+                    <n id="164" Element="8" NumHydrogens="0" p="564.691162 584.739502">
+                        <t p="564.691162 584.739502" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="165" p="543.645325 605.785217" Geometry="Tetrahedral" BondOrdering="164 166 168 5" EnhancedStereoType="Absolute"/>
+                    <n id="165" p="543.645325 605.785278" Geometry="Tetrahedral" BondOrdering="164 166 168 5" EnhancedStereoType="Absolute"/>
                     <n id="166" p="557.157532 632.304504" Geometry="Tetrahedral" BondOrdering="165 170 167 5" EnhancedStereoType="Absolute"/>
                     <n id="167" p="586.554321 627.648499"/>
                     <n id="933" NodeType="ExternalConnectionPoint"/>
-                    <n id="168" p="514.248535 601.129211"/>
-                    <n id="169" Element="8" NumHydrogens="0" p="503.582336 573.342834">
-                        <t p="503.582336 573.342834" LabelJustification="Left">
+                    <n id="168" p="514.248535 601.129272"/>
+                    <n id="169" Element="8" NumHydrogens="0" p="503.582336 573.342896">
+                        <t p="503.582336 573.342896" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
@@ -1090,8 +1090,8 @@
             </n>
             <n id="689" NodeType="Fragment">
                 <fragment id="943">
-                    <n id="199" Element="1" p="562.750549 710.877563">
-                        <t p="562.750549 710.877563" LabelJustification="Left">
+                    <n id="199" Element="1" p="562.750610 710.877625">
+                        <t p="562.750610 710.877625" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -1133,8 +1133,8 @@
             </n>
             <n id="692" NodeType="Fragment">
                 <fragment id="955">
-                    <n id="195" Element="8" NumHydrogens="1" p="574.815430 735.025330">
-                        <t p="574.815430 735.025330" LabelJustification="Left">
+                    <n id="195" Element="8" NumHydrogens="1" p="574.815491 735.025330">
+                        <t p="574.815491 735.025330" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1147,23 +1147,23 @@
             </n>
             <n id="693" NodeType="Fragment" BondOrdering="953 962 921 957 945">
                 <fragment id="959" ConnectionOrder="960 961 963 964 965">
-                    <n id="11" Element="7" NumHydrogens="0" p="783.433105 662.934021">
-                        <t p="783.433105 662.934021" LabelJustification="Left">
+                    <n id="11" Element="7" NumHydrogens="0" p="783.433167 662.934021">
+                        <t p="783.433167 662.934021" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="175" p="746.980774 626.481689"/>
-                    <n id="178" p="775.729797 634.184998"/>
+                    <n id="175" p="746.980835 626.481689"/>
+                    <n id="178" p="775.729858 634.184937"/>
                     <n id="960" NodeType="ExternalConnectionPoint"/>
-                    <n id="179" p="725.934937 647.527405"/>
-                    <n id="180" p="762.387329 683.979858"/>
-                    <n id="181" Element="7" NumHydrogens="0" p="733.638245 676.276611">
-                        <t p="733.638245 676.276611" LabelJustification="Left">
+                    <n id="179" p="725.934998 647.527466"/>
+                    <n id="180" p="762.387390 683.979858"/>
+                    <n id="181" Element="7" NumHydrogens="0" p="733.638306 676.276550">
+                        <t p="733.638306 676.276550" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="182" Element="7" NumHydrogens="0" p="733.468567 599.962463">
-                        <t p="733.468567 599.962463" LabelJustification="Left">
+                    <n id="182" Element="7" NumHydrogens="0" p="733.468628 599.962463">
+                        <t p="733.468628 599.962463" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
@@ -1172,38 +1172,38 @@
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="184" p="704.071716 604.618408"/>
-                    <n id="185" p="672.896484 647.527405" Geometry="Tetrahedral" BondOrdering="183 189 186 5" EnhancedStereoType="Absolute"/>
-                    <n id="186" Element="8" NumHydrogens="0" p="646.377258 634.015137">
-                        <t p="646.377258 634.015137" LabelJustification="Left">
+                    <n id="184" p="704.071777 604.618408"/>
+                    <n id="185" p="672.896545 647.527405" Geometry="Tetrahedral" BondOrdering="183 189 186 5" EnhancedStereoType="Absolute"/>
+                    <n id="186" Element="8" NumHydrogens="0" p="646.377319 634.015137">
+                        <t p="646.377319 634.015137" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="187" p="625.331421 655.060974" Geometry="Tetrahedral" BondOrdering="186 188 190 5" EnhancedStereoType="Absolute"/>
-                    <n id="188" p="638.843628 681.580261" Geometry="Tetrahedral" BondOrdering="187 192 189 5" EnhancedStereoType="Absolute"/>
-                    <n id="189" p="668.240417 676.924194"/>
+                    <n id="187" p="625.331482 655.060974" Geometry="Tetrahedral" BondOrdering="186 188 190 5" EnhancedStereoType="Absolute"/>
+                    <n id="188" p="638.843689 681.580200" Geometry="Tetrahedral" BondOrdering="187 192 189 5" EnhancedStereoType="Absolute"/>
+                    <n id="189" p="668.240479 676.924255"/>
                     <n id="961" NodeType="ExternalConnectionPoint"/>
-                    <n id="190" p="595.934570 650.404907"/>
-                    <n id="191" Element="8" NumHydrogens="0" p="585.268433 622.618530">
-                        <t p="585.268433 622.618530" LabelJustification="Left">
+                    <n id="190" p="595.934631 650.404907"/>
+                    <n id="191" Element="8" NumHydrogens="0" p="585.268494 622.618530">
+                        <t p="585.268494 622.618530" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
                     <n id="963" NodeType="ExternalConnectionPoint"/>
-                    <n id="192" Element="8" NumHydrogens="0" p="625.331360 708.099426">
-                        <t p="625.331360 708.099426" LabelJustification="Left">
+                    <n id="192" Element="8" NumHydrogens="0" p="625.331421 708.099487">
+                        <t p="625.331421 708.099487" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="193" Element="15" NumHydrogens="0" p="595.608887 709.657104">
-                        <t p="595.608887 709.657104" LabelJustification="Left">
+                    <n id="193" Element="15" NumHydrogens="0" p="595.608948 709.657104">
+                        <t p="595.608948 709.657104" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="964" NodeType="ExternalConnectionPoint"/>
                     <n id="965" NodeType="ExternalConnectionPoint"/>
-                    <n id="194" Element="8" NumHydrogens="0" p="611.819153 734.618652">
-                        <t p="611.819153 734.618652" LabelJustification="Left">
+                    <n id="194" Element="8" NumHydrogens="0" p="611.819214 734.618652">
+                        <t p="611.819214 734.618652" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
@@ -1303,17 +1303,17 @@
                         </t>
                     </n>
                     <n id="197" p="667.346863 678.981689"/>
-                    <n id="200" p="696.095947 686.684998"/>
+                    <n id="200" p="696.095947 686.684937"/>
                     <n id="988" NodeType="ExternalConnectionPoint"/>
-                    <n id="201" p="646.301086 700.027405"/>
+                    <n id="201" p="646.301086 700.027466"/>
                     <n id="202" p="682.753418 736.479858"/>
                     <n id="203" Element="7" NumHydrogens="0" p="654.004395 728.776550">
                         <t p="654.004395 728.776550" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
-                    <n id="204" Element="7" NumHydrogens="0" p="653.834656 652.462463">
-                        <t p="653.834656 652.462463" LabelJustification="Left">
+                    <n id="204" Element="7" NumHydrogens="0" p="653.834656 652.462402">
+                        <t p="653.834656 652.462402" LabelJustification="Left">
                             <s font="3" size="10" face="96">N</s>
                         </t>
                     </n>
@@ -1418,8 +1418,8 @@
             </n>
             <n id="701" NodeType="Fragment">
                 <fragment id="1007">
-                    <n id="230" Element="8" NumHydrogens="1" p="281.166229 242.755997">
-                        <t p="281.166229 242.755997" LabelJustification="Left">
+                    <n id="230" Element="8" NumHydrogens="1" p="281.166199 242.755997">
+                        <t p="281.166199 242.755997" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1432,8 +1432,8 @@
             </n>
             <n id="702" NodeType="Fragment">
                 <fragment id="1011">
-                    <n id="229" Element="1" p="311.166168 242.755997">
-                        <t p="311.166168 242.755997" LabelJustification="Left">
+                    <n id="229" Element="1" p="311.166138 242.755997">
+                        <t p="311.166138 242.755997" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -1467,14 +1467,14 @@
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
-                    <n id="225" Element="15" NumHydrogens="0" p="311.166168 212.756058">
-                        <t p="311.166168 212.756058" LabelJustification="Left">
+                    <n id="225" Element="15" NumHydrogens="0" p="311.166138 212.756058">
+                        <t p="311.166138 212.756058" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="1017" NodeType="ExternalConnectionPoint"/>
-                    <n id="226" Element="15" NumHydrogens="0" p="281.166229 212.756058">
-                        <t p="281.166229 212.756058" LabelJustification="Left">
+                    <n id="226" Element="15" NumHydrogens="0" p="281.166199 212.756058">
+                        <t p="281.166199 212.756058" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
@@ -1538,8 +1538,8 @@
             </n>
             <n id="706" NodeType="Fragment">
                 <fragment id="1034">
-                    <n id="241" Element="8" NumHydrogens="1" p="360.980865 303.038116">
-                        <t p="360.980865 303.038116" LabelJustification="Left">
+                    <n id="241" Element="8" NumHydrogens="1" p="360.980896 303.038116">
+                        <t p="360.980896 303.038116" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1552,8 +1552,8 @@
             </n>
             <n id="707" NodeType="Fragment">
                 <fragment id="1038">
-                    <n id="240" Element="1" p="390.980804 303.038116">
-                        <t p="390.980804 303.038116" LabelJustification="Left">
+                    <n id="240" Element="1" p="390.980835 303.038116">
+                        <t p="390.980835 303.038116" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -1572,13 +1572,13 @@
                         </t>
                     </n>
                     <n id="1043" NodeType="ExternalConnectionPoint"/>
-                    <n id="232" Element="8" NumHydrogens="0" p="465.974701 299.024170">
-                        <t p="465.974701 299.024170" LabelJustification="Left">
+                    <n id="232" Element="8" NumHydrogens="0" p="465.974670 299.024170">
+                        <t p="465.974670 299.024170" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="234" Element="8" NumHydrogens="1" p="465.974701 247.052246">
-                        <t p="465.974701 247.052246" LabelJustification="Left">
+                    <n id="234" Element="8" NumHydrogens="1" p="465.974670 247.052246">
+                        <t p="465.974670 247.052246" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1587,14 +1587,14 @@
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
-                    <n id="236" Element="15" NumHydrogens="0" p="390.980804 273.038177">
-                        <t p="390.980804 273.038177" LabelJustification="Left">
+                    <n id="236" Element="15" NumHydrogens="0" p="390.980835 273.038177">
+                        <t p="390.980835 273.038177" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="1044" NodeType="ExternalConnectionPoint"/>
-                    <n id="237" Element="15" NumHydrogens="0" p="360.980865 273.038177">
-                        <t p="360.980865 273.038177" LabelJustification="Left">
+                    <n id="237" Element="15" NumHydrogens="0" p="360.980896 273.038177">
+                        <t p="360.980896 273.038177" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
@@ -1606,8 +1606,8 @@
                     </n>
                     <n id="1046" NodeType="ExternalConnectionPoint"/>
                     <n id="1047" NodeType="ExternalConnectionPoint"/>
-                    <n id="239" Element="8" NumHydrogens="1" p="428.744781 302.015137">
-                        <t p="428.744781 302.015137" LabelJustification="Left">
+                    <n id="239" Element="8" NumHydrogens="1" p="428.744751 302.015137">
+                        <t p="428.744751 302.015137" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1644,8 +1644,8 @@
             </n>
             <n id="710" NodeType="Fragment">
                 <fragment id="1057">
-                    <n id="276" Element="8" NumHydrogens="1" p="238.444977 426.749664">
-                        <t p="238.444977 426.749664" LabelJustification="Left">
+                    <n id="276" Element="8" NumHydrogens="1" p="238.444946 426.749664">
+                        <t p="238.444946 426.749664" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1658,8 +1658,8 @@
             </n>
             <n id="711" NodeType="Fragment">
                 <fragment id="1061">
-                    <n id="252" Element="8" NumHydrogens="1" p="285.885559 365.326721">
-                        <t p="285.885559 365.326721" LabelJustification="Left">
+                    <n id="252" Element="8" NumHydrogens="1" p="285.885529 365.326721">
+                        <t p="285.885529 365.326721" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1672,8 +1672,8 @@
             </n>
             <n id="712" NodeType="Fragment">
                 <fragment id="1065">
-                    <n id="251" Element="1" p="315.885498 365.326721">
-                        <t p="315.885498 365.326721" LabelJustification="Left">
+                    <n id="251" Element="1" p="315.885468 365.326721">
+                        <t p="315.885468 365.326721" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -1692,13 +1692,13 @@
                         </t>
                     </n>
                     <n id="1070" NodeType="ExternalConnectionPoint"/>
-                    <n id="233" Element="8" NumHydrogens="0" p="390.879333 361.312683">
-                        <t p="390.879333 361.312683" LabelJustification="Left">
+                    <n id="233" Element="8" NumHydrogens="0" p="390.879333 361.312714">
+                        <t p="390.879333 361.312714" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="245" Element="8" NumHydrogens="1" p="390.879333 309.340790">
-                        <t p="390.879333 309.340790" LabelJustification="Left">
+                    <n id="245" Element="8" NumHydrogens="1" p="390.879333 309.340820">
+                        <t p="390.879333 309.340820" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1707,14 +1707,14 @@
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
-                    <n id="247" Element="15" NumHydrogens="0" p="315.885498 335.326782">
-                        <t p="315.885498 335.326782" LabelJustification="Left">
+                    <n id="247" Element="15" NumHydrogens="0" p="315.885468 335.326782">
+                        <t p="315.885468 335.326782" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="1071" NodeType="ExternalConnectionPoint"/>
-                    <n id="248" Element="15" NumHydrogens="0" p="285.885559 335.326782">
-                        <t p="285.885559 335.326782" LabelJustification="Left">
+                    <n id="248" Element="15" NumHydrogens="0" p="285.885529 335.326782">
+                        <t p="285.885529 335.326782" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
@@ -1764,8 +1764,8 @@
             </n>
             <n id="715" NodeType="Fragment">
                 <fragment id="1084">
-                    <n id="264" Element="1" p="329.737671 418.265137">
-                        <t p="329.737671 418.265137" LabelJustification="Left">
+                    <n id="264" Element="1" p="329.737671 418.265167">
+                        <t p="329.737671 418.265167" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -1778,8 +1778,8 @@
             </n>
             <n id="716" NodeType="Fragment">
                 <fragment id="1088">
-                    <n id="263" Element="8" NumHydrogens="1" p="367.501587 419.288116">
-                        <t p="367.501587 419.288116" LabelJustification="Left">
+                    <n id="263" Element="8" NumHydrogens="1" p="367.501617 419.288147">
+                        <t p="367.501617 419.288147" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1792,8 +1792,8 @@
             </n>
             <n id="717" NodeType="Fragment">
                 <fragment id="1092">
-                    <n id="262" Element="1" p="397.501556 419.288116">
-                        <t p="397.501556 419.288116" LabelJustification="Left">
+                    <n id="262" Element="1" p="397.501587 419.288147">
+                        <t p="397.501587 419.288147" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -1812,13 +1812,13 @@
                         </t>
                     </n>
                     <n id="1097" NodeType="ExternalConnectionPoint"/>
-                    <n id="253" Element="8" NumHydrogens="0" p="472.495422 415.274170">
-                        <t p="472.495422 415.274170" LabelJustification="Left">
+                    <n id="253" Element="8" NumHydrogens="0" p="472.495392 415.274170">
+                        <t p="472.495392 415.274170" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="256" Element="8" NumHydrogens="1" p="472.495422 363.302246">
-                        <t p="472.495422 363.302246" LabelJustification="Left">
+                    <n id="256" Element="8" NumHydrogens="1" p="472.495392 363.302246">
+                        <t p="472.495392 363.302246" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1827,14 +1827,14 @@
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
-                    <n id="258" Element="15" NumHydrogens="0" p="397.501556 389.288177">
-                        <t p="397.501556 389.288177" LabelJustification="Left">
+                    <n id="258" Element="15" NumHydrogens="0" p="397.501587 389.288177">
+                        <t p="397.501587 389.288177" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="1098" NodeType="ExternalConnectionPoint"/>
-                    <n id="259" Element="15" NumHydrogens="0" p="367.501587 389.288177">
-                        <t p="367.501587 389.288177" LabelJustification="Left">
+                    <n id="259" Element="15" NumHydrogens="0" p="367.501617 389.288177">
+                        <t p="367.501617 389.288177" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
@@ -1846,8 +1846,8 @@
                     </n>
                     <n id="1100" NodeType="ExternalConnectionPoint"/>
                     <n id="1101" NodeType="ExternalConnectionPoint"/>
-                    <n id="261" Element="8" NumHydrogens="1" p="435.265503 418.265137">
-                        <t p="435.265503 418.265137" LabelJustification="Left">
+                    <n id="261" Element="8" NumHydrogens="1" p="435.265472 418.265167">
+                        <t p="435.265472 418.265167" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1884,8 +1884,8 @@
             </n>
             <n id="720" NodeType="Fragment">
                 <fragment id="1111">
-                    <n id="275" Element="1" p="256.660950 470.726562">
-                        <t p="256.660950 470.726562" LabelJustification="Left">
+                    <n id="275" Element="1" p="256.660919 470.726593">
+                        <t p="256.660919 470.726593" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -1898,8 +1898,8 @@
             </n>
             <n id="721" NodeType="Fragment">
                 <fragment id="1115">
-                    <n id="274" Element="8" NumHydrogens="1" p="294.424866 471.749542">
-                        <t p="294.424866 471.749542" LabelJustification="Left">
+                    <n id="274" Element="8" NumHydrogens="1" p="294.424866 471.749573">
+                        <t p="294.424866 471.749573" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1912,8 +1912,8 @@
             </n>
             <n id="722" NodeType="Fragment">
                 <fragment id="1119">
-                    <n id="273" Element="1" p="324.424805 471.749542">
-                        <t p="324.424805 471.749542" LabelJustification="Left">
+                    <n id="273" Element="1" p="324.424805 471.749573">
+                        <t p="324.424805 471.749573" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -1926,8 +1926,8 @@
             </n>
             <n id="723" NodeType="Fragment" BondOrdering="881 1121 1117 1113 1059">
                 <fragment id="1123" ConnectionOrder="1124 1125 1126 1127 1128">
-                    <n id="17" Element="15" NumHydrogens="0" p="384.424713 441.749603">
-                        <t p="384.424713 441.749603" LabelJustification="Left">
+                    <n id="17" Element="15" NumHydrogens="0" p="384.424683 441.749634">
+                        <t p="384.424683 441.749634" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
@@ -1942,32 +1942,32 @@
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
-                    <n id="268" Element="15" NumHydrogens="0" p="354.424774 441.749603">
-                        <t p="354.424774 441.749603" LabelJustification="Left">
+                    <n id="268" Element="15" NumHydrogens="0" p="354.424744 441.749634">
+                        <t p="354.424744 441.749634" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
-                    <n id="269" Element="15" NumHydrogens="0" p="324.424805 441.749603">
-                        <t p="324.424805 441.749603" LabelJustification="Left">
+                    <n id="269" Element="15" NumHydrogens="0" p="324.424805 441.749634">
+                        <t p="324.424805 441.749634" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="1125" NodeType="ExternalConnectionPoint"/>
-                    <n id="270" Element="15" NumHydrogens="0" p="294.424866 441.749603">
-                        <t p="294.424866 441.749603" LabelJustification="Left">
+                    <n id="270" Element="15" NumHydrogens="0" p="294.424866 441.749634">
+                        <t p="294.424866 441.749634" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="1126" NodeType="ExternalConnectionPoint"/>
-                    <n id="271" Element="15" NumHydrogens="0" p="264.424927 441.749603">
-                        <t p="264.424927 441.749603" LabelJustification="Left">
+                    <n id="271" Element="15" NumHydrogens="0" p="264.424927 441.749634">
+                        <t p="264.424927 441.749634" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="1127" NodeType="ExternalConnectionPoint"/>
                     <n id="1128" NodeType="ExternalConnectionPoint"/>
-                    <n id="272" Element="8" NumHydrogens="1" p="362.188782 470.726562">
-                        <t p="362.188782 470.726562" LabelJustification="Left">
+                    <n id="272" Element="8" NumHydrogens="1" p="362.188782 470.726593">
+                        <t p="362.188782 470.726593" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -1990,8 +1990,8 @@
             </n>
             <n id="724" NodeType="Fragment">
                 <fragment id="1134">
-                    <n id="277" Element="17" NumHydrogens="0" p="490.643585 493.275330">
-                        <t p="490.643585 493.275330" LabelJustification="Left">
+                    <n id="277" Element="17" NumHydrogens="0" p="490.643585 493.275391">
+                        <t p="490.643585 493.275391" LabelJustification="Left">
                             <s font="3" size="10" face="96">Cl</s>
                         </t>
                     </n>
@@ -2004,8 +2004,8 @@
             </n>
             <n id="725" NodeType="Fragment">
                 <fragment id="1138">
-                    <n id="309" Element="8" NumHydrogens="1" p="318.703247 584.775330">
-                        <t p="318.703247 584.775330" LabelJustification="Left">
+                    <n id="309" Element="8" NumHydrogens="1" p="318.703217 584.775330">
+                        <t p="318.703217 584.775330" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -2018,8 +2018,8 @@
             </n>
             <n id="726" NodeType="Fragment">
                 <fragment id="1142">
-                    <n id="285" Element="8" NumHydrogens="1" p="370.643799 523.275269">
-                        <t p="370.643799 523.275269" LabelJustification="Left">
+                    <n id="285" Element="8" NumHydrogens="1" p="370.643768 523.275269">
+                        <t p="370.643768 523.275269" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -2032,8 +2032,8 @@
             </n>
             <n id="727" NodeType="Fragment">
                 <fragment id="1146">
-                    <n id="284" Element="1" p="400.643738 523.275269">
-                        <t p="400.643738 523.275269" LabelJustification="Left">
+                    <n id="284" Element="1" p="400.643707 523.275269">
+                        <t p="400.643707 523.275269" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -2046,8 +2046,8 @@
             </n>
             <n id="728" NodeType="Fragment" BondOrdering="1136 1148 1144 1109 909">
                 <fragment id="1150" ConnectionOrder="1151 1152 1153 1154 1155">
-                    <n id="18" Element="15" NumHydrogens="0" p="460.643646 493.275330">
-                        <t p="460.643646 493.275330" LabelJustification="Left">
+                    <n id="18" Element="15" NumHydrogens="0" p="460.643677 493.275391">
+                        <t p="460.643677 493.275391" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
@@ -2062,25 +2062,25 @@
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
-                    <n id="279" Element="15" NumHydrogens="0" p="430.643677 493.275330">
-                        <t p="430.643677 493.275330" LabelJustification="Left">
+                    <n id="279" Element="15" NumHydrogens="0" p="430.643677 493.275391">
+                        <t p="430.643677 493.275391" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
-                    <n id="280" Element="15" NumHydrogens="0" p="400.643738 493.275330">
-                        <t p="400.643738 493.275330" LabelJustification="Left">
+                    <n id="280" Element="15" NumHydrogens="0" p="400.643707 493.275391">
+                        <t p="400.643707 493.275391" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="1152" NodeType="ExternalConnectionPoint"/>
-                    <n id="281" Element="15" NumHydrogens="0" p="370.643799 493.275330">
-                        <t p="370.643799 493.275330" LabelJustification="Left">
+                    <n id="281" Element="15" NumHydrogens="0" p="370.643768 493.275391">
+                        <t p="370.643768 493.275391" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="1153" NodeType="ExternalConnectionPoint"/>
-                    <n id="282" Element="15" NumHydrogens="0" p="340.643829 493.275330">
-                        <t p="340.643829 493.275330" LabelJustification="Left">
+                    <n id="282" Element="15" NumHydrogens="0" p="340.643829 493.275391">
+                        <t p="340.643829 493.275391" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
@@ -2124,8 +2124,8 @@
             </n>
             <n id="730" NodeType="Fragment">
                 <fragment id="1165">
-                    <n id="297" Element="1" p="263.668823 578.239380">
-                        <t p="263.668823 578.239380" LabelJustification="Left">
+                    <n id="297" Element="1" p="263.668823 578.239441">
+                        <t p="263.668823 578.239441" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -2138,8 +2138,8 @@
             </n>
             <n id="731" NodeType="Fragment">
                 <fragment id="1169">
-                    <n id="296" Element="8" NumHydrogens="1" p="301.432739 579.262390">
-                        <t p="301.432739 579.262390" LabelJustification="Left">
+                    <n id="296" Element="8" NumHydrogens="1" p="301.432739 579.262451">
+                        <t p="301.432739 579.262451" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -2152,8 +2152,8 @@
             </n>
             <n id="732" NodeType="Fragment">
                 <fragment id="1173">
-                    <n id="295" Element="1" p="331.432678 579.262390">
-                        <t p="331.432678 579.262390" LabelJustification="Left">
+                    <n id="295" Element="1" p="331.432678 579.262451">
+                        <t p="331.432678 579.262451" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -2172,13 +2172,13 @@
                         </t>
                     </n>
                     <n id="1178" NodeType="ExternalConnectionPoint"/>
-                    <n id="286" Element="8" NumHydrogens="0" p="406.426575 575.248413">
-                        <t p="406.426575 575.248413" LabelJustification="Left">
+                    <n id="286" Element="8" NumHydrogens="0" p="406.426544 575.248413">
+                        <t p="406.426544 575.248413" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="289" Element="8" NumHydrogens="1" p="406.426575 523.276489">
-                        <t p="406.426575 523.276489" LabelJustification="Left">
+                    <n id="289" Element="8" NumHydrogens="1" p="406.426544 523.276489">
+                        <t p="406.426544 523.276489" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -2199,15 +2199,15 @@
                         </t>
                     </n>
                     <n id="1180" NodeType="ExternalConnectionPoint"/>
-                    <n id="293" Element="15" NumHydrogens="0" p="271.432800 549.262512">
-                        <t p="271.432800 549.262512" LabelJustification="Left">
+                    <n id="293" Element="15" NumHydrogens="0" p="271.432770 549.262512">
+                        <t p="271.432770 549.262512" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
                     <n id="1181" NodeType="ExternalConnectionPoint"/>
                     <n id="1182" NodeType="ExternalConnectionPoint"/>
-                    <n id="294" Element="8" NumHydrogens="1" p="369.196655 578.239380">
-                        <t p="369.196655 578.239380" LabelJustification="Left">
+                    <n id="294" Element="8" NumHydrogens="1" p="369.196625 578.239441">
+                        <t p="369.196625 578.239441" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -2244,8 +2244,8 @@
             </n>
             <n id="735" NodeType="Fragment">
                 <fragment id="1192">
-                    <n id="308" Element="1" p="336.919220 628.752319">
-                        <t p="336.919220 628.752319" LabelJustification="Left">
+                    <n id="308" Element="1" p="336.919189 628.752319">
+                        <t p="336.919189 628.752319" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -2292,18 +2292,18 @@
                         </t>
                     </n>
                     <n id="1205" NodeType="ExternalConnectionPoint"/>
-                    <n id="298" Element="8" NumHydrogens="0" p="479.676941 625.761292">
-                        <t p="479.676941 625.761292" LabelJustification="Left">
+                    <n id="298" Element="8" NumHydrogens="0" p="479.676910 625.761292">
+                        <t p="479.676910 625.761292" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="300" Element="8" NumHydrogens="1" p="479.676941 573.789368">
-                        <t p="479.676941 573.789368" LabelJustification="Left">
+                    <n id="300" Element="8" NumHydrogens="1" p="479.676910 573.789368">
+                        <t p="479.676910 573.789368" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
-                    <n id="301" Element="15" NumHydrogens="0" p="434.683044 599.775330">
-                        <t p="434.683044 599.775330" LabelJustification="Left">
+                    <n id="301" Element="15" NumHydrogens="0" p="434.683014 599.775330">
+                        <t p="434.683014 599.775330" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
@@ -2326,8 +2326,8 @@
                     </n>
                     <n id="1208" NodeType="ExternalConnectionPoint"/>
                     <n id="1209" NodeType="ExternalConnectionPoint"/>
-                    <n id="305" Element="8" NumHydrogens="1" p="442.447021 628.752319">
-                        <t p="442.447021 628.752319" LabelJustification="Left">
+                    <n id="305" Element="8" NumHydrogens="1" p="442.446991 628.752319">
+                        <t p="442.446991 628.752319" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -2378,8 +2378,8 @@
             </n>
             <n id="741" NodeType="Fragment">
                 <fragment id="1223">
-                    <n id="317" Element="1" p="335.100586 681.262451">
-                        <t p="335.100586 681.262451" LabelJustification="Left">
+                    <n id="317" Element="1" p="335.100616 681.262451">
+                        <t p="335.100616 681.262451" LabelJustification="Left">
                             <s font="3" size="10" face="96">H</s>
                         </t>
                     </n>
@@ -2398,13 +2398,13 @@
                         </t>
                     </n>
                     <n id="1228" NodeType="ExternalConnectionPoint"/>
-                    <n id="299" Element="8" NumHydrogens="0" p="410.094452 677.248413">
-                        <t p="410.094452 677.248413" LabelJustification="Left">
+                    <n id="299" Element="8" NumHydrogens="0" p="410.094452 677.248474">
+                        <t p="410.094452 677.248474" LabelJustification="Left">
                             <s font="3" size="10" face="96">O</s>
                         </t>
                     </n>
-                    <n id="311" Element="8" NumHydrogens="1" p="410.094452 625.276489">
-                        <t p="410.094452 625.276489" LabelJustification="Left">
+                    <n id="311" Element="8" NumHydrogens="1" p="410.094452 625.276550">
+                        <t p="410.094452 625.276550" LabelJustification="Left">
                             <s font="3" size="10" face="96">OH</s>
                         </t>
                     </n>
@@ -2413,8 +2413,8 @@
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>
-                    <n id="313" Element="15" NumHydrogens="0" p="335.100586 651.262512">
-                        <t p="335.100586 651.262512" LabelJustification="Left">
+                    <n id="313" Element="15" NumHydrogens="0" p="335.100616 651.262512">
+                        <t p="335.100616 651.262512" LabelJustification="Left">
                             <s font="3" size="10" face="96">P</s>
                         </t>
                     </n>

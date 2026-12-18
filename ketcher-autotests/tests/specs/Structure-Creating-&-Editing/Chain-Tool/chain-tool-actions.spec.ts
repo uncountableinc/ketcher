@@ -69,7 +69,7 @@ test.describe('Chain Tool verification', () => {
       page,
       'Molfiles-V2000/chains-expected-file.mol',
     );
-    await getBondLocator(page, { bondId: 34 }).click({ force: true });
+    await getBondLocator(page, { bondId: 1 }).click({ force: true });
     await deleteByKeyboard(page);
     await takeEditorScreenshot(page);
   });

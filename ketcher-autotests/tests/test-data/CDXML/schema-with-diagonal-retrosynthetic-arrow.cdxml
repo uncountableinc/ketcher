@@ -18,15 +18,15 @@
     </colortable>
     <page HeightPages="1" WidthPages="1">
         <fragment id="4">
-            <n id="5" p="483.701752 350.700226"/>
-            <n id="6" p="509.682556 365.700226"/>
-            <n id="7" p="535.663269 350.700226"/>
-            <n id="8" p="561.644043 365.700226"/>
-            <n id="9" p="587.624817 350.700226"/>
-            <n id="10" p="613.605591 365.700226"/>
-            <n id="11" p="639.586304 350.700226"/>
-            <n id="12" Element="16" NumHydrogens="2" p="615.701782 416.100220">
-                <t p="615.701782 416.100220" LabelJustification="Left">
+            <n id="5" p="477.666901 349.575226"/>
+            <n id="6" p="503.647675 364.575226"/>
+            <n id="7" p="529.628418 349.575226"/>
+            <n id="8" p="555.609192 364.575226"/>
+            <n id="9" p="581.589966 349.575226"/>
+            <n id="10" p="607.570740 364.575226"/>
+            <n id="11" p="633.551453 349.575226"/>
+            <n id="12" Element="16" NumHydrogens="2" p="609.666870 414.975220">
+                <t p="609.666870 414.975220" LabelJustification="Left">
                     <s font="3" size="10" face="96">SH</s>
                     <s font="3" size="10" face="32">2</s>
                 </t>
@@ -39,48 +39,48 @@
             <b id="32" B="10" E="11"/>
         </fragment>
         <fragment id="13">
-            <n id="14" Element="15" NumHydrogens="3" p="503.951752 151.200211">
-                <t p="503.951752 151.200211" LabelJustification="Left">
+            <n id="14" Element="15" NumHydrogens="3" p="497.916870 150.075211">
+                <t p="497.916870 150.075211" LabelJustification="Left">
                     <s font="3" size="10" face="96">PH</s>
                     <s font="3" size="10" face="32">3</s>
                 </t>
             </n>
         </fragment>
         <fragment id="15">
-            <n id="16" Element="35" NumHydrogens="1" p="317.201752 268.200226">
-                <t p="317.201752 268.200226" LabelJustification="Left">
+            <n id="16" Element="35" NumHydrogens="1" p="311.166901 267.075226">
+                <t p="311.166901 267.075226" LabelJustification="Left">
                     <s font="3" size="10" face="96">BrH</s>
                 </t>
             </n>
         </fragment>
         <fragment id="17">
-            <n id="18" Element="7" NumHydrogens="1" p="242.413666 77.399994">
-                <t p="242.413666 77.399994" LabelJustification="Left">
+            <n id="18" Element="7" NumHydrogens="1" p="236.378784 76.275002">
+                <t p="236.378784 76.275002" LabelJustification="Left">
                     <s font="3" size="10" face="96">NH</s>
                 </t>
             </n>
-            <n id="19" Element="7" NumHydrogens="1" p="242.413666 107.400444">
-                <t p="242.413666 107.400444" LabelJustification="Left">
+            <n id="19" Element="7" NumHydrogens="1" p="236.378784 106.275436">
+                <t p="236.378784 106.275436" LabelJustification="Left">
                     <s font="3" size="10" face="96">NH</s>
                 </t>
             </n>
-            <n id="20" Element="7" NumHydrogens="1" p="268.394043 122.400658">
-                <t p="268.394043 122.400658" LabelJustification="Left">
+            <n id="20" Element="7" NumHydrogens="1" p="262.359192 121.275658">
+                <t p="262.359192 121.275658" LabelJustification="Left">
                     <s font="3" size="10" face="96">NH</s>
                 </t>
             </n>
-            <n id="21" Element="7" NumHydrogens="1" p="294.374420 107.400444">
-                <t p="294.374420 107.400444" LabelJustification="Left">
+            <n id="21" Element="7" NumHydrogens="1" p="288.339569 106.275436">
+                <t p="288.339569 106.275436" LabelJustification="Left">
                     <s font="3" size="10" face="96">NH</s>
                 </t>
             </n>
-            <n id="22" Element="7" NumHydrogens="1" p="294.374420 77.399994">
-                <t p="294.374420 77.399994" LabelJustification="Left">
+            <n id="22" Element="7" NumHydrogens="1" p="288.339569 76.275002">
+                <t p="288.339569 76.275002" LabelJustification="Left">
                     <s font="3" size="10" face="96">NH</s>
                 </t>
             </n>
-            <n id="23" Element="7" NumHydrogens="1" p="268.394043 62.399784">
-                <t p="268.394043 62.399784" LabelJustification="Left">
+            <n id="23" Element="7" NumHydrogens="1" p="262.359192 61.274780">
+                <t p="262.359192 61.274780" LabelJustification="Left">
                     <s font="3" size="10" face="96">NH</s>
                 </t>
             </n>
@@ -91,8 +91,8 @@
             <b id="37" B="21" E="22"/>
             <b id="38" B="22" E="23"/>
         </fragment>
-        <arrow id="24" BoundingBox="497.201782 317.100220 311.201752 143.100220" FillType="None" ArrowheadHead="Full" ArrowheadType="Angle" HeadSize="600" ArrowheadCenterSize="600" ArrowheadWidth="150" ArrowShaftSpacing="600" Head3D="497.201782 317.100220 0.000000" Tail3D="311.201752 143.100220 0.000000"/>
-        <graphic id="39" SupersededBy="24" GraphicType="Line" ArrowType="RetroSynthetic" HeadSize="600" BoundingBox="497.201782 317.100220 311.201752 143.100220"/>
+        <arrow id="24" BoundingBox="491.166870 315.975220 305.166901 141.975220" FillType="None" ArrowheadHead="Full" ArrowheadType="Angle" HeadSize="600" ArrowheadCenterSize="600" ArrowheadWidth="150" ArrowShaftSpacing="600" Head3D="491.166870 315.975220 0.000000" Tail3D="305.166901 141.975220 0.000000"/>
+        <graphic id="39" SupersededBy="24" GraphicType="Line" ArrowType="RetroSynthetic" HeadSize="600" BoundingBox="491.166870 315.975220 305.166901 141.975220"/>
         <scheme>
             <step ReactionStepReactants="17" ReactionStepProducts="4" ReactionStepObjectsAboveArrow="13 15" ReactionStepArrows="39"/>
         </scheme>

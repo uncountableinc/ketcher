@@ -66,7 +66,7 @@ test.describe('Attachment Point Tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).selectRGroupTool(RGroupType.AttachmentPoint);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -80,7 +80,7 @@ test.describe('Attachment Point Tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).selectRGroupTool(RGroupType.AttachmentPoint);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await AttachmentPointsDialog(
@@ -101,17 +101,17 @@ test.describe('Attachment Point Tool', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 9 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 2 }),
       { primary: true },
     );
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { secondary: true },
     );
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 11 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 4 }),
       { primary: true, secondary: true },
     );
     await takeEditorScreenshot(page);
@@ -126,17 +126,17 @@ test.describe('Attachment Point Tool', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 9 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 2 }),
       { primary: true },
     );
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { secondary: true },
     );
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 11 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 4 }),
       { primary: true, secondary: true },
     );
 
@@ -158,7 +158,7 @@ test.describe('Attachment Point Tool', () => {
     */
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).selectRGroupTool(RGroupType.AttachmentPoint);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await AttachmentPointsDialog(
@@ -168,7 +168,7 @@ test.describe('Attachment Point Tool', () => {
 
     await takeEditorScreenshot(page);
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await AttachmentPointsDialog(
@@ -205,21 +205,21 @@ test.describe('Attachment Point Tool', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true },
     );
     await takeEditorScreenshot(page);
 
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: false, secondary: true },
     );
     await takeEditorScreenshot(page);
 
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true, secondary: false },
     );
     await takeEditorScreenshot(page);
@@ -233,19 +233,19 @@ test.describe('Attachment Point Tool', () => {
     await openFileAndAddToCanvas(page, 'KET/chain-with-attachment-points.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 2 }),
       { primary: false },
     );
 
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 11 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { secondary: false },
     );
 
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 13 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 5 }),
       { primary: false, secondary: false },
     );
     await takeEditorScreenshot(page);
@@ -260,17 +260,17 @@ test.describe('Attachment Point Tool', () => {
 
     await openFileAndAddToCanvas(page, 'KET/chain-with-attachment-points.ket');
     await atomToolbar.clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).click({
       force: true,
     });
 
     await atomToolbar.clickAtom(Atom.Oxygen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 11 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
 
     await atomToolbar.clickAtom(Atom.Sulfur);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -288,17 +288,17 @@ test.describe('Attachment Point Tool', () => {
       PeriodicTableElement.Pu,
     ]);
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).click({
       force: true,
     });
 
     await RightToolbar(page).anyAtom();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 11 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
 
     await selectExtendedTableElement(page, ExtendedTableButton.G);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -313,19 +313,19 @@ test.describe('Attachment Point Tool', () => {
     await openFileAndAddToCanvas(page, 'KET/reaction-with-arrow-and-plus.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 20 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 4 }),
       { primary: true },
     );
 
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 18 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 2 }),
       { secondary: true },
     );
 
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 22 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 6 }),
       { primary: true, secondary: true },
     );
     await takeEditorScreenshot(page);
@@ -751,13 +751,13 @@ test.describe('Attachment Point Tool', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true },
     );
     await takeEditorScreenshot(page);
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: false, secondary: true },
     );
     await takeEditorScreenshot(page);
@@ -772,13 +772,13 @@ test.describe('Attachment Point Tool', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { secondary: true },
     );
     await takeEditorScreenshot(page);
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true, secondary: false },
     );
     await takeEditorScreenshot(page);
@@ -793,13 +793,13 @@ test.describe('Attachment Point Tool', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true, secondary: true },
     );
     await takeEditorScreenshot(page);
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: false, secondary: false },
     );
     await takeEditorScreenshot(page);

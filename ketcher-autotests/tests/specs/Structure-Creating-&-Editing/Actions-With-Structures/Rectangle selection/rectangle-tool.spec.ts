@@ -83,7 +83,7 @@ test.describe('Rectangle selection tool', () => {
       SelectionToolType.Rectangle,
     );
     const point = await selectObjects(page, objectSelection, objectSelection);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 19 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await dragMouseTo(page, point.x + xDelta, point.y - yDelta);
@@ -131,7 +131,7 @@ test.describe('Rectangle selection tool', () => {
       selectionCoords.x,
       selectionCoords.y,
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 37 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
       force: true,
     });
     await dragMouseTo(
@@ -167,9 +167,9 @@ test.describe('Rectangle selection tool', () => {
     await CommonLeftToolbar(page).areaSelectionTool(
       SelectionToolType.Rectangle,
     );
-    await getBondLocator(page, { bondId: 21 }).click({ force: true });
+    await getBondLocator(page, { bondId: 5 }).click({ force: true });
 
-    const bondLocator = getBondLocator(page, { bondId: 29 });
+    const bondLocator = getBondLocator(page, { bondId: 13 });
     const box = await bondLocator.boundingBox();
     if (!box) throw new Error('Bond bounding box not found');
 
@@ -189,7 +189,7 @@ test.describe('Rectangle selection tool', () => {
     );
     await selectReactionLeftPart(page);
     await deleteByKeyboard(page);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 41 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 19 }).click({
       force: true,
     });
     await deleteByKeyboard(page);

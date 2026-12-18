@@ -2,354 +2,354 @@
 <cml>
     <molecule>
         <atomArray>
-            <atom id="a0" elementType="N" x2="19.2414" y2="-2.41553"/>
-            <atom id="a1" elementType="N" x2="17.1915" y2="-4.80677"/>
-            <atom id="a2" elementType="N" x2="21.2455" y2="-4.78177"/>
-            <atom id="a3" elementType="N" x2="15.0219" y2="-6.98924"/>
-            <atom id="a4" elementType="N" x2="19.2254" y2="-6.98816"/>
-            <atom id="a5" elementType="N" x2="17.4755" y2="-9.0044"/>
-            <atom id="a6" elementType="N" x2="21.3544" y2="-8.9544"/>
-            <atom id="a7" elementType="N" x2="15.1362" y2="-11.0392"/>
-            <atom id="a8" elementType="N" x2="19.2147" y2="-11.0382"/>
-            <atom id="a9" elementType="N" x2="17.6898" y2="-13.2544"/>
-            <atom id="a10" elementType="N" x2="21.5188" y2="-13.2544"/>
-            <atom id="a12" elementType="N" x2="15.0629" y2="-2.39161"/>
-            <atom id="a13" elementType="C" x2="13.8478" y2="-1.17653"/>
-            <atom id="a14" elementType="C" x2="14.8061" y2="-1.43331"/>
-            <atom id="a15" elementType="C" x2="13.1463" y2="-1.87806"/>
-            <atom id="a16" elementType="C" x2="14.3614" y2="-3.09314"/>
-            <atom id="a17" elementType="N" x2="13.4031" y2="-2.83636"/>
-            <atom id="a18" elementType="N" x2="13.3974" y2="-0.292556"/>
-            <atom id="a19" elementType="N" x2="12.2623" y2="-1.42765"/>
-            <atom id="a20" elementType="C" x2="12.4175" y2="-0.447755"/>
-            <atom id="a21" elementType="C" x2="11.3784" y2="-1.87806">
+            <atom id="a0" elementType="N" x2="27.8083" y2="-6.05801"/>
+            <atom id="a1" elementType="N" x2="25.7584" y2="-8.44925"/>
+            <atom id="a2" elementType="N" x2="29.8123" y2="-8.42425"/>
+            <atom id="a3" elementType="N" x2="23.5887" y2="-10.6317"/>
+            <atom id="a4" elementType="N" x2="27.7922" y2="-10.6306"/>
+            <atom id="a5" elementType="N" x2="26.0423" y2="-12.6469"/>
+            <atom id="a6" elementType="N" x2="29.9213" y2="-12.5969"/>
+            <atom id="a7" elementType="N" x2="23.703" y2="-14.6817"/>
+            <atom id="a8" elementType="N" x2="27.7816" y2="-14.6806"/>
+            <atom id="a9" elementType="N" x2="26.2567" y2="-16.8969"/>
+            <atom id="a10" elementType="N" x2="30.0856" y2="-16.8969"/>
+            <atom id="a12" elementType="N" x2="23.6298" y2="-6.03409"/>
+            <atom id="a13" elementType="C" x2="22.4147" y2="-4.81901"/>
+            <atom id="a14" elementType="C" x2="23.373" y2="-5.07579"/>
+            <atom id="a15" elementType="C" x2="21.7132" y2="-5.52054"/>
+            <atom id="a16" elementType="C" x2="22.9282" y2="-6.73562"/>
+            <atom id="a17" elementType="N" x2="21.9699" y2="-6.47884"/>
+            <atom id="a18" elementType="N" x2="21.9643" y2="-3.93504"/>
+            <atom id="a19" elementType="N" x2="20.8292" y2="-5.07013"/>
+            <atom id="a20" elementType="C" x2="20.9844" y2="-4.09024"/>
+            <atom id="a21" elementType="C" x2="19.9452" y2="-5.52054">
                 <atomParity atomRefs4="a19 a25 a22 a21">1</atomParity>
             </atom>
-            <atom id="a22" elementType="O" x2="10.4944" y2="-1.42765"/>
-            <atom id="a23" elementType="C" x2="9.79285" y2="-2.12917">
+            <atom id="a22" elementType="O" x2="19.0612" y2="-5.07013"/>
+            <atom id="a23" elementType="C" x2="18.3597" y2="-5.77165">
                 <atomParity atomRefs4="a22 a24 a26 a23">1</atomParity>
             </atom>
-            <atom id="a24" elementType="C" x2="10.2433" y2="-3.01315">
+            <atom id="a24" elementType="C" x2="18.8101" y2="-6.65563">
                 <atomParity atomRefs4="a23 a28 a25 a24">1</atomParity>
             </atom>
-            <atom id="a25" elementType="C" x2="11.2232" y2="-2.85795"/>
-            <atom id="a26" elementType="C" x2="8.81296" y2="-1.97397"/>
-            <atom id="a27" elementType="O" x2="8.45742" y2="-1.04776"/>
-            <atom id="a28" elementType="O" x2="9.79285" y2="-3.89712"/>
-            <atom id="a29" elementType="P" x2="8.8021" y2="-3.94905"/>
-            <atom id="a30" elementType="O" x2="9.34245" y2="-4.7811"/>
-            <atom id="a31" elementType="O" x2="8.10899" y2="-4.79465"/>
-            <atom id="a32" elementType="N" x2="15.5077" y2="-0.731781"/>
-            <atom id="a33" elementType="N" x2="14.6182" y2="-4.05144"/>
-            <atom id="a34" elementType="C" x2="18.0263" y2="-1.20045"/>
-            <atom id="a35" elementType="H" x2="7.70683" y2="-3.98973"/>
-            <atom id="a36" elementType="C" x2="18.9846" y2="-1.45723"/>
-            <atom id="a37" elementType="C" x2="17.3248" y2="-1.90198"/>
-            <atom id="a38" elementType="C" x2="18.5399" y2="-3.11705"/>
-            <atom id="a39" elementType="N" x2="17.5816" y2="-2.86028"/>
-            <atom id="a40" elementType="N" x2="17.5759" y2="-0.316474"/>
-            <atom id="a41" elementType="N" x2="16.4408" y2="-1.45157"/>
-            <atom id="a42" elementType="C" x2="16.596" y2="-0.471673"/>
-            <atom id="a43" elementType="C" x2="15.5569" y2="-1.90197">
+            <atom id="a25" elementType="C" x2="19.79" y2="-6.50043"/>
+            <atom id="a26" elementType="C" x2="17.3798" y2="-5.61645"/>
+            <atom id="a27" elementType="O" x2="17.0243" y2="-4.69024"/>
+            <atom id="a28" elementType="O" x2="18.3597" y2="-7.5396"/>
+            <atom id="a29" elementType="P" x2="17.369" y2="-7.59153"/>
+            <atom id="a30" elementType="O" x2="17.9093" y2="-8.42358"/>
+            <atom id="a31" elementType="O" x2="16.6758" y2="-8.43714"/>
+            <atom id="a32" elementType="N" x2="24.0745" y2="-4.37426"/>
+            <atom id="a33" elementType="N" x2="23.185" y2="-7.69392"/>
+            <atom id="a34" elementType="C" x2="26.5932" y2="-4.84293"/>
+            <atom id="a35" elementType="H" x2="16.2737" y2="-7.63221"/>
+            <atom id="a36" elementType="C" x2="27.5515" y2="-5.09971"/>
+            <atom id="a37" elementType="C" x2="25.8917" y2="-5.54446"/>
+            <atom id="a38" elementType="C" x2="27.1068" y2="-6.75954"/>
+            <atom id="a39" elementType="N" x2="26.1485" y2="-6.50276"/>
+            <atom id="a40" elementType="N" x2="26.1428" y2="-3.95896"/>
+            <atom id="a41" elementType="N" x2="25.0077" y2="-5.09405"/>
+            <atom id="a42" elementType="C" x2="25.1629" y2="-4.11415"/>
+            <atom id="a43" elementType="C" x2="24.1237" y2="-5.54446">
                 <atomParity atomRefs4="a41 a47 a44 a43">1</atomParity>
             </atom>
-            <atom id="a44" elementType="O" x2="14.6729" y2="-1.45157"/>
-            <atom id="a45" elementType="C" x2="13.9714" y2="-2.15309">
+            <atom id="a44" elementType="O" x2="23.2398" y2="-5.09405"/>
+            <atom id="a45" elementType="C" x2="22.5382" y2="-5.79557">
                 <atomParity atomRefs4="a44 a46 a48 a45">1</atomParity>
             </atom>
-            <atom id="a46" elementType="C" x2="14.4218" y2="-3.03707">
+            <atom id="a46" elementType="C" x2="22.9886" y2="-6.67955">
                 <atomParity atomRefs4="a45 a50 a47 a46">1</atomParity>
             </atom>
-            <atom id="a47" elementType="C" x2="15.4017" y2="-2.88187"/>
-            <atom id="a48" elementType="C" x2="12.9915" y2="-1.99789"/>
-            <atom id="a49" elementType="O" x2="12.6359" y2="-1.07168"/>
-            <atom id="a50" elementType="O" x2="13.9714" y2="-3.92104"/>
-            <atom id="a51" elementType="P" x2="12.9806" y2="-3.97296"/>
-            <atom id="a52" elementType="O" x2="13.521" y2="-4.80502"/>
-            <atom id="a53" elementType="O" x2="12.2875" y2="-4.81857"/>
-            <atom id="a54" elementType="N" x2="19.6862" y2="-0.755699"/>
-            <atom id="a55" elementType="N" x2="18.7967" y2="-4.07536"/>
-            <atom id="a56" elementType="C" x2="15.9764" y2="-3.59169"/>
-            <atom id="a57" elementType="H" x2="11.8853" y2="-4.01365"/>
-            <atom id="a58" elementType="C" x2="16.9347" y2="-3.84846"/>
-            <atom id="a59" elementType="C" x2="15.2749" y2="-4.29321"/>
-            <atom id="a60" elementType="C" x2="16.49" y2="-5.50829"/>
-            <atom id="a61" elementType="N" x2="15.5317" y2="-5.25152"/>
-            <atom id="a62" elementType="N" x2="15.526" y2="-2.70771"/>
-            <atom id="a63" elementType="N" x2="14.3909" y2="-3.84281"/>
-            <atom id="a64" elementType="C" x2="14.5461" y2="-2.86291"/>
-            <atom id="a65" elementType="C" x2="13.507" y2="-4.29321">
+            <atom id="a47" elementType="C" x2="23.9685" y2="-6.52435"/>
+            <atom id="a48" elementType="C" x2="21.5583" y2="-5.64037"/>
+            <atom id="a49" elementType="O" x2="21.2028" y2="-4.71416"/>
+            <atom id="a50" elementType="O" x2="22.5382" y2="-7.56352"/>
+            <atom id="a51" elementType="P" x2="21.5475" y2="-7.61545"/>
+            <atom id="a52" elementType="O" x2="22.0878" y2="-8.4475"/>
+            <atom id="a53" elementType="O" x2="20.8544" y2="-8.46105"/>
+            <atom id="a54" elementType="N" x2="28.253" y2="-4.39818"/>
+            <atom id="a55" elementType="N" x2="27.3635" y2="-7.71784"/>
+            <atom id="a56" elementType="C" x2="24.5433" y2="-7.23417"/>
+            <atom id="a57" elementType="H" x2="20.4522" y2="-7.65613"/>
+            <atom id="a58" elementType="C" x2="25.5016" y2="-7.49094"/>
+            <atom id="a59" elementType="C" x2="23.8418" y2="-7.93569"/>
+            <atom id="a60" elementType="C" x2="25.0569" y2="-9.15077"/>
+            <atom id="a61" elementType="N" x2="24.0986" y2="-8.894"/>
+            <atom id="a62" elementType="N" x2="24.0929" y2="-6.35019"/>
+            <atom id="a63" elementType="N" x2="22.9578" y2="-7.48529"/>
+            <atom id="a64" elementType="C" x2="23.113" y2="-6.50539"/>
+            <atom id="a65" elementType="C" x2="22.0738" y2="-7.93569">
                 <atomParity atomRefs4="a63 a69 a66 a65">1</atomParity>
             </atom>
-            <atom id="a66" elementType="O" x2="12.623" y2="-3.8428"/>
-            <atom id="a67" elementType="C" x2="11.9215" y2="-4.54433">
+            <atom id="a66" elementType="O" x2="21.1899" y2="-7.48528"/>
+            <atom id="a67" elementType="C" x2="20.4883" y2="-8.18681">
                 <atomParity atomRefs4="a66 a68 a70 a67">1</atomParity>
             </atom>
-            <atom id="a68" elementType="C" x2="12.3719" y2="-5.42831">
+            <atom id="a68" elementType="C" x2="20.9387" y2="-9.07079">
                 <atomParity atomRefs4="a67 a72 a69 a68">1</atomParity>
             </atom>
-            <atom id="a69" elementType="C" x2="13.3518" y2="-5.27311"/>
-            <atom id="a70" elementType="C" x2="10.9416" y2="-4.38913"/>
-            <atom id="a71" elementType="O" x2="10.586" y2="-3.46292"/>
-            <atom id="a72" elementType="O" x2="11.9215" y2="-6.31228"/>
-            <atom id="a73" elementType="P" x2="10.9307" y2="-6.3642"/>
-            <atom id="a74" elementType="O" x2="11.4711" y2="-7.19625"/>
-            <atom id="a75" elementType="O" x2="10.2376" y2="-7.20981"/>
-            <atom id="a76" elementType="N" x2="17.6363" y2="-3.14694"/>
-            <atom id="a77" elementType="N" x2="16.7468" y2="-6.4666"/>
-            <atom id="a78" elementType="C" x2="20.0304" y2="-3.56669"/>
-            <atom id="a79" elementType="H" x2="9.83544" y2="-6.40488"/>
-            <atom id="a80" elementType="C" x2="20.9887" y2="-3.82346"/>
-            <atom id="a81" elementType="C" x2="19.3289" y2="-4.26821"/>
-            <atom id="a82" elementType="C" x2="20.544" y2="-5.48329"/>
-            <atom id="a83" elementType="N" x2="19.5857" y2="-5.22652"/>
-            <atom id="a84" elementType="N" x2="19.58" y2="-2.68271"/>
-            <atom id="a85" elementType="N" x2="18.4449" y2="-3.81781"/>
-            <atom id="a86" elementType="C" x2="18.6001" y2="-2.83791"/>
-            <atom id="a87" elementType="C" x2="17.5609" y2="-4.26821">
+            <atom id="a69" elementType="C" x2="21.9186" y2="-8.91559"/>
+            <atom id="a70" elementType="C" x2="19.5084" y2="-8.03161"/>
+            <atom id="a71" elementType="O" x2="19.1529" y2="-7.1054"/>
+            <atom id="a72" elementType="O" x2="20.4883" y2="-9.95476"/>
+            <atom id="a73" elementType="P" x2="19.4976" y2="-10.0067"/>
+            <atom id="a74" elementType="O" x2="20.0379" y2="-10.8387"/>
+            <atom id="a75" elementType="O" x2="18.8045" y2="-10.8523"/>
+            <atom id="a76" elementType="N" x2="26.2031" y2="-6.78942"/>
+            <atom id="a77" elementType="N" x2="25.3136" y2="-10.1091"/>
+            <atom id="a78" elementType="C" x2="28.5973" y2="-7.20917"/>
+            <atom id="a79" elementType="H" x2="18.4023" y2="-10.0474"/>
+            <atom id="a80" elementType="C" x2="29.5556" y2="-7.46594"/>
+            <atom id="a81" elementType="C" x2="27.8957" y2="-7.91069"/>
+            <atom id="a82" elementType="C" x2="29.1108" y2="-9.12577"/>
+            <atom id="a83" elementType="N" x2="28.1525" y2="-8.869"/>
+            <atom id="a84" elementType="N" x2="28.1469" y2="-6.32519"/>
+            <atom id="a85" elementType="N" x2="27.0118" y2="-7.46029"/>
+            <atom id="a86" elementType="C" x2="27.167" y2="-6.48039"/>
+            <atom id="a87" elementType="C" x2="26.1278" y2="-7.91069">
                 <atomParity atomRefs4="a85 a91 a88 a87">1</atomParity>
             </atom>
-            <atom id="a88" elementType="O" x2="16.677" y2="-3.8178"/>
-            <atom id="a89" elementType="C" x2="15.9754" y2="-4.51933">
+            <atom id="a88" elementType="O" x2="25.2438" y2="-7.46028"/>
+            <atom id="a89" elementType="C" x2="24.5423" y2="-8.16181">
                 <atomParity atomRefs4="a88 a90 a92 a89">1</atomParity>
             </atom>
-            <atom id="a90" elementType="C" x2="16.4258" y2="-5.40331">
+            <atom id="a90" elementType="C" x2="24.9927" y2="-9.04579">
                 <atomParity atomRefs4="a89 a94 a91 a90">1</atomParity>
             </atom>
-            <atom id="a91" elementType="C" x2="17.4057" y2="-5.24811"/>
-            <atom id="a92" elementType="C" x2="14.9955" y2="-4.36413"/>
-            <atom id="a93" elementType="O" x2="14.64" y2="-3.43792"/>
-            <atom id="a94" elementType="O" x2="15.9754" y2="-6.28728"/>
-            <atom id="a95" elementType="P" x2="14.9847" y2="-6.3392"/>
-            <atom id="a96" elementType="O" x2="15.525" y2="-7.17125"/>
-            <atom id="a97" elementType="O" x2="14.2916" y2="-7.18481"/>
-            <atom id="a98" elementType="N" x2="21.6902" y2="-3.12194"/>
-            <atom id="a99" elementType="N" x2="20.8007" y2="-6.4416"/>
-            <atom id="a100" elementType="H" x2="13.6601" y2="-3.28272"/>
-            <atom id="a101" elementType="C" x2="13.8068" y2="-5.77416"/>
-            <atom id="a102" elementType="C" x2="14.7651" y2="-6.03094"/>
-            <atom id="a103" elementType="C" x2="13.1053" y2="-6.47569"/>
-            <atom id="a104" elementType="C" x2="14.3203" y2="-7.69077"/>
-            <atom id="a105" elementType="N" x2="13.362" y2="-7.43399"/>
-            <atom id="a106" elementType="N" x2="13.3564" y2="-4.89019"/>
-            <atom id="a107" elementType="N" x2="12.2213" y2="-6.02528"/>
-            <atom id="a108" elementType="C" x2="12.3765" y2="-5.04539"/>
-            <atom id="a109" elementType="C" x2="11.3373" y2="-6.47569">
+            <atom id="a91" elementType="C" x2="25.9726" y2="-8.89059"/>
+            <atom id="a92" elementType="C" x2="23.5624" y2="-8.00661"/>
+            <atom id="a93" elementType="O" x2="23.2069" y2="-7.0804"/>
+            <atom id="a94" elementType="O" x2="24.5423" y2="-9.92976"/>
+            <atom id="a95" elementType="P" x2="23.5515" y2="-9.98168"/>
+            <atom id="a96" elementType="O" x2="24.0919" y2="-10.8137"/>
+            <atom id="a97" elementType="O" x2="22.8584" y2="-10.8273"/>
+            <atom id="a98" elementType="N" x2="30.2571" y2="-6.76442"/>
+            <atom id="a99" elementType="N" x2="29.3676" y2="-10.0841"/>
+            <atom id="a100" elementType="H" x2="22.227" y2="-6.9252"/>
+            <atom id="a101" elementType="C" x2="22.3737" y2="-9.41665"/>
+            <atom id="a102" elementType="C" x2="23.332" y2="-9.67342"/>
+            <atom id="a103" elementType="C" x2="21.6721" y2="-10.1182"/>
+            <atom id="a104" elementType="C" x2="22.8872" y2="-11.3333"/>
+            <atom id="a105" elementType="N" x2="21.9289" y2="-11.0765"/>
+            <atom id="a106" elementType="N" x2="21.9232" y2="-8.53267"/>
+            <atom id="a107" elementType="N" x2="20.7882" y2="-9.66776"/>
+            <atom id="a108" elementType="C" x2="20.9434" y2="-8.68787"/>
+            <atom id="a109" elementType="C" x2="19.9042" y2="-10.1182">
                 <atomParity atomRefs4="a107 a113 a110 a109">1</atomParity>
             </atom>
-            <atom id="a110" elementType="O" x2="10.4533" y2="-6.02528"/>
-            <atom id="a111" elementType="C" x2="9.75182" y2="-6.72681">
+            <atom id="a110" elementType="O" x2="19.0202" y2="-9.66776"/>
+            <atom id="a111" elementType="C" x2="18.3187" y2="-10.3693">
                 <atomParity atomRefs4="a110 a112 a114 a111">1</atomParity>
             </atom>
-            <atom id="a112" elementType="C" x2="10.2022" y2="-7.61078">
+            <atom id="a112" elementType="C" x2="18.7691" y2="-11.2533">
                 <atomParity atomRefs4="a111 a116 a113 a112">1</atomParity>
             </atom>
-            <atom id="a113" elementType="C" x2="11.1821" y2="-7.45558"/>
-            <atom id="a114" elementType="C" x2="8.77192" y2="-6.57161"/>
-            <atom id="a115" elementType="O" x2="8.41638" y2="-5.64539"/>
-            <atom id="a116" elementType="O" x2="9.75181" y2="-8.49476"/>
-            <atom id="a117" elementType="P" x2="8.76107" y2="-8.54668"/>
-            <atom id="a118" elementType="O" x2="9.30141" y2="-9.37873"/>
-            <atom id="a119" elementType="O" x2="8.06795" y2="-9.39229"/>
-            <atom id="a120" elementType="N" x2="15.4666" y2="-5.32941"/>
-            <atom id="a121" elementType="N" x2="14.5771" y2="-8.64907"/>
-            <atom id="a122" elementType="C" x2="18.0103" y2="-5.77308"/>
-            <atom id="a123" elementType="H" x2="7.66579" y2="-8.58736"/>
-            <atom id="a124" elementType="C" x2="18.9686" y2="-6.02986"/>
-            <atom id="a125" elementType="C" x2="17.3088" y2="-6.47461"/>
-            <atom id="a126" elementType="C" x2="18.5239" y2="-7.68969"/>
-            <atom id="a127" elementType="N" x2="17.5656" y2="-7.43291"/>
-            <atom id="a128" elementType="N" x2="17.5599" y2="-4.88911"/>
-            <atom id="a129" elementType="N" x2="16.4248" y2="-6.0242"/>
-            <atom id="a130" elementType="C" x2="16.58" y2="-5.04431"/>
-            <atom id="a131" elementType="C" x2="15.5408" y2="-6.47461">
+            <atom id="a113" elementType="C" x2="19.749" y2="-11.0981"/>
+            <atom id="a114" elementType="C" x2="17.3388" y2="-10.2141"/>
+            <atom id="a115" elementType="O" x2="16.9832" y2="-9.28787"/>
+            <atom id="a116" elementType="O" x2="18.3187" y2="-12.1372"/>
+            <atom id="a117" elementType="P" x2="17.3279" y2="-12.1892"/>
+            <atom id="a118" elementType="O" x2="17.8683" y2="-13.0212"/>
+            <atom id="a119" elementType="O" x2="16.6348" y2="-13.0348"/>
+            <atom id="a120" elementType="N" x2="24.0335" y2="-8.9719"/>
+            <atom id="a121" elementType="N" x2="23.144" y2="-12.2916"/>
+            <atom id="a122" elementType="C" x2="26.5772" y2="-9.41556"/>
+            <atom id="a123" elementType="H" x2="16.2326" y2="-12.2298"/>
+            <atom id="a124" elementType="C" x2="27.5355" y2="-9.67234"/>
+            <atom id="a125" elementType="C" x2="25.8756" y2="-10.1171"/>
+            <atom id="a126" elementType="C" x2="27.0907" y2="-11.3322"/>
+            <atom id="a127" elementType="N" x2="26.1324" y2="-11.0754"/>
+            <atom id="a128" elementType="N" x2="26.1268" y2="-8.53159"/>
+            <atom id="a129" elementType="N" x2="24.9917" y2="-9.66668"/>
+            <atom id="a130" elementType="C" x2="25.1469" y2="-8.68679"/>
+            <atom id="a131" elementType="C" x2="24.1077" y2="-10.1171">
                 <atomParity atomRefs4="a129 a135 a132 a131">1</atomParity>
             </atom>
-            <atom id="a132" elementType="O" x2="14.6569" y2="-6.0242"/>
-            <atom id="a133" elementType="C" x2="13.9553" y2="-6.72573">
+            <atom id="a132" elementType="O" x2="23.2237" y2="-9.66668"/>
+            <atom id="a133" elementType="C" x2="22.5222" y2="-10.3682">
                 <atomParity atomRefs4="a132 a134 a136 a133">1</atomParity>
             </atom>
-            <atom id="a134" elementType="C" x2="14.4057" y2="-7.6097">
+            <atom id="a134" elementType="C" x2="22.9726" y2="-11.2522">
                 <atomParity atomRefs4="a133 a138 a135 a134">1</atomParity>
             </atom>
-            <atom id="a135" elementType="C" x2="15.3856" y2="-7.4545"/>
-            <atom id="a136" elementType="C" x2="12.9754" y2="-6.57052"/>
-            <atom id="a137" elementType="O" x2="12.6199" y2="-5.64431"/>
-            <atom id="a138" elementType="O" x2="13.9553" y2="-8.49367"/>
-            <atom id="a139" elementType="P" x2="12.9646" y2="-8.5456"/>
-            <atom id="a140" elementType="O" x2="13.5049" y2="-9.37765"/>
-            <atom id="a141" elementType="O" x2="12.2715" y2="-9.39121"/>
-            <atom id="a142" elementType="N" x2="19.6701" y2="-5.32833"/>
-            <atom id="a143" elementType="C" x2="16.2604" y2="-7.78932"/>
-            <atom id="a144" elementType="H" x2="11.64" y2="-5.48911"/>
-            <atom id="a145" elementType="H" x2="11.8693" y2="-8.58628"/>
-            <atom id="a146" elementType="C" x2="17.2187" y2="-8.0461"/>
-            <atom id="a147" elementType="C" x2="15.5589" y2="-8.49085"/>
-            <atom id="a148" elementType="C" x2="16.774" y2="-9.70593"/>
-            <atom id="a149" elementType="N" x2="15.8157" y2="-9.44915"/>
-            <atom id="a150" elementType="N" x2="15.81" y2="-6.90535"/>
-            <atom id="a151" elementType="N" x2="14.6749" y2="-8.04044"/>
-            <atom id="a152" elementType="C" x2="14.8301" y2="-7.06054"/>
-            <atom id="a153" elementType="C" x2="13.7909" y2="-8.49085">
+            <atom id="a135" elementType="C" x2="23.9525" y2="-11.097"/>
+            <atom id="a136" elementType="C" x2="21.5423" y2="-10.213"/>
+            <atom id="a137" elementType="O" x2="21.1868" y2="-9.28679"/>
+            <atom id="a138" elementType="O" x2="22.5222" y2="-12.1362"/>
+            <atom id="a139" elementType="P" x2="21.5314" y2="-12.1881"/>
+            <atom id="a140" elementType="O" x2="22.0718" y2="-13.0201"/>
+            <atom id="a141" elementType="O" x2="20.8383" y2="-13.0337"/>
+            <atom id="a142" elementType="N" x2="28.237" y2="-8.97081"/>
+            <atom id="a143" elementType="C" x2="24.8273" y2="-11.4318"/>
+            <atom id="a144" elementType="H" x2="20.2069" y2="-9.13159"/>
+            <atom id="a145" elementType="H" x2="20.4362" y2="-12.2288"/>
+            <atom id="a146" elementType="C" x2="25.7856" y2="-11.6886"/>
+            <atom id="a147" elementType="C" x2="24.1257" y2="-12.1333"/>
+            <atom id="a148" elementType="C" x2="25.3408" y2="-13.3484"/>
+            <atom id="a149" elementType="N" x2="24.3825" y2="-13.0916"/>
+            <atom id="a150" elementType="N" x2="24.3769" y2="-10.5478"/>
+            <atom id="a151" elementType="N" x2="23.2418" y2="-11.6829"/>
+            <atom id="a152" elementType="C" x2="23.397" y2="-10.703"/>
+            <atom id="a153" elementType="C" x2="22.3578" y2="-12.1333">
                 <atomParity atomRefs4="a151 a157 a154 a153">1</atomParity>
             </atom>
-            <atom id="a154" elementType="O" x2="12.907" y2="-8.04044"/>
-            <atom id="a155" elementType="C" x2="12.2054" y2="-8.74196">
+            <atom id="a154" elementType="O" x2="21.4738" y2="-11.6829"/>
+            <atom id="a155" elementType="C" x2="20.7723" y2="-12.3844">
                 <atomParity atomRefs4="a154 a156 a158 a155">1</atomParity>
             </atom>
-            <atom id="a156" elementType="C" x2="12.6558" y2="-9.62594">
+            <atom id="a156" elementType="C" x2="21.2227" y2="-13.2684">
                 <atomParity atomRefs4="a155 a160 a157 a156">1</atomParity>
             </atom>
-            <atom id="a157" elementType="C" x2="13.6357" y2="-9.47074"/>
-            <atom id="a158" elementType="C" x2="11.2255" y2="-8.58676"/>
-            <atom id="a159" elementType="O" x2="10.87" y2="-7.66055"/>
-            <atom id="a160" elementType="O" x2="12.2054" y2="-10.5099"/>
-            <atom id="a161" elementType="P" x2="11.2147" y2="-10.5618"/>
-            <atom id="a162" elementType="O" x2="11.755" y2="-11.3939"/>
-            <atom id="a163" elementType="O" x2="10.5216" y2="-11.4074"/>
-            <atom id="a164" elementType="N" x2="17.9202" y2="-7.34457"/>
-            <atom id="a165" elementType="N" x2="17.0307" y2="-10.6642"/>
-            <atom id="a166" elementType="H" x2="9.89011" y2="-7.50535"/>
-            <atom id="a167" elementType="C" x2="20.1394" y2="-7.73932"/>
-            <atom id="a168" elementType="C" x2="21.0977" y2="-7.9961"/>
-            <atom id="a169" elementType="C" x2="19.4378" y2="-8.44085"/>
-            <atom id="a170" elementType="C" x2="20.6529" y2="-9.65593"/>
-            <atom id="a171" elementType="N" x2="19.6946" y2="-9.39915"/>
-            <atom id="a172" elementType="N" x2="19.689" y2="-6.85535"/>
-            <atom id="a173" elementType="N" x2="18.5539" y2="-7.99044"/>
-            <atom id="a174" elementType="C" x2="18.7091" y2="-7.01054"/>
-            <atom id="a175" elementType="C" x2="17.6699" y2="-8.44085">
+            <atom id="a157" elementType="C" x2="22.2026" y2="-13.1132"/>
+            <atom id="a158" elementType="C" x2="19.7924" y2="-12.2292"/>
+            <atom id="a159" elementType="O" x2="19.4369" y2="-11.303"/>
+            <atom id="a160" elementType="O" x2="20.7723" y2="-14.1524"/>
+            <atom id="a161" elementType="P" x2="19.7815" y2="-14.2043"/>
+            <atom id="a162" elementType="O" x2="20.3219" y2="-15.0364"/>
+            <atom id="a163" elementType="O" x2="19.0884" y2="-15.0499"/>
+            <atom id="a164" elementType="N" x2="26.4871" y2="-10.9871"/>
+            <atom id="a165" elementType="N" x2="25.5976" y2="-14.3067"/>
+            <atom id="a166" elementType="H" x2="18.457" y2="-11.1478"/>
+            <atom id="a167" elementType="C" x2="28.7062" y2="-11.3818"/>
+            <atom id="a168" elementType="C" x2="29.6645" y2="-11.6386"/>
+            <atom id="a169" elementType="C" x2="28.0047" y2="-12.0833"/>
+            <atom id="a170" elementType="C" x2="29.2198" y2="-13.2984"/>
+            <atom id="a171" elementType="N" x2="28.2615" y2="-13.0416"/>
+            <atom id="a172" elementType="N" x2="28.2558" y2="-10.4978"/>
+            <atom id="a173" elementType="N" x2="27.1207" y2="-11.6329"/>
+            <atom id="a174" elementType="C" x2="27.2759" y2="-10.653"/>
+            <atom id="a175" elementType="C" x2="26.2368" y2="-12.0833">
                 <atomParity atomRefs4="a173 a179 a176 a175">1</atomParity>
             </atom>
-            <atom id="a176" elementType="O" x2="16.7859" y2="-7.99044"/>
-            <atom id="a177" elementType="C" x2="16.0844" y2="-8.69196">
+            <atom id="a176" elementType="O" x2="25.3528" y2="-11.6329"/>
+            <atom id="a177" elementType="C" x2="24.6513" y2="-12.3344">
                 <atomParity atomRefs4="a176 a178 a180 a177">1</atomParity>
             </atom>
-            <atom id="a178" elementType="C" x2="16.5348" y2="-9.57594">
+            <atom id="a178" elementType="C" x2="25.1017" y2="-13.2184">
                 <atomParity atomRefs4="a177 a182 a179 a178">1</atomParity>
             </atom>
-            <atom id="a179" elementType="C" x2="17.5147" y2="-9.42074"/>
-            <atom id="a180" elementType="C" x2="15.1045" y2="-8.53676"/>
-            <atom id="a181" elementType="O" x2="14.749" y2="-7.61055"/>
-            <atom id="a182" elementType="O" x2="16.0844" y2="-10.4599"/>
-            <atom id="a183" elementType="P" x2="15.0936" y2="-10.5118"/>
-            <atom id="a184" elementType="O" x2="15.634" y2="-11.3439"/>
-            <atom id="a185" elementType="O" x2="14.4005" y2="-11.3574"/>
-            <atom id="a186" elementType="N" x2="21.7992" y2="-7.29457"/>
-            <atom id="a187" elementType="N" x2="20.9097" y2="-10.6142"/>
-            <atom id="a188" elementType="H" x2="13.7691" y2="-7.45535"/>
-            <atom id="a189" elementType="C" x2="13.9211" y2="-9.82416"/>
-            <atom id="a190" elementType="C" x2="14.8794" y2="-10.0809"/>
-            <atom id="a191" elementType="C" x2="13.2196" y2="-10.5257"/>
-            <atom id="a192" elementType="C" x2="14.4347" y2="-11.7408"/>
-            <atom id="a193" elementType="N" x2="13.4764" y2="-11.484"/>
-            <atom id="a194" elementType="N" x2="13.4707" y2="-8.94019"/>
-            <atom id="a195" elementType="N" x2="12.3356" y2="-10.0753"/>
-            <atom id="a196" elementType="C" x2="12.4908" y2="-9.09539"/>
-            <atom id="a197" elementType="C" x2="11.4516" y2="-10.5257">
+            <atom id="a179" elementType="C" x2="26.0816" y2="-13.0632"/>
+            <atom id="a180" elementType="C" x2="23.6714" y2="-12.1792"/>
+            <atom id="a181" elementType="O" x2="23.3158" y2="-11.253"/>
+            <atom id="a182" elementType="O" x2="24.6513" y2="-14.1024"/>
+            <atom id="a183" elementType="P" x2="23.6605" y2="-14.1543"/>
+            <atom id="a184" elementType="O" x2="24.2008" y2="-14.9864"/>
+            <atom id="a185" elementType="O" x2="22.9674" y2="-14.9999"/>
+            <atom id="a186" elementType="N" x2="30.3661" y2="-10.9371"/>
+            <atom id="a187" elementType="N" x2="29.4766" y2="-14.2567"/>
+            <atom id="a188" elementType="H" x2="22.3359" y2="-11.0978"/>
+            <atom id="a189" elementType="C" x2="22.488" y2="-13.4666"/>
+            <atom id="a190" elementType="C" x2="23.4463" y2="-13.7234"/>
+            <atom id="a191" elementType="C" x2="21.7864" y2="-14.1682"/>
+            <atom id="a192" elementType="C" x2="23.0015" y2="-15.3833"/>
+            <atom id="a193" elementType="N" x2="22.0432" y2="-15.1265"/>
+            <atom id="a194" elementType="N" x2="22.0376" y2="-12.5827"/>
+            <atom id="a195" elementType="N" x2="20.9025" y2="-13.7178"/>
+            <atom id="a196" elementType="C" x2="21.0577" y2="-12.7379"/>
+            <atom id="a197" elementType="C" x2="20.0185" y2="-14.1682">
                 <atomParity atomRefs4="a195 a201 a198 a197">1</atomParity>
             </atom>
-            <atom id="a198" elementType="O" x2="10.5677" y2="-10.0753"/>
-            <atom id="a199" elementType="C" x2="9.86613" y2="-10.7768">
+            <atom id="a198" elementType="O" x2="19.1345" y2="-13.7178"/>
+            <atom id="a199" elementType="C" x2="18.433" y2="-14.4193">
                 <atomParity atomRefs4="a198 a200 a202 a199">1</atomParity>
             </atom>
-            <atom id="a200" elementType="C" x2="10.3165" y2="-11.6608">
+            <atom id="a200" elementType="C" x2="18.8834" y2="-15.3033">
                 <atomParity atomRefs4="a199 a204 a201 a200">1</atomParity>
             </atom>
-            <atom id="a201" elementType="C" x2="11.2964" y2="-11.5056"/>
-            <atom id="a202" elementType="C" x2="8.88624" y2="-10.6216"/>
-            <atom id="a203" elementType="O" x2="8.5307" y2="-9.69539"/>
-            <atom id="a204" elementType="O" x2="9.86613" y2="-12.5448"/>
-            <atom id="a205" elementType="P" x2="8.87538" y2="-12.5967"/>
-            <atom id="a206" elementType="O" x2="9.41572" y2="-13.4287"/>
-            <atom id="a207" elementType="O" x2="8.18226" y2="-13.4423"/>
-            <atom id="a208" elementType="N" x2="15.5809" y2="-9.37941"/>
-            <atom id="a209" elementType="N" x2="14.6914" y2="-12.6991"/>
-            <atom id="a210" elementType="H" x2="7.5508" y2="-9.54019"/>
-            <atom id="a211" elementType="C" x2="17.9996" y2="-9.82308"/>
-            <atom id="a212" elementType="C" x2="18.9579" y2="-10.0799"/>
-            <atom id="a213" elementType="C" x2="17.2981" y2="-10.5246"/>
-            <atom id="a214" elementType="C" x2="18.5132" y2="-11.7397"/>
-            <atom id="a215" elementType="N" x2="17.5549" y2="-11.4829"/>
-            <atom id="a216" elementType="N" x2="17.5492" y2="-8.93911"/>
-            <atom id="a217" elementType="N" x2="16.4141" y2="-10.0742"/>
-            <atom id="a218" elementType="C" x2="16.5693" y2="-9.09431"/>
-            <atom id="a219" elementType="C" x2="15.5301" y2="-10.5246">
+            <atom id="a201" elementType="C" x2="19.8633" y2="-15.1481"/>
+            <atom id="a202" elementType="C" x2="17.4531" y2="-14.2641"/>
+            <atom id="a203" elementType="O" x2="17.0976" y2="-13.3379"/>
+            <atom id="a204" elementType="O" x2="18.433" y2="-16.1872"/>
+            <atom id="a205" elementType="P" x2="17.4422" y2="-16.2392"/>
+            <atom id="a206" elementType="O" x2="17.9826" y2="-17.0712"/>
+            <atom id="a207" elementType="O" x2="16.7491" y2="-17.0848"/>
+            <atom id="a208" elementType="N" x2="24.1478" y2="-13.0219"/>
+            <atom id="a209" elementType="N" x2="23.2583" y2="-16.3416"/>
+            <atom id="a210" elementType="H" x2="16.1177" y2="-13.1827"/>
+            <atom id="a211" elementType="C" x2="26.5665" y2="-13.4656"/>
+            <atom id="a212" elementType="C" x2="27.5248" y2="-13.7223"/>
+            <atom id="a213" elementType="C" x2="25.865" y2="-14.1671"/>
+            <atom id="a214" elementType="C" x2="27.08" y2="-15.3822"/>
+            <atom id="a215" elementType="N" x2="26.1217" y2="-15.1254"/>
+            <atom id="a216" elementType="N" x2="26.1161" y2="-12.5816"/>
+            <atom id="a217" elementType="N" x2="24.981" y2="-13.7167"/>
+            <atom id="a218" elementType="C" x2="25.1362" y2="-12.7368"/>
+            <atom id="a219" elementType="C" x2="24.097" y2="-14.1671">
                 <atomParity atomRefs4="a217 a223 a220 a219">1</atomParity>
             </atom>
-            <atom id="a220" elementType="O" x2="14.6462" y2="-10.0742"/>
-            <atom id="a221" elementType="C" x2="13.9446" y2="-10.7757">
+            <atom id="a220" elementType="O" x2="23.213" y2="-13.7167"/>
+            <atom id="a221" elementType="C" x2="22.5115" y2="-14.4182">
                 <atomParity atomRefs4="a220 a222 a224 a221">1</atomParity>
             </atom>
-            <atom id="a222" elementType="C" x2="14.3951" y2="-11.6597">
+            <atom id="a222" elementType="C" x2="22.9619" y2="-15.3022">
                 <atomParity atomRefs4="a221 a226 a223 a222">1</atomParity>
             </atom>
-            <atom id="a223" elementType="C" x2="15.3749" y2="-11.5045"/>
-            <atom id="a224" elementType="C" x2="12.9647" y2="-10.6205"/>
-            <atom id="a225" elementType="O" x2="12.6092" y2="-9.69431"/>
-            <atom id="a226" elementType="O" x2="13.9446" y2="-12.5437"/>
-            <atom id="a227" elementType="P" x2="12.9539" y2="-12.5956"/>
-            <atom id="a228" elementType="O" x2="13.4942" y2="-13.4276"/>
-            <atom id="a229" elementType="O" x2="12.2608" y2="-13.4412"/>
-            <atom id="a230" elementType="N" x2="19.6594" y2="-9.37833"/>
-            <atom id="a231" elementType="C" x2="16.4747" y2="-12.0393"/>
-            <atom id="a232" elementType="H" x2="11.6293" y2="-9.53911"/>
-            <atom id="a233" elementType="H" x2="11.8586" y2="-12.6363"/>
-            <atom id="a234" elementType="C" x2="17.433" y2="-12.2961"/>
-            <atom id="a235" elementType="C" x2="15.7732" y2="-12.7408"/>
-            <atom id="a236" elementType="C" x2="16.9883" y2="-13.9559"/>
-            <atom id="a237" elementType="N" x2="16.03" y2="-13.6992"/>
-            <atom id="a238" elementType="N" x2="16.0243" y2="-11.1553"/>
-            <atom id="a239" elementType="N" x2="14.8892" y2="-12.2904"/>
-            <atom id="a240" elementType="C" x2="15.0444" y2="-11.3105"/>
-            <atom id="a241" elementType="C" x2="14.0052" y2="-12.7408">
+            <atom id="a223" elementType="C" x2="23.9418" y2="-15.147"/>
+            <atom id="a224" elementType="C" x2="21.5316" y2="-14.263"/>
+            <atom id="a225" elementType="O" x2="21.1761" y2="-13.3368"/>
+            <atom id="a226" elementType="O" x2="22.5115" y2="-16.1862"/>
+            <atom id="a227" elementType="P" x2="21.5208" y2="-16.2381"/>
+            <atom id="a228" elementType="O" x2="22.0611" y2="-17.0701"/>
+            <atom id="a229" elementType="O" x2="20.8276" y2="-17.0837"/>
+            <atom id="a230" elementType="N" x2="28.2263" y2="-13.0208"/>
+            <atom id="a231" elementType="C" x2="25.0416" y2="-15.6818"/>
+            <atom id="a232" elementType="H" x2="20.1962" y2="-13.1816"/>
+            <atom id="a233" elementType="H" x2="20.4255" y2="-16.2788"/>
+            <atom id="a234" elementType="C" x2="25.9999" y2="-15.9386"/>
+            <atom id="a235" elementType="C" x2="24.3401" y2="-16.3833"/>
+            <atom id="a236" elementType="C" x2="25.5551" y2="-17.5984"/>
+            <atom id="a237" elementType="N" x2="24.5968" y2="-17.3416"/>
+            <atom id="a238" elementType="N" x2="24.5912" y2="-14.7978"/>
+            <atom id="a239" elementType="N" x2="23.4561" y2="-15.9329"/>
+            <atom id="a240" elementType="C" x2="23.6113" y2="-14.953"/>
+            <atom id="a241" elementType="C" x2="22.5721" y2="-16.3833">
                 <atomParity atomRefs4="a239 a245 a242 a241">1</atomParity>
             </atom>
-            <atom id="a242" elementType="O" x2="13.1213" y2="-12.2904"/>
-            <atom id="a243" elementType="C" x2="12.4197" y2="-12.992">
+            <atom id="a242" elementType="O" x2="21.6881" y2="-15.9329"/>
+            <atom id="a243" elementType="C" x2="20.9866" y2="-16.6344">
                 <atomParity atomRefs4="a242 a244 a246 a243">1</atomParity>
             </atom>
-            <atom id="a244" elementType="C" x2="12.8702" y2="-13.8759">
+            <atom id="a244" elementType="C" x2="21.437" y2="-17.5184">
                 <atomParity atomRefs4="a243 a248 a245 a244">1</atomParity>
             </atom>
-            <atom id="a245" elementType="C" x2="13.85" y2="-13.7207"/>
-            <atom id="a246" elementType="C" x2="11.4399" y2="-12.8368"/>
-            <atom id="a247" elementType="O" x2="11.0843" y2="-11.9106"/>
-            <atom id="a248" elementType="O" x2="12.4197" y2="-14.7599"/>
-            <atom id="a249" elementType="P" x2="11.429" y2="-14.8118"/>
-            <atom id="a250" elementType="O" x2="11.9693" y2="-15.6439"/>
-            <atom id="a251" elementType="O" x2="10.7359" y2="-15.6574"/>
-            <atom id="a252" elementType="N" x2="18.1346" y2="-11.5946"/>
-            <atom id="a253" elementType="C" x2="20.3037" y2="-12.0393"/>
-            <atom id="a254" elementType="H" x2="10.1044" y2="-11.7554"/>
-            <atom id="a255" elementType="H" x2="10.3337" y2="-14.8525"/>
-            <atom id="a256" elementType="C" x2="21.262" y2="-12.2961"/>
-            <atom id="a257" elementType="C" x2="19.6022" y2="-12.7408"/>
-            <atom id="a258" elementType="C" x2="20.8172" y2="-13.9559"/>
-            <atom id="a259" elementType="N" x2="19.8589" y2="-13.6992"/>
-            <atom id="a260" elementType="N" x2="19.8533" y2="-11.1553"/>
-            <atom id="a261" elementType="N" x2="18.7182" y2="-12.2904"/>
-            <atom id="a262" elementType="C" x2="18.8734" y2="-11.3105"/>
-            <atom id="a263" elementType="C" x2="17.8342" y2="-12.7408">
+            <atom id="a245" elementType="C" x2="22.4169" y2="-17.3632"/>
+            <atom id="a246" elementType="C" x2="20.0067" y2="-16.4792"/>
+            <atom id="a247" elementType="O" x2="19.6512" y2="-15.553"/>
+            <atom id="a248" elementType="O" x2="20.9866" y2="-18.4024"/>
+            <atom id="a249" elementType="P" x2="19.9959" y2="-18.4543"/>
+            <atom id="a250" elementType="O" x2="20.5362" y2="-19.2864"/>
+            <atom id="a251" elementType="O" x2="19.3027" y2="-19.2999"/>
+            <atom id="a252" elementType="N" x2="26.7014" y2="-15.2371"/>
+            <atom id="a253" elementType="C" x2="28.8705" y2="-15.6818"/>
+            <atom id="a254" elementType="H" x2="18.6713" y2="-15.3978"/>
+            <atom id="a255" elementType="H" x2="18.9006" y2="-18.495"/>
+            <atom id="a256" elementType="C" x2="29.8288" y2="-15.9386"/>
+            <atom id="a257" elementType="C" x2="28.169" y2="-16.3833"/>
+            <atom id="a258" elementType="C" x2="29.3841" y2="-17.5984"/>
+            <atom id="a259" elementType="N" x2="28.4258" y2="-17.3416"/>
+            <atom id="a260" elementType="N" x2="28.4201" y2="-14.7978"/>
+            <atom id="a261" elementType="N" x2="27.285" y2="-15.9329"/>
+            <atom id="a262" elementType="C" x2="27.4402" y2="-14.953"/>
+            <atom id="a263" elementType="C" x2="26.4011" y2="-16.3833">
                 <atomParity atomRefs4="a261 a267 a264 a263">1</atomParity>
             </atom>
-            <atom id="a264" elementType="O" x2="16.9502" y2="-12.2904"/>
-            <atom id="a265" elementType="C" x2="16.2487" y2="-12.992">
+            <atom id="a264" elementType="O" x2="25.5171" y2="-15.9329"/>
+            <atom id="a265" elementType="C" x2="24.8156" y2="-16.6344">
                 <atomParity atomRefs4="a264 a266 a268 a265">1</atomParity>
             </atom>
-            <atom id="a266" elementType="C" x2="16.6991" y2="-13.8759">
+            <atom id="a266" elementType="C" x2="25.266" y2="-17.5184">
                 <atomParity atomRefs4="a265 a270 a267 a266">1</atomParity>
             </atom>
-            <atom id="a267" elementType="C" x2="17.679" y2="-13.7207"/>
-            <atom id="a268" elementType="C" x2="15.2688" y2="-12.8368"/>
-            <atom id="a269" elementType="O" x2="14.9133" y2="-11.9106"/>
-            <atom id="a270" elementType="O" x2="16.2487" y2="-14.7599"/>
-            <atom id="a271" elementType="P" x2="15.258" y2="-14.8118"/>
-            <atom id="a272" elementType="O" x2="15.7983" y2="-15.6439"/>
-            <atom id="a273" elementType="O" x2="14.5648" y2="-15.6574"/>
-            <atom id="a274" elementType="N" x2="21.9635" y2="-11.5946"/>
-            <atom id="a276" elementType="H" x2="13.9334" y2="-11.7554"/>
-            <atom id="a277" elementType="H" x2="14.1627" y2="-14.8525"/>
+            <atom id="a267" elementType="C" x2="26.2459" y2="-17.3632"/>
+            <atom id="a268" elementType="C" x2="23.8357" y2="-16.4792"/>
+            <atom id="a269" elementType="O" x2="23.4801" y2="-15.553"/>
+            <atom id="a270" elementType="O" x2="24.8156" y2="-18.4024"/>
+            <atom id="a271" elementType="P" x2="23.8248" y2="-18.4543"/>
+            <atom id="a272" elementType="O" x2="24.3652" y2="-19.2864"/>
+            <atom id="a273" elementType="O" x2="23.1317" y2="-19.2999"/>
+            <atom id="a274" elementType="N" x2="30.5304" y2="-15.2371"/>
+            <atom id="a276" elementType="H" x2="22.5002" y2="-15.3978"/>
+            <atom id="a277" elementType="H" x2="22.7295" y2="-18.495"/>
         </atomArray>
         <bondArray>
             <bond atomRefs2="a27 a49" order="1"/>

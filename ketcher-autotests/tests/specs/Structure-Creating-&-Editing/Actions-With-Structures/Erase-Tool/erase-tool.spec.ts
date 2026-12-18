@@ -52,7 +52,7 @@ test.describe('Erase Tool', () => {
     expect(atomSize).toEqual(atomSizeAfterErase);
 
     await waitForRender(page, async () => {
-      await getBondLocator(page, { bondId: 24 }).click({ force: true });
+      await getBondLocator(page, { bondId: 2 }).click({ force: true });
     });
 
     const bondSize = await page.evaluate(() => {

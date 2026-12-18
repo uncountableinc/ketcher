@@ -129,7 +129,7 @@ test.describe('Open Ketcher', () => {
   test('Brackets rendering for whole r-group structure', async ({ page }) => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).selectRGroupTool(RGroupType.RGroupFragment);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await RGroupDialog(page).setRGroupFragment(RGroup.R8);
@@ -142,12 +142,12 @@ test.describe('Open Ketcher', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { primary: true },
     );
     await CommonLeftToolbar(page).areaSelectionTool();
     await LeftToolbar(page).selectRGroupTool(RGroupType.RGroupFragment);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await RGroupDialog(page).setRGroupFragment(RGroup.R8);

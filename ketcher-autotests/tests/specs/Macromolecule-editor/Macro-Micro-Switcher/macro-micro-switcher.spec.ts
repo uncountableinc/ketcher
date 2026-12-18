@@ -1964,7 +1964,7 @@ test.describe('Macro-Micro-Switcher', () => {
     await takeEditorScreenshot(page);
     await setAttachmentPoints(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 9 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 2 }),
       { primary: true },
     );
     await takeEditorScreenshot(page);
@@ -2003,7 +2003,7 @@ test.describe('Macro-Micro-Switcher', () => {
       force: true,
     });
     await takeEditorScreenshot(page);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).click({
       force: true,
     });
     await RGroupDialog(page).setRGroupLabels(RGroup.R8);
@@ -2025,7 +2025,7 @@ test.describe('Macro-Micro-Switcher', () => {
       force: true,
     });
     await takeEditorScreenshot(page);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -2035,7 +2035,7 @@ test.describe('Macro-Micro-Switcher', () => {
       force: true,
     });
     await takeEditorScreenshot(page);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 9 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 2 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);

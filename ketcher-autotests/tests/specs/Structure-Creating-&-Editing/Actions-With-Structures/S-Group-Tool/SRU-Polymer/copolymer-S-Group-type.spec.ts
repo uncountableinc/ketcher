@@ -40,7 +40,7 @@ test.describe('Copolymer S-Group type', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -49,11 +49,11 @@ test.describe('Copolymer S-Group type', () => {
       RepeatPattern: RepeatPatternOption.HeadToTail,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 12 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).hover({
       force: true,
     });
     await page.mouse.down();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).hover({
       force: true,
     });
     await page.mouse.up();
@@ -65,7 +65,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await selectAllStructuresOnCanvas(page);
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
 
@@ -94,7 +94,7 @@ test.describe('Copolymer S-Group type', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
 
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -103,11 +103,11 @@ test.describe('Copolymer S-Group type', () => {
       RepeatPattern: RepeatPatternOption.HeadToTail,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 12 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).hover({
       force: true,
     });
     await page.mouse.down();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).hover({
       force: true,
     });
     await page.mouse.up();
@@ -119,7 +119,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await selectAllStructuresOnCanvas(page);
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
 
@@ -150,7 +150,7 @@ test.describe('Copolymer S-Group type', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -159,11 +159,11 @@ test.describe('Copolymer S-Group type', () => {
       RepeatPattern: RepeatPatternOption.HeadToTail,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 12 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).hover({
       force: true,
     });
     await page.mouse.down();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).hover({
       force: true,
     });
     await page.mouse.up();
@@ -175,7 +175,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await selectAllStructuresOnCanvas(page);
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
 
@@ -210,7 +210,7 @@ test.describe('Copolymer S-Group type', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -219,11 +219,11 @@ test.describe('Copolymer S-Group type', () => {
       RepeatPattern: RepeatPatternOption.HeadToTail,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 12 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).hover({
       force: true,
     });
     await page.mouse.down();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).hover({
       force: true,
     });
     await page.mouse.up();
@@ -235,7 +235,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await selectAllStructuresOnCanvas(page);
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
 
@@ -277,7 +277,7 @@ test.describe('Copolymer S-Group type', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -286,11 +286,11 @@ test.describe('Copolymer S-Group type', () => {
       RepeatPattern: RepeatPatternOption.HeadToTail,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 12 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).hover({
       force: true,
     });
     await page.mouse.down();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).hover({
       force: true,
     });
     await page.mouse.up();
@@ -302,7 +302,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await selectAllStructuresOnCanvas(page);
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
 
@@ -332,7 +332,7 @@ test.describe('Copolymer S-Group type', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -341,11 +341,11 @@ test.describe('Copolymer S-Group type', () => {
       RepeatPattern: RepeatPatternOption.HeadToTail,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 12 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).hover({
       force: true,
     });
     await page.mouse.down();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).hover({
       force: true,
     });
     await page.mouse.up();
@@ -357,7 +357,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await selectAllStructuresOnCanvas(page);
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
 
@@ -369,7 +369,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await takeElementScreenshot(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { padding: 200 },
     );
   });
@@ -391,7 +391,7 @@ test.describe('Copolymer S-Group type', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -400,11 +400,11 @@ test.describe('Copolymer S-Group type', () => {
       RepeatPattern: RepeatPatternOption.HeadToTail,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 12 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).hover({
       force: true,
     });
     await page.mouse.down();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).hover({
       force: true,
     });
     await page.mouse.up();
@@ -416,7 +416,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await selectAllStructuresOnCanvas(page);
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
 
@@ -428,7 +428,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await takeElementScreenshot(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { padding: 200 },
     );
 
@@ -436,7 +436,7 @@ test.describe('Copolymer S-Group type', () => {
     await openFileAndAddToCanvas(page, 'KET/simple-chain.ket');
     await LeftToolbar(page).sGroup();
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
     await SGroupPropertiesDialog(page).setOptions({
@@ -445,11 +445,11 @@ test.describe('Copolymer S-Group type', () => {
       RepeatPattern: RepeatPatternOption.HeadToTail,
     });
 
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 12 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).hover({
       force: true,
     });
     await page.mouse.down();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 13 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 6 }).hover({
       force: true,
     });
     await page.mouse.up();
@@ -461,7 +461,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await selectAllStructuresOnCanvas(page);
     await LeftToolbar(page).sGroup();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).click({
       force: true,
     });
 
@@ -473,7 +473,7 @@ test.describe('Copolymer S-Group type', () => {
 
     await takeElementScreenshot(
       page,
-      getAtomLocator(page, { atomLabel: 'C', atomId: 10 }),
+      getAtomLocator(page, { atomLabel: 'C', atomId: 3 }),
       { padding: 200 },
     );
   });

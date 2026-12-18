@@ -281,7 +281,7 @@ test.describe('Functional Groups', () => {
       'Molfiles-V2000/functional-group-expanded.mol',
     );
     await CommonLeftToolbar(page).bondTool(MicroBondTool.Single);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -298,7 +298,7 @@ test.describe('Functional Groups', () => {
     );
 
     await RightToolbar(page).clickAtom(Atom.Nitrogen);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -317,7 +317,7 @@ test.describe('Functional Groups', () => {
       'Molfiles-V2000/functional-group-expanded.mol',
     );
     await LeftToolbar(page).chain();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -333,7 +333,7 @@ test.describe('Functional Groups', () => {
       'Molfiles-V2000/functional-group-expanded.mol',
     );
     await BottomToolbar(page).clickRing(RingButton.Benzene);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -349,7 +349,7 @@ test.describe('Functional Groups', () => {
       'Molfiles-V2000/functional-group-expanded.mol',
     );
     await LeftToolbar(page).chargePlus();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -365,7 +365,7 @@ test.describe('Functional Groups', () => {
       'Molfiles-V2000/functional-group-expanded.mol',
     );
     await LeftToolbar(page).chargeMinus();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -381,7 +381,7 @@ test.describe('Functional Groups', () => {
       'Molfiles-V2000/functional-group-expanded.mol',
     );
     await CommonLeftToolbar(page).erase();
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -425,7 +425,7 @@ test.describe('Functional Groups', () => {
       'Molfiles-V2000/functional-group-expanded.mol',
     );
     await LeftToolbar(page).selectRGroupTool(RGroupType.RGroupLabel);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -441,7 +441,7 @@ test.describe('Functional Groups', () => {
       'Molfiles-V2000/functional-group-expanded.mol',
     );
     await LeftToolbar(page).selectRGroupTool(RGroupType.RGroupFragment);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -457,7 +457,7 @@ test.describe('Functional Groups', () => {
       'Molfiles-V2000/functional-group-expanded.mol',
     );
     await LeftToolbar(page).selectRGroupTool(RGroupType.AttachmentPoint);
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).click({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
       force: true,
     });
     await takeEditorScreenshot(page);
@@ -560,7 +560,7 @@ test.describe('Functional Groups', () => {
       page,
       'Molfiles-V2000/functional-group-expanded.mol',
     );
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 15 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).hover({
       force: true,
     });
     await keyboardPressOnCanvas(page, 'n');
@@ -705,7 +705,7 @@ test.describe('Functional Groups', () => {
     Description: Structure on canvas not becomes 'undefined' when atom is hovered and Functional Group selected using hotkey.
     */
     await openFileAndAddToCanvas(page, 'KET/chain.ket');
-    await getAtomLocator(page, { atomLabel: 'C', atomId: 10 }).hover({
+    await getAtomLocator(page, { atomLabel: 'C', atomId: 3 }).hover({
       force: true,
     });
     await page.keyboard.press('Shift+t');

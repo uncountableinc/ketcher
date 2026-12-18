@@ -119,10 +119,10 @@ test.describe('Verifying buttons on reaction am tool dropdown', () => {
         await LeftToolbar(page).selectReactionMappingTool(
           ReactionMappingType.ReactionMapping,
         );
-        await getAtomLocator(page, { atomLabel: 'C', atomId: 24 }).click({
+        await getAtomLocator(page, { atomLabel: 'C', atomId: 5 }).click({
           force: true,
         });
-        await getAtomLocator(page, { atomLabel: 'C', atomId: 19 }).click({
+        await getAtomLocator(page, { atomLabel: 'C', atomId: 0 }).click({
           force: true,
         });
         await takeEditorScreenshot(page);
