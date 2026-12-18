@@ -18,7 +18,6 @@ import type { RenderOptions } from './render.types';
 import type ReAtom from './restruct/reatom';
 import { Coordinates } from 'application/editor/shared/coordinates';
 import {
-  enableBatchedTextMetrics,
   measureUncachedTextSpecs,
   type TextMetricSpec,
 } from './batchedTextMetrics';
@@ -387,10 +386,13 @@ export class RenderStruct {
     options: RenderStructOptions,
     useBatchedTextMetrics: boolean,
   ): string {
-    const rnd = new Render(wrapperElement, drawOptions);
-    if (useBatchedTextMetrics) {
-      enableBatchedTextMetrics(rnd.paper);
-    }
+    const rnd = new Render(
+      wrapperElement,
+      drawOptions,
+      undefined,
+      undefined,
+      useBatchedTextMetrics,
+    );
 
     if (!globalThis.isPolymerEditorTurnedOn) {
       struct.rescale();

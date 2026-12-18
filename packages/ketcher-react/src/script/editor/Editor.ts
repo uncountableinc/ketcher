@@ -339,6 +339,7 @@ class Editor implements KetcherEditor {
       } as RenderOptions,
       prevEditor?.render,
       options?.reuseRestructIfExist !== false,
+      true,
     );
 
     this.ketcherId = ketcherId;
@@ -543,11 +544,17 @@ class Editor implements KetcherEditor {
     // Keep the options the current render was built with (the user settings,
     // plus anything applied through setOptions) and put the new values on
     // top, otherwise every setting not passed here is lost with the old render.
-    this.render = new Render(this.render.clientArea, {
-      microModeScale: SCALE,
-      ...this.render.userOptions,
-      ...(value ?? {}),
-    });
+    this.render = new Render(
+      this.render.clientArea,
+      {
+        microModeScale: SCALE,
+        ...this.render.userOptions,
+        ...(value ?? {}),
+      },
+      undefined,
+      undefined,
+      true,
+    );
     this.updateToolAfterOptionsChange(wasViewOnlyEnabled);
     this.render.setMolecule(struct);
 

@@ -71,6 +71,10 @@ export class BondAttr extends BaseOperation {
         needInvalidateBond: shouldInvalidateBond,
       };
 
+      if (bond[attribute] === value) {
+        return;
+      }
+
       (bond as unknown as Record<BondAttributeName, unknown>)[attribute] =
         value;
 
