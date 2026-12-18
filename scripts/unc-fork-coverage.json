@@ -859,6 +859,23 @@
       "files": [
         "packages/ketcher-macromolecules/src/components/monomerLibrary/RnaBuilder/RnaElementsView/styles.ts"
       ]
+    },
+    {
+      "key": "host-template-library",
+      "summary": "Let the host replace the bundled Template Library templates with its own templates and restore them, and keep the User Templates group (MAT-119245).",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/state/templates/hostTemplateLibrary.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/ketcher.ts",
+        "packages/ketcher-core/src/application/ketcher.types.ts",
+        "packages/ketcher-react/src/script/ui/App/initApp.tsx",
+        "packages/ketcher-react/src/script/ui/state/index.ts",
+        "packages/ketcher-react/src/script/ui/state/templates/hostTemplateLibrary.test.ts",
+        "packages/ketcher-react/src/script/ui/state/templates/hostTemplateLibrary.ts",
+        "packages/ketcher-react/src/script/ui/state/templates/index.ts",
+        "packages/ketcher-react/src/script/ui/state/templates/init-lib.ts"
+      ]
     }
   ]
 }

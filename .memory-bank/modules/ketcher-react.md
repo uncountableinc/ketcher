@@ -43,7 +43,7 @@ Uses **Redux** (via `react-redux`). Key slices in `src/script/ui/state/`:
 - `options/` — settings/options dialog state
 - `modal/` — open dialogs
 - `server/` — async request state (debounce/cancel on structure service calls)
-- `templates/` — template library
+- `templates/` — template library. It keeps the bundled templates and the host templates apart, so a reload of the bundled library does not undo a host replacement. `initApp` registers the Template Library operations on the `Ketcher` instance with `setTemplateLibraryController` before the host's `onInit`, and clears them in its cleanup; `Ketcher.replaceTemplateLibrary` and `Ketcher.restoreTemplateLibrary` call them.
 - `toolbar/` — toolbar item enabled/disabled state
 
 ## Dependencies

@@ -158,8 +158,9 @@ function getRootReducer(
 // libraries. DevTools serialises the whole state after every action and keeps
 // a copy per action for time travel, which hangs the tab on a graph that size,
 // so these are replaced on the way out. Everything else stays inspectable, and
-// `templates` keeps its small fields - only the struct library is dropped.
+// `templates` keeps its small fields - only the struct libraries are dropped.
 const NOT_SERIALIZED = '<not serialized>';
+const TEMPLATE_LIBRARY_KEYS = ['lib', 'bundledLib', 'hostLib'];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object';
@@ -181,8 +182,14 @@ function sanitizeForDevTools(value: unknown): unknown {
   );
 
   const { templates } = sanitized;
-  if (isRecord(templates) && templates.lib) {
-    sanitized.templates = { ...templates, lib: NOT_SERIALIZED };
+  if (isRecord(templates)) {
+    const sanitizedTemplates = { ...templates };
+    TEMPLATE_LIBRARY_KEYS.forEach((key) => {
+      if (sanitizedTemplates[key]) {
+        sanitizedTemplates[key] = NOT_SERIALIZED;
+      }
+    });
+    sanitized.templates = sanitizedTemplates;
   }
 
   if (sanitized.lib) {

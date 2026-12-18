@@ -15,6 +15,7 @@
  ***************************************************************************/
 
 import { initLib } from './init-lib';
+import { isUserTemplate } from './hostTemplateLibrary';
 
 import { KetcherLogger, KetSerializer } from 'ketcher-core';
 import { isNumber } from 'lodash';
@@ -172,6 +173,10 @@ REDUCER
 */
 export const initTmplsState = {
   lib: [],
+  // The bundled templates, kept while the host templates replace them
+  bundledLib: [],
+  // The templates the host shows in place of the bundled ones, or null
+  hostLib: null,
   selected: null,
   filter: '',
   group: null,
@@ -208,6 +213,28 @@ function templatesReducer(state = initTmplsState, action) {
   if (attachActions.has(action.type)) {
     const attach = { ...state.attach, ...(action.data || {}) };
     return { ...state, attach };
+  }
+
+  if (action.type === 'TMPL_INIT_BUNDLED') {
+    const { bundledLib, userLib } = action.data;
+    return {
+      ...state,
+      bundledLib,
+      lib: [...(state.hostLib ?? bundledLib), ...userLib],
+    };
+  }
+
+  if (action.type === 'TMPL_SET_HOST_LIB') {
+    const { hostLib } = action.data;
+    return {
+      ...state,
+      hostLib,
+      lib: [
+        ...(hostLib ?? state.bundledLib),
+        ...state.lib.filter(isUserTemplate),
+      ],
+      selected: null,
+    };
   }
 
   if (action.type === 'TMPL_DELETE') {

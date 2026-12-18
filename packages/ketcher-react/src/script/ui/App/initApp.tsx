@@ -32,6 +32,8 @@ import type Editor from 'src/script/editor';
 import type { ButtonsConfig } from '../../builders/ketcher/ButtonsConfig';
 import type { CustomButton } from '../../builders/ketcher/CustomButtons';
 import type { StoreOptions } from '../state/store.types';
+import { createTemplateLibraryController } from '../state/templates/hostTemplateLibrary';
+import { ketcherProvider } from 'ketcher-core';
 
 export interface InitAppOptions extends StoreOptions {
   buttons: ButtonsConfig;
@@ -63,6 +65,12 @@ function initApp(
     resolve({ editor, setServer });
   };
   const store = createStore(options, server, setEditor);
+  // Register before the host's onInit runs, so the host can replace the
+  // Template Library from there.
+  const ketcher = ketcherProvider.getKetcher(ketcherId);
+  ketcher.setTemplateLibraryController(
+    createTemplateLibraryController(store.dispatch),
+  );
 
   getServerSetter = () => {
     return (structService: Api) => {
@@ -97,6 +105,7 @@ function initApp(
     store.dispatch(removeKeydownListener(element));
     store.dispatch(removeMouseListeners(element));
     removeResizeListener();
+    ketcher.setTemplateLibraryController(null);
   };
 }
 
