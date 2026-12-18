@@ -30,6 +30,7 @@ import type { DrawingEntitiesManager } from 'domain/entities/DrawingEntitiesMana
 import { getPropertiesByFormat } from './formatProperties';
 import { KetcherLogger } from 'utilities';
 import { SmilesFormatter } from './smilesFormatter';
+import { normalizeImportedStructure } from './normalizeImportedStructure';
 
 type ConvertPromise = (
   data: ConvertData,
@@ -148,6 +149,13 @@ export class ServerFormatter implements StructFormatter {
       const parsedStruct = this.#ketSerializer.deserialize(result.struct);
       if (method === this.#structService.layout) {
         parsedStruct.rescale();
+      }
+      if (
+        this.#format === SupportedFormat.cdxml ||
+        this.#format === SupportedFormat.cdx ||
+        this.#format === SupportedFormat.binaryCdx
+      ) {
+        return normalizeImportedStructure(parsedStruct);
       }
       return parsedStruct;
     } catch (error: unknown) {
