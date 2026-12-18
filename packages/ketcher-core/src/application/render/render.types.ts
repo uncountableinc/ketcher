@@ -13,6 +13,11 @@ export { UsageInMacromolecule } from './render.constants';
 export type RenderOptionStyles = Record<string, string | number>;
 export type RenderPath = Element | RaphaelSet;
 
+export enum HapticBondStyle {
+  Solid = 'solid',
+  Dashed = 'dashed',
+}
+
 export enum MeasurementUnits {
   Px = 'px',
   Cm = 'cm',
@@ -62,6 +67,7 @@ export type RenderOptions = {
   showHydrogenLabels: ShowHydrogenLabels;
   showValence: boolean;
   aromaticCircle: boolean;
+  hapticBondStyle: HapticBondStyle;
   microModeScale: number;
   macroModeScale: number;
   zoom: number;

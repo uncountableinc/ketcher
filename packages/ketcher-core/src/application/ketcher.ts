@@ -85,6 +85,7 @@ const allowedApiSettings = [
   ['ignoreChiralFlag', 'ignoreChiralFlag'],
   ['disableQueryElements', 'disableQueryElements'],
   ['bondThickness', 'bondThickness'],
+  ['hapticBondStyle', 'hapticBondStyle'],
 ] as const;
 
 type AllowedApiSetting = (typeof allowedApiSettings)[number][0];

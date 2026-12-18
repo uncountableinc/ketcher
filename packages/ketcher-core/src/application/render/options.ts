@@ -17,7 +17,7 @@
 import { Vec2 } from 'domain/entities/vec2';
 import utils from '../editor/shared/utils';
 import { ShowHydrogenLabels } from './restruct/showHydrogenLabels';
-import type { RenderOptions } from './render.types';
+import { HapticBondStyle, type RenderOptions } from './render.types';
 import {
   SELECTION_COLOR,
   SELECTION_HOVERED_COLOR,
@@ -62,6 +62,7 @@ function defaultOptions(renderOptions: Partial<RenderOptions>): RenderOptions {
     showValence: true,
     // bonds
     aromaticCircle: true,
+    hapticBondStyle: HapticBondStyle.Solid,
 
     microModeScale: scaleFactorMicro,
     macroModeScale: scaleFactorMacro,
