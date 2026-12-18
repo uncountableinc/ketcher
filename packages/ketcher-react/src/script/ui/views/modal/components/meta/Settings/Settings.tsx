@@ -499,7 +499,7 @@ const mapDispatchToProps = (dispatch, ownProps: SettingsOwnProps) => ({
         onAction({
           dialog: 'info-modal',
           prop: {
-            title: '',
+            title: i18n.t('dialogs:meta.settings.applyLayoutNoticeTitle'),
             customText: i18n.t('dialogs:meta.settings.applyLayoutNotice'),
             button: 'OK',
           },

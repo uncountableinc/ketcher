@@ -396,13 +396,13 @@ test.describe('Ket files', () => {
   });
 
   test(
-    'When the user adjusts the "Reaction component margin size" settings and clicks the "Apply" button, an informational message should be displayed: ' +
-      '"To fully apply these changes, you need to apply the layout."',
+    'When the user adjusts the "Reaction component margin size" settings and clicks the "Apply" button, ' +
+      'an informational message should tell the user to apply Layout',
     async ({ page }) => {
       /*
   Test case: https://github.com/epam/Indigo/issues/2176
   Description: When the user adjusts the "Reaction component margin size" settings and clicks the "Apply" button, an
-  informational message displayed: "To fully apply these changes, you need to apply the layout."
+  informational message tells the user to apply Layout to update the reaction spacing.
   */
       await openFileAndAddToCanvas(page, 'KET/layout-with-catalyst.ket');
       await TopRightToolbar(page).Settings();
@@ -414,7 +414,9 @@ test.describe('Ket files', () => {
       await SettingsDialog(page).apply();
 
       await expect(InfoMessageDialog(page).infoModalBody).toHaveText(
-        'To fully apply these changes, you need to apply the layout.',
+        'The new reaction component margin size does not move reactions that are already on the canvas. ' +
+          'To apply it, click the Layout button on the top toolbar or press Ctrl+L (Cmd+L on Mac). ' +
+          'Layout also redraws the structures. Press Ctrl+Z to undo it.',
       );
       await InfoMessageDialog(page).ok();
     },

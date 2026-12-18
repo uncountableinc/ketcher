@@ -459,7 +459,7 @@ export async function setSettingsOption(
   await SettingsDialog(page).setOptionValue(option, value);
   await SettingsDialog(page).apply();
 
-  // to close "To fully apply these changes, you need to apply the layout." dialog
+  // to close the dialog that tells the user to apply Layout
   if (await InfoMessageDialog(page).isVisible()) {
     await InfoMessageDialog(page).ok();
   }
@@ -504,7 +504,7 @@ export async function setSettingsOptions(
   }
   await SettingsDialog(page).apply();
 
-  // to close "To fully apply these changes, you need to apply the layout." dialog
+  // to close the dialog that tells the user to apply Layout
   if (await InfoMessageDialog(page).isVisible()) {
     await InfoMessageDialog(page).ok();
   }

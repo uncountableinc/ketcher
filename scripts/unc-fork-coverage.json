@@ -4,6 +4,20 @@
   "upstreamTag": "v3.22.0-rc.1",
   "behaviours": [
     {
+      "key": "apply-layout-notice-text",
+      "summary": "Title the notice that opens after a reaction component margin size change, and tell the user that the new spacing needs Layout (Ctrl+L), and that Ctrl+Z undoes it.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-react/src/script/ui/views/modal/components/meta/Settings/__tests__/Settings.test.tsx",
+      "commits": [],
+      "files": [
+        "packages/ketcher-react/src/script/ui/views/modal/components/meta/Settings/Settings.tsx",
+        "packages/ketcher-react/src/script/ui/views/modal/components/meta/Settings/__tests__/Settings.test.tsx",
+        "packages/ketcher-react/src/locales/en/dialogs.json",
+        "packages/ketcher-react/src/locales/es/dialogs.json",
+        "packages/ketcher-react/src/locales/zh-CN/dialogs.json"
+      ]
+    },
+    {
       "key": "nested-contracted-group-rendering",
       "summary": "Render contracted group labels, bond endpoints, and aromatic ring markers inside enclosing S-groups (MAT-117688).",
       "verdict": "reapply",
