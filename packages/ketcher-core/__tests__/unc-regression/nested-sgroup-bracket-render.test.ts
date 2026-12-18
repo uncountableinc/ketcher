@@ -1,0 +1,107 @@
+import ReSGroup from 'application/render/restruct/resgroup';
+import ReStruct from 'application/render/restruct/restruct';
+import { Render } from 'application/render/raphaelRender';
+import { Atom, SGroup, Struct, Vec2 } from 'domain/entities';
+import type { RenderOptions } from 'application/render/render.types';
+import draw from 'application/render/draw';
+
+const renderOptions = {
+  microModeScale: 20,
+  width: 100,
+  height: 100,
+} as RenderOptions;
+
+beforeAll(() => {
+  const svgSvgElement = SVGSVGElement.prototype as SVGSVGElement & {
+    createSVGMatrix: () => DOMMatrix;
+    createSVGPoint: () => DOMPoint;
+  };
+  const identity = {
+    a: 1,
+    b: 0,
+    c: 0,
+    d: 1,
+    e: 0,
+    f: 0,
+    inverse() {
+      return this;
+    },
+    multiply() {
+      return this;
+    },
+    translate() {
+      return this;
+    },
+    scale() {
+      return this;
+    },
+    rotate() {
+      return this;
+    },
+  };
+  svgSvgElement.createSVGMatrix = () => identity as unknown as DOMMatrix;
+  svgSvgElement.createSVGPoint = () =>
+    ({
+      x: 0,
+      y: 0,
+      matrixTransform() {
+        return this;
+      },
+    }) as unknown as DOMPoint;
+  SVGElement.prototype.getBBox = () =>
+    ({ x: 0, y: 0, width: 0, height: 0 }) as DOMRect;
+});
+
+function nestedSGroupFixture() {
+  const struct = new Struct();
+  const atomIds = [0, 4].map((x) =>
+    struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(x, 0) })),
+  );
+
+  const mixture = new SGroup('MIX');
+  mixture.atoms = [...atomIds];
+  const mixtureId = struct.sgroups.add(mixture);
+
+  const components = atomIds.map((atomId, index) => {
+    const component = new SGroup('COM');
+    component.atoms = [atomId];
+    component.data.compno = index + 1;
+    const componentId = struct.sgroups.add(component);
+    struct.atomAddToSGroup(componentId, atomId);
+    return component;
+  });
+  atomIds.forEach((atomId) => struct.atomAddToSGroup(mixtureId, atomId));
+
+  const render = new Render(document.createElement('div'), renderOptions);
+  const restruct = new ReStruct(struct, render);
+  render.ctab = restruct;
+
+  return { mixture, components, restruct };
+}
+
+describe('nested formulation S-group rendering', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('draws the mixture bracket outside both component brackets', () => {
+    const { mixture, components, restruct } = nestedSGroupFixture();
+    const bracketSpy = jest.spyOn(draw, 'bracket');
+
+    components.forEach((component) => {
+      new ReSGroup(component).draw(restruct, component);
+    });
+    new ReSGroup(mixture).draw(restruct, mixture);
+
+    const componentBoxes = components.map((component) => component.bracketBox);
+    expect(componentBoxes.every((box) => box !== null)).toBe(true);
+    expect(mixture.bracketBox).not.toBeNull();
+    expect(bracketSpy).toHaveBeenCalledTimes(6);
+    expect(mixture.bracketBox?.p0.x).toBeLessThan(
+      Math.min(...componentBoxes.map((box) => box?.p0.x ?? Infinity)),
+    );
+    expect(mixture.bracketBox?.p1.x).toBeGreaterThan(
+      Math.max(...componentBoxes.map((box) => box?.p1.x ?? -Infinity)),
+    );
+  });
+});
