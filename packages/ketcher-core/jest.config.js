@@ -2,6 +2,7 @@ module.exports = {
   cache: false,
   testMatch: ['**/__tests__/**/?(*.)+(spec|test).+(ts|js)'],
   testPathIgnorePatterns: ['fixtures', 'dist', 'node_modules'],
+  transformIgnorePatterns: ['\\.json$'],
   testEnvironment: 'jsdom',
   transform: {
     '\\.js?$': 'babel-jest',
