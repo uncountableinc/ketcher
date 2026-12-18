@@ -8,7 +8,7 @@
       "summary": "Draw an enclosing S-group bracket outside its nested bracketed S-groups, and nest a Component under the Mixture that covers the same atoms (MAT-105858).",
       "verdict": "reapply",
       "covered": "jest __tests__/unc-regression/nested-sgroup-bracket-render.test.ts",
-      "commits": ["78c008a50", "d48302903", "8809f7b5c"],
+      "commits": ["78c008a50", "d48302903", "8809f7b5c", "afca9cacb"],
       "files": [
         "packages/ketcher-core/src/application/render/restruct/resgroup.ts",
         "packages/ketcher-core/src/domain/entities/sgroup.ts",
