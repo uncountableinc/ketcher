@@ -15,7 +15,9 @@
  ***************************************************************************/
 
 import {
+  AtomAttr,
   type Bond,
+  BondAttr,
   type ReStruct,
   type Struct,
   Vec2,
@@ -117,4 +119,20 @@ export function getAngleFromEvent(
     angle = 0;
   }
   return angle;
+}
+
+// Marks only the preview atoms and bonds as committed. Each attribute change
+// queues its item for a redraw, so a change to every item on the canvas
+// would redraw the whole canvas on each placement.
+export function commitPreviewItems(restruct: ReStruct): void {
+  restruct.molecule.bonds.forEach((bond, bondId) => {
+    if (bond.isPreview) {
+      new BondAttr(bondId, 'isPreview', false).perform(restruct);
+    }
+  });
+  restruct.molecule.atoms.forEach((atom, atomId) => {
+    if (atom.isPreview) {
+      new AtomAttr(atomId, 'isPreview', false).perform(restruct);
+    }
+  });
 }

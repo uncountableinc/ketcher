@@ -176,7 +176,11 @@ class TemplatePreview {
       position,
     );
 
-    this.editor.render.update(true, null);
+    // The paste operations queue the preview items for a redraw. A forced
+    // update would redraw every item on the canvas each time the preview
+    // shows, so its cost would grow with the size of the structure.
+    this.restruct.needRecalculateVisibleAtomsAndBonds = true;
+    this.editor.render.update(false, null);
   }
 
   private hideFloatingPreview() {
