@@ -110,7 +110,8 @@ const render: {
     title: `${f}showValenceWarnings.title`,
     type: 'boolean',
     description: 'slider',
-    default: true,
+    // Uncountable default. Upstream: true.
+    default: false,
   },
   atomColoring: {
     title: `${f}atomColoring.title`,
@@ -196,7 +197,8 @@ const render: {
     title: `${f}ignoreChiralFlag.title`,
     type: 'boolean',
     description: 'slider',
-    default: false,
+    // Uncountable default. Upstream: false.
+    default: true,
   },
   orFlagLabel: {
     title: `${f}orFlagLabel.title`,
@@ -257,7 +259,8 @@ const render: {
     title: `${f}showHydrogenLabels.title`,
     enum: Object.values(ShowHydrogenLabels),
     enumNames: Object.values(ShowHydrogenLabelNames),
-    default: ShowHydrogenLabels.TerminalAndHetero,
+    // Uncountable default. Upstream: ShowHydrogenLabels.TerminalAndHetero.
+    default: ShowHydrogenLabels.Hetero,
   },
   // Bonds
   aromaticCircle: {
@@ -383,7 +386,8 @@ const server: {
     title: `${f}ignoreChiralFlag.title`,
     type: 'boolean',
     description: 'slider',
-    default: false,
+    // Uncountable default. Upstream: false.
+    default: true,
   },
   'ignore-stereochemistry-errors': {
     title: `${f}ignore-stereochemistry-errors.title`,

@@ -859,6 +859,18 @@
       "files": [
         "packages/ketcher-macromolecules/src/components/monomerLibrary/RnaBuilder/RnaElementsView/styles.ts"
       ]
+    },
+    {
+      "key": "unc-default-settings",
+      "summary": "Default to hidden valence warnings, an ignored molfile chiral flag, and hydrogen labels on heteroatoms only (MAT-119229).",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/unc-default-settings.test.ts and packages/ketcher-react/src/script/ui/data/schema/options-schema.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/settings/schema.ts",
+        "packages/ketcher-react/src/script/ui/data/schema/options-schema.ts",
+        "packages/ketcher-react/src/script/ui/data/schema/options-schema.test.ts"
+      ]
     }
   ]
 }
