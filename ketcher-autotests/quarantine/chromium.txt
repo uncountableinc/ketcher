@@ -12,6 +12,7 @@ locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec
 locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	Calculation for structure with S-group - Data S-group
 locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	Calculation for structure with S-group - Multiple group
 locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	Calculation for structure with S-group - SRU polymer
+locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	Calculation for structure with S-group - Superatom (abbreviation)
 locator-timeout	specs/Indigo-Tools/Calculated-Values-Tool/calculated-values.spec.ts	["Calculated Values Tools"]	Validate the Calculation of exact mass for a part of molecule
 locator-timeout	specs/Indigo-Tools/Clean-Tools/clean-tools.spec.ts	["Indigo Tools - Clean Tools"]	Clean Up action on part of structure with R-Group label
 locator-timeout	specs/Indigo-Tools/Clean-Tools/clean-tools.spec.ts	["Indigo Tools - Clean Tools"]	Clean Up cyclic structures
@@ -296,21 +297,30 @@ screenshot	specs/API/view-only-mode.spec.ts	["Tests for API setMolecule/getMolec
 screenshot	specs/API/view-only-mode.spec.ts	["Tests for API setMolecule/getMolecule"]	Verify that view-only mode is still turned off after two requests in a row window.ketcher.editor.setOptions(JSON.stringify({ viewOnlyMode: false}))
 screenshot	specs/Bugs/add-to-canvas-preserves-existing-elements.spec.ts	["Add to Canvas - Preserve Existing Elements"]	Existing elements on canvas should not be moved when adding new element from file
 screenshot	specs/Bugs/ketcher-2.26.0-bugs.spec.ts	["Ketcher bugs in 2.26.0"]	Case 16: No overlapping UI elements in Query Properties right-click menu
+screenshot	specs/Bugs/ketcher-2.26.0-bugs.spec.ts	["Ketcher bugs in 2.26.0"]	Case 33: Able to select Erase tool after expanding macromolecule abbreviation in Micro mode
 screenshot	specs/Bugs/ketcher-2.26.0-bugs.spec.ts	["Ketcher bugs in 2.26.0"]	Case 41: System opens correct context menu for monomers on micro canvas if clicked on atom or bond
 screenshot	specs/Bugs/ketcher-2.26.0-bugs.spec.ts	["Ketcher bugs in 2.26.0"]	Case 54: The arrow is displayed correct (right direction) when import from rxn file
 screenshot	specs/Bugs/ketcher-2.26.0-bugs.spec.ts	["Ketcher bugs in 2.26.0"]	Case 9: The reaction can be saved to MOL V3000
+screenshot	specs/Bugs/ketcher-2.27.0-bugs.spec.ts	["Ketcher bugs in 2.27.0"]	Case 19: Ability to focus on the drawing entity within expanded S-group/monomer bounding box
 screenshot	specs/Bugs/ketcher-2.28.0-bugs.spec.ts	[]	Case 33: Stereo flags are displayed despite enabling 'Ignore chiral flag' in MOL V2000 files
 screenshot	specs/Bugs/ketcher-2.28.0-bugs.spec.ts	[]	Case 7: Hydrogens are not shown for single atoms in Macro mode (and for atom in bonds too)
+screenshot	specs/Bugs/ketcher-3.0.0-bugs.spec.ts	["Ketcher bugs in 3.0.0"]	Case 21: Structural distortion not occurs during multi expand and multi collapse of macromolecule abbreviations in Micro mode
+screenshot	specs/Bugs/ketcher-3.0.0-bugs.spec.ts	["Ketcher bugs in 3.0.0"]	Case 31: Modified phosphates not shift away from main structure during expand in Micro Mode
 screenshot	specs/Bugs/ketcher-3.1.0-bugs.spec.ts	["Ketcher bugs in 3.1.0"]	Case 11: System not shows Edit S-Group option for bond of molecule if it has attachment point
 screenshot	specs/Bugs/ketcher-3.1.0-bugs.spec.ts	["Ketcher bugs in 3.1.0"]	Case 5: Adding attachment point to microstructure already connected to monomer - causes problems when switch to Macro mode
 screenshot	specs/Bugs/ketcher-3.1.0-bugs.spec.ts	["Ketcher bugs in 3.1.0"]	Case 8: Changing any parameter at Settings not cause Undo/Redo work wrong (or delete undo history)
 screenshot	specs/Bugs/ketcher-3.2.0-bugs.spec.ts	["Ketcher bugs in 3.2.0"]	Case 21: R Group logic condition is not wrong if loaded from MOL
 screenshot	specs/Bugs/ketcher-3.2.0-bugs.spec.ts	["Ketcher bugs in 3.2.0"]	Case 23: System not losts one stereo label if load from MOL
 screenshot	specs/Bugs/ketcher-3.2.0-bugs.spec.ts	["Ketcher bugs in 3.2.0"]	Case 26: Export to SMILES works if loaded from MOL
+screenshot	specs/Bugs/ketcher-3.2.0-bugs.spec.ts	["Ketcher bugs in 3.2.0"]	Case 29: Correct R1 attachment atom for natural Ribose (R) in the library
 screenshot	specs/Bugs/ketcher-3.3.0-bugs.spec.ts	["Ketcher bugs in 3.3.0"]	Case 27: System not assign stereo label to every atom after load from MOL
 screenshot	specs/Bugs/ketcher-3.3.0-bugs.spec.ts	["Ketcher bugs in 3.3.0"]	Case 28: Able to load MOL file if it contain R8 rgroup inside r-group - system not throws an error: Cannot read properties of undefined (reading toLowerCase)
+screenshot	specs/Bugs/ketcher-3.4.0-bugs.spec.ts	["Ketcher bugs in 3.4.0"]	Case 13: System not replaces "Salts and Solvents" molecules with CH4 while loading if no mouse move and some other molecules present on the canvas
+screenshot	specs/Bugs/ketcher-3.4.0-bugs.spec.ts	["Ketcher bugs in 3.4.0"]	Case 15: When opening a macro file with 100 or more monomers in micro mode, application not freezes
 screenshot	specs/Bugs/ketcher-3.4.0-bugs.spec.ts	["Ketcher bugs in 3.4.0"]	Case 16: It is not possible to expand ambiguous monomers on micromolecules canvas
 screenshot	specs/Bugs/ketcher-3.4.0-bugs.spec.ts	["Ketcher bugs in 3.4.0"]	Case 17: It is not possible to expand unknown nucleotide on micromolecules canvas
+screenshot	specs/Bugs/ketcher-3.4.0-bugs.spec.ts	["Ketcher bugs in 3.4.0"]	Case 29: Layout not changes when switching from micro mode to sequence mode and back
+screenshot	specs/Bugs/ketcher-3.4.0-bugs.spec.ts	["Ketcher bugs in 3.4.0"]	Case 8: Modified phosphates not shift away from main structure during expand in Micro Mode
 screenshot	specs/Bugs/ketcher-3.6.0-bugs.spec.ts	["Ketcher bugs in 3.6.0"]	Case 5: Monomer tooltip appears and not remain in place when mouse cursor moved away
 screenshot	specs/Examples/ketcher-files.spec.ts	[]	opening inchi files
 screenshot	specs/Examples/ketcher-files.spec.ts	[]	opening rnx files
@@ -327,6 +337,7 @@ screenshot	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts
 screenshot	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Open and Save file - CML - CML for reaction
 screenshot	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Open and Save file - CML - CML for some structures
 screenshot	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Open and Save file - CML - CML for structure
+screenshot	specs/File-Management/Open-And-Save-Files/Cml-files/cml-files.spec.ts	["CML files"]	Validate that unsplit nucleotides connected with bases could be saved to CML file and loaded back
 screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Images of allowed formats (PNG) with different elements together can be added to selected place on Canvas from 2 different CDX/CDXML and save to CDX
 screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Images of allowed formats (PNG) with different elements together can be added to selected place on Canvas from 2 different CDX/CDXML and save to CDXML
 screenshot	specs/File-Management/Open-And-Save-Files/Image-files/image-files.spec.ts	["Image files"]	Images of allowed formats (SVG) with different elements together can be added to selected place on Canvas from 2 different CDX/CDXML and save to CDX
@@ -362,6 +373,7 @@ screenshot	specs/File-Management/Open-And-Save-Files/KET-Files/ket-v2-text-forma
 screenshot	specs/File-Management/Open-And-Save-Files/KET-Files/ket-v2-text-formatting.spec.ts	["KET v2.0 text formatting — Open file and verify text"]	Round-trip: all formatting fields are preserved after open and re-export as KET
 screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Don`t creates invalid molfiles with "NaN"
 screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	MDL Molfile v2000: Correct padding for M ALS
+screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open V3000 mol file contains more than 900 symbols
 screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open structure with R-Group from v3000 mol file
 screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open/Save Alias and Pseudoatoms
 screenshot	specs/File-Management/Open-And-Save-Files/MOL-Files/mol-files.spec.ts	["Open and Save file","Open file"]	Open/Save V3000 mol file contains Rgroup
@@ -408,6 +420,7 @@ screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts
 screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts	["Saving in .png files"]	Export to PNG: Verify it is possible to export unsplit-nucleotides-connected-with-phosphates to PNG
 screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts	["Saving in .png files"]	Export to PNG: Verify it is possible to export unsplit-nucleotides-connected-with-sugars to PNG
 screenshot	specs/File-Management/Open-And-Save-Files/PNG-Files/png-files.spec.ts	["Saving in .png files"]	Verify it is possible to export the schema with retrosynthetic, angel arrows and plus to PNG
+screenshot	specs/File-Management/Open-And-Save-Files/PPTX-Files/pptx-files.spec.ts	["PPTX files"]	User can import from .pptx file with lots of different types of content
 screenshot	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Import the structure from the saved RXN 2000/3000 file
 screenshot	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Open the RXN v2000 file with S-Group Properties Type = Multiple group
 screenshot	specs/File-Management/Open-And-Save-Files/Rxn-Files/rxn-files.spec.ts	["Tests for Open and Save RXN file operations"]	Open and Save file - Open the RXN v3000 file with S-Group Properties Type = Multiple group
@@ -497,12 +510,15 @@ screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens-With-Respect-To-Selected
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens-With-Respect-To-Selected-Atoms/toggle-explicit-hydrogens-with-respect-to-selected-atoms.spec.ts	["1. User can expand hydrogens for "]	by Aromatic/Aromatic - One hydrogens (Ge).ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens-With-Respect-To-Selected-Atoms/toggle-explicit-hydrogens-with-respect-to-selected-atoms.spec.ts	["2. User can expand hydrogens for "]	by Aromatic/Aromatic (Ring Topology) - Zero hydrogens (Any Atom)+A.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens-With-Respect-To-Selected-Atoms/toggle-explicit-hydrogens-with-respect-to-selected-atoms.spec.ts	["2. User can expand hydrogens for "]	by Aromatic/Aromatic - One hydrogens (Ge)+A.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["10. Fold/unfold hydrogens for"]	by All Custom Query Bonds in R-group each.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["10. Fold/unfold hydrogens for"]	by All Custom Query Bonds with S-Group - SRU Polymer - Either Unknown.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["10. Fold/unfold hydrogens for"]	by All Custom Query Bonds with S-Group - SRU Polymer - Head-to-head.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["10. Fold/unfold hydrogens for"]	by All Custom Query Bonds with S-Group - SRU Polymer - Head-to-tail.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Either topology - Unmarked - R-Group fragmens.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Either topology - Unmarked - S-Group - SRU polymer - Either unknown.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Either topology - Unmarked - S-Group - SRU polymer - Head-to-head.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Either topology - Unmarked - S-Group - SRU polymer - Head-to-tail.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Ring topology - Unmarked - R-Group fragmens.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Ring topology - Unmarked - S-Group - SRU polymer - Either unknown.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Ring topology - Unmarked - S-Group - SRU polymer - Head-to-head.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["13. Fold/unfold hydrogens for"]	by All types of bond - Ring topology - Unmarked - S-Group - SRU polymer - Head-to-tail.ket
@@ -512,11 +528,20 @@ screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogen
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["16. Fold/unfold hydrogens for"]	by Bonds with QFA on the canvas - Ring topology - Unmarked - S-Group - SRU polymer - Either unknown.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["16. Fold/unfold hydrogens for"]	by Bonds with QFA on the canvas - Ring topology - Unmarked - S-Group - SRU polymer - Head-to-head.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["16. Fold/unfold hydrogens for"]	by Bonds with QFA on the canvas - Ring topology - Unmarked - S-Group - SRU polymer - Head-to-tail.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["4. Fold/unfold hydrogens for"]	by Simple Molecules.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["7. Fold/unfold hydrogens for"]	by Any Atom + Exact change Simple molecules + Exact change with Custom query feature atom on the canvas.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["7. Fold/unfold hydrogens for"]	by Any Atom + Inversions Simple molecules + Inversions with Custom query feature atom on the canvas.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["7. Fold/unfold hydrogens for"]	by Any Atom + Valences with Custom query feature atom on the canvas.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["7. Fold/unfold hydrogens for"]	by Molecules + Alias with Custom query feature atom on the canvas.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["7. Fold/unfold hydrogens for"]	by Periodic Table with Custom query feature atom on the canvas.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["7. Fold/unfold hydrogens for"]	by Simple Molecules with Custom query feature atom on the canvas.ket
+screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["7. Fold/unfold hydrogens for"]	by Simple molecules + Valences with Custom query feature atom on the canvas.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["8. Fold/unfold hydrogens for"]	by Ordinary Atoms - All Groups.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["9. Fold/unfold hydrogens for"]	by Ordinary Atoms - All Groups - with Custom query feature atom on the canvas.ket
 screenshot	specs/Indigo-Tools/Toggle-Explicit-Hydrogens/toggle-explicit-hydrogens.spec.ts	["Toggle-Explicit-Hydrogens Tool"]	(Undo/Redo)
 screenshot	specs/Macromolecule-editor/Import-Saving-Files/import-saving-ket.spec.ts	["Import-Saving .ket Files"]	Check that macro .ket file can be imported in micro mode
 screenshot	specs/Macromolecule-editor/Import-Saving-Files/import-saving-mol.spec.ts	["Import-Saving .mol Files"]	Check that macro .mol file can be imported in micro mode
+screenshot	specs/Macromolecule-editor/Import-Saving-Files/import-saving-mol.spec.ts	["Import-Saving .mol Files"]	Monomers are not stacked, easy to read, colors and preview match with Ketcher library after importing a file
 screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Add monomers in macro mode then switch to micro mode and check that it can not be expanded and abreviation can not be removed
 screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Added to Canvas (from CDX file) of allowed formats (SVG) are not presented on Canvas after switching to Macro mode and presented after returning to Micro 
 screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Added to Canvas (from CDX file) of allowed formats together (PNG, SVG) are not presented on Canvas after switching to Macro mode and presented after returning to Micro 
@@ -554,7 +579,26 @@ screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.
 screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify that added to Canvas images together (PNG, SVG) are not presented on the Canvas after switching to Macro mode and presented after returning to Micro
 screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify that system does not create a new attachment point if all 8 attachment points (R1-R8) already exist in the structure
 screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher2.spec.ts	["Macro-Micro-Switcher2"]	Connection one molecule to another one by drugging one over another - result indicate existence of AP label and it remain back after delete connection
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that if a monomer is manipulated (rotated, flipped) in small molecules mode, the manipulations stored by Ketcher even if the monomer is later collapsed: "]	1. Petide L (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that if a monomer is manipulated (rotated, flipped) in small molecules mode, the manipulations stored by Ketcher even if the monomer is later collapsed: "]	2. Sugar UNA (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that if a monomer is manipulated (rotated, flipped) in small molecules mode, the manipulations stored by Ketcher even if the monomer is later collapsed: "]	3. Base nC6n5C (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that if a monomer is manipulated (rotated, flipped) in small molecules mode, the manipulations stored by Ketcher even if the monomer is later collapsed: "]	4. Phosphate bnn (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that if a monomer is manipulated (rotated, flipped) in small molecules mode, the manipulations stored by Ketcher even if the monomer is later collapsed: "]	5. Unsplit nucleotide Super-G (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["Check that if a monomer is manipulated (rotated, flipped) in small molecules mode, the manipulations stored by Ketcher even if the monomer is later collapsed: "]	6. CHEM 4FB (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["If a monomer is expanded in small molecules mode, that option should be stored by Ketcher: "]	1. Petide L (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["If a monomer is expanded in small molecules mode, that option should be stored by Ketcher: "]	2. Sugar UNA (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["If a monomer is expanded in small molecules mode, that option should be stored by Ketcher: "]	3. Base nC6n5C (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["If a monomer is expanded in small molecules mode, that option should be stored by Ketcher: "]	4. Phosphate bnn (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["If a monomer is expanded in small molecules mode, that option should be stored by Ketcher: "]	5. Unsplit nucleotide Super-G (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	["If a monomer is expanded in small molecules mode, that option should be stored by Ketcher: "]	6. CHEM 4FB (from library)
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	[]	Verify that "Expand monomer" does not break cyclic structures when the ring is expanded
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	[]	Verify that after using the Erase tool to delete an expanded monomer in both chain and ring structures, the Undo and Redo functionality works correctly, restoring or re-removing the expanded monomer and its bonds
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	[]	Verify that expanding monomers with big mircomolecule ring structures in the middle behaves correctly without breaking the chain
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	[]	Verify that expanding multiple monomers works in a left-to-right order within a chain
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher3.spec.ts	[]	Verify that expanding multiple monomers works in a top-to-bottom order within a chain
 screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher4.spec.ts	[]	Verify that a thick foreground bond flanked by wedges renders identically in molecules and macromolecules modes
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher4.spec.ts	[]	Verify that connections between monomers and molecules are maintained correctly in both micro and macro modes
+screenshot	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher4.spec.ts	[]	Verify that switching between micro and macro modes displays molecules without structural changes
 screenshot	specs/Macromolecule-editor/Ruler/ruler.spec.ts	["Tests for Ruler"]	Case 16: Change layout by dragging ruler slider in Sequence and Snake mode when opened Calculate properties window
 screenshot	specs/Macromolecule-editor/Sequence-Mode/sequence-mode-edit.spec.ts	["Sequence edit mode"]	Users can add new nucleotides at end of a sequence fragment as text
 screenshot	specs/Reaction-tool/Mapping-Unmapping tool/mapping-tool.spec.ts	["Mapping Tools","Mapping reactions"]	Remove the reaction components
@@ -1029,6 +1073,7 @@ value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.
 value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher.spec.ts	["Macro-Micro-Switcher"]	Verify presence and correctness of attachment points (atomRefs) in the SuperatomSgroup segment of CML molecular structure files
 value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher2.spec.ts	["Macro-Micro-Switcher2"]	Check that attachment points and leaving groups are correctly represented in KET format
 value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher2.spec.ts	["Macro-Micro-Switcher2"]	Check that attachment points and leaving groups are correctly represented in Mol V3000 format
+value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher2.spec.ts	["Macro-Micro-Switcher2"]	Check that switching between Macro and Micro mode not crash application when opened DNA with modified monomer with modyfied monomer
 value	specs/Macromolecule-editor/Macro-Micro-Switcher/macro-micro-switcher2.spec.ts	["Macro-Micro-Switcher2"]	Validate that it is possible to save micro-macro connection to mol v3000 file
 value	specs/Reaction-tool/Mapping-Unmapping tool/mapping-tool.spec.ts	["Mapping reactions"]	Save as *.rxn file
 value	specs/Reactions/Cascade-Reactions/cascade-reactions.spec.ts	["Cascade Reactions"]	Verify that RDF file with elements without reaction MOL V2000 cant be loaded and error is displayed
