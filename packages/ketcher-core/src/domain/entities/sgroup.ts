@@ -945,6 +945,14 @@ export class SGroup {
     return this.TYPES_WITH_BRACKETS.has(sGroup.type);
   }
 
+  /**
+   * Whether a group of `outerType` encloses a group of `innerType` that
+   * covers the same atoms. A mixture holds its components.
+   */
+  static enclosesSameAtomGroup(outerType?: string, innerType?: string) {
+    return outerType === this.TYPES.MIX && innerType === this.TYPES.COM;
+  }
+
   static canRenderBrackets(sGroup: SGroup): boolean {
     return (
       sGroup.isExpanded() &&

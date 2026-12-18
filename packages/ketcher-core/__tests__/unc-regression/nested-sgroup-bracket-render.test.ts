@@ -4,6 +4,9 @@ import { Render } from 'application/render/raphaelRender';
 import { Atom, SGroup, Struct, Vec2 } from 'domain/entities';
 import type { RenderOptions } from 'application/render/render.types';
 import draw from 'application/render/draw';
+import { KetSerializer } from 'domain/serializers';
+
+import { twoCarbonKet } from './fixtures';
 
 const renderOptions = {
   microModeScale: 20,
@@ -75,6 +78,27 @@ function mixtureWithOneComponentFixture() {
     struct.atomAddToSGroup(componentId, atomId);
   });
   registerInForest(struct);
+  const render = new Render(document.createElement('div'), renderOptions);
+  const restruct = new ReStruct(struct, render);
+  render.ctab = restruct;
+  return { mixture, component, restruct, struct };
+}
+
+function sameAtomKetFixture(order: readonly ('MIX' | 'COM')[]) {
+  const ket = twoCarbonKet({
+    molecule: {
+      sgroups: order.map((type) =>
+        type === 'COM'
+          ? { type, atoms: [0, 1], compno: 1 }
+          : { type, atoms: [0, 1] },
+      ),
+    },
+  });
+  const struct = new KetSerializer().deserializeMicromolecules(ket);
+  const sgroups = [...struct.sgroups.values()];
+  const mixture = sgroups.find((sgroup) => sgroup.type === 'MIX');
+  const component = sgroups.find((sgroup) => sgroup.type === 'COM');
+  if (!mixture || !component) throw new Error('fixture lost an S-group');
   const render = new Render(document.createElement('div'), renderOptions);
   const restruct = new ReStruct(struct, render);
   render.ctab = restruct;
@@ -209,6 +233,37 @@ describe('nested formulation S-group rendering', () => {
       component.bracketBox?.p0.x ?? -Infinity,
     );
   });
+
+  it.each([
+    ['MIX', 'COM'],
+    ['COM', 'MIX'],
+  ] as const)(
+    'draws the mixture outside a same-atom component when KET lists %s first',
+    (...order) => {
+      const { mixture, component, restruct } = sameAtomKetFixture(order);
+
+      new ReSGroup(component).draw(restruct, component);
+      new ReSGroup(mixture).draw(restruct, mixture);
+
+      expect(mixture.bracketBox?.p0.x).toBeLessThan(
+        component.bracketBox?.p0.x ?? -Infinity,
+      );
+      expect(component.bracketBox?.p0.x).toBeCloseTo(-0.35);
+    },
+  );
+
+  it.each([
+    ['MIX', 'COM'],
+    ['COM', 'MIX'],
+  ] as const)(
+    'nests a same-atom component under the mixture when KET lists %s first',
+    (...order) => {
+      const { mixture, component, struct } = sameAtomKetFixture(order);
+
+      expect(struct.sGroupForest.parent.get(component.id)).toBe(mixture.id);
+      expect(struct.sGroupForest.parent.get(mixture.id)).toBe(-1);
+    },
+  );
 
   it('keeps nesting out of the molfile bracket box', () => {
     const { mixture, struct, restruct } = nestedSGroupFixture();
