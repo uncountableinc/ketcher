@@ -137,6 +137,8 @@ export class SGroup {
   id: number;
   label: number;
   bracketBox: Box2Abs | null;
+  /** Model box of the index labels that the renderer drew at the brackets. */
+  bracketLabelBox: Box2Abs | null;
   bracketDirection: Vec2;
   areas: Box2Abs[];
   hover: boolean;
@@ -162,6 +164,7 @@ export class SGroup {
     this.id = -1;
     this.label = -1;
     this.bracketBox = null;
+    this.bracketLabelBox = null;
     this.bracketDirection = new Vec2(1, 0);
     this.areas = [];
 
@@ -660,7 +663,7 @@ export class SGroup {
         if (child.bracketBox) {
           enclosingBracketBox = Box2Abs.union(
             enclosingBracketBox,
-            child.bracketBox,
+            this.withBracketLabels(child, child.bracketBox),
           );
         }
       }
@@ -668,6 +671,17 @@ export class SGroup {
     }
     if (braketBox) braketBox = braketBox.extend(PADDING_VECTOR, PADDING_VECTOR);
     sGroup.bracketBox = braketBox;
+  }
+
+  /**
+   * Widens a nested group's bracket box to the right edge of its index
+   * labels, such as `c` and the component number. The renderer draws them
+   * to the right of the right bracket, and draws nested groups first.
+   */
+  private static withBracketLabels(sGroup: SGroup, bracketBox: Box2Abs) {
+    const labelBox = sGroup.bracketLabelBox;
+    if (!labelBox || labelBox.p1.x <= bracketBox.p1.x) return bracketBox;
+    return new Box2Abs(bracketBox.p0, new Vec2(labelBox.p1.x, bracketBox.p1.y));
   }
 
   static getBracketParameters(

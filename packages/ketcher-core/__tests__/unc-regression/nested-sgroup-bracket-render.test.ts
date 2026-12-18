@@ -200,6 +200,39 @@ describe('nested formulation S-group rendering', () => {
     );
   });
 
+  it('draws the mixture bracket past the component index labels', () => {
+    // Give each label text a 12 x 10 px box at its anchor point.
+    jest.spyOn(SVGElement.prototype, 'getBBox').mockImplementation(function (
+      this: SVGElement,
+    ) {
+      if (this.tagName !== 'text') {
+        return { x: 0, y: 0, width: 0, height: 0 } as DOMRect;
+      }
+      const x = Number(this.getAttribute('x'));
+      const y = Number(this.getAttribute('y'));
+      return { x: x - 6, y: y - 5, width: 12, height: 10 } as DOMRect;
+    });
+    const { mixture, components, restruct } = nestedSGroupFixture();
+
+    // ReStruct.showSGroups draws nested groups before the enclosing group.
+    components.forEach((component) => {
+      new ReSGroup(component).draw(restruct, component);
+    });
+    new ReSGroup(mixture).draw(restruct, mixture);
+
+    const labelRightEdges = components.map((component) => {
+      const labelBox = component.bracketLabelBox;
+      const bracketBox = component.bracketBox;
+      expect(labelBox).not.toBeNull();
+      expect(labelBox?.p1.x).toBeGreaterThan(bracketBox?.p1.x ?? Infinity);
+      return labelBox?.p1.x ?? Infinity;
+    });
+    // The mixture keeps its normal 0.2 padding past the last label.
+    expect(mixture.bracketBox?.p1.x).toBeCloseTo(
+      Math.max(...labelRightEdges) + 0.2,
+    );
+  });
+
   it.each(['MIX', 'COM'] as const)(
     'keeps the single-level %s bracket geometry unchanged',
     (type) => {
