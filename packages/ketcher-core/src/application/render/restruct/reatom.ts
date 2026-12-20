@@ -537,7 +537,7 @@ class ReAtom extends ReObject implements ReBondEndpoint {
     const functionalGroups = struct.functionalGroups;
     const render = restruct.render;
     const ps = Scale.modelToCanvas(this.a.pp, render.options);
-    const sgroup = restruct.molecule.getGroupFromAtomId(aid);
+    const sgroup = restruct.molecule.getGroupForAtomGeometry(aid);
 
     if (
       FunctionalGroup.isAtomInContractedFunctionalGroup(

@@ -23,6 +23,8 @@ import SDataFieldset from './SDataFieldset';
 import classes from './sgroup.module.less';
 import SGroupFieldset from './SGroupFieldset';
 import { useMemo } from 'react';
+import { updateFormState } from '../../state/modal/form';
+import type { Dispatch } from 'redux';
 
 interface SgroupFormResult {
   type: string;
@@ -47,9 +49,16 @@ interface SgroupOwnProps extends DialogParams {
 
 interface SgroupProps extends SgroupOwnProps {
   formState: SgroupFormState;
+  onUpdateForm: (result: SgroupFormResult) => void;
 }
 
-function Sgroup({ formState, ...props }: Readonly<SgroupProps>) {
+const defaultSubscripts: Record<string, string> = {
+  SRU: 'n',
+  MIX: 'mix',
+  COM: 'c',
+};
+
+function Sgroup({ formState, onUpdateForm, ...props }: Readonly<SgroupProps>) {
   const { result, valid } = formState;
   const { t } = useTranslation(['common', 'dialogs']);
 
@@ -93,6 +102,21 @@ function Sgroup({ formState, ...props }: Readonly<SgroupProps>) {
           name="type"
           schema={availableSchemes}
           data-testid="s-group-type"
+          onChange={(nextType) => {
+            if (typeof nextType !== 'string') return;
+
+            const subscript = defaultSubscripts[nextType];
+            const currentSubscript = result.subscript;
+            const previousSubscript = defaultSubscripts[result.type];
+            const shouldReplaceSubscript =
+              currentSubscript === undefined ||
+              currentSubscript === '' ||
+              currentSubscript === previousSubscript;
+
+            if (!subscript || !shouldReplaceSubscript) return;
+
+            onUpdateForm({ ...result, type: nextType, subscript });
+          }}
           {...({ title: t('dialogs:toolbox.sgroupDialog.typeLabel') } as Record<
             string,
             unknown
@@ -120,6 +144,13 @@ function Sgroup({ formState, ...props }: Readonly<SgroupProps>) {
   );
 }
 
-export default connect((store: { modal: { form: SgroupFormState } }) => ({
+const mapStateToProps = (store: { modal: { form: SgroupFormState } }) => ({
   formState: store.modal.form,
-}))(Sgroup);
+});
+
+const mapDispatchToProps = (dispatch: Dispatch) => ({
+  onUpdateForm: (result: SgroupFormResult) =>
+    dispatch(updateFormState({ result })),
+});
+
+export default connect(mapStateToProps, mapDispatchToProps)(Sgroup);

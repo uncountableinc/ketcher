@@ -4,6 +4,38 @@
   "upstreamTag": "v3.22.0-rc.1",
   "behaviours": [
     {
+      "key": "nested-formulation-sgroup-brackets",
+      "summary": "Draw an enclosing S-group bracket outside its nested bracketed S-groups, and nest a Component under the Mixture that covers the same atoms (MAT-105858).",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/nested-sgroup-bracket-render.test.ts",
+      "commits": [
+        "78c008a50",
+        "d48302903",
+        "8809f7b5c",
+        "afca9cacb",
+        "483f23aef"
+      ],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/resgroup.ts",
+        "packages/ketcher-core/src/domain/entities/sgroup.ts",
+        "packages/ketcher-core/src/domain/entities/sgroupForest.ts"
+      ]
+    },
+    {
+      "key": "nested-contracted-group-rendering",
+      "summary": "Render contracted group labels, bond endpoints, and aromatic ring markers inside enclosing S-groups (MAT-117688).",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/nested-contracted-group-render.test.ts",
+      "commits": ["a932209302", "bbd2e4b063", "b16303f802"],
+      "files": [
+        "packages/ketcher-core/src/application/render/restruct/reatom.ts",
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts",
+        "packages/ketcher-core/src/application/render/restruct/reloop.ts",
+        "packages/ketcher-core/src/application/render/restruct/restruct.ts",
+        "packages/ketcher-core/src/domain/entities/struct.ts"
+      ]
+    },
+    {
       "key": "cip-descriptors",
       "summary": "Accept the RS, M and P CIP descriptors Indigo emits.",
       "verdict": "reapply",
@@ -40,7 +72,7 @@
       "key": "sgroup-com-mix-mon",
       "summary": "Read and write the COM, MIX and MON formulation S-groups.",
       "verdict": "reapply",
-      "covered": "jest __tests__/unc-regression/sgroup-com-mix-mon.test.ts",
+      "covered": "jest __tests__/unc-regression/sgroup-com-mix-mon.test.ts and packages/ketcher-react/src/script/ui/dialog/toolbox/sgroup.test.tsx",
       "commits": [
         "843206bc0",
         "6ce75702d",
@@ -59,7 +91,9 @@
         "packages/ketcher-core/src/domain/serializers/mol/molfile.ts",
         "packages/ketcher-react/src/script/ui/data/schema/struct-schema.ts",
         "packages/ketcher-react/src/script/ui/state/constants.ts",
-        "packages/ketcher-core/src/domain/serializers/ket/types.ts"
+        "packages/ketcher-core/src/domain/serializers/ket/types.ts",
+        "packages/ketcher-react/src/script/ui/dialog/toolbox/sgroup.tsx",
+        "packages/ketcher-react/src/script/ui/dialog/toolbox/sgroup.test.tsx"
       ]
     },
     {
@@ -564,7 +598,7 @@
     },
     {
       "key": "aromatic-ring-ellipse",
-      "summary": "Fit aromatic ring markers to flattened ring geometry while keeping the existing circle for regular rings.",
+      "summary": "Fit aromatic ring markers to flattened and tilted ring geometry, with the tilt in the marker path coordinates, while keeping the existing circle for regular rings.",
       "verdict": "reapply",
       "covered": "jest __tests__/unc-regression/aromatic-ring-ellipse.test.ts",
       "commits": ["48588fa77b"],
@@ -628,7 +662,8 @@
       "commits": [],
       "files": [
         "packages/ketcher-core/src/application/render/restruct/boldBondGeometry.ts",
-        "packages/ketcher-core/src/application/render/restruct/rebond.ts"
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts",
+        "packages/ketcher-core/src/application/render/restruct/restruct.ts"
       ]
     },
     {
@@ -673,6 +708,31 @@
       "covered": "jest __tests__/unc-regression/crossing-bond-rule.test.ts",
       "commits": [],
       "files": [
+        "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
+      ]
+    },
+    {
+      "key": "bond-crossing-render",
+      "summary": "Draw the back bond of each crossing in pieces in the editor, with a gap as wide as the drawn front bond, and keep the drawing of bond types that the crossing rule leaves whole.",
+      "verdict": "reapply",
+      "covered": "jest packages/ketcher-core/__tests__/unc-regression/crossing-bond-render.test.ts packages/ketcher-core/__tests__/unc-regression/crossing-bond-segment.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/editor/operations/bond/BondDelete.ts",
+        "packages/ketcher-core/src/application/editor/operations/bond/BondMove.ts",
+        "packages/ketcher-core/src/application/render/restruct/bondCrossingLayout.ts",
+        "packages/ketcher-core/src/application/render/restruct/rebond.ts",
+        "packages/ketcher-core/src/application/render/restruct/restruct.ts"
+      ]
+    },
+    {
+      "key": "bond-crossing-cut-draw",
+      "summary": "Draw each line of a single, double, triple, aromatic, Any, or haptic bond in visible pieces around the gaps of an optional crossing cut, and keep the bond path unchanged when no cut is passed.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/crossing-bond-draw.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/render/draw.ts",
         "packages/ketcher-core/src/application/render/restruct/bondCrossings.ts"
       ]
     },
@@ -803,6 +863,16 @@
       "files": [
         "packages/ketcher-core/src/domain/serializers/ket/toKet/bondSequence.ts",
         "packages/ketcher-core/src/domain/serializers/ket/toKet/prepare.ts"
+      ]
+    },
+    {
+      "key": "rna-preset-toolbar-comment",
+      "summary": "Keep the RNA preset toolbar style comment ASCII so the production chunk contains no non-ASCII bytes.",
+      "verdict": "reapply",
+      "covered": "none: this edit changes only a CSS comment, so the generated CSS and editor behavior are unchanged",
+      "commits": [],
+      "files": [
+        "packages/ketcher-macromolecules/src/components/monomerLibrary/RnaBuilder/RnaElementsView/styles.ts"
       ]
     }
   ]

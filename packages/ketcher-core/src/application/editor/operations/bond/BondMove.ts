@@ -42,6 +42,7 @@ export class BondMove extends BaseOperation {
     bond.b.center.add_(d);
     const scaled = Scale.modelToCanvas(d, restruct.render.options);
     bond.visel.translate(scaled);
+    restruct.markBondMoved(bid);
     this.data.d = d.negated();
   }
 
