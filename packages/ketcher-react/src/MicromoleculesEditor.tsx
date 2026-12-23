@@ -74,21 +74,28 @@ function MicromoleculesEditor(props: Readonly<EditorProps>) {
 
   const defaultSettingsKey = JSON.stringify(props.defaultSettings ?? {});
   const appliedDefaultSettingsKeyRef = useRef(defaultSettingsKey);
+  const latestDefaultSettingsKeyRef = useRef(defaultSettingsKey);
 
-  useEffect(() => {
+  const applyLatestDefaultSettings = useCallback(() => {
     const settingsService = ketcherRef.current?.settingsService;
+    const latestKey = latestDefaultSettingsKeyRef.current;
 
     if (
       !settingsService ||
-      appliedDefaultSettingsKeyRef.current === defaultSettingsKey
+      appliedDefaultSettingsKeyRef.current === latestKey
     ) {
       return;
     }
 
-    appliedDefaultSettingsKeyRef.current = defaultSettingsKey;
-    settingsService.setHostDefaults(JSON.parse(defaultSettingsKey));
+    appliedDefaultSettingsKeyRef.current = latestKey;
+    settingsService.setHostDefaults(JSON.parse(latestKey));
     reinitializeTemplateLibrary();
-  }, [defaultSettingsKey]);
+  }, []);
+
+  useEffect(() => {
+    latestDefaultSettingsKeyRef.current = defaultSettingsKey;
+    applyLatestDefaultSettings();
+  }, [defaultSettingsKey, applyLatestDefaultSettings]);
 
   // Editor is initialized once on mount with the props of the first render
   const initialPropsRef = useRef(props);
@@ -108,6 +115,7 @@ function MicromoleculesEditor(props: Readonly<EditorProps>) {
       ketcherBuilderRef.current = builder;
       ketcherRef.current = ketcher;
       setServerRef.current = setServer;
+      applyLatestDefaultSettings();
       initialProps.onSetKetcherId?.(ketcher.id);
 
       if (ketcher && typeof initialProps.onInit === 'function') {
@@ -116,7 +124,7 @@ function MicromoleculesEditor(props: Readonly<EditorProps>) {
         globalThis.dispatchEvent(ketcherInitEvent);
       }
     });
-  }, []);
+  }, [applyLatestDefaultSettings]);
 
   useEffect(() => {
     if (initPromiseRef.current === null) {
