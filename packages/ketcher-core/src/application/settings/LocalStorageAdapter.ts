@@ -3,7 +3,7 @@
  * Wraps browser localStorage with error handling and availability checks
  */
 
-import type { ISettingsStorage, Settings } from './types';
+import type { ISettingsStorage } from './types';
 import { KetcherLogger } from 'utilities';
 
 export class LocalStorageAdapter implements ISettingsStorage {
@@ -11,7 +11,7 @@ export class LocalStorageAdapter implements ISettingsStorage {
    * Load settings from localStorage
    * Returns null if not found or on error
    */
-  async load(key: string): Promise<Partial<Settings> | null> {
+  async load(key: string): Promise<unknown> {
     if (!this.isAvailable()) {
       KetcherLogger.warn('localStorage is not available');
       return null;
@@ -36,13 +36,13 @@ export class LocalStorageAdapter implements ISettingsStorage {
    * Save settings to localStorage
    * Throws error if localStorage is not available
    */
-  async save(key: string, settings: Settings): Promise<void> {
+  async save(key: string, value: unknown): Promise<void> {
     if (!this.isAvailable()) {
       throw new Error('localStorage is not available');
     }
 
     try {
-      const json = JSON.stringify(settings);
+      const json = JSON.stringify(value);
       localStorage.setItem(key, json);
     } catch (error) {
       KetcherLogger.error(

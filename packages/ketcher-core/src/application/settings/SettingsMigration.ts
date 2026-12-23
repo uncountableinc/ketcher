@@ -4,7 +4,7 @@
  */
 
 import type { Settings, DeepPartial } from './types';
-import { KetcherLogger } from 'utilities';
+import { KetcherLogger } from '../../utilities/KetcherLogger';
 
 export class SettingsMigration {
   /**

@@ -3,23 +3,23 @@
  * Useful for testing and environments without localStorage
  */
 
-import type { ISettingsStorage, Settings } from './types';
+import type { ISettingsStorage } from './types';
 
 export class MemoryStorageAdapter implements ISettingsStorage {
-  private readonly storage: Map<string, Settings> = new Map();
+  private readonly storage: Map<string, unknown> = new Map();
 
   /**
    * Load settings from memory
    */
-  async load(key: string): Promise<Partial<Settings> | null> {
-    return this.storage.get(key) || null;
+  async load(key: string): Promise<unknown> {
+    return this.storage.get(key) ?? null;
   }
 
   /**
    * Save settings to memory
    */
-  async save(key: string, settings: Settings): Promise<void> {
-    this.storage.set(key, globalThis.structuredClone(settings));
+  async save(key: string, value: unknown): Promise<void> {
+    this.storage.set(key, globalThis.structuredClone(value));
   }
 
   /**

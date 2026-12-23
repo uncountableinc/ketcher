@@ -37,6 +37,21 @@ export { SettingsMigration } from './SettingsMigration';
 // Schema and defaults
 export { getDefaultSettings, PRESETS, SCHEMA } from './schema';
 
+// User overrides
+export {
+  SETTINGS_OVERRIDES_VERSION,
+  applySubmittedSettings,
+  buildEffectiveSettings,
+  buildInheritedSettings,
+  migrateLegacySettings,
+  parseStoredSettingsOverrides,
+  toStoredSettingsOverrides,
+} from './settingsOverrides';
+export type {
+  SettingsOverrides,
+  StoredSettingsOverrides,
+} from './settingsOverrides';
+
 // Format adapters
 export {
   normalizeSettingsForCore,

@@ -14,6 +14,7 @@ describe('SettingsService', () => {
 
   beforeEach(async () => {
     SettingsService.resetInstance();
+    SettingsManager.setHostDefaultOptions({});
     storage = new MemoryStorageAdapter();
     service = await SettingsService.getInstance({
       storage,
@@ -220,8 +221,11 @@ describe('SettingsService', () => {
         resetToSelect: false,
       });
 
-      const stored = await storage.load('ketcher-opts');
-      expect(stored?.resetToSelect).toBe(false);
+      const stored = await storage.load('ketcher-opts-overrides');
+      expect(stored).toEqual({
+        version: 1,
+        overrides: { resetToSelect: false },
+      });
     });
   });
 
@@ -459,8 +463,11 @@ describe('SettingsService', () => {
         resetToSelect: false,
       });
 
-      const stored = await storage.load('ketcher-opts');
-      expect(stored?.resetToSelect).toBe(false);
+      const stored = await storage.load('ketcher-opts-overrides');
+      expect(stored).toEqual({
+        version: 1,
+        overrides: { resetToSelect: false },
+      });
     });
   });
 
@@ -487,6 +494,156 @@ describe('SettingsService', () => {
       await service.updateSettings({ 'valence-mode': 'biovia-2017' });
 
       expect(SettingsManager.valenceMode).toBe('biovia-2017');
+    });
+  });
+
+  describe('host defaults and user overrides', () => {
+    const OVERRIDES_KEY = 'ketcher-opts-overrides';
+    const LEGACY_KEY = 'ketcher-opts';
+    const HOST_DEFAULTS: DeepPartial<Settings> = {
+      showValenceWarnings: false,
+      ignoreChiralFlag: true,
+      showHydrogenLabels: 'Hetero',
+    };
+
+    const createService = async (
+      hostDefaults?: DeepPartial<Settings>,
+    ): Promise<SettingsService> => {
+      SettingsService.resetInstance();
+      return SettingsService.getInstance({
+        storage,
+        autoSave: true,
+        defaults: hostDefaults,
+      });
+    };
+
+    it('uses the fork defaults and stores empty overrides for empty storage', async () => {
+      const autoSaveService = await createService();
+
+      expect(autoSaveService.getSettings()).toEqual(getDefaultSettings());
+      expect(await storage.load(OVERRIDES_KEY)).toEqual({
+        version: 1,
+        overrides: {},
+      });
+      expect(await storage.load(LEGACY_KEY)).toBeNull();
+    });
+
+    it('loads a versioned override', async () => {
+      await storage.save(OVERRIDES_KEY, {
+        version: 1,
+        overrides: { atomColoring: false },
+      });
+
+      const autoSaveService = await createService(HOST_DEFAULTS);
+
+      expect(autoSaveService.getSettings()).toEqual({
+        ...getDefaultSettings(),
+        ...HOST_DEFAULTS,
+        atomColoring: false,
+      });
+    });
+
+    it('keeps only legacy values that differ from the fork defaults', async () => {
+      await storage.save(LEGACY_KEY, {
+        ...getDefaultSettings(),
+        atomColoring: false,
+      });
+
+      const autoSaveService = await createService(HOST_DEFAULTS);
+
+      expect(await storage.load(OVERRIDES_KEY)).toEqual({
+        version: 1,
+        overrides: { atomColoring: false },
+      });
+      expect(autoSaveService.getSettings().showValenceWarnings).toBe(false);
+      expect(autoSaveService.getSettings().atomColoring).toBe(false);
+    });
+
+    it('leaves the legacy key unchanged after migration and updates', async () => {
+      const legacy = { ...getDefaultSettings(), atomColoring: false };
+      await storage.save(LEGACY_KEY, legacy);
+
+      const autoSaveService = await createService(HOST_DEFAULTS);
+      await autoSaveService.updateSettings({ rotationStep: 30 });
+      await autoSaveService.resetToDefaults();
+
+      expect(await storage.load(LEGACY_KEY)).toEqual(legacy);
+    });
+
+    it('clears the overrides on reset and keeps the host defaults', async () => {
+      const autoSaveService = await createService(HOST_DEFAULTS);
+      await autoSaveService.updateSettings({
+        atomColoring: false,
+        showValenceWarnings: true,
+      });
+
+      const settings = await autoSaveService.resetToDefaults();
+
+      expect(settings).toEqual({ ...getDefaultSettings(), ...HOST_DEFAULTS });
+      expect(await storage.load(OVERRIDES_KEY)).toEqual({
+        version: 1,
+        overrides: {},
+      });
+    });
+
+    it('records no override for a submit with no change', async () => {
+      const autoSaveService = await createService(HOST_DEFAULTS);
+      await autoSaveService.updateSettings({ atomColoring: false });
+
+      await autoSaveService.updateSettings(autoSaveService.getSettings());
+
+      expect(await storage.load(OVERRIDES_KEY)).toEqual({
+        version: 1,
+        overrides: { atomColoring: false },
+      });
+    });
+
+    it('inherits a field again when the submitted value equals the inherited value', async () => {
+      const autoSaveService = await createService(HOST_DEFAULTS);
+      await autoSaveService.updateSettings({ showValenceWarnings: true });
+
+      await autoSaveService.updateSettings({ showValenceWarnings: false });
+
+      expect(await storage.load(OVERRIDES_KEY)).toEqual({
+        version: 1,
+        overrides: {},
+      });
+    });
+
+    it('rebases the effective settings on a host default change and keeps the overrides', async () => {
+      const autoSaveService = await createService();
+      await autoSaveService.updateSettings({ atomColoring: false });
+      const listener = jest.fn();
+      autoSaveService.subscribe(listener);
+
+      autoSaveService.setHostDefaults(HOST_DEFAULTS);
+
+      expect(autoSaveService.getSettings()).toEqual({
+        ...getDefaultSettings(),
+        ...HOST_DEFAULTS,
+        atomColoring: false,
+      });
+      expect(listener).toHaveBeenCalledTimes(1);
+      expect(await storage.load(OVERRIDES_KEY)).toEqual({
+        version: 1,
+        overrides: { atomColoring: false },
+      });
+    });
+
+    it('shares the overrides key across host default sets without persisting host defaults', async () => {
+      const firstService = await createService(HOST_DEFAULTS);
+      await firstService.updateSettings({ atomColoring: false });
+
+      const secondService = await createService({});
+
+      expect(secondService.getSettings()).toEqual({
+        ...getDefaultSettings(),
+        atomColoring: false,
+      });
+      expect(await storage.load(OVERRIDES_KEY)).toEqual({
+        version: 1,
+        overrides: { atomColoring: false },
+      });
     });
   });
 });

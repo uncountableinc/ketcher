@@ -20,18 +20,18 @@ import {
   validation,
 } from '../../data/schema/options-schema';
 import {
-  KETCHER_SAVED_OPTIONS_KEY,
+  type DeepPartial,
   KetcherLogger,
   ketcherProvider,
   normalizeSettingsForCore,
   normalizeSettingsForForm,
+  SettingsManager,
   type Settings,
   type SettingsFormValue,
 } from 'ketcher-core';
 
 import pick from 'lodash/fp/pick';
 import type { Dispatch, UnknownAction } from 'redux';
-import { storage } from '../../storage-ext';
 import { reinitializeTemplateLibrary } from '../templates/init-lib';
 import { APP_OPTIONS_ACTION, OPTIONS_UPDATE_ACTION } from './actions';
 import type {
@@ -42,11 +42,29 @@ import type {
   RecognizeImageFile,
 } from './types';
 
-function readSettings(): SettingsFormValue {
+function toSettingsFormValue(
+  settings: DeepPartial<Settings>,
+): SettingsFormValue {
   return Object.assign(
     getDefaultOptions(),
-    validation(storage.getItem(KETCHER_SAVED_OPTIONS_KEY)),
+    validation(
+      normalizeSettingsForForm(settings as Partial<Settings>, {
+        removeCoreOnlyFields: true,
+      }),
+    ),
   ) as SettingsFormValue;
+}
+
+function readSettings(): SettingsFormValue {
+  return toSettingsFormValue(SettingsManager.getOptions());
+}
+
+/**
+ * Settings form values without user overrides: the fork defaults with the
+ * host defaults applied
+ */
+export function readInheritedSettings(): SettingsFormValue {
+  return toSettingsFormValue(SettingsManager.getHostDefaultOptions());
 }
 
 export function initOptionsState(): OptionsState {
@@ -169,19 +187,20 @@ export function saveSettings(
     const settingsService =
       ketcherProvider.getKetcher(ketcherId)?.settingsService;
 
+    const transformedSettings = normalizeSettingsForCore(newSettings);
+
     if (settingsService) {
       try {
-        const transformedSettings = normalizeSettingsForCore(newSettings);
         await settingsService.updateSettings(transformedSettings);
       } catch (error: unknown) {
         KetcherLogger.error(
           'Failed to update settings via core service:',
           error,
         );
-        storage.setItem(KETCHER_SAVED_OPTIONS_KEY, newSettings);
+        SettingsManager.saveOptions(transformedSettings);
       }
     } else {
-      storage.setItem(KETCHER_SAVED_OPTIONS_KEY, newSettings);
+      SettingsManager.saveOptions(transformedSettings);
     }
 
     reinitializeTemplateLibrary();

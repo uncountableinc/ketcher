@@ -168,8 +168,8 @@ interface Settings {
 interface SettingsServiceOptions {
   storage?: ISettingsStorage;           // Default: LocalStorageAdapter
   validator?: ISettingsValidator;       // Default: SchemaValidator
-  defaults?: DeepPartial<Settings>;     // Custom defaults
-  storageKey?: string;                  // Default: 'ketcher-opts'
+  defaults?: DeepPartial<Settings>;     // Host defaults (never persisted)
+  storageKey?: string;                  // Default: 'ketcher-opts-overrides'
   autoSave?: boolean;                   // Default: true
   migrateOnLoad?: boolean;              // Default: true
 }
@@ -353,9 +353,13 @@ Settings are automatically migrated from legacy storage keys and validated:
 
 ### Migration Sources
 
-Automatically loads from:
-1. `ketcher-opts` (current key)
-2. `ketcher_editor_saved_settings` (legacy key)
+Effective settings are the fork defaults, then the host defaults, then the user overrides.
+Only the user overrides are persisted, as `{ "version": 1, "overrides": { ... } }` under `ketcher-opts-overrides`.
+Host defaults come from `setHostDefaults()` or the `defaultSettings` Editor prop and are never persisted.
+
+When `ketcher-opts-overrides` is absent, the legacy `ketcher-opts` blob is read one time.
+Values that differ from the fork defaults become overrides.
+The legacy key is never written or deleted.
 
 ---
 
@@ -486,8 +490,8 @@ it('should persist to storage', async () => {
   });
 
   // Verify storage
-  const stored = await storage.load('ketcher-opts');
-  expect(stored?.rotationStep).toBe(42);
+  const stored = await storage.load('ketcher-opts-overrides');
+  expect(stored).toEqual({ version: 1, overrides: { rotationStep: 42 } });
 });
 ```
 

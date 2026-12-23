@@ -30,6 +30,7 @@ import {
   KETCHER_ROOT_NODE_CLASS_NAME,
 } from './constants';
 import type { KetcherBuilder } from './script/builders';
+import { reinitializeTemplateLibrary } from './script/ui/state/templates/init-lib';
 
 const mediaSizes = {
   smallWidth: 1040,
@@ -70,6 +71,24 @@ function MicromoleculesEditor(props: Readonly<EditorProps>) {
       setServerRef.current,
     );
   }, [structServiceProvider]);
+
+  const defaultSettingsKey = JSON.stringify(props.defaultSettings ?? {});
+  const appliedDefaultSettingsKeyRef = useRef(defaultSettingsKey);
+
+  useEffect(() => {
+    const settingsService = ketcherRef.current?.settingsService;
+
+    if (
+      !settingsService ||
+      appliedDefaultSettingsKeyRef.current === defaultSettingsKey
+    ) {
+      return;
+    }
+
+    appliedDefaultSettingsKeyRef.current = defaultSettingsKey;
+    settingsService.setHostDefaults(JSON.parse(defaultSettingsKey));
+    reinitializeTemplateLibrary();
+  }, [defaultSettingsKey]);
 
   // Editor is initialized once on mount with the props of the first render
   const initialPropsRef = useRef(props);

@@ -17,9 +17,12 @@
 import type { Root } from 'react-dom/client';
 import { type ButtonsConfig, KetcherBuilder } from './builders';
 
-import type {
-  StructServiceProvider,
-  DisabledFunctionalityConfig,
+import {
+  type DeepPartial,
+  type DisabledFunctionalityConfig,
+  type Settings,
+  SettingsManager,
+  type StructServiceProvider,
 } from 'ketcher-core';
 import type { CustomButton } from './builders/ketcher/CustomButtons';
 
@@ -39,6 +42,11 @@ interface Config {
    * `KetcherFunctionality` for the available values.
    */
   disabledFunctionality?: DisabledFunctionalityConfig;
+  /**
+   * Host defaults that apply over the Ketcher defaults and below the saved
+   * user settings. Ketcher never persists them.
+   */
+  defaultSettings?: DeepPartial<Settings>;
 }
 
 export type { Config };
@@ -55,14 +63,18 @@ async function buildKetcherAsync({
   togglerComponent,
   customButtons,
   disabledFunctionality,
+  defaultSettings,
   ketcherId: prevKetcherId,
 }: Config) {
   const builder = new KetcherBuilder();
+  const hostDefaults = defaultSettings ?? {};
 
   const structService = builder.appendApiAsync(structServiceProvider);
   builder.appendServiceMode(structServiceProvider.mode);
   builder.withDisabledFunctionality(disabledFunctionality ?? []);
+  SettingsManager.setHostDefaultOptions(hostDefaults);
   const ketcher = await builder.build();
+  ketcher.settingsService?.setHostDefaults(hostDefaults);
   structService.addKetcherId(ketcher.id);
 
   const { cleanup, setServer } = await builder.appendUiAsync(

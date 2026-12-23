@@ -119,8 +119,8 @@ export interface ValidationResult {
  * Storage abstraction interface
  */
 export interface ISettingsStorage {
-  load(key: string): Promise<Partial<Settings> | null>;
-  save(key: string, settings: Settings): Promise<void>;
+  load(key: string): Promise<unknown>;
+  save(key: string, value: unknown): Promise<void>;
   clear(key: string): Promise<void>;
   isAvailable(): boolean;
 }

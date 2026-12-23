@@ -76,7 +76,7 @@ describe('MemoryStorageAdapter', () => {
       await adapter.save('test-key', settings1);
       await adapter.save('test-key', settings2);
 
-      const loaded = assertDefined(await adapter.load('test-key'));
+      const loaded = assertDefined(await adapter.load('test-key')) as Settings;
 
       expect(loaded.resetToSelect).toBe(true);
     });
@@ -89,8 +89,8 @@ describe('MemoryStorageAdapter', () => {
       await adapter.save('key1', settings1);
       await adapter.save('key2', settings2);
 
-      const loaded1 = assertDefined(await adapter.load('key1'));
-      const loaded2 = assertDefined(await adapter.load('key2'));
+      const loaded1 = assertDefined(await adapter.load('key1')) as Settings;
+      const loaded2 = assertDefined(await adapter.load('key2')) as Settings;
 
       expect(loaded1.resetToSelect).toBe(false);
       expect(loaded2.resetToSelect).toBe(true);
@@ -169,7 +169,7 @@ describe('MemoryStorageAdapter', () => {
       testSettings.resetToSelect = true;
 
       // Stored version should not be affected
-      const loaded = assertDefined(await adapter.load('test-key'));
+      const loaded = assertDefined(await adapter.load('test-key')) as Settings;
       expect(loaded.resetToSelect).toBe(false);
     });
   });
