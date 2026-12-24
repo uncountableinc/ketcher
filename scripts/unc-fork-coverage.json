@@ -865,7 +865,7 @@
       "summary": "Accept host default settings below saved user settings, and persist only explicit user overrides under ketcher-opts-overrides while the legacy ketcher-opts key stays unchanged.",
       "verdict": "reapply",
       "covered": "jest application/settings/__tests__/SettingsService.test.ts utilities/__tests__/SettingsManager.test.ts script/ui/state/options/__tests__/hostDefaults.test.ts",
-      "commits": ["f802ca123d", "f800143352"],
+      "commits": ["f802ca123d", "f800143352", "705477be01"],
       "files": [
         "packages/ketcher-core/src/application/settings/ISettingsService.ts",
         "packages/ketcher-core/src/application/settings/LocalStorageAdapter.ts",
