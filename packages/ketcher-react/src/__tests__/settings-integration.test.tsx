@@ -309,10 +309,11 @@ describe('Settings Integration Tests', () => {
       });
 
       // Verify storage has the update
-      const stored = await storage.load('ketcher-opts');
-      expect(stored).toBeDefined();
-      expect(stored?.resetToSelect).toBe(false);
-      expect(stored?.rotationStep).toBe(25);
+      const stored = (await storage.load('ketcher-opts-overrides')) as {
+        overrides: Partial<Settings>;
+      };
+      expect(stored.overrides.resetToSelect).toBe(false);
+      expect(stored.overrides.rotationStep).toBe(25);
     });
 
     // TODO: Investigate why SettingsService.init() is not loading stored values correctly

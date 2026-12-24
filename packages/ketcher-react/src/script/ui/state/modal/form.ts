@@ -17,6 +17,7 @@
 import { initSdata, nucleotideComponentReducer, sdataReducer } from './sdata';
 
 import { getDefaultOptions } from '../../data/schema/options-schema';
+import { readInheritedSettings } from '../options';
 import { sdataCustomSchema } from '../../data/schema/sdata-schema';
 import { SUPERATOM_CLASS } from 'ketcher-core';
 import type { AnyAction } from 'redux';
@@ -164,7 +165,7 @@ export function setDefaultSettings(): UpdateFormAction {
   return {
     type: 'UPDATE_FORM',
     data: {
-      result: getDefaultOptions(),
+      result: readInheritedSettings(),
       valid: true,
       errors: {},
     },

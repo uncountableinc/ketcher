@@ -16,10 +16,22 @@
 
 import { KetcherLogger } from './KetcherLogger';
 import type { LayoutMode } from 'application/editor/modes/types';
-import type { ValenceMode } from 'application/settings/types';
+import type {
+  DeepPartial,
+  Settings,
+  ValenceMode,
+} from 'application/settings/types';
+import {
+  applySubmittedSettings,
+  buildEffectiveSettings,
+  migrateLegacySettings,
+  parseStoredSettingsOverrides,
+  toStoredSettingsOverrides,
+} from 'application/settings/settingsOverrides';
 
 export const KETCHER_SAVED_SETTINGS_KEY = 'ketcher_editor_saved_settings';
 export const KETCHER_SAVED_OPTIONS_KEY = 'ketcher-opts';
+export const KETCHER_SETTINGS_OVERRIDES_KEY = 'ketcher-opts-overrides';
 
 export type EditorLineLength = Record<
   Exclude<LayoutMode, 'flex-layout-mode'>,
@@ -69,6 +81,7 @@ export class SettingsManager {
   private static disableCustomQueryValue?: boolean;
   private static persistMonomerLibraryUpdatesValue = true;
   private static valenceModeValue: ValenceMode = 'default';
+  private static hostDefaultOptionsValue: DeepPartial<Settings> = {};
 
   static getSettings(): SavedSettings {
     try {
@@ -94,37 +107,81 @@ export class SettingsManager {
     localStorage.setItem(KETCHER_SAVED_SETTINGS_KEY, JSON.stringify(settings));
   }
 
-  static getOptions(): SavedOptions {
-    try {
-      const optionsFromLocalStorage = JSON.parse(
-        localStorage.getItem(KETCHER_SAVED_OPTIONS_KEY) ?? '{}',
-      );
+  /**
+   * Host defaults sit between the fork defaults and the user overrides.
+   * They are never persisted.
+   */
+  static setHostDefaultOptions(defaults: DeepPartial<Settings>) {
+    this.hostDefaultOptionsValue = defaults;
+  }
 
-      // In 2.25 default bondLength was set to 2.1 by mistake.
-      // Current code reset it to 40px
-      // Can be removed in future versions
-      if (
-        optionsFromLocalStorage.bondLength === 2.1 &&
-        optionsFromLocalStorage.bondLengthUnit === 'px'
-      ) {
-        optionsFromLocalStorage.bondLength = 40;
+  static getHostDefaultOptions(): DeepPartial<Settings> {
+    return this.hostDefaultOptionsValue;
+  }
+
+  /**
+   * Explicit user overrides from the versioned overrides key.
+   * When that key is absent, the legacy options key is migrated one time
+   * and stays unchanged.
+   */
+  static getOptionOverrides(): DeepPartial<Settings> {
+    try {
+      const storedOverrides = parseStoredSettingsOverrides(
+        JSON.parse(
+          localStorage.getItem(KETCHER_SETTINGS_OVERRIDES_KEY) ?? 'null',
+        ),
+      );
+      if (storedOverrides) {
+        return storedOverrides;
       }
 
-      return optionsFromLocalStorage;
+      const migratedOverrides = migrateLegacySettings(
+        JSON.parse(localStorage.getItem(KETCHER_SAVED_OPTIONS_KEY) ?? 'null'),
+      );
+      this.saveOptionOverrides(migratedOverrides);
+      return migratedOverrides;
     } catch (error) {
       KetcherLogger.error(
-        'SettingsManager.ts::SettingsManager::getOptions',
+        'SettingsManager.ts::SettingsManager::getOptionOverrides',
         error,
       );
-      return {} as SavedOptions;
+      return {};
     }
   }
 
-  static saveOptions(options: SavedOptions) {
+  static saveOptionOverrides(overrides: DeepPartial<Settings>) {
+    localStorage.setItem(
+      KETCHER_SETTINGS_OVERRIDES_KEY,
+      JSON.stringify(toStoredSettingsOverrides(overrides)),
+    );
+  }
+
+  /**
+   * Effective options: fork defaults, then host defaults, then user overrides
+   */
+  static getOptions(): Settings & SavedOptions {
+    return buildEffectiveSettings(
+      this.hostDefaultOptionsValue,
+      this.getOptionOverrides(),
+    );
+  }
+
+  /**
+   * Record the submitted options that differ from the effective options
+   * as user overrides
+   */
+  static saveOptions(options: DeepPartial<Settings>) {
     if (!options) {
       return;
     }
-    localStorage.setItem(KETCHER_SAVED_OPTIONS_KEY, JSON.stringify(options));
+
+    this.saveOptionOverrides(
+      applySubmittedSettings(
+        this.getOptionOverrides(),
+        this.hostDefaultOptionsValue,
+        options,
+      ),
+    );
   }
 
   /**
@@ -195,12 +252,7 @@ export class SettingsManager {
   }
 
   static set ignoreChiralFlag(ignoreChiralFlag: boolean | undefined) {
-    const options = this.getOptions();
-
-    this.saveOptions({
-      ...options,
-      ignoreChiralFlag,
-    });
+    this.saveOptions({ ignoreChiralFlag });
   }
 
   static get monomerLibraryUpdates() {

@@ -16,16 +16,27 @@ import {
   type ISettingsStorage,
   type ISettingsValidator,
 } from './types';
-import { getDefaultSettings, PRESETS } from './schema';
+import { PRESETS } from './schema';
 import { LocalStorageAdapter } from './LocalStorageAdapter';
 import { SchemaValidator } from './SchemaValidator';
-import { SettingsMigration } from './SettingsMigration';
-import { KetcherLogger, SettingsManager } from 'utilities';
+import {
+  applySubmittedSettings,
+  buildEffectiveSettings,
+  migrateLegacySettings,
+  parseStoredSettingsOverrides,
+  toStoredSettingsOverrides,
+} from './settingsOverrides';
+import {
+  KETCHER_SAVED_OPTIONS_KEY,
+  KETCHER_SETTINGS_OVERRIDES_KEY,
+  KetcherLogger,
+  SettingsManager,
+} from 'utilities';
 
 /**
- * Default storage key for localStorage
+ * Default storage key for the versioned user overrides
  */
-const DEFAULT_STORAGE_KEY = 'ketcher-opts';
+const DEFAULT_STORAGE_KEY = KETCHER_SETTINGS_OVERRIDES_KEY;
 
 /**
  * SettingsService implementation
@@ -61,6 +72,7 @@ export class SettingsService implements ISettingsService {
   private static instance: SettingsService | null = null;
 
   private settings: Settings;
+  private overrides: DeepPartial<Settings> = {};
   private readonly storage: ISettingsStorage;
   private readonly validator: ISettingsValidator;
   private readonly emitter: EventEmitter;
@@ -107,13 +119,21 @@ export class SettingsService implements ISettingsService {
     this.autoSave = options.autoSave ?? true;
     this.emitter = new EventEmitter();
 
+    if (options.defaults) {
+      SettingsManager.setHostDefaultOptions(options.defaults);
+    }
+
     // Initialize with defaults (will be overwritten by init())
-    this.settings = this.mergeWithDefaults(options.defaults || {});
+    this.settings = buildEffectiveSettings(
+      SettingsManager.getHostDefaultOptions(),
+      {},
+    );
   }
 
   /**
    * Initialize the service
-   * Loads from storage, runs migrations, validates, and persists
+   * Loads the user overrides from storage, migrates the legacy full settings
+   * blob one time, and validates the effective settings
    */
   async init(): Promise<void> {
     if (this.initialized) {
@@ -121,32 +141,22 @@ export class SettingsService implements ISettingsService {
     }
 
     try {
-      // 1. Try to load from storage
-      const stored = await this.storage.load(this.storageKey);
+      const overrides = await this.loadOverrides();
+      const merged = buildEffectiveSettings(
+        SettingsManager.getHostDefaultOptions(),
+        overrides,
+      );
 
-      if (stored) {
-        // 2. Run migration if needed
-        const migrated = SettingsMigration.migrate(stored);
-
-        // 3. Merge with defaults
-        const merged = this.mergeWithDefaults(migrated);
-
-        // 4. Validate merged settings
-        const validation = this.validator.validate(merged);
-        if (validation.valid) {
-          this.settings = merged;
-        } else {
-          KetcherLogger.warn(
-            'Invalid settings in storage, using defaults',
-            validation.errors,
-          );
-          // Keep settings from constructor (includes custom defaults if provided)
-        }
-      }
-
-      // 5. Persist initial state
-      if (this.autoSave) {
-        await this.storage.save(this.storageKey, this.settings);
+      const validation = this.validator.validate(merged);
+      if (validation.valid) {
+        this.overrides = overrides;
+        this.settings = merged;
+      } else {
+        KetcherLogger.warn(
+          'Invalid settings in storage, using defaults',
+          validation.errors,
+        );
+        // Keep settings from constructor (includes host defaults if provided)
       }
 
       this.initialized = true;
@@ -184,11 +194,14 @@ export class SettingsService implements ISettingsService {
       throw new SettingsValidationError(validation.errors || []);
     }
 
-    // 2. Deep merge
-    const updated = this.deepMerge(
-      this.settings as unknown as Record<string, unknown>,
-      partial as unknown as Record<string, unknown>,
-    ) as unknown as Settings;
+    // 2. Record the changed fields as user overrides
+    const hostDefaults = SettingsManager.getHostDefaultOptions();
+    const overrides = applySubmittedSettings(
+      this.overrides,
+      hostDefaults,
+      partial,
+    );
+    const updated = buildEffectiveSettings(hostDefaults, overrides);
 
     // 3. Validate complete settings
     const fullValidation = this.validator.validate(updated);
@@ -196,35 +209,33 @@ export class SettingsService implements ISettingsService {
       throw new SettingsValidationError(fullValidation.errors || []);
     }
 
-    // 4. Update internal state
-    this.settings = updated;
-    this.syncDomainLayerSettings();
-
-    // 5. Persist
-    if (this.autoSave) {
-      try {
-        await this.storage.save(this.storageKey, this.settings);
-      } catch (error) {
-        KetcherLogger.error(
-          '[SettingsService] Failed to persist settings:',
-          error,
-        );
-      }
-    }
-
-    // 6. Emit event
-    this.emitter.emit('settings:changed', this.freeze(this.settings));
-
-    return this.getSettings();
+    return this.applyOverrides(overrides);
   }
 
   /**
-   * Reset to default settings
+   * Reset to default settings: clear the user overrides, so the fork
+   * defaults and the host defaults apply
    */
   async resetToDefaults(): Promise<Settings> {
     this.assertInitialized();
-    const defaults = getDefaultSettings();
-    return this.updateSettings(defaults);
+    return this.applyOverrides({});
+  }
+
+  /**
+   * Replace the host defaults that sit between the fork defaults and the
+   * user overrides. Host defaults are never persisted.
+   * Throws SettingsValidationError if validation fails
+   */
+  setHostDefaults(defaults: DeepPartial<Settings>): void {
+    const validation = this.validator.validatePartial(defaults);
+    if (!validation.valid) {
+      throw new SettingsValidationError(validation.errors || []);
+    }
+
+    SettingsManager.setHostDefaultOptions(defaults);
+    this.settings = buildEffectiveSettings(defaults, this.overrides);
+    this.syncDomainLayerSettings();
+    this.emitter.emit('settings:changed', this.freeze(this.settings));
   }
 
   /**
@@ -301,60 +312,60 @@ export class SettingsService implements ISettingsService {
   }
 
   /**
-   * Deep merge two objects
+   * Load the user overrides. When the overrides key is absent, migrate the
+   * legacy full settings blob one time and leave the legacy key unchanged.
    */
-  private deepMerge(
-    target: Record<string, unknown>,
-    source: Record<string, unknown>,
-  ): Record<string, unknown> {
-    if (!source || typeof source !== 'object') {
-      return target;
+  private async loadOverrides(): Promise<DeepPartial<Settings>> {
+    const storedOverrides = parseStoredSettingsOverrides(
+      await this.storage.load(this.storageKey),
+    );
+    if (storedOverrides) {
+      return storedOverrides;
     }
 
-    const result = { ...target };
-
-    for (const key in source) {
-      if (Object.hasOwn(source, key)) {
-        const sourceValue = source[key];
-        const targetValue = result[key];
-
-        // Skip undefined values from source - keep the default value
-        if (sourceValue === undefined) {
-          continue;
-        }
-
-        if (
-          sourceValue &&
-          targetValue &&
-          typeof sourceValue === 'object' &&
-          typeof targetValue === 'object' &&
-          !Array.isArray(sourceValue) &&
-          !Array.isArray(targetValue)
-        ) {
-          // Recursively merge objects
-          result[key] = this.deepMerge(
-            targetValue as Record<string, unknown>,
-            sourceValue as Record<string, unknown>,
-          );
-        } else {
-          // Replace value
-          result[key] = sourceValue;
-        }
-      }
+    const migratedOverrides = migrateLegacySettings(
+      await this.storage.load(KETCHER_SAVED_OPTIONS_KEY),
+    );
+    if (this.autoSave) {
+      await this.storage.save(
+        this.storageKey,
+        toStoredSettingsOverrides(migratedOverrides),
+      );
     }
-
-    return result;
+    return migratedOverrides;
   }
 
   /**
-   * Merge partial settings with defaults
+   * Apply new user overrides, persist only the overrides, and emit the
+   * effective settings
    */
-  private mergeWithDefaults(partial: DeepPartial<Settings>): Settings {
-    const defaults = getDefaultSettings();
-    return this.deepMerge(
-      defaults as unknown as Record<string, unknown>,
-      partial as unknown as Record<string, unknown>,
-    ) as unknown as Settings;
+  private async applyOverrides(
+    overrides: DeepPartial<Settings>,
+  ): Promise<Settings> {
+    this.overrides = overrides;
+    this.settings = buildEffectiveSettings(
+      SettingsManager.getHostDefaultOptions(),
+      overrides,
+    );
+    this.syncDomainLayerSettings();
+
+    if (this.autoSave) {
+      try {
+        await this.storage.save(
+          this.storageKey,
+          toStoredSettingsOverrides(this.overrides),
+        );
+      } catch (error) {
+        KetcherLogger.error(
+          '[SettingsService] Failed to persist settings:',
+          error,
+        );
+      }
+    }
+
+    this.emitter.emit('settings:changed', this.freeze(this.settings));
+
+    return this.getSettings();
   }
 
   /**

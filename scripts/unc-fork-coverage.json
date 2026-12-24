@@ -859,6 +859,34 @@
       "files": [
         "packages/ketcher-macromolecules/src/components/monomerLibrary/RnaBuilder/RnaElementsView/styles.ts"
       ]
+    },
+    {
+      "key": "host-default-settings-overrides",
+      "summary": "Accept host default settings below saved user settings, and persist only explicit user overrides under ketcher-opts-overrides while the legacy ketcher-opts key stays unchanged.",
+      "verdict": "reapply",
+      "covered": "jest application/settings/__tests__/SettingsService.test.ts utilities/__tests__/SettingsManager.test.ts script/ui/state/options/__tests__/hostDefaults.test.ts",
+      "commits": ["f802ca123d", "f800143352", "705477be01"],
+      "files": [
+        "packages/ketcher-core/src/application/settings/ISettingsService.ts",
+        "packages/ketcher-core/src/application/settings/LocalStorageAdapter.ts",
+        "packages/ketcher-core/src/application/settings/MemoryStorageAdapter.ts",
+        "packages/ketcher-core/src/application/settings/README.md",
+        "packages/ketcher-core/src/application/settings/SettingsMigration.ts",
+        "packages/ketcher-core/src/application/settings/SettingsService.ts",
+        "packages/ketcher-core/src/application/settings/__tests__/MemoryStorageAdapter.test.ts",
+        "packages/ketcher-core/src/application/settings/__tests__/SettingsService.test.ts",
+        "packages/ketcher-core/src/application/settings/index.ts",
+        "packages/ketcher-core/src/application/settings/settingsOverrides.ts",
+        "packages/ketcher-core/src/application/settings/types.ts",
+        "packages/ketcher-core/src/utilities/SettingsManager.ts",
+        "packages/ketcher-core/src/utilities/__tests__/SettingsManager.test.ts",
+        "packages/ketcher-react/src/MicromoleculesEditor.tsx",
+        "packages/ketcher-react/src/__tests__/settings-integration.test.tsx",
+        "packages/ketcher-react/src/script/index.ts",
+        "packages/ketcher-react/src/script/ui/state/modal/form.ts",
+        "packages/ketcher-react/src/script/ui/state/options/__tests__/hostDefaults.test.ts",
+        "packages/ketcher-react/src/script/ui/state/options/index.ts"
+      ]
     }
   ]
 }

@@ -31,9 +31,16 @@ export interface ISettingsService {
   updateSettings(partial: DeepPartial<Settings>): Promise<Settings>;
 
   /**
-   * Reset to default settings
+   * Reset to default settings: clear the user overrides, so the fork
+   * defaults and the host defaults apply
    */
   resetToDefaults(): Promise<Settings>;
+
+  /**
+   * Replace the host defaults that sit between the fork defaults and the
+   * user overrides. Host defaults are never persisted.
+   */
+  setHostDefaults(defaults: DeepPartial<Settings>): void;
 
   /**
    * Load a preset (e.g., 'acs')
