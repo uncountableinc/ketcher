@@ -630,6 +630,22 @@ describe('SettingsService', () => {
       });
     });
 
+    it('keeps an override of one host default set when a submit under another set does not change it', async () => {
+      const firstService = await createService(HOST_DEFAULTS);
+      await firstService.updateSettings({ showValenceWarnings: true });
+
+      const secondService = await createService({});
+      await secondService.updateSettings({
+        ...secondService.getSettings(),
+        atomColoring: false,
+      });
+
+      expect(await storage.load(OVERRIDES_KEY)).toEqual({
+        version: 1,
+        overrides: { showValenceWarnings: true, atomColoring: false },
+      });
+    });
+
     it('shares the overrides key across host default sets without persisting host defaults', async () => {
       const firstService = await createService(HOST_DEFAULTS);
       await firstService.updateSettings({ atomColoring: false });

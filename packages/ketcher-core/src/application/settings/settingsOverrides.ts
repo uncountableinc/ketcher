@@ -127,9 +127,9 @@ export function migrateLegacySettings(legacy: unknown): SettingsOverrides {
 
 /**
  * Apply submitted settings to the current overrides.
- * A field that equals the inherited value inherits again, a field that equals
- * the effective value keeps its current state, and any other field becomes an
- * override.
+ * A field that equals the effective value keeps its current state, a changed
+ * field that equals the inherited value inherits again, and any other field
+ * becomes an override.
  */
 export function applySubmittedSettings(
   overrides: SettingsOverrides,
@@ -157,9 +157,13 @@ export function applySubmittedSettings(
         ? mergeSettings(effectiveValue, submittedValue)
         : submittedValue;
 
+    if (isEqual(nextValue, effectiveValue)) {
+      continue;
+    }
+
     if (isEqual(nextValue, inherited[key])) {
       delete result[key];
-    } else if (!isEqual(nextValue, effectiveValue)) {
+    } else {
       result[key] = nextValue;
     }
   }
