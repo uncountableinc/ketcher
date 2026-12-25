@@ -30,7 +30,6 @@ import {
   AtomAttr,
   ImageUpsert,
   MultitailArrowUpsert,
-  AttachmentGroupAdd,
 } from '../operations';
 import { fromRGroupAttrs, fromUpdateIfThen } from './rgroup';
 
@@ -43,6 +42,7 @@ import type { Struct } from 'domain/entities/struct';
 import { Vec2 } from 'domain/entities/vec2';
 import { fromSgroupAddition } from './sgroup';
 import { fromRGroupAttachmentPointAddition } from './rgroupAttachmentPoint';
+import { fromAttachmentGroupsAddition } from './attachmentGroup';
 import { MonomerMicromolecule } from 'domain/entities/monomerMicromolecule';
 import type { Image } from 'domain/entities/image';
 import { getOrThrow } from '../../../utilities';
@@ -164,21 +164,11 @@ export function fromPaste(
     );
   });
 
-  pstruct.attachmentGroups.forEach((attachmentGroup, id) => {
-    const atomIds = attachmentGroup.atomIds
-      .map((atomId) => aidMap.get(atomId))
-      .filter((atomId): atomId is number => atomId !== undefined);
-    const operation = new AttachmentGroupAdd({ atomIds }).perform(
-      restruct,
-    ) as AttachmentGroupAdd;
-    action.addOp(operation);
-
-    const pastedId = operation.data.id;
-    if (pastedId === null) return;
-    aidMap.set(id, pastedId);
-    pasteItems.attachmentGroups.push(pastedId);
-    items.attachmentGroups.push(pastedId);
-  });
+  const [attachmentGroupAction, addedAttachmentGroupIds] =
+    fromAttachmentGroupsAddition(restruct, pstruct.attachmentGroups, aidMap);
+  action.mergeWith(attachmentGroupAction);
+  pasteItems.attachmentGroups.push(...addedAttachmentGroupIds);
+  items.attachmentGroups.push(...addedAttachmentGroupIds);
 
   pstruct.frags.forEach((frag, frid) => {
     if (!frag) return;

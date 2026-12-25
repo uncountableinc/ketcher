@@ -1,4 +1,6 @@
 import type { ReStruct } from 'application/render';
+import type { AttachmentGroup } from 'domain/entities/attachmentGroup';
+import type { Pool } from 'domain/entities/pool';
 import {
   AttachmentGroupAdd,
   AttachmentGroupDelete,
@@ -15,6 +17,30 @@ export function fromAttachmentGroupAddition(
   const action = new Action();
   action.addOp(new AttachmentGroupAdd({ atomIds }).perform(restruct));
   return action;
+}
+
+export function fromAttachmentGroupsAddition(
+  restruct: ReStruct,
+  attachmentGroups: Pool<AttachmentGroup>,
+  atomIdMap: Map<number, number>,
+): [Action, number[]] {
+  const action = new Action();
+  const addedAttachmentGroupIds: number[] = [];
+
+  attachmentGroups.forEach((attachmentGroup, id) => {
+    const atomIds = attachmentGroup.atomIds
+      .map((atomId) => atomIdMap.get(atomId))
+      .filter((atomId): atomId is number => atomId !== undefined);
+    const operation = new AttachmentGroupAdd({ atomIds });
+    action.addOp(operation.perform(restruct));
+
+    const addedAttachmentGroupId = operation.data.id;
+    if (addedAttachmentGroupId === null) return;
+    atomIdMap.set(id, addedAttachmentGroupId);
+    addedAttachmentGroupIds.push(addedAttachmentGroupId);
+  });
+
+  return [action, addedAttachmentGroupIds];
 }
 
 export function fromAttachmentGroupDeletion(
