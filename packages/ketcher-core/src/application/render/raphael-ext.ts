@@ -17,7 +17,12 @@
 // Single entry point to Raphaël library
 
 import { Vec2 } from 'domain/entities/vec2';
-import type { RaphaelStatic } from 'raphael';
+import type { RaphaelPaper, RaphaelStatic } from 'raphael';
+import {
+  getBatchedTextElementBBox,
+  isBatchedTextMetricsPaper,
+  type RaphaelTextElementLike,
+} from './batchedTextMetrics';
 
 type RaphaelModule = RaphaelStatic | { default: RaphaelStatic };
 
@@ -55,6 +60,21 @@ if (Raphael) {
       el.translateAbs(x, y);
     });
   };
+
+  const originalGetBBox = Raphael.el._getBBox;
+  if (typeof originalGetBBox === 'function') {
+    Raphael.el._getBBox = function (
+      this: RaphaelTextElementLike & { paper?: RaphaelPaper },
+    ) {
+      if (this.type === 'text' && isBatchedTextMetricsPaper(this.paper)) {
+        const metricBox = getBatchedTextElementBBox(this);
+        if (metricBox) {
+          return metricBox;
+        }
+      }
+      return originalGetBBox.call(this);
+    };
+  }
 }
 
 export default Raphael;

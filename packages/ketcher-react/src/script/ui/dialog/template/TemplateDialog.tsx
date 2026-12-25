@@ -51,12 +51,16 @@ import { onAction } from '../../state';
 import { functionalGroupsSelector } from '../../state/functionalGroups/selectors';
 import { saltsAndSolventsSelector } from '../../state/saltsAndSolvents/selectors';
 import EmptySearchResult from '../../../ui/dialog/template/EmptySearchResult';
+import {
+  type LibraryPreviewsState,
+  getLoadedLibraryPreviews,
+  loadLibraryPreviews,
+} from './libraryPreviews';
 import { showSnackbarNotification } from '../../state/notifications';
 import type { AppDispatch } from '../../state/hooks';
 
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
-import useSaltsAndSolvents from './useSaltsAndSolvets';
 import { Icon } from 'components';
 import clsx from 'clsx';
 
@@ -133,6 +137,8 @@ const filterLibSelector = createSelector(
 );
 
 const FUNCTIONAL_GROUPS = 'Functional Groups';
+const SALTS_AND_SOLVENTS = 'Salts and Solvents';
+const USER_TEMPLATES_GROUP = 'User Templates';
 
 const HeaderContent = () => {
   const { t } = useTranslation('dialogs');
@@ -197,6 +203,13 @@ const FooterContent = ({
 
 const EMPTY_TEMPLATES: ReadonlyArray<Template> = [];
 
+const getInitialLibraryPreviewsState = (): LibraryPreviewsState => {
+  const libraryPreviews = getLoadedLibraryPreviews();
+  return libraryPreviews
+    ? { status: 'loaded', libraryPreviews }
+    : { status: 'unavailable' };
+};
+
 export const TemplateDialog: FC<Props> = (props) => {
   const {
     filter,
@@ -215,13 +228,62 @@ export const TemplateDialog: FC<Props> = (props) => {
   const dispatch = useDispatch();
   const { t } = useTranslation('dialogs');
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const activeTab =
+    isMonomerCreationWizardActive && tab === TemplateTabs.FunctionalGroupLibrary
+      ? TemplateTabs.TemplateLibrary
+      : tab;
 
-  const [expandedAccordions, setExpandedAccordions] = useState<string[]>([
-    props.group,
-  ]);
-  const filteredSaltsAndSolvents = useSaltsAndSolvents(
-    saltsAndSolvents,
-    filter,
+  const [expandedAccordions, setExpandedAccordions] = useState<string[]>(
+    props.group ? [props.group] : [],
+  );
+  const [libraryPreviewsState, setLibraryPreviewsState] =
+    useState<LibraryPreviewsState>(getInitialLibraryPreviewsState);
+  const libraryPreviewsRequestStarted = useRef(
+    libraryPreviewsState.status !== 'unavailable',
+  );
+  const shouldLoadLibraryPreviews =
+    activeTab !== TemplateTabs.TemplateLibrary ||
+    expandedAccordions.some((accordion) => accordion !== USER_TEMPLATES_GROUP);
+
+  const isDialogMountedRef = useRef(true);
+  useEffect(() => {
+    return () => {
+      isDialogMountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!shouldLoadLibraryPreviews || libraryPreviewsRequestStarted.current) {
+      return;
+    }
+    libraryPreviewsRequestStarted.current = true;
+    setLibraryPreviewsState({ status: 'loading' });
+    let isMounted = true;
+    loadLibraryPreviews().then(
+      (libraryPreviews) => {
+        if (isMounted) {
+          setLibraryPreviewsState({ status: 'loaded', libraryPreviews });
+        }
+      },
+      (error: unknown) => {
+        KetcherLogger.error(
+          'TemplateDialog.tsx::TemplateDialog::loadLibraryPreviews',
+          error,
+        );
+        if (isMounted) {
+          setLibraryPreviewsState({ status: 'unavailable' });
+        }
+      },
+    );
+    return () => {
+      if (!isDialogMountedRef.current) {
+        isMounted = false;
+      }
+    };
+  }, [shouldLoadLibraryPreviews]);
+  const filteredSaltsAndSolvents = useMemo(
+    () => filterFGLib(saltsAndSolvents, filter)[SALTS_AND_SOLVENTS] ?? [],
+    [saltsAndSolvents, filter],
   );
   const filteredFG = useMemo(
     () => filterFGLib(functionalGroups, filter)[FUNCTIONAL_GROUPS],
@@ -229,11 +291,6 @@ export const TemplateDialog: FC<Props> = (props) => {
   );
 
   const filteredTemplateLib = filterLibSelector(props);
-
-  const activeTab =
-    isMonomerCreationWizardActive && tab === TemplateTabs.FunctionalGroupLibrary
-      ? TemplateTabs.TemplateLibrary
-      : tab;
 
   useEffect(() => {
     searchInputRef.current?.focus();
@@ -346,7 +403,11 @@ export const TemplateDialog: FC<Props> = (props) => {
           {...a11yProps(TemplateTabs.SaltsAndSolvents)}
         />
       </Tabs>
-      <div className={classes.tabsContent}>
+      <div
+        className={classes.tabsContent}
+        data-template-scroll-root="true"
+        data-testid="template-scroll-root"
+      >
         <TabPanel value={activeTab} index={TemplateTabs.TemplateLibrary}>
           <div>
             {groupNames.length ? (
@@ -391,6 +452,7 @@ export const TemplateDialog: FC<Props> = (props) => {
                         onDelete={props.onDelete}
                         onAttach={props.onAttach}
                         renderOptions={props.renderOptions}
+                        libraryPreviews={libraryPreviewsState}
                       />
                     </AccordionDetails>
                   </Accordion>
@@ -414,6 +476,7 @@ export const TemplateDialog: FC<Props> = (props) => {
                 onSelect={select}
                 selected={props.selected}
                 renderOptions={props.renderOptions}
+                libraryPreviews={libraryPreviewsState}
               />
             </div>
           ) : (
@@ -433,6 +496,7 @@ export const TemplateDialog: FC<Props> = (props) => {
                 onSelect={select}
                 selected={props.selected}
                 renderOptions={props.renderOptions}
+                libraryPreviews={libraryPreviewsState}
               />
             </div>
           ) : (

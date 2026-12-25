@@ -119,6 +119,15 @@ export function fromAtomMerge(
         const attrKey = key as keyof typeof attrs;
         action.addOp(new BondAttr(mergeBondId, attrKey, attrs[attrKey]));
       });
+      const mergeBond = restruct.molecule.bonds.get(mergeBondId);
+      const mergedBond =
+        mergeBond != null ? { ...mergeBond, ...attrs } : undefined;
+      if (
+        mergedBond?.display != null &&
+        !Bond.isBoldDisplayAllowed(mergedBond)
+      ) {
+        action.addOp(new BondAttr(mergeBondId, 'display', undefined));
+      }
     }
 
     action.addOp(new BondDelete(nei.bid));

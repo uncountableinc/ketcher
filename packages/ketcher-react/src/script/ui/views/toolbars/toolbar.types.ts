@@ -76,6 +76,7 @@ type LeftToolbarItemVariant =
   // bond group
   | 'bonds'
   | 'bond-common'
+  | 'bond-bold'
   | 'bond-single'
   | 'bond-double'
   | 'bond-triple'

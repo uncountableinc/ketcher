@@ -26,6 +26,7 @@ export type ToolVariant =
   | 'arom'
   | 'atom-props'
   | 'bond-any'
+  | 'bond-bold'
   | 'bond-hydrogen'
   | 'bond-aromatic'
   | 'bond-crossed'

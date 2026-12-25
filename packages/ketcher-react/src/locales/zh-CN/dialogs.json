@@ -365,6 +365,11 @@
           "enumRing": "环",
           "enumChain": "链"
         },
+        "crossing": {
+          "title": "交叉",
+          "enumFront": "前方",
+          "enumBack": "后方"
+        },
         "center": {
           "title": "反应中心",
           "enumUnmarked": "未标记",

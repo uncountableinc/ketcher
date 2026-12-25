@@ -26,6 +26,7 @@ import util from './util';
 import type { ArrowItem, RelativeBox, RenderOptions } from './render.types';
 import { toFixed } from 'utilities';
 import { PathBuilder } from './pathBuilder';
+import { type CrossingCut, visibleLinePieces } from './restruct/bondCrossings';
 
 export const ARROW_HEAD_LENGHT = 0.25; // 10
 export const ARROW_HEAD_WIDTH = 0.125; // 5
@@ -1079,11 +1080,12 @@ function bondSingle(
   options: RenderOptions,
   isSnapping: boolean,
   color = '#000',
+  cut?: CrossingCut | null,
 ) {
   const a = halfBond1.p;
   const b = halfBond2.p;
   return paper
-    .path(makeStroke(a, b))
+    .path(makeStroke(a, b, cut))
     .attr(options.lineattr)
     .attr({
       fill: color,
@@ -1252,7 +1254,18 @@ function bondDouble(
   isCisTrans: boolean,
   options: RenderOptions,
   isSnapping: boolean,
+  cut?: CrossingCut | null,
 ) {
+  if (cut?.gaps.length) {
+    return paper
+      .path(
+        isCisTrans
+          ? makeStroke(a1, b2, cut) + makeStroke(a2, b1, cut)
+          : makeStroke(a1, b1, cut) + makeStroke(a2, b2, cut),
+      )
+      .attr(options.lineattr)
+      .attr(isSnapping ? options.bondSnappingStyle : {});
+  }
   return paper
     .path(
       isCisTrans
@@ -1310,6 +1323,7 @@ function bondTriple(
   options: RenderOptions,
   isSnapping: boolean,
   color = '#000',
+  cut?: CrossingCut | null,
 ) {
   const a = halfBond1.p;
   const b = halfBond2.p;
@@ -1319,7 +1333,9 @@ function bondTriple(
   const a3 = a.addScaled(n, -options.bondSpace);
   const b3 = b.addScaled(n, -options.bondSpace);
   return paper
-    .path(makeStroke(a, b) + makeStroke(a2, b2) + makeStroke(a3, b3))
+    .path(
+      makeStroke(a, b, cut) + makeStroke(a2, b2, cut) + makeStroke(a3, b3, cut),
+    )
     .attr(options.lineattr)
     .attr({
       fill: color,
@@ -1356,11 +1372,12 @@ function bondAny(
   halfBond2: HalfBond,
   options: RenderOptions,
   isSnapping: boolean,
+  cut?: CrossingCut | null,
 ) {
   const a = halfBond1.p;
   const b = halfBond2.p;
   return paper
-    .path(makeStroke(a, b))
+    .path(makeStroke(a, b, cut))
     .attr(options.lineattr)
     .attr({ 'stroke-dasharray': '- ' })
     .attr(isSnapping ? options.bondSnappingStyle : {});
@@ -1427,11 +1444,12 @@ function bondHaptic(
   options: RenderOptions,
   isSnapping: boolean,
   color = '#000',
+  cut?: CrossingCut | null,
 ) {
   const a = halfBond1.p;
   const b = halfBond2.p;
   return paper
-    .path(makeStroke(a, b))
+    .path(makeStroke(a, b, cut))
     .attr(options.lineattr)
     .attr({
       fill: color,
@@ -1619,7 +1637,12 @@ function selectionLine(
   return paper.path(makeStroke(point1, point2)).attr(options.lassoStyle);
 }
 
-function makeStroke(point1: Vec2, point2: Vec2) {
+function makeStroke(point1: Vec2, point2: Vec2, cut?: CrossingCut | null) {
+  if (cut?.gaps.length) {
+    return visibleLinePieces(point1, point2, cut)
+      .map(([from, to]) => makeStroke(from, to))
+      .join('');
+  }
   return (
     'M' +
     toFixed(point1.x) +
@@ -1633,7 +1656,17 @@ function makeStroke(point1: Vec2, point2: Vec2) {
   );
 }
 
-function dashedPath(point1: Vec2, point2: Vec2, dash: number[]) {
+function dashedPath(
+  point1: Vec2,
+  point2: Vec2,
+  dash: number[],
+  cut?: CrossingCut | null,
+): string {
+  if (cut?.gaps.length) {
+    return visibleLinePieces(point1, point2, cut)
+      .map(([from, to]) => dashedPath(from, to, dash))
+      .join('');
+  }
   let t0 = 0;
   const t1 = Vec2.dist(point1, point2);
   const d = Vec2.diff(point2, point1).normalized();
@@ -1665,9 +1698,12 @@ function aromaticBondPaths(
   b3: Vec2,
   mask: number,
   dash: number[] | null,
+  cut?: CrossingCut | null,
 ) {
-  const l1 = dash && mask & 1 ? dashedPath(a2, b2, dash) : makeStroke(a2, b2);
-  const l2 = dash && mask & 2 ? dashedPath(a3, b3, dash) : makeStroke(a3, b3);
+  const l1 =
+    dash && mask & 1 ? dashedPath(a2, b2, dash, cut) : makeStroke(a2, b2, cut);
+  const l2 =
+    dash && mask & 2 ? dashedPath(a3, b3, dash, cut) : makeStroke(a3, b3, cut);
 
   return [l1, l2];
 }

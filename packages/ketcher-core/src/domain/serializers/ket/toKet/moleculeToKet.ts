@@ -16,7 +16,7 @@
 
 import type { Atom } from 'domain/entities/atom';
 import type { BaseMonomer } from 'domain/entities/BaseMonomer';
-import type { Bond } from 'domain/entities/bond';
+import { Bond, BondDisplay } from 'domain/entities/bond';
 import { SGroup } from 'domain/entities/sgroup';
 import type { Struct } from 'domain/entities/struct';
 import type { SGroupAttachmentPoint } from 'domain/entities/sGroupAttachmentPoint';
@@ -178,6 +178,15 @@ function rglabelToKet(source: Atom): KetRgLabelNode {
 
 function bondToKet(source: Bond): KetBondNode {
   const result: KetBondNode = {};
+  if (
+    source.display !== undefined &&
+    (source.display !== BondDisplay.BOLD || !Bond.isBoldDisplayAllowed(source))
+  ) {
+    throw new Error(
+      'Bold bond display requires a single, double, triple, or aromatic bond without stereo',
+    );
+  }
+
   if (source.customQuery) {
     assertCustomQueryLength(source.customQuery, 'Bond');
     ifDef(result, 'atoms', [source.begin, source.end]);
@@ -189,7 +198,9 @@ function bondToKet(source: Bond): KetBondNode {
     ifDef(result, 'topology', source.topology, 0);
     ifDef(result, 'center', source.reactingCenterStatus, 0);
     ifDef(result, 'cip', source.cip, '');
+    ifDef(result, 'display', source.display);
   }
+  ifDef(result, 'crossing', source.crossing);
   ifDef(result, 'selected', source.getInitiallySelected());
   return result;
 }
@@ -236,6 +247,10 @@ function sgroupToKet(struct: Struct, source: SGroup): KetSGroupNode {
     case 'COM': {
       ifDef(result, 'subscript', source.data.subscript || 'c');
       ifDef(result, 'compno', source.data.compno);
+      // Indigo 1.50 reads the component number only from componentOrder
+      if (source.data.compno) {
+        result.componentOrder = Number(source.data.compno);
+      }
       break;
     }
     case 'SUP': {

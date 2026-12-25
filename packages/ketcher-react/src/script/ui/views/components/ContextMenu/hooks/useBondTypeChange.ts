@@ -1,5 +1,7 @@
 import {
   type BondAttributes,
+  Bond,
+  fromBondsBoldToggle,
   fromBondsAttrs,
   ketcherProvider,
   bondChangingAction,
@@ -37,6 +39,11 @@ const useBondTypeChange = () => {
         bondProps.customQuery = null;
         bondProps.topology = 0;
         bondProps.reactingCenterStatus = 0;
+      }
+
+      if (bondProps.display === Bond.PATTERN.DISPLAY.BOLD) {
+        editor.update(fromBondsBoldToggle(molecule, bondIds));
+        return;
       }
 
       // If only one bond is selected, use bondChangingAction to support direction flipping

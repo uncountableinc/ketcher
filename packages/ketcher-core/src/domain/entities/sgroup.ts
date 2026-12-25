@@ -122,10 +122,23 @@ export class SGroup {
     nucleotideComponent: 'nucleotideComponent',
   };
 
+  private static readonly TYPES_WITH_BRACKETS = new Set([
+    'MUL',
+    'SRU',
+    'SUP',
+    'GEN',
+    'COP',
+    'MIX',
+    'COM',
+    'queryComponent',
+  ]);
+
   type: string;
   id: number;
   label: number;
   bracketBox: Box2Abs | null;
+  /** Model box of the index labels that the renderer drew at the brackets. */
+  bracketLabelBox: Box2Abs | null;
   bracketDirection: Vec2;
   areas: Box2Abs[];
   hover: boolean;
@@ -151,6 +164,7 @@ export class SGroup {
     this.id = -1;
     this.label = -1;
     this.bracketBox = null;
+    this.bracketLabelBox = null;
     this.bracketDirection = new Vec2(1, 0);
     this.areas = [];
 
@@ -591,6 +605,7 @@ export class SGroup {
     mol: StructAtomsAccess,
     remol?: ReStruct,
     render?: Render,
+    nestedIn?: Pick<Struct, 'sgroups' | 'sGroupForest'>,
   ): void {
     const BORDER_EXT = new Vec2(0.05 * 3, 0.05 * 3);
     const PADDING_VECTOR = this.isCOPGroup(sGroup)
@@ -638,8 +653,35 @@ export class SGroup {
       attachmentPointsVBox && braketBox
         ? Box2Abs.union(braketBox, attachmentPointsVBox)
         : braketBox;
+    if (braketBox) {
+      let enclosingBracketBox = braketBox;
+      const childIds = nestedIn?.sGroupForest.children.get(sGroup.id) ?? [];
+      for (const childId of childIds) {
+        const child = nestedIn?.sgroups.get(childId);
+        if (!child || !this.canRenderBrackets(child)) continue;
+        this.bracketPos(child, mol, remol, render, nestedIn);
+        if (child.bracketBox) {
+          enclosingBracketBox = Box2Abs.union(
+            enclosingBracketBox,
+            this.withBracketLabels(child, child.bracketBox),
+          );
+        }
+      }
+      braketBox = enclosingBracketBox;
+    }
     if (braketBox) braketBox = braketBox.extend(PADDING_VECTOR, PADDING_VECTOR);
     sGroup.bracketBox = braketBox;
+  }
+
+  /**
+   * Widens a nested group's bracket box to the right edge of its index
+   * labels, such as `c` and the component number. The renderer draws them
+   * to the right of the right bracket, and draws nested groups first.
+   */
+  private static withBracketLabels(sGroup: SGroup, bracketBox: Box2Abs) {
+    const labelBox = sGroup.bracketLabelBox;
+    if (!labelBox || labelBox.p1.x <= bracketBox.p1.x) return bracketBox;
+    return new Box2Abs(bracketBox.p0, new Vec2(labelBox.p1.x, bracketBox.p1.y));
   }
 
   static getBracketParameters(
@@ -911,6 +953,27 @@ export class SGroup {
       return false;
     }
     return sGroup?.type === this.TYPES.SUP;
+  }
+
+  static isBracketed(sGroup: SGroup): boolean {
+    return this.TYPES_WITH_BRACKETS.has(sGroup.type);
+  }
+
+  /**
+   * Whether a group of `outerType` encloses a group of `innerType` that
+   * covers the same atoms. A mixture holds its components.
+   */
+  static enclosesSameAtomGroup(outerType?: string, innerType?: string) {
+    return outerType === this.TYPES.MIX && innerType === this.TYPES.COM;
+  }
+
+  static canRenderBrackets(sGroup: SGroup): boolean {
+    return (
+      sGroup.isExpanded() &&
+      this.isBracketed(sGroup) &&
+      !sGroup.isSuperatomWithoutLabel &&
+      !sGroup.isMonomer
+    );
   }
 
   static isDataSGroup(sGroup: SGroup): boolean {

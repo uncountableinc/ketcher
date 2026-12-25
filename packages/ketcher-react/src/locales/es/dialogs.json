@@ -365,6 +365,11 @@
           "enumRing": "Anillo",
           "enumChain": "Cadena"
         },
+        "crossing": {
+          "title": "Cruce",
+          "enumFront": "Frontal",
+          "enumBack": "Posterior"
+        },
         "center": {
           "title": "Centro de reacción",
           "enumUnmarked": "Sin marcar",
