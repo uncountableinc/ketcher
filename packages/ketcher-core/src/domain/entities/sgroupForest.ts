@@ -29,6 +29,10 @@ export class SGroupForest {
   */
   children: Map<number, number[]>;
   atomSets: Map<number, Pile<number>>;
+  /**
+  node id -> s-group type, to nest groups that cover the same atoms
+  */
+  private types: Map<number, string>;
 
   constructor() {
     this.parent = new Map();
@@ -36,6 +40,7 @@ export class SGroupForest {
 
     this.children.set(-1, []); // extra root node
     this.atomSets = new Map();
+    this.types = new Map();
   }
 
   /**
@@ -64,7 +69,7 @@ export class SGroupForest {
     return order;
   }
 
-  getAtomSetRelations(newId: number, atoms: Pile<number>) {
+  getAtomSetRelations(newId: number, atoms: Pile<number>, type?: string) {
     // find the lowest superset in the hierarchy
     const strictSupersetById = new Map<number, boolean>();
     const subsetById = new Map<number, boolean>();
@@ -72,10 +77,15 @@ export class SGroupForest {
     this.atomSets.delete(newId);
 
     this.atomSets.forEach((atomSet, id) => {
-      subsetById.set(id, atomSet.isSuperset(atoms));
+      // A group with the same atoms nests by type, not by insertion order.
+      const enclosesSameAtoms =
+        atomSet.equals(atoms) &&
+        SGroup.enclosesSameAtomGroup(type, this.types.get(id));
+      subsetById.set(id, atomSet.isSuperset(atoms) && !enclosesSameAtoms);
       strictSupersetById.set(
         id,
-        atoms.isSuperset(atomSet) && !atomSet.equals(atoms),
+        (atoms.isSuperset(atomSet) && !atomSet.equals(atoms)) ||
+          enclosesSameAtoms,
       );
     });
 
@@ -115,16 +125,22 @@ export class SGroupForest {
   }
 
   insert(
-    { id, atoms }: Pick<SGroup, 'id' | 'atoms'>,
+    {
+      id,
+      atoms,
+      type,
+    }: Pick<SGroup, 'id' | 'atoms'> & Partial<Pick<SGroup, 'type'>>,
     parent?: number,
     children?: number[],
   ) {
     assert(!this.parent.has(id), 'sgid already present in the forest');
     assert(!this.children.has(id), 'sgid already present in the forest');
 
+    if (type !== undefined) this.types.set(id, type);
+
     if (!parent || !children) {
       // if these are not provided, deduce automatically
-      const guess = this.getAtomSetRelations(id, new Pile(atoms));
+      const guess = this.getAtomSetRelations(id, new Pile(atoms), type);
       parent = guess.parent;
       children = guess.children;
     }
@@ -186,6 +202,7 @@ export class SGroupForest {
     this.children.delete(id);
     this.parent.delete(id);
     this.atomSets.delete(id);
+    this.types.delete(id);
   }
 }
 
