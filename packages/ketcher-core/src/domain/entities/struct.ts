@@ -661,8 +661,8 @@ export class Struct {
       return;
     }
 
-    const sgroup1 = this.getGroupFromAtomId(halfBond.begin);
-    const sgroup2 = this.getGroupFromAtomId(halfBond.end);
+    const sgroup1 = this.getGroupForAtomGeometry(halfBond.begin);
+    const sgroup2 = this.getGroupForAtomGeometry(halfBond.end);
     const beginEndpoint = this.getBondEndpoint(halfBond.begin);
     const endEndpoint = this.getBondEndpoint(halfBond.end);
     assert(beginEndpoint, `Bond endpoint ${halfBond.begin} not found`);
@@ -1683,6 +1683,23 @@ export class Struct {
     const sgroupId = this.getGroupIdFromAtomId(atomId);
 
     return isNumber(sgroupId) ? this.sgroups?.get(sgroupId) : undefined;
+  }
+
+  getGroupForAtomGeometry(atomId: number | undefined): SGroup | undefined {
+    const atom = atomId === undefined ? undefined : this.atoms.get(atomId);
+    for (const id of atom?.sgs.values() ?? []) {
+      const group = this.sgroups.get(id);
+      if (
+        group &&
+        FunctionalGroup.isContractedFunctionalGroup(
+          group,
+          this.functionalGroups,
+        )
+      ) {
+        return group;
+      }
+    }
+    return this.getGroupFromAtomId(atomId);
   }
 
   getGroupFromAtomIdBySgroups(atomId: number | undefined): SGroup | undefined {

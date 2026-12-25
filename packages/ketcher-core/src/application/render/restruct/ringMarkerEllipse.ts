@@ -1,4 +1,5 @@
 import { Vec2 } from 'domain/entities/vec2';
+import { toFixed } from 'utilities';
 
 const AXIS_RATIO_THRESHOLD = 0.95;
 
@@ -99,4 +100,27 @@ export function getRingMarkerGeometry(
     radius: radius * markerScale,
     ellipse,
   };
+}
+
+// The path holds the rotation in its coordinates. A Raphael transform would
+// not survive: translateAbs replaces the whole transform with a translation.
+export function getRingMarkerEllipsePath(
+  centre: Vec2,
+  ellipse: RingMarkerEllipse,
+): string {
+  const { radiusX, radiusY, rotation } = ellipse;
+  const majorAxisEnd = new Vec2(
+    radiusX * Math.cos(rotation),
+    radiusX * Math.sin(rotation),
+  );
+  const start = centre.add(majorAxisEnd);
+  const end = centre.sub(majorAxisEnd);
+  const arc = `A${toFixed(radiusX)},${toFixed(radiusY)},${toFixed(
+    Vec2.radiansToDegrees(rotation),
+  )},1,1,`;
+  return (
+    `M${toFixed(start.x)},${toFixed(start.y)}` +
+    `${arc}${toFixed(end.x)},${toFixed(end.y)}` +
+    `${arc}${toFixed(start.x)},${toFixed(start.y)}Z`
+  );
 }

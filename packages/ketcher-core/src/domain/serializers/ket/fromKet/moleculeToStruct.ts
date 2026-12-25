@@ -178,7 +178,8 @@ export function sgroupToStruct(source: KetSGroupNode): SGroup {
     }
     case 'COM': {
       ifDef(sgroup.data, 'subscript', source.subscript);
-      ifDef(sgroup.data, 'compno', source.compno);
+      // Indigo 1.50 writes componentOrder, and KET from earlier fork releases has compno
+      ifDef(sgroup.data, 'compno', source.componentOrder ?? source.compno);
       break;
     }
     case 'SUP': {
