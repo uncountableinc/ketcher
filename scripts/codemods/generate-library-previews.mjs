@@ -38,6 +38,7 @@ const SOURCES = [
   {
     key: 'templateLibrary',
     path: 'packages/ketcher-react/src/templates/library.sdf',
+    ketPath: 'packages/ketcher-react/src/templates/library-ket.json',
   },
   {
     key: 'functionalGroups',
@@ -118,22 +119,39 @@ async function loadSources() {
   return Promise.all(
     SOURCES.map(async (source) => {
       const sourceBytes = await readFile(join(REPO_ROOT, source.path));
+      const sourceHash = createHash('sha256').update(sourceBytes);
+      let ketTemplates = [];
+      if (source.ketPath) {
+        const ketBytes = await readFile(join(REPO_ROOT, source.ketPath));
+        sourceHash.update(ketBytes);
+        ketTemplates = JSON.parse(ketBytes.toString('utf8'));
+      }
       return {
         ...source,
         raw: sourceBytes.toString('utf8'),
-        sourceHash: createHash('sha256').update(sourceBytes).digest('hex'),
+        ketTemplates,
+        sourceHash: sourceHash.digest('hex'),
       };
     }),
   );
 }
 
 function createBrowserEntry(sources) {
-  const browserSources = sources.map(({ key, raw }) => ({ key, raw }));
+  const browserSources = sources.map(({ key, raw, ketTemplates }) => ({
+    key,
+    raw,
+    ketTemplates,
+  }));
   return `import Raphael from 'raphael';
 import templateTableClasses from ${JSON.stringify(`/@fs${TEMPLATE_TILE_STYLES}`)};
 globalThis.require = () => Raphael;
-const { provideEditorSettings, Render, RenderStruct, SdfSerializer } =
-  await import('ketcher-core');
+const {
+  KetSerializer,
+  provideEditorSettings,
+  Render,
+  RenderStruct,
+  SdfSerializer,
+} = await import('ketcher-core');
 const { getDefaultOptions } = await import(
   ${JSON.stringify(`/@fs${DEFAULT_SETTINGS_MODULE}`)}
 );
@@ -180,7 +198,15 @@ window.generateLibraryPreviews = async () => {
   );
   const previews = {};
   for (const source of sources) {
-    const items = new SdfSerializer().deserialize(source.raw);
+    // init-lib.ts appends the KET templates after the SDF records, so their
+    // preview ordinals follow the SDF ordinals.
+    const items = [
+      ...new SdfSerializer().deserialize(source.raw),
+      ...source.ketTemplates.map((template) => ({
+        struct: new KetSerializer().deserialize(JSON.stringify(template.struct)),
+        props: template.props,
+      })),
+    ];
     previews[source.key] = items.map((item, index) => {
       container.innerHTML = '';
       RenderStruct.render(container, item.struct, {
