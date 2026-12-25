@@ -31,6 +31,7 @@ import { fromAromaticTemplateOnBond } from './aromaticFusing';
 import { fromPaste, type CreatedItems } from './paste';
 import utils from '../shared/utils';
 import { fromSgroupAddition } from './sgroup';
+import { fromAttachmentGroupsAddition } from './attachmentGroup';
 import type { ReStruct } from 'application/render';
 import { KetcherLogger } from 'utilities';
 import { isNumber } from 'lodash';
@@ -204,6 +205,13 @@ export function fromTemplateOnAtom(
       pasteItems.atoms.push(operation.data.aid as number);
     }
   });
+
+  const [attachmentGroupAction] = fromAttachmentGroupsAddition(
+    restruct,
+    tmpl.attachmentGroups,
+    map,
+  );
+  action.mergeWith(attachmentGroupAction);
 
   if (!isTmplSingleGroup) mergeSgroups(action, restruct, pasteItems.atoms, aid);
 
@@ -570,6 +578,13 @@ function fromTemplateOnBond(
     action,
     pasteItems,
   );
+
+  const [attachmentGroupAction] = fromAttachmentGroupsAddition(
+    restruct,
+    tmpl.attachmentGroups,
+    atomsMap,
+  );
+  action.mergeWith(attachmentGroupAction);
 
   // When a template of "Benzene" molecule is attached it
   // uses specific fusing rules when attaching to a bond

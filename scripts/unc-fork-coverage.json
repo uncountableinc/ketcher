@@ -859,6 +859,18 @@
       "files": [
         "packages/ketcher-macromolecules/src/components/monomerLibrary/RnaBuilder/RnaElementsView/styles.ts"
       ]
+    },
+    {
+      "key": "template-attachment-groups",
+      "summary": "Copy template attachment groups when a template is pasted or placed on an atom or a bond, so each haptic bond ends at its new attachment group (MAT-118887).",
+      "verdict": "reapply",
+      "covered": "jest __tests__/application/editor/actions/templateAttachmentGroups.test.ts",
+      "commits": ["1072ff467", "ba023f4af"],
+      "files": [
+        "packages/ketcher-core/src/application/editor/actions/attachmentGroup.ts",
+        "packages/ketcher-core/src/application/editor/actions/paste.ts",
+        "packages/ketcher-core/src/application/editor/actions/template.ts"
+      ]
     }
   ]
 }
