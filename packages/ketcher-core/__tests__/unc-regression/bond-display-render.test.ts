@@ -152,6 +152,22 @@ describe('explicit bold bond rendering', () => {
     expect(paths[0].strokeDasharray).toBe(dashArray);
   });
 
+  it('draws a solid haptic bond when the style is omitted', () => {
+    const struct = new Struct();
+    const begin = struct.atoms.add(
+      new Atom({ label: 'Fe', pp: new Vec2(0, 0) }),
+    );
+    const end = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(2, 0) }));
+    addBond(struct, begin, end, {
+      type: Bond.PATTERN.TYPE.HAPTIC,
+    });
+
+    const paths = renderBondPaths(struct, begin, end);
+
+    expect(paths).toHaveLength(1);
+    expect(paths[0].strokeDasharray).toBeNull();
+  });
+
   it('draws a bold single bond as a filled bar', () => {
     const { struct, begin, end } = chain(
       Bond.PATTERN.TYPE.SINGLE,
