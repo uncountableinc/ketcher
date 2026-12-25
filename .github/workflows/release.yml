@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      repair_tag:
+        description: 'Existing release tag to repair'
+        required: false
+        type: string
 
 jobs:
   release:
@@ -13,18 +19,99 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v2
+      - name: Select release input
+        id: release-input
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          REPAIR_TAG: ${{ inputs.repair_tag }}
+        run: |
+          set -euo pipefail
 
-      - name: Use Node.js 24.13.0
-        uses: actions/setup-node@v2
+          tag_pattern='^v[0-9]+\.[0-9]+\.[0-9]+-unc[0-9]+$'
+          if [[ "$EVENT_NAME" == 'workflow_dispatch' ]]; then
+            if [[ "$GITHUB_REF" != 'refs/heads/master' ]]; then
+              echo 'Release dispatches must use master.' >&2
+              exit 1
+            fi
+            if [[ -n "$REPAIR_TAG" ]]; then
+              if [[ ! "$REPAIR_TAG" =~ $tag_pattern ]]; then
+                echo "Release tag must match the mirror grammar: $REPAIR_TAG" >&2
+                exit 1
+              fi
+              {
+                printf 'mode=repair\n'
+                printf 'candidate_tag=%s\n' "$REPAIR_TAG"
+                printf 'checkout_ref=%s\n' "$REPAIR_TAG"
+              } >> "$GITHUB_OUTPUT"
+            else
+              {
+                printf 'mode=allocate\n'
+                printf 'checkout_ref=%s\n' "$GITHUB_SHA"
+              } >> "$GITHUB_OUTPUT"
+            fi
+          else
+            if [[ ! "$GITHUB_REF_NAME" =~ $tag_pattern ]]; then
+              echo "Release tag must match the mirror grammar: $GITHUB_REF_NAME" >&2
+              exit 1
+            fi
+            {
+              printf 'mode=legacy\n'
+              printf 'candidate_tag=%s\n' "$GITHUB_REF_NAME"
+              printf 'checkout_ref=%s\n' "$GITHUB_REF_NAME"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check existing repair release
+        id: release-state
+        if: steps.release-input.outputs.mode == 'repair'
+        env:
+          CANDIDATE_TAG: ${{ steps.release-input.outputs.candidate_tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          version="${CANDIDATE_TAG#v}"
+          core_asset="ketcher-core-${version}.tgz"
+          react_asset="ketcher-react-${version}.tgz"
+          releases="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100")"
+          release="$(jq -c --arg tag "$CANDIDATE_TAG" 'map(.[]) | map(select(.tag_name == $tag)) | first // empty' <<< "$releases")"
+
+          if [[ -z "$release" ]]; then
+            printf 'skip=false\n' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if jq -e --arg core "$core_asset" --arg react "$react_asset" '
+            .draft == false
+            and ([.assets[] | select(.name | endswith(".tgz")) | .name] | sort) == ([$core, $react] | sort)
+            and ([.assets[] | select(.name | endswith(".tgz")) | .state] | all(. == "uploaded"))
+          ' <<< "$release" >/dev/null; then
+            printf 'skip=true\n' >> "$GITHUB_OUTPUT"
+          else
+            printf 'skip=false\n' >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.release-state.outputs.skip != 'true'
         with:
-          node-version: 24.13.0
+          fetch-depth: 0
+          ref: ${{ steps.release-input.outputs.checkout_ref }}
+
+      - name: Use Node.js 24.20.0
+        if: steps.release-state.outputs.skip != 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.20.0
 
       - name: Get npm cache directory path
+        if: steps.release-state.outputs.skip != 'true'
         id: npm-cache-dir-path
-        run: echo "::set-output name=dir::$(npm config get cache)"
+        run: echo "dir=$(npm config get cache)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        if: steps.release-state.outputs.skip != 'true'
         id: npm-cache
         with:
           path: ${{ steps.npm-cache-dir-path.outputs.dir }}
@@ -32,13 +119,82 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-npm-
 
+      - name: Allocate release tag
+        id: allocation
+        if: steps.release-input.outputs.mode == 'allocate'
+        env:
+          DISPATCH_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          for attempt in 1 2 3 4 5; do
+            git fetch --tags origin
+            core_version="$(node -p "require('./packages/ketcher-core/package.json').version")"
+            react_version="$(node -p "require('./packages/ketcher-react/package.json').version")"
+            candidate_json="$(git tag --list 'v*-unc*' | node scripts/release-version.mjs next "$core_version" "$react_version")"
+            candidate_tag="$(jq -r '.candidate_tag' <<< "$candidate_json")"
+            error_file="$(mktemp)"
+
+            if gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f "ref=refs/tags/$candidate_tag" \
+              -f "sha=$DISPATCH_SHA" >/dev/null 2>"$error_file"; then
+              printf 'candidate_tag=%s\n' "$candidate_tag" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$candidate_tag" >/dev/null 2>&1; then
+              printf 'Release tag claim attempt %s collided.\n' "$attempt" >&2
+              continue
+            fi
+
+            cat "$error_file" >&2
+            exit 1
+          done
+
+          echo 'Five release tag claims collided. Dispatch the release again.' >&2
+          exit 1
+
+      - name: Select candidate tag
+        id: candidate
+        if: steps.release-state.outputs.skip != 'true'
+        env:
+          ALLOCATED_TAG: ${{ steps.allocation.outputs.candidate_tag }}
+          INPUT_TAG: ${{ steps.release-input.outputs.candidate_tag }}
+          MODE: ${{ steps.release-input.outputs.mode }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$MODE" == 'allocate' ]]; then
+            candidate_tag="$ALLOCATED_TAG"
+          else
+            candidate_tag="$INPUT_TAG"
+          fi
+          tag_pattern='^v[0-9]+\.[0-9]+\.[0-9]+-unc[0-9]+$'
+          if [[ ! "$candidate_tag" =~ $tag_pattern ]]; then
+            echo "Release tag must match the mirror grammar: $candidate_tag" >&2
+            exit 1
+          fi
+          printf 'candidate_tag=%s\n' "$candidate_tag" >> "$GITHUB_OUTPUT"
+          printf 'version=%s\n' "${candidate_tag#v}" >> "$GITHUB_OUTPUT"
+
       - name: Install Dependencies
+        if: steps.release-state.outputs.skip != 'true'
         run: npm ci
 
+      - name: Set release version
+        if: steps.release-state.outputs.skip != 'true'
+        env:
+          RELEASE_VERSION: ${{ steps.candidate.outputs.version }}
+        run: |
+          npm pkg set "version=$RELEASE_VERSION" --workspace packages/ketcher-core
+          npm pkg set "version=$RELEASE_VERSION" --workspace packages/ketcher-react
+
       - name: Run build
+        if: steps.release-state.outputs.skip != 'true'
         env:
           NODE_ENV: production
-          CI: "false"
+          CI: 'false'
         # HACK: Doing this twice is actually important.
         #
         # On the first time, ketcher-macromolecules will resolve to a
@@ -56,17 +212,67 @@ jobs:
           npm run build:packages
 
       - name: Create packages
+        if: steps.release-state.outputs.skip != 'true'
         run: >
           npm pack
           --workspace packages/ketcher-core
           --workspace packages/ketcher-react
 
-      - name: Create Release
-        run: >
-          gh release create "$GITHUB_REF_NAME"
-          --repo "$GITHUB_REPOSITORY"
-          --title "$GITHUB_REF_NAME"
-          --generate-notes
-          ./*.tgz
+      - name: Create or repair release
+        if: steps.release-state.outputs.skip != 'true'
         env:
+          CANDIDATE_TAG: ${{ steps.candidate.outputs.candidate_tag }}
+          RELEASE_VERSION: ${{ steps.candidate.outputs.version }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          core_asset="ketcher-core-${RELEASE_VERSION}.tgz"
+          react_asset="ketcher-react-${RELEASE_VERSION}.tgz"
+          releases="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100")"
+          release="$(jq -c --arg tag "$CANDIDATE_TAG" 'map(.[]) | map(select(.tag_name == $tag)) | first // empty' <<< "$releases")"
+
+          if [[ -z "$release" ]]; then
+            gh release create "$CANDIDATE_TAG" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$CANDIDATE_TAG" \
+              --generate-notes \
+              --draft \
+              --verify-tag \
+              "./$core_asset" "./$react_asset"
+            releases="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100")"
+            release="$(jq -c --arg tag "$CANDIDATE_TAG" 'map(.[]) | map(select(.tag_name == $tag)) | first // empty' <<< "$releases")"
+          else
+            stale_asset_ids="$(jq -r --arg core "$core_asset" --arg react "$react_asset" '
+              .assets[]
+              | select((.name | endswith(".tgz")) and ((.name != $core and .name != $react) or .state != "uploaded"))
+              | .id
+            ' <<< "$release")"
+            while IFS= read -r asset_id; do
+              if [[ -n "$asset_id" ]]; then
+                gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" >/dev/null
+              fi
+            done <<< "$stale_asset_ids"
+
+            releases="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100")"
+            release="$(jq -c --arg tag "$CANDIDATE_TAG" 'map(.[]) | map(select(.tag_name == $tag)) | first // empty' <<< "$releases")"
+            for asset_name in "$core_asset" "$react_asset"; do
+              if jq -e --arg name "$asset_name" '[.assets[] | select(.name == $name and .state == "uploaded")] | length == 1' <<< "$release" >/dev/null; then
+                continue
+              fi
+              gh release upload "$CANDIDATE_TAG" "./$asset_name" --repo "$GITHUB_REPOSITORY"
+              releases="$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100")"
+              release="$(jq -c --arg tag "$CANDIDATE_TAG" 'map(.[]) | map(select(.tag_name == $tag)) | first // empty' <<< "$releases")"
+            done
+          fi
+
+          if ! jq -e --arg core "$core_asset" --arg react "$react_asset" '
+            ([.assets[] | select(.name | endswith(".tgz")) | .name] | sort) == ([$core, $react] | sort)
+            and ([.assets[] | select(.name | endswith(".tgz")) | .state] | all(. == "uploaded"))
+          ' <<< "$release" >/dev/null; then
+            echo "Release $CANDIDATE_TAG does not have the expected uploaded assets." >&2
+            exit 1
+          fi
+
+          release_id="$(jq -r '.id' <<< "$release")"
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -F draft=false >/dev/null
