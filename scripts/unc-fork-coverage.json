@@ -862,12 +862,13 @@
     },
     {
       "key": "organometallic-template-library",
-      "summary": "Bundle organometallic template groups in the Template Library: Cyclopentadienyl Rings drawn with perspective (MAT-118887).",
+      "summary": "Bundle organometallic template groups in the Template Library: Cyclopentadienyl Rings and Phenyl Rings drawn with perspective (MAT-118887).",
       "verdict": "reapply",
       "covered": "jest packages/ketcher-react/src/templates/organometallicTemplates.test.ts",
       "commits": [],
       "files": [
         "packages/ketcher-react/src/templates/library.sdf",
+        "packages/ketcher-react/src/templates/library-ket.json",
         "packages/ketcher-react/src/templates/organometallicTemplates.test.ts"
       ]
     },

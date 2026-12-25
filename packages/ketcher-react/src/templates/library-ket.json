@@ -1,1 +1,758 @@
-[]
+[
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.5, -0.438, 0] },
+          { "label": "C", "location": [0.5, -0.438, 0] },
+          { "label": "C", "location": [1.0, -0.0, 0] },
+          { "label": "C", "location": [0.5, 0.438, 0] },
+          { "label": "C", "location": [-0.5, 0.438, 0] },
+          { "label": "C", "location": [-1.0, -0.0, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 1" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.596, -0.294, 0] },
+          { "label": "C", "location": [0.37, -0.553, 0] },
+          { "label": "C", "location": [0.966, -0.259, 0] },
+          { "label": "C", "location": [0.596, 0.294, 0] },
+          { "label": "C", "location": [-0.37, 0.553, 0] },
+          { "label": "C", "location": [-0.966, 0.259, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 2" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.652, -0.13, 0] },
+          { "label": "C", "location": [0.214, -0.63, 0] },
+          { "label": "C", "location": [0.866, -0.5, 0] },
+          { "label": "C", "location": [0.652, 0.13, 0] },
+          { "label": "C", "location": [-0.214, 0.63, 0] },
+          { "label": "C", "location": [-0.866, 0.5, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 3" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.663, 0.044, 0] },
+          { "label": "C", "location": [0.044, -0.663, 0] },
+          { "label": "C", "location": [0.707, -0.707, 0] },
+          { "label": "C", "location": [0.663, -0.044, 0] },
+          { "label": "C", "location": [-0.044, 0.663, 0] },
+          { "label": "C", "location": [-0.707, 0.707, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 4" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.629, 0.214, 0] },
+          { "label": "C", "location": [-0.129, -0.652, 0] },
+          { "label": "C", "location": [0.5, -0.866, 0] },
+          { "label": "C", "location": [0.629, -0.214, 0] },
+          { "label": "C", "location": [0.129, 0.652, 0] },
+          { "label": "C", "location": [-0.5, 0.866, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 5" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.553, 0.37, 0] },
+          { "label": "C", "location": [-0.294, -0.596, 0] },
+          { "label": "C", "location": [0.259, -0.966, 0] },
+          { "label": "C", "location": [0.553, -0.37, 0] },
+          { "label": "C", "location": [0.294, 0.596, 0] },
+          { "label": "C", "location": [-0.259, 0.966, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 6" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.438, 0.5, 0] },
+          { "label": "C", "location": [-0.438, -0.5, 0] },
+          { "label": "C", "location": [0.0, -1.0, 0] },
+          { "label": "C", "location": [0.438, -0.5, 0] },
+          { "label": "C", "location": [0.438, 0.5, 0] },
+          { "label": "C", "location": [0.0, 1.0, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 7" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.5, -0.866, 0] },
+          { "label": "C", "location": [0.5, -0.866, 0] },
+          { "label": "C", "location": [1.0, 0.0, 0] },
+          { "label": "C", "location": [0.5, 0.866, 0] },
+          { "label": "C", "location": [-0.5, 0.866, 0] },
+          { "label": "C", "location": [-1.0, 0.0, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [1, 2] },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 8" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.596, -0.294, 0] },
+          { "label": "C", "location": [-0.37, -0.553, 0] },
+          { "label": "C", "location": [-0.966, -0.259, 0] },
+          { "label": "C", "location": [-0.596, 0.294, 0] },
+          { "label": "C", "location": [0.37, 0.553, 0] },
+          { "label": "C", "location": [0.966, 0.259, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 9" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.652, -0.129, 0] },
+          { "label": "C", "location": [-0.214, -0.629, 0] },
+          { "label": "C", "location": [-0.866, -0.5, 0] },
+          { "label": "C", "location": [-0.652, 0.129, 0] },
+          { "label": "C", "location": [0.214, 0.629, 0] },
+          { "label": "C", "location": [0.866, 0.5, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 10" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.663, 0.044, 0] },
+          { "label": "C", "location": [-0.044, -0.663, 0] },
+          { "label": "C", "location": [-0.707, -0.707, 0] },
+          { "label": "C", "location": [-0.663, -0.044, 0] },
+          { "label": "C", "location": [0.044, 0.663, 0] },
+          { "label": "C", "location": [0.707, 0.707, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 11" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.63, 0.214, 0] },
+          { "label": "C", "location": [0.13, -0.652, 0] },
+          { "label": "C", "location": [-0.5, -0.866, 0] },
+          { "label": "C", "location": [-0.63, -0.214, 0] },
+          { "label": "C", "location": [-0.129, 0.652, 0] },
+          { "label": "C", "location": [0.5, 0.866, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 12" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.553, 0.37, 0] },
+          { "label": "C", "location": [0.294, -0.596, 0] },
+          { "label": "C", "location": [-0.259, -0.966, 0] },
+          { "label": "C", "location": [-0.553, -0.37, 0] },
+          { "label": "C", "location": [-0.294, 0.596, 0] },
+          { "label": "C", "location": [0.259, 0.966, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 13" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.438, 0.5, 0] },
+          { "label": "C", "location": [0.438, -0.5, 0] },
+          { "label": "C", "location": [0.0, -1.0, 0] },
+          { "label": "C", "location": [-0.438, -0.5, 0] },
+          { "label": "C", "location": [-0.438, 0.5, 0] },
+          { "label": "C", "location": [0.0, 1.0, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [2, 1], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0], "stereo": 1 }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 14" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.96, 0.28, 0] },
+          { "label": "C", "location": [-0.96, -0.28, 0] },
+          { "label": "C", "location": [0.0, -0.56, 0] },
+          { "label": "C", "location": [0.96, -0.28, 0] },
+          { "label": "C", "location": [0.96, 0.28, 0] },
+          { "label": "C", "location": [0.0, 0.56, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [1, 2], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 15" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.855, 0.519, 0] },
+          { "label": "C", "location": [1.0, -0.022, 0] },
+          { "label": "C", "location": [0.145, -0.541, 0] },
+          { "label": "C", "location": [-0.855, -0.519, 0] },
+          { "label": "C", "location": [-1.0, 0.022, 0] },
+          { "label": "C", "location": [-0.145, 0.541, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [1, 2], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 16" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.691, 0.722, 0] },
+          { "label": "C", "location": [0.971, 0.238, 0] },
+          { "label": "C", "location": [0.28, -0.485, 0] },
+          { "label": "C", "location": [-0.691, -0.722, 0] },
+          { "label": "C", "location": [-0.971, -0.238, 0] },
+          { "label": "C", "location": [-0.28, 0.485, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [1, 2], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 17" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.481, 0.877, 0] },
+          { "label": "C", "location": [0.877, 0.481, 0] },
+          { "label": "C", "location": [0.396, -0.396, 0] },
+          { "label": "C", "location": [-0.481, -0.877, 0] },
+          { "label": "C", "location": [-0.877, -0.481, 0] },
+          { "label": "C", "location": [-0.396, 0.396, 0] }
+        ],
+        "bonds": [
+          { "type": 1, "atoms": [0, 1] },
+          { "type": 2, "atoms": [1, 2] },
+          { "type": 1, "atoms": [3, 2], "stereo": 1 },
+          { "type": 2, "atoms": [3, 4] },
+          { "type": 1, "atoms": [4, 5] },
+          { "type": 2, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 18" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.238, 0.971, 0] },
+          { "label": "C", "location": [0.722, 0.691, 0] },
+          { "label": "C", "location": [0.485, -0.28, 0] },
+          { "label": "C", "location": [-0.238, -0.971, 0] },
+          { "label": "C", "location": [-0.722, -0.691, 0] },
+          { "label": "C", "location": [-0.485, 0.28, 0] }
+        ],
+        "bonds": [
+          { "type": 1, "atoms": [0, 1] },
+          { "type": 2, "atoms": [1, 2] },
+          { "type": 1, "atoms": [3, 2], "stereo": 1 },
+          { "type": 2, "atoms": [3, 4] },
+          { "type": 1, "atoms": [4, 5] },
+          { "type": 2, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 19" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.022, 1.0, 0] },
+          { "label": "C", "location": [0.519, 0.855, 0] },
+          { "label": "C", "location": [0.541, -0.145, 0] },
+          { "label": "C", "location": [0.022, -1.0, 0] },
+          { "label": "C", "location": [-0.519, -0.855, 0] },
+          { "label": "C", "location": [-0.541, 0.145, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [1, 2], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 20" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.28, 0.96, 0] },
+          { "label": "C", "location": [0.28, 0.96, 0] },
+          { "label": "C", "location": [0.56, -0.0, 0] },
+          { "label": "C", "location": [0.28, -0.96, 0] },
+          { "label": "C", "location": [-0.28, -0.96, 0] },
+          { "label": "C", "location": [-0.56, -0.0, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [1, 2], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 21" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.866, 0.5, 0] },
+          { "label": "C", "location": [-0.866, -0.5, 0] },
+          { "label": "C", "location": [0.0, -1.0, 0] },
+          { "label": "C", "location": [0.866, -0.5, 0] },
+          { "label": "C", "location": [0.866, 0.5, 0] },
+          { "label": "C", "location": [0.0, 1.0, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [1, 2] },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 22" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.855, 0.519, 0] },
+          { "label": "C", "location": [-1.0, -0.022, 0] },
+          { "label": "C", "location": [-0.145, -0.541, 0] },
+          { "label": "C", "location": [0.855, -0.519, 0] },
+          { "label": "C", "location": [1.0, 0.022, 0] },
+          { "label": "C", "location": [0.145, 0.541, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [1, 2], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 23" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.691, 0.722, 0] },
+          { "label": "C", "location": [-0.971, 0.238, 0] },
+          { "label": "C", "location": [-0.28, -0.485, 0] },
+          { "label": "C", "location": [0.691, -0.722, 0] },
+          { "label": "C", "location": [0.971, -0.238, 0] },
+          { "label": "C", "location": [0.28, 0.485, 0] }
+        ],
+        "bonds": [
+          { "type": 2, "atoms": [0, 1] },
+          { "type": 1, "atoms": [1, 2], "stereo": 1 },
+          { "type": 2, "atoms": [2, 3] },
+          { "type": 1, "atoms": [3, 4] },
+          { "type": 2, "atoms": [4, 5] },
+          { "type": 1, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 24" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.481, 0.877, 0] },
+          { "label": "C", "location": [-0.877, 0.481, 0] },
+          { "label": "C", "location": [-0.396, -0.396, 0] },
+          { "label": "C", "location": [0.481, -0.877, 0] },
+          { "label": "C", "location": [0.877, -0.481, 0] },
+          { "label": "C", "location": [0.396, 0.396, 0] }
+        ],
+        "bonds": [
+          { "type": 1, "atoms": [0, 1] },
+          { "type": 2, "atoms": [1, 2] },
+          { "type": 1, "atoms": [3, 2], "stereo": 1 },
+          { "type": 2, "atoms": [3, 4] },
+          { "type": 1, "atoms": [4, 5] },
+          { "type": 2, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 25" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [-0.238, 0.971, 0] },
+          { "label": "C", "location": [-0.722, 0.691, 0] },
+          { "label": "C", "location": [-0.485, -0.28, 0] },
+          { "label": "C", "location": [0.238, -0.971, 0] },
+          { "label": "C", "location": [0.722, -0.691, 0] },
+          { "label": "C", "location": [0.485, 0.28, 0] }
+        ],
+        "bonds": [
+          { "type": 1, "atoms": [0, 1] },
+          { "type": 2, "atoms": [1, 2] },
+          { "type": 1, "atoms": [3, 2], "stereo": 1 },
+          { "type": 2, "atoms": [3, 4] },
+          { "type": 1, "atoms": [4, 5] },
+          { "type": 2, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 26" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.022, 1.0, 0] },
+          { "label": "C", "location": [-0.519, 0.855, 0] },
+          { "label": "C", "location": [-0.541, -0.145, 0] },
+          { "label": "C", "location": [-0.022, -1.0, 0] },
+          { "label": "C", "location": [0.519, -0.855, 0] },
+          { "label": "C", "location": [0.541, 0.145, 0] }
+        ],
+        "bonds": [
+          { "type": 1, "atoms": [0, 1] },
+          { "type": 2, "atoms": [1, 2] },
+          { "type": 1, "atoms": [3, 2], "stereo": 1 },
+          { "type": 2, "atoms": [3, 4] },
+          { "type": 1, "atoms": [4, 5] },
+          { "type": 2, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 27" }
+    }
+  },
+  {
+    "props": { "group": "Phenyl Rings" },
+    "struct": {
+      "root": { "nodes": [{ "$ref": "mol0" }], "connections": [] },
+      "mol0": {
+        "type": "molecule",
+        "atoms": [
+          { "label": "C", "location": [0.28, 0.96, 0] },
+          { "label": "C", "location": [-0.28, 0.96, 0] },
+          { "label": "C", "location": [-0.56, -0.0, 0] },
+          { "label": "C", "location": [-0.28, -0.96, 0] },
+          { "label": "C", "location": [0.28, -0.96, 0] },
+          { "label": "C", "location": [0.56, -0.0, 0] }
+        ],
+        "bonds": [
+          { "type": 1, "atoms": [0, 1] },
+          { "type": 2, "atoms": [1, 2] },
+          { "type": 1, "atoms": [3, 2], "stereo": 1 },
+          { "type": 2, "atoms": [3, 4] },
+          { "type": 1, "atoms": [4, 5] },
+          { "type": 2, "atoms": [5, 0] }
+        ]
+      },
+      "ket_version": "2.0.0",
+      "header": { "moleculeName": "Phenyl 28" }
+    }
+  }
+]
