@@ -89,6 +89,7 @@ export interface KetSGroupNode {
   mul?: number;
   subscript?: string;
   compno?: number;
+  componentOrder?: number;
   connectivity?: string;
   subtype?: string | null;
   name?: string;
