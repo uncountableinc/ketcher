@@ -27,7 +27,7 @@ export function fromAttachmentGroupsAddition(
   const action = new Action();
   const addedAttachmentGroupIds: number[] = [];
 
-  attachmentGroups.forEach((attachmentGroup, id) => {
+  attachmentGroups.forEach((attachmentGroup, attachmentGroupId) => {
     const atomIds = attachmentGroup.atomIds
       .map((atomId) => atomIdMap.get(atomId))
       .filter((atomId): atomId is number => atomId !== undefined);
@@ -36,7 +36,7 @@ export function fromAttachmentGroupsAddition(
 
     const addedAttachmentGroupId = operation.data.id;
     if (addedAttachmentGroupId === null) return;
-    atomIdMap.set(id, addedAttachmentGroupId);
+    atomIdMap.set(attachmentGroupId, addedAttachmentGroupId);
     addedAttachmentGroupIds.push(addedAttachmentGroupId);
   });
 
