@@ -859,6 +859,20 @@
       "files": [
         "packages/ketcher-macromolecules/src/components/monomerLibrary/RnaBuilder/RnaElementsView/styles.ts"
       ]
+    },
+    {
+      "key": "haptic-bond-style",
+      "summary": "Expose an optional hapticBondStyle render setting through the public settings API, resolve an omitted style to solid in the render defaults, and draw only haptic bonds dashed when the host asks for dashed.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/haptic-bond-style.test.ts and __tests__/unc-regression/bond-display-render.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/application/ketcher.ts",
+        "packages/ketcher-core/src/application/ketcher.types.ts",
+        "packages/ketcher-core/src/application/render/draw.ts",
+        "packages/ketcher-core/src/application/render/options.ts",
+        "packages/ketcher-core/src/application/render/render.types.ts"
+      ]
     }
   ]
 }

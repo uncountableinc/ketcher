@@ -28,6 +28,7 @@ type PublicApiSettingsValueMap = {
   ignoreChiralFlag: RenderOptions['ignoreChiralFlag'];
   disableQueryElements: RenderOptions['disableQueryElements'];
   bondThickness: RenderOptions['bondThickness'];
+  hapticBondStyle: RenderOptions['hapticBondStyle'];
 };
 
 export type KetcherApiSettings = Partial<{

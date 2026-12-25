@@ -1,4 +1,4 @@
-import { ReStruct, Render } from 'application/render';
+import { HapticBondStyle, ReStruct, Render } from 'application/render';
 import type { RenderOptions } from 'application/render/render.types';
 import {
   getBoldBarEndCorners,
@@ -31,13 +31,18 @@ function addBond(
   return bondId;
 }
 
-function renderBondPaths(struct: Struct, begin: number, end: number) {
+function renderBondPaths(
+  struct: Struct,
+  begin: number,
+  end: number,
+  renderOptions = option,
+) {
   struct.initNeighbors();
   struct.setImplicitHydrogen();
   struct.markFragments();
   const container = document.createElement('div');
   document.body.appendChild(container);
-  const render = new Render(container, option);
+  const render = new Render(container, renderOptions);
   const restruct = new ReStruct(struct, render);
   restruct.update(true);
   return Array.from(
@@ -47,6 +52,7 @@ function renderBondPaths(struct: Struct, begin: number, end: number) {
   ).map((path) => ({
     d: path.getAttribute('d') ?? '',
     fill: path.getAttribute('fill'),
+    strokeDasharray: path.getAttribute('stroke-dasharray'),
   }));
 }
 
@@ -80,6 +86,44 @@ describe('explicit bold bond rendering', () => {
 
     expect(paths).toHaveLength(1);
     expect(lineCommands(paths[0].d)).toBe(1);
+  });
+
+  it.each([
+    [HapticBondStyle.Solid, null],
+    [HapticBondStyle.Dashed, '3,4'],
+  ])('applies the %s haptic bond style', (hapticBondStyle, dashArray) => {
+    const struct = new Struct();
+    const begin = struct.atoms.add(
+      new Atom({ label: 'Fe', pp: new Vec2(0, 0) }),
+    );
+    const end = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(2, 0) }));
+    addBond(struct, begin, end, {
+      type: Bond.PATTERN.TYPE.HAPTIC,
+    });
+
+    const paths = renderBondPaths(struct, begin, end, {
+      ...option,
+      hapticBondStyle,
+    });
+
+    expect(paths).toHaveLength(1);
+    expect(paths[0].strokeDasharray).toBe(dashArray);
+  });
+
+  it('draws a solid haptic bond when the style is omitted', () => {
+    const struct = new Struct();
+    const begin = struct.atoms.add(
+      new Atom({ label: 'Fe', pp: new Vec2(0, 0) }),
+    );
+    const end = struct.atoms.add(new Atom({ label: 'C', pp: new Vec2(2, 0) }));
+    addBond(struct, begin, end, {
+      type: Bond.PATTERN.TYPE.HAPTIC,
+    });
+
+    const paths = renderBondPaths(struct, begin, end);
+
+    expect(paths).toHaveLength(1);
+    expect(paths[0].strokeDasharray).toBeNull();
   });
 
   it('draws a bold single bond as a filled bar', () => {
