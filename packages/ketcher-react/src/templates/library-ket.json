@@ -918,7 +918,7 @@
     }
   },
   {
-    "props": { "group": "Metallocenes" },
+    "props": { "group": "Metallocenes", "atomid": 1 },
     "struct": {
       "root": {
         "nodes": [{ "$ref": "mol0" }],
@@ -1216,7 +1216,7 @@
     }
   },
   {
-    "props": { "group": "Metallocenes" },
+    "props": { "group": "Metallocenes", "atomid": 1 },
     "struct": {
       "root": {
         "nodes": [{ "$ref": "mol0" }],

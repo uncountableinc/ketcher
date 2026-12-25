@@ -79,4 +79,25 @@ describe('bundled organometallic template groups', () => {
       ).toHaveLength(2);
     }
   });
+
+  it('attaches each metallocene at a Cp ring atom and bond', () => {
+    for (const { struct, props } of getTemplates('Metallocenes')) {
+      const groupAtomIds = [...struct.attachmentGroups.values()].map(
+        (group) => group.atomIds,
+      );
+      const attachAtomId = Number(props.atomid) || 0;
+      const attachBond = struct.bonds.get(Number(props.bondid) || 0);
+      expect(
+        groupAtomIds.some((atomIds) => atomIds.includes(attachAtomId)),
+      ).toBe(true);
+      expect(
+        groupAtomIds.some(
+          (atomIds) =>
+            attachBond !== undefined &&
+            atomIds.includes(attachBond.begin) &&
+            atomIds.includes(attachBond.end),
+        ),
+      ).toBe(true);
+    }
+  });
 });
