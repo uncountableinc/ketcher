@@ -464,7 +464,12 @@ export function initClipboard(
       );
       const result = await runAsyncAction(async () => {
         const structStr = await getStructStringFromClipboardData(data);
-        if (structStr || !rxnTextPlain.test(data['text/plain'])) {
+        if (
+          structStr &&
+          typeof structStr === 'string' &&
+          structStr.trim() &&
+          !rxnTextPlain.test(structStr)
+        ) {
           const opts = isSmarts
             ? {
                 fragment: true,
@@ -473,6 +478,11 @@ export function initClipboard(
               }
             : { fragment: true, isPaste: true };
           await dispatch(load(structStr, opts));
+        } else {
+          const editor = getState().editor;
+          editor?.errorHandler?.(
+            'Clipboard does not contain chemical structure data.',
+          );
         }
       }, ketcherInstance.eventBus);
       return result;
@@ -484,7 +494,12 @@ export function initClipboard(
         data[ChemicalMimeType.Rxn] ||
         data['text/plain'];
 
-      if (structStr || !rxnTextPlain.test(data['text/plain'])) {
+      if (
+        structStr &&
+        typeof structStr === 'string' &&
+        structStr.trim() &&
+        !rxnTextPlain.test(structStr)
+      ) {
         if (isSmarts) {
           loadStruct(structStr, {
             fragment: true,
@@ -494,6 +509,11 @@ export function initClipboard(
         } else {
           loadStruct(structStr, { fragment: true, isPaste: true });
         }
+      } else {
+        const editor = getState().editor;
+        editor?.errorHandler?.(
+          'Clipboard does not contain chemical structure data.',
+        );
       }
     },
   };

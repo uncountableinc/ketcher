@@ -2,9 +2,17 @@ import { screen, fireEvent, render as rtlRender } from '@testing-library/react';
 import { LeftToolbarContainer } from '../views/toolbars';
 import { Provider } from 'react-redux';
 import createStore from '../state';
-import { initKeydownListener } from './hotkeys';
+import { initClipboard, initKeydownListener } from './hotkeys';
+import { parseStruct } from './shared';
 import { act } from 'react';
-import { AttachmentGroup, Atom, Bond, Struct, Vec2 } from 'ketcher-core';
+import {
+  AttachmentGroup,
+  Atom,
+  Bond,
+  Struct,
+  Vec2,
+  ketcherProvider,
+} from 'ketcher-core';
 import type { Api } from 'src/script/api';
 import BondTool from '../../editor/tool/bond';
 import type Editor from '../../editor/Editor';
@@ -93,6 +101,46 @@ describe('Hot keys', () => {
     expect(tool.isNotActiveTool).toBe(true);
     expect(update).not.toHaveBeenCalled();
     expect(struct.bonds.get(hapticBondId)?.type).toBe(Bond.PATTERN.TYPE.HAPTIC);
+  });
+
+  describe('Clipboard paste guard', () => {
+    it('notifies error handler and does not dispatch load when clipboard has no structure', async () => {
+      const errorHandler = jest.fn();
+      const dispatch = jest.fn();
+      const editor = {
+        ketcherId: 'paste-guard-test-ketcher',
+        errorHandler,
+      };
+      const getState = () =>
+        ({
+          editor,
+          modal: false,
+        }) as never;
+
+      ketcherProvider.addKetcherInstance({
+        id: 'paste-guard-test-ketcher',
+        editor: editor as unknown as Editor,
+        eventBus: { emit: jest.fn(), dispatch: jest.fn() },
+      } as never);
+
+      const clip = initClipboard(dispatch as never, getState);
+      await clip.onPaste([]);
+      expect(errorHandler).toHaveBeenCalledWith(
+        'Clipboard does not contain chemical structure data.',
+      );
+      expect(dispatch).not.toHaveBeenCalled();
+
+      clip.onLegacyPaste({ 'text/plain': '' });
+      expect(errorHandler).toHaveBeenCalledWith(
+        'Clipboard does not contain chemical structure data.',
+      );
+    });
+
+    it('rejects invalid structure payload in parseStruct', async () => {
+      await expect(parseStruct(undefined as never, {})).rejects.toThrow(
+        'Invalid structure payload',
+      );
+    });
   });
 });
 
