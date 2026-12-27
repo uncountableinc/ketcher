@@ -93,6 +93,8 @@ interface ClipAreaListeners {
   keydown: (event: KeyboardEvent) => void;
 }
 
+let inFlightCopy: Promise<void> | null = null;
+
 class ClipArea extends Component<ClipAreaProps> {
   private readonly textAreaRef: RefObject<HTMLTextAreaElement | null>;
   private target: HTMLElement | null = null;
@@ -133,15 +135,21 @@ class ClipArea extends Component<ClipAreaProps> {
           return;
         }
         if (isAsyncClipboardWriteAvailable()) {
-          this.props.onCopy().then((data) => {
+          const promise = (async () => {
+            const data = await this.props.onCopy();
             if (!data) {
               return;
             }
-            copy(data).then(() => {
-              event.preventDefault();
-              notifyCopyCut();
-            });
+            await copy(data);
+            notifyCopyCut();
+          })();
+          inFlightCopy = promise;
+          promise.finally(() => {
+            if (inFlightCopy === promise) {
+              inFlightCopy = null;
+            }
           });
+          event.preventDefault();
         } else {
           if (isSafariBrowser()) {
             const data = this.props.onLegacyCopy();
@@ -188,13 +196,19 @@ class ClipArea extends Component<ClipAreaProps> {
           return;
         }
         if (isAsyncClipboardWriteAvailable()) {
-          (async () => {
+          const promise = (async () => {
             const data = await this.props.onCut();
             if (!data) return;
             await copy(data);
-            event.preventDefault();
             notifyCopyCut();
           })();
+          inFlightCopy = promise;
+          promise.finally(() => {
+            if (inFlightCopy === promise) {
+              inFlightCopy = null;
+            }
+          });
+          event.preventDefault();
         } else {
           const data = this.props.onLegacyCut();
           if (data && event.clipboardData) {
@@ -208,15 +222,29 @@ class ClipArea extends Component<ClipAreaProps> {
           return;
         }
         if (isClipboardAPIAvailable()) {
-          navigator.clipboard.read().then((data: ClipboardItem[]) => {
-            if (!data) {
-              return;
+          (async () => {
+            if (inFlightCopy) {
+              try {
+                await inFlightCopy;
+              } catch (error) {
+                KetcherLogger.error(
+                  'cliparea.tsx::paste awaiting inFlightCopy',
+                  error,
+                );
+              }
             }
-            this.props.onPaste(data).then(() => {
-              event.preventDefault();
+            try {
+              const data = await navigator.clipboard.read();
+              if (!data) {
+                return;
+              }
+              await this.props.onPaste(data);
               notifyRequestCompleted();
-            });
-          });
+            } catch (error) {
+              KetcherLogger.error('cliparea.tsx::paste', error);
+            }
+          })();
+          event.preventDefault();
         } else {
           if (event.clipboardData) {
             const data = legacyPaste(event.clipboardData, this.props.formats);
@@ -234,6 +262,16 @@ class ClipArea extends Component<ClipAreaProps> {
 
         if (isControlKey(event) && event.altKey && event.code === 'KeyV') {
           (async () => {
+            if (inFlightCopy) {
+              try {
+                await inFlightCopy;
+              } catch (error) {
+                KetcherLogger.error(
+                  'cliparea.tsx::keydown awaiting inFlightCopy',
+                  error,
+                );
+              }
+            }
             if (navigator.clipboard?.read) {
               const clipboardData = await navigator.clipboard.read();
               const data = await pasteByKeydown(clipboardData);

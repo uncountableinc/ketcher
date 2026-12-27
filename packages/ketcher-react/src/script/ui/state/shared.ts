@@ -15,7 +15,7 @@
  ***************************************************************************/
 
 import {
-  type Struct,
+  Struct,
   type Editor,
   FormatterFactory,
   SGroup,
@@ -81,8 +81,10 @@ export function parseStruct(
     const factory = new FormatterFactory(server);
     const service = factory.create(format, formatterOptions);
     return service.getStructureFromStringAsync(struct);
-  } else {
+  } else if (struct instanceof Struct) {
     return Promise.resolve(struct);
+  } else {
+    return Promise.reject(new Error('Invalid structure payload'));
   }
 }
 
