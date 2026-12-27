@@ -103,6 +103,8 @@ export interface KetSGroupNode {
   fieldName?: string;
   fieldData?: string;
   bonds?: number[];
+  x?: number;
+  y?: number;
 }
 
 export interface KetMoleculeNode {

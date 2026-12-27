@@ -61,12 +61,12 @@ describe('lone-pair data position', () => {
     const { sgroup, sgroupId } = addLonePairData(struct, oxygenId);
 
     const ket = moleculeToKet(struct);
-    expect(ket.sgroups[0]).toMatchObject({
+    expect(ket.sgroups?.[0]).toMatchObject({
       fieldName: LONE_PAIR_DATA_FIELD_NAME,
       fieldData: '.. ..',
     });
-    expect(ket.sgroups[0].x).toBeCloseTo(0);
-    expect(ket.sgroups[0].y).toBeCloseTo(-0.6);
+    expect(ket.sgroups?.[0].x).toBeCloseTo(0);
+    expect(ket.sgroups?.[0].y).toBeCloseTo(-0.6);
 
     const mol = molfile.saveToMolfile.DAT(
       sgroup,
@@ -85,8 +85,8 @@ describe('lone-pair data position', () => {
     sgroup.pp = new Vec2(2, 3);
 
     const ket = moleculeToKet(struct);
-    expect(ket.sgroups[0]).not.toHaveProperty('x');
-    expect(ket.sgroups[0]).not.toHaveProperty('y');
+    expect(ket.sgroups?.[0]).not.toHaveProperty('x');
+    expect(ket.sgroups?.[0]).not.toHaveProperty('y');
 
     const mol = molfile.saveToMolfile.DAT(
       sgroup,

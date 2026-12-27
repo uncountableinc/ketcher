@@ -868,7 +868,8 @@
       "commits": ["55da67f30"],
       "files": [
         "packages/ketcher-core/src/domain/helpers/datPositionContributions.ts",
-        "packages/ketcher-core/src/domain/helpers/lonePairDataPosition.ts"
+        "packages/ketcher-core/src/domain/helpers/lonePairDataPosition.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/types.ts"
       ]
     }
   ]
