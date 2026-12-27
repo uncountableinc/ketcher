@@ -1,0 +1,128 @@
+import { Bond, BondDisplay, Struct, Vec2 } from 'domain/entities';
+import {
+  addAtom,
+  addBond,
+  mockSvgGeometry,
+  renderStruct,
+} from './renderFixtures';
+
+// The crossing half width of each bond type must match its drawn path.
+
+type DrawnPath = { node?: Element; items?: DrawnPath[] };
+
+// Neighbours on one side, so a double bond shifts its second line there.
+function inChain(attrs: Partial<Bond>) {
+  const struct = new Struct();
+  const begin = addAtom(struct, 1, 0);
+  const end = addAtom(struct, 2, 0);
+  addBond(struct, addAtom(struct, 0, 1), begin);
+  const bondId = addBond(struct, begin, end, attrs);
+  addBond(struct, end, addAtom(struct, 3, 1));
+  return { struct, bondId };
+}
+
+function alone(attrs: Partial<Bond>) {
+  const struct = new Struct();
+  const bondId = addBond(
+    struct,
+    addAtom(struct, 1, 0),
+    addAtom(struct, 2, 0),
+    attrs,
+  );
+  return { struct, bondId };
+}
+
+function inRing(attrs: Partial<Bond>) {
+  const struct = new Struct();
+  const atoms = Array.from({ length: 6 }, (_, index) => {
+    const angle = (Math.PI / 3) * index;
+    return addAtom(struct, Math.cos(angle), Math.sin(angle));
+  });
+  const bondIds = atoms.map((atom, index) =>
+    addBond(struct, atom, atoms[(index + 1) % atoms.length], attrs),
+  );
+  return { struct, bondId: bondIds[0] };
+}
+
+function pathData(path: DrawnPath): string[] {
+  if (path.items) return path.items.flatMap(pathData);
+  return [path.node?.getAttribute('d') ?? ''];
+}
+
+function segmentOf({ struct, bondId }: { struct: Struct; bondId: number }) {
+  const restruct = renderStruct(struct);
+  const reBond = restruct.bonds.get(bondId);
+  if (!reBond) throw new Error(`no bond ${bondId}`);
+  const segment = reBond.getCrossingSegment(restruct);
+  if (!segment) throw new Error(`bond ${bondId} has no crossing segment`);
+
+  const axis = segment.end.sub(segment.begin).normalized();
+  let drawnOffset = 0;
+  pathData(reBond.path).forEach((d) => {
+    for (const [, x, y] of d.matchAll(/[ML]\s*(-?[\d.]+)[,\s]+(-?[\d.]+)/g)) {
+      const point = new Vec2(Number(x), Number(y));
+      drawnOffset = Math.max(
+        drawnOffset,
+        Math.abs(Vec2.cross(point.sub(segment.begin), axis)),
+      );
+    }
+  });
+  const outerEdge = drawnOffset + restruct.render.options.lineWidth / 2;
+  return { segment, outerEdge };
+}
+
+const { TYPE, STEREO } = Bond.PATTERN;
+const BOLD = BondDisplay.BOLD;
+
+describe('bond crossing segment', () => {
+  beforeEach(mockSvgGeometry);
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it.each<[string, Partial<Bond>, boolean]>([
+    ['single', {}, true],
+    ['wedge', { stereo: STEREO.UP }, false],
+    ['bold single', { display: BOLD }, false],
+    ['double', { type: TYPE.DOUBLE }, true],
+    ['crossed double', { type: TYPE.DOUBLE, stereo: STEREO.CIS_TRANS }, true],
+    ['bold double', { type: TYPE.DOUBLE, display: BOLD }, false],
+    ['triple', { type: TYPE.TRIPLE }, true],
+    ['aromatic', { type: TYPE.AROMATIC }, true],
+    ['bold aromatic', { type: TYPE.AROMATIC, display: BOLD }, false],
+    ['single or double', { type: TYPE.SINGLE_OR_DOUBLE }, false],
+    ['single or aromatic', { type: TYPE.SINGLE_OR_AROMATIC }, false],
+    ['double or aromatic', { type: TYPE.DOUBLE_OR_AROMATIC }, false],
+    ['any', { type: TYPE.ANY }, true],
+    ['hydrogen', { type: TYPE.HYDROGEN }, false],
+    ['dative', { type: TYPE.DATIVE }, false],
+  ])(
+    'gives a %s bond in a chain its drawn half width and cut flag',
+    (_, attrs, cut) => {
+      const { segment, outerEdge } = segmentOf(inChain(attrs));
+      expect(segment.halfWidth).toBeCloseTo(outerEdge, 2);
+      expect(segment.cut).toBe(cut);
+    },
+  );
+
+  it('reaches the thin line of a bold double bond with no neighbours', () => {
+    const { segment, outerEdge } = segmentOf(
+      alone({ type: TYPE.DOUBLE, display: BOLD }),
+    );
+    expect(segment.halfWidth).toBeCloseTo(outerEdge, 2);
+    expect(segment.cut).toBe(false);
+  });
+
+  it.each<[string, Partial<Bond>, boolean]>([
+    ['aromatic', { type: TYPE.AROMATIC }, true],
+    ['bold aromatic', { type: TYPE.AROMATIC, display: BOLD }, false],
+  ])(
+    'gives a %s ring bond its drawn half width and cut flag',
+    (_, attrs, cut) => {
+      const { segment, outerEdge } = segmentOf(inRing(attrs));
+      expect(segment.halfWidth).toBeCloseTo(outerEdge, 2);
+      expect(segment.cut).toBe(cut);
+    },
+  );
+});

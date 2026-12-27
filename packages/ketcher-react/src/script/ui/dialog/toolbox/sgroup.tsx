@@ -5,7 +5,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *    http://www.apache.org/licenses/LICENSE-2.0
+ *    https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -16,12 +16,15 @@
 
 import Form, { SelectOneOf } from '../../component/form/form/form';
 import { connect } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import { sgroupMap as schemes } from '../../data/schema/struct-schema';
 import { Dialog, type DialogParams } from '../../views/components';
 import SDataFieldset from './SDataFieldset';
 import classes from './sgroup.module.less';
 import SGroupFieldset from './SGroupFieldset';
 import { useMemo } from 'react';
+import { updateFormState } from '../../state/modal/form';
+import type { Dispatch } from 'redux';
 
 interface SgroupFormResult {
   type: string;
@@ -46,22 +49,21 @@ interface SgroupOwnProps extends DialogParams {
 
 interface SgroupProps extends SgroupOwnProps {
   formState: SgroupFormState;
+  onUpdateForm: (result: SgroupFormResult) => void;
 }
 
-function Sgroup({ formState, ...props }: Readonly<SgroupProps>) {
+const defaultSubscripts: Record<string, string> = {
+  SRU: 'n',
+  MIX: 'mix',
+  COM: 'c',
+};
+
+function Sgroup({ formState, onUpdateForm, ...props }: Readonly<SgroupProps>) {
   const { result, valid } = formState;
+  const { t } = useTranslation(['common', 'dialogs']);
 
   const type = result.type;
-  const canEnableCopolymer = (props.selectedSruCount ?? 0) >= 2;
-  const availableSchemes = useMemo(
-    () =>
-      canEnableCopolymer
-        ? schemes
-        : Object.fromEntries(
-            Object.entries(schemes).filter(([key]) => key !== 'COP'),
-          ),
-    [canEnableCopolymer, schemes],
-  );
+  const availableSchemes = schemes;
 
   const serialize = useMemo(
     () =>
@@ -80,12 +82,12 @@ function Sgroup({ formState, ...props }: Readonly<SgroupProps>) {
 
   return (
     <Dialog
-      title="S-Group Properties"
+      title={t('dialogs:toolbox.sgroupDialog.dialogTitle')}
       className={classes.sgroup}
       result={() => result}
       valid={() => valid}
       buttons={['Cancel', 'OK']}
-      buttonsNameMap={{ OK: 'Apply' }}
+      buttonsNameMap={{ OK: t('common:button.apply') }}
       withDivider={true}
       params={props}
     >
@@ -100,7 +102,25 @@ function Sgroup({ formState, ...props }: Readonly<SgroupProps>) {
           name="type"
           schema={availableSchemes}
           data-testid="s-group-type"
-          {...({ title: 'Type' } as Record<string, unknown>)}
+          onChange={(nextType) => {
+            if (typeof nextType !== 'string') return;
+
+            const subscript = defaultSubscripts[nextType];
+            const currentSubscript = result.subscript;
+            const previousSubscript = defaultSubscripts[result.type];
+            const shouldReplaceSubscript =
+              currentSubscript === undefined ||
+              currentSubscript === '' ||
+              currentSubscript === previousSubscript;
+
+            if (!subscript || !shouldReplaceSubscript) return;
+
+            onUpdateForm({ ...result, type: nextType, subscript });
+          }}
+          {...({ title: t('dialogs:toolbox.sgroupDialog.typeLabel') } as Record<
+            string,
+            unknown
+          >)}
         />
 
         {type === 'DAT' ? (
@@ -124,6 +144,13 @@ function Sgroup({ formState, ...props }: Readonly<SgroupProps>) {
   );
 }
 
-export default connect((store: { modal: { form: SgroupFormState } }) => ({
+const mapStateToProps = (store: { modal: { form: SgroupFormState } }) => ({
   formState: store.modal.form,
-}))(Sgroup);
+});
+
+const mapDispatchToProps = (dispatch: Dispatch) => ({
+  onUpdateForm: (result: SgroupFormResult) =>
+    dispatch(updateFormState({ result })),
+});
+
+export default connect(mapStateToProps, mapDispatchToProps)(Sgroup);

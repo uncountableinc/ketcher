@@ -1,4 +1,9 @@
-import { type BondAttributes, Bond } from 'domain/entities/bond';
+import {
+  type BondAttributes,
+  Bond,
+  BondDisplay,
+  StructBondEndpointAccess,
+} from 'domain/entities/bond';
 
 import { Vec2 } from 'domain/entities/vec2';
 
@@ -21,6 +26,17 @@ describe('Bond', () => {
       };
 
       expect(Bond.getAttrHash(bond)).toStrictEqual(attrs);
+    });
+
+    it('returns a display attribute when the bond has one', () => {
+      const bond = new Bond({
+        ...bondParams,
+        display: BondDisplay.BOLD,
+      });
+
+      expect(Bond.getAttrHash(bond)).toMatchObject({
+        display: BondDisplay.BOLD,
+      });
     });
   });
 
@@ -58,28 +74,38 @@ describe('Bond', () => {
   describe('getCenter', () => {
     it('should return center of bond', () => {
       const bond = new Bond(bondParams);
-      const struct = { atoms: new Map() };
-      struct.atoms.set(bond.begin, { pp: new Vec2(2, 4, 6) });
-      struct.atoms.set(bond.end, { pp: new Vec2(4, 0, 2) });
+      const endpoints = new Map();
+      endpoints.set(bond.begin, { pp: new Vec2(2, 4, 6) });
+      endpoints.set(bond.end, { pp: new Vec2(4, 0, 2) });
+      const struct = {
+        getBondEndpoint: (id: number) => endpoints.get(id),
+      };
       const bondCenter = new Vec2(3, 2, 4);
 
-      expect(bond.getCenter(struct)).toStrictEqual(bondCenter);
+      expect(bond.getCenter(struct as StructBondEndpointAccess)).toStrictEqual(
+        bondCenter,
+      );
     });
   });
 
   describe('getDir', () => {
     it('should return direction', () => {
       const bond = new Bond(bondParams);
-      const struct = { atoms: new Map() };
-      struct.atoms.set(bond.begin, { pp: new Vec2(2, 4, 6) });
-      struct.atoms.set(bond.end, { pp: new Vec2(4, 0, 2) });
+      const endpoints = new Map();
+      endpoints.set(bond.begin, { pp: new Vec2(2, 4, 6) });
+      endpoints.set(bond.end, { pp: new Vec2(4, 0, 2) });
+      const struct = {
+        getBondEndpoint: (id: number) => endpoints.get(id),
+      };
       const bondDir = new Vec2(
         0.4472135954999579,
         -0.8944271909999159,
         -0.8944271909999159,
       );
 
-      expect(bond.getDir(struct)).toStrictEqual(bondDir);
+      expect(bond.getDir(struct as StructBondEndpointAccess)).toStrictEqual(
+        bondDir,
+      );
     });
   });
 
@@ -88,6 +114,15 @@ describe('Bond', () => {
       const bond = new Bond(bondParams);
 
       expect(bond.clone()).toStrictEqual(bond);
+    });
+
+    it('preserves the display attribute', () => {
+      const bond = new Bond({
+        ...bondParams,
+        display: BondDisplay.BOLD,
+      });
+
+      expect(bond.clone().display).toBe(BondDisplay.BOLD);
     });
 
     it('should return copy of bond with new begin and end coordinates', () => {

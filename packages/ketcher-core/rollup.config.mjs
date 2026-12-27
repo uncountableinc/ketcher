@@ -54,7 +54,7 @@ const config = {
     commonjs({ transformMixedEsModules: true }),
     replace(
       {
-        'process.env.NODE_ENV': JSON.stringify(
+        'import.meta.env.NODE_ENV': JSON.stringify(
           isProduction ? mode.PRODUCTION : mode.DEVELOPMENT,
         ),
         preventAssignment: true,
@@ -63,7 +63,7 @@ const config = {
         include: includePattern,
       },
     ),
-    json({ include: includePattern }),
+    json({ include: [includePattern, 'package.json'] }),
     typescript({
       tsconfig: './tsconfig.json',
       rootDir: 'src',
@@ -72,6 +72,7 @@ const config = {
     babelPlugin({
       extensions,
       babelHelpers: 'runtime',
+      inputSourceMap: false,
       include: includePattern,
     }),
     cleanup({
