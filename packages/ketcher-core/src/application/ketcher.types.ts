@@ -41,6 +41,7 @@ export type TemplateLibraryTemplate = {
  * them on the Ketcher instance with `Ketcher.setTemplateLibraryController`.
  */
 export interface TemplateLibraryController {
+  open(): Promise<void>;
   replace(templates: readonly TemplateLibraryTemplate[]): Promise<void>;
   restore(): Promise<void>;
 }

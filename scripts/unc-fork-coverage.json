@@ -862,7 +862,7 @@
     },
     {
       "key": "host-template-library",
-      "summary": "Let the host replace the bundled Template Library templates with its own templates and restore them, and keep the User Templates group (MAT-119245).",
+      "summary": "Let the host open the Template Library on User Templates, replace the bundled templates with its own templates, and restore them (MAT-119245).",
       "verdict": "reapply",
       "covered": "jest packages/ketcher-react/src/script/ui/state/templates/hostTemplateLibrary.test.ts",
       "commits": [],

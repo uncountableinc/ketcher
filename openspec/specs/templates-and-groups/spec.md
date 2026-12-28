@@ -68,9 +68,14 @@ The system SHALL ensure that the fragment becomes an R-Group member linked to th
 - **WHEN** the user assigns a fragment to an R-Group label and defines its attachment point(s)
 - **THEN** the fragment becomes an R-Group member linked to the corresponding R-Group position(s)
 
-### Requirement: Host application replaces the Template Library
+### Requirement: Host application controls the Template Library
 
-The system SHALL let the host application replace the bundled templates of the Template Library with its own templates, and restore the bundled templates, while the _User Templates_ group stays.
+The system SHALL let the host application open the Template Library on the _User Templates_ group, replace the bundled templates with its own templates, and restore the bundled templates, while the _User Templates_ group stays.
+
+#### Scenario: Host opens the User Templates
+
+- **WHEN** the host application opens the Template Library
+- **THEN** the Template Library dialog opens on the _User Templates_ group
 
 #### Scenario: Host replaces the bundled templates
 

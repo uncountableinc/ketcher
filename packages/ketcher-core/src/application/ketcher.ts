@@ -1010,6 +1010,19 @@ export class Ketcher {
   }
 
   /**
+   * Opens the Template Library with the "User Templates" group selected.
+   *
+   * @throws {Error} When the editor UI is not mounted or the editor is in
+   *   macromolecules mode.
+   */
+  public async openTemplateLibrary(): Promise<void> {
+    if (globalThis.isPolymerEditorTurnedOn) {
+      throw new Error('Template Library is not available in macro mode');
+    }
+    await this.#getTemplateLibraryController().open();
+  }
+
+  /**
    * Puts the bundled templates back in the Template Library after
    * `replaceTemplateLibrary`. The "User Templates" group stays.
    *
