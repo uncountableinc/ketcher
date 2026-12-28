@@ -13,6 +13,7 @@ import {
   combineReducers,
   compose,
   legacy_createStore,
+  type Dispatch,
 } from 'redux';
 import { thunk } from 'redux-thunk';
 import type { Api } from 'src/script/api';
@@ -21,6 +22,7 @@ import type { DevToolsGlobal } from '../store.types';
 import templatesReducer from './index';
 import initTmplLib from './init-lib';
 import { createTemplateLibraryController } from './hostTemplateLibrary';
+import type { ModalOpenAction } from '../modal';
 import {
   getLibraryPreviewSource,
   loadLibraryPreviews,
@@ -152,6 +154,41 @@ describe('Ketcher Template Library API', () => {
 
     expect(templateLib()).toEqual([bundledTemplate, userTemplate]);
     expect(templateLib()[0]).toBe(bundledTemplate);
+  });
+
+  it('opens the Template Library on User Templates and resolves on cancel', async () => {
+    const dispatch = jest.fn(store.dispatch);
+    ketcher.setTemplateLibraryController(
+      createTemplateLibraryController(dispatch as unknown as Dispatch),
+    );
+
+    const openPromise = ketcher.openTemplateLibrary();
+
+    expect(dispatch).toHaveBeenNthCalledWith(1, {
+      type: 'TMPL_CHANGE_GROUP',
+      data: { group: 'User Templates', selected: null },
+    });
+    const modalOpenAction = dispatch.mock.calls[1][0] as ModalOpenAction;
+    expect(modalOpenAction).toMatchObject({
+      type: 'MODAL_OPEN',
+      data: { name: 'templates', prop: { tab: 0 } },
+    });
+    modalOpenAction.data.prop?.onCancel?.();
+
+    await expect(openPromise).resolves.toBeUndefined();
+  });
+
+  it('rejects when opening the Template Library in macro mode', async () => {
+    const originalMacroMode = globalThis.isPolymerEditorTurnedOn;
+    globalThis.isPolymerEditorTurnedOn = true;
+
+    try {
+      await expect(ketcher.openTemplateLibrary()).rejects.toThrow(
+        'Template Library is not available in macro mode',
+      );
+    } finally {
+      globalThis.isPolymerEditorTurnedOn = originalMacroMode;
+    }
   });
 
   it('keeps the host templates when the bundled library loads after the replace or loads again', async () => {

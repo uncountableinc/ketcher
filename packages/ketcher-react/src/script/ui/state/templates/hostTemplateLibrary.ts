@@ -5,6 +5,7 @@ import {
   KetSerializer,
 } from 'ketcher-core';
 import type { Dispatch } from 'redux';
+import { openDialog } from '../modal';
 
 export const USER_TEMPLATES_GROUP = 'User Templates';
 
@@ -63,6 +64,17 @@ export function createTemplateLibraryController(
   dispatch: Dispatch,
 ): TemplateLibraryController {
   return {
+    async open() {
+      dispatch({
+        type: 'TMPL_CHANGE_GROUP',
+        data: { group: USER_TEMPLATES_GROUP, selected: null },
+      });
+      // The modal promise rejects when the user closes the dialog. Opening
+      // the library is complete in both cases.
+      await openDialog(dispatch, 'templates', { tab: 0 }).catch(
+        () => undefined,
+      );
+    },
     async replace(templates) {
       const ketSerializer = new KetSerializer();
       const hostLib = templates.map((template) =>
