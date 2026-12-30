@@ -11,9 +11,9 @@ import { Vec2 } from 'domain/entities/vec2';
  * cross at an interior point and share no atom, the higher Crossing rank is in
  * front, then the haptic rule, then the later segment in KET order. The back
  * segment loses (front half width + 0.1) / sine, capped at 0.35 and never
- * below the front line, each side. A side whose visible piece would be
- * shorter than 0.15 is dropped, and the gap narrows only when both sides
- * would drop.
+ * below the front line, each side. On a side whose visible piece would be
+ * shorter than 0.15, the gap narrows to keep that piece, never below the
+ * front line.
  */
 
 const HALF_WIDTH = 1 / 60;
@@ -114,7 +114,7 @@ describe('crossing bond rule', () => {
     const far = segment([0.1, -0.5], [0.1, 0.5], [6, 7]);
     const [gaps] = findCrossingGaps([horizontal(), vertical(), near, far], 1);
     expect(gaps).toHaveLength(2);
-    expect(gaps[0].from).toBeCloseTo(0);
+    expect(gaps[0].from).toBeCloseTo(0.1 - HALF_WIDTH);
     expect(gaps[0].to).toBeCloseTo(0.1 + halfGap);
     expect(gaps[1].from).toBeCloseTo(0.5 - halfGap);
     expect(gaps[1].to).toBeCloseTo(0.6 + halfGap);
@@ -135,23 +135,23 @@ describe('crossing bond rule', () => {
       expect(gap.to).toBeCloseTo(0.7 + halfGap);
     });
 
-    it('keeps the clearance and drops a short piece near an atom', () => {
+    it('narrows the gap to keep a short piece near an atom', () => {
       const [end] = findCrossingGaps([horizontal(), verticalAt(0.85)], 1)[0];
       expect(end.from).toBeCloseTo(0.85 - halfGap);
-      expect(end.to).toBeCloseTo(1);
+      expect(end.to).toBeCloseTo(0.85 + HALF_WIDTH);
 
       const [begin] = findCrossingGaps([horizontal(), verticalAt(0.15)], 1)[0];
-      expect(begin.from).toBeCloseTo(0);
+      expect(begin.from).toBeCloseTo(0.15 - HALF_WIDTH);
       expect(begin.to).toBeCloseTo(0.15 + halfGap);
     });
 
-    it('drops the piece between a label and the gap', () => {
+    it('narrows the gap to the front line when a label hides the crossing', () => {
       const [gap] = findCrossingGaps(
         [horizontal({ hiddenEnd: 0.25 }), verticalAt(0.85)],
         1,
       )[0];
       expect(gap.from).toBeCloseTo(0.85 - halfGap);
-      expect(gap.to).toBeCloseTo(1);
+      expect(gap.to).toBeCloseTo(0.85 + HALF_WIDTH);
     });
 
     it('narrows the gap to keep a piece on each side of a short bond', () => {

@@ -124,16 +124,8 @@ function addGap(
   const piece = GAP_MIN_PIECE_LENGTH * bondLength;
   const spareBegin = at - (back.hiddenBegin ?? 0) - piece;
   const spareEnd = length - (back.hiddenEnd ?? 0) - at - piece;
-  const needed = Math.max(spareBegin, spareEnd) >= half ? half : footprint;
-  const vanishes = Math.max(spareBegin, spareEnd) < needed;
-  const keepsBegin = vanishes || spareBegin >= needed;
-  const keepsEnd = vanishes || spareEnd >= needed;
-  const from = keepsBegin
-    ? at - Math.min(Math.max(spareBegin, footprint), half)
-    : 0;
-  const to = keepsEnd
-    ? at + Math.min(Math.max(spareEnd, footprint), half)
-    : length;
+  const from = at - Math.min(Math.max(spareBegin, footprint), half);
+  const to = at + Math.min(Math.max(spareEnd, footprint), half);
   gaps.push({ from: Math.max(0, from), to: Math.min(length, to) });
 }
 
