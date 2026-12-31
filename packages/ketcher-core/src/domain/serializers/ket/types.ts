@@ -99,6 +99,7 @@ export interface KetSGroupNode {
   attachmentPoints?: KetSGroupAttachmentPointNode[];
   placement?: boolean;
   display?: boolean;
+  dataDetached?: boolean;
   context?: string;
   fieldName?: string;
   fieldData?: string;

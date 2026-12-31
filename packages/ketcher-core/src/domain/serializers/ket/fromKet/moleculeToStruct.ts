@@ -208,7 +208,13 @@ export function sgroupToStruct(source: KetSGroupNode): SGroup {
     }
     case 'DAT': {
       ifDef(sgroup.data, 'absolute', source.placement);
-      ifDef(sgroup.data, 'attached', source.display);
+      ifDef(
+        sgroup.data,
+        'attached',
+        source.dataDetached === undefined
+          ? source.display
+          : !source.dataDetached,
+      );
       ifDef(sgroup.data, 'context', source.context);
       ifDef(sgroup.data, 'fieldName', source.fieldName);
       ifDef(sgroup.data, 'fieldValue', source.fieldData);

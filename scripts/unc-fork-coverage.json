@@ -859,6 +859,19 @@
       "files": [
         "packages/ketcher-macromolecules/src/components/monomerLibrary/RnaBuilder/RnaElementsView/styles.ts"
       ]
+    },
+    {
+      "key": "data-sgroup-attachment",
+      "summary": "Write and read the attachment of a data S-group as dataDetached, the KET key that Indigo uses.",
+      "verdict": "reapply",
+      "covered": "jest __tests__/unc-regression/data-sgroup-attachment.test.ts",
+      "commits": [],
+      "files": [
+        "packages/ketcher-core/src/domain/serializers/ket/fromKet/moleculeToStruct.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/schema.json",
+        "packages/ketcher-core/src/domain/serializers/ket/toKet/moleculeToKet.ts",
+        "packages/ketcher-core/src/domain/serializers/ket/types.ts"
+      ]
     }
   ]
 }
