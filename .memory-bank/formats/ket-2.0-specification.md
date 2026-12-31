@@ -338,6 +338,7 @@ All fields from description of "atom" type except label.
 | • fieldData | yes | string | | user string associated with a fieldName |
 | • context | no | string | Fragment, Multifragment, Bond, Atom, Group | |
 | • display | no | boolean | | display units |
+| • dataDetached | no | boolean | | false - the data label is attached to its atoms, otherwise the label is detached. When the key is absent, Ketcher reads `display: true` as attached |
 | • placement | no | boolean | | |
 | • bonds | no | array of integers | integer >= 0 | |
 | • x | no | float | | data label position x coord |

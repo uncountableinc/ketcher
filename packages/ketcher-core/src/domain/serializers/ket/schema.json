@@ -673,6 +673,9 @@
             "display": {
               "type": "boolean"
             },
+            "dataDetached": {
+              "type": "boolean"
+            },
             "placement": {
               "type": "boolean"
             },

@@ -314,6 +314,7 @@ KET format is represented by JSON, with the following structure (object properti
 | &bull; fieldData | yes | string | | user string associated with a fieldName | |
 | &bull; context | no | string | Fragment, Multifragment, Bond, Atom, Group | | |
 | &bull; display | no | boolean | | display units | |
+| &bull; dataDetached | no | boolean | | false - the data label is attached to its atoms, otherwise the label is detached. When the key is absent, Ketcher reads `display: true` as attached | `"dataDetached":false` |
 | &bull; placement | no | boolean | | | |
 | &bull; bonds | no | array of integers | integer >= 0 | | |
 

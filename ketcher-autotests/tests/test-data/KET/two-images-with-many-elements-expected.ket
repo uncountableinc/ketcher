@@ -346,6 +346,7 @@
                 ],
                 "placement": false,
                 "display": true,
+                "dataDetached": false,
                 "context": "Atom",
                 "fieldName": "s1",
                 "fieldData": "s1"

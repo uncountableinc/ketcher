@@ -270,6 +270,7 @@ function sgroupToKet(struct: Struct, source: SGroup): KetSGroupNode {
       const data = source.data;
       ifDef(result, 'placement', data.absolute, true);
       ifDef(result, 'display', data.attached, false);
+      ifDef(result, 'dataDetached', !data.attached, true);
       ifDef(result, 'context', data.context);
       ifDef(result, 'fieldName', data.fieldName);
       ifDef(result, 'fieldData', data.fieldValue);
