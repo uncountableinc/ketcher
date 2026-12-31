@@ -664,6 +664,7 @@
                 ],
                 "placement": false,
                 "display": true,
+                "dataDetached": false,
                 "context": "Atom",
                 "fieldName": "Field name",
                 "fieldData": "Field name value Attached"
