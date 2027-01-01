@@ -522,7 +522,7 @@
       "summary": "When the embedder sets repeatUnitNotation to standard, draw repeat-unit (SRU) and copolymer (COP) brackets across exactly two crossing bonds, keep the padded COP bracket box as the hover and hit area, show no SRU head-to-tail label and lower-case hh or eu, and keep embedder-set render options across a settings rebuild.",
       "verdict": "reapply",
       "covered": "jest __tests__/unc-regression/repeat-unit-notation.test.ts and packages/ketcher-react/src/script/editor/Editor.test.ts",
-      "commits": ["df3778cf4", "30adc5e0e"],
+      "commits": ["df3778cf4", "30adc5e0e", "830e507fc"],
       "files": [
         "packages/ketcher-core/src/application/render/hostRenderOptions.ts",
         "packages/ketcher-core/src/application/render/index.ts",
