@@ -9,13 +9,16 @@ import type {
   RepeatUnitNotation,
 } from 'application/render/render.types';
 import { Atom, Bond, SGroup, Struct, Vec2 } from 'domain/entities';
+import { MolSerializer } from 'domain/serializers';
 
 /*
  * The platform sets a repeatUnitNotation render option per schema. With
- * `standard`, a repeat unit (SRU) group with exactly two crossing bonds on two
- * atoms gets one bracket across each crossing bond, as molfile SDI export and
- * the Indigo renderer already draw it. Every other group, and every group with
- * the option unset or `box`, keeps the axis-aligned box brackets.
+ * `standard`, a repeat unit (SRU) or copolymer (COP) group with exactly two
+ * crossing bonds on two atoms gets one bracket across each crossing bond, as
+ * molfile SDI export and the Indigo renderer already draw it. Every other
+ * group, and every group with the option unset or `box`, keeps the
+ * axis-aligned box brackets. A COP group keeps its padded bracket box as the
+ * hover and hit area, and keeps its labels.
  *
  * With `standard`, the SRU label also follows the Indigo renderer: no label
  * for head-to-tail, and lower-case hh and eu. Otherwise the label stays upper
@@ -63,6 +66,9 @@ function verticalChainFixture({
   if (sgroupType === 'SRU') {
     sgroup.data.subscript = 'n';
     sgroup.data.connectivity = connectivity;
+  } else if (sgroupType === 'COP') {
+    sgroup.data.connectivity = connectivity;
+    sgroup.data.subtype = 'RAN';
   } else if (sgroupType === 'MUL') {
     sgroup.data.mul = 2;
   }
@@ -79,7 +85,7 @@ function verticalChainFixture({
   const restruct = new ReStruct(struct, render);
   render.ctab = restruct;
 
-  return { sgroup, restruct };
+  return { struct, sgroup, restruct, render };
 }
 
 function drawnBracketSegments(
@@ -181,6 +187,102 @@ describe('repeat-unit notation option for SRU brackets', () => {
     });
 
     expectBoxSegments(drawnBracketSegments(sgroup, restruct));
+  });
+});
+
+describe('repeat-unit notation option for COP brackets', () => {
+  it('draws standard brackets across the two crossing bonds of a copolymer', () => {
+    const { sgroup, restruct } = verticalChainFixture({
+      sgroupType: 'COP',
+      memberIndexes: [1, 2],
+      repeatUnitNotation: 'standard',
+    });
+
+    expectSegmentsAcrossBondCenters(
+      drawnBracketSegments(sgroup, restruct),
+      [0.5, 2.5],
+    );
+  });
+
+  it.each<[string, number[], RepeatUnitNotation | undefined]>([
+    ['unset notation', [1, 2], undefined],
+    ['box notation', [1, 2], 'box'],
+    ['copolymer with no crossing bond', [0, 1, 2, 3], 'standard'],
+    ['copolymer with one crossing bond', [2, 3], 'standard'],
+    ['copolymer with three crossing bonds', [0, 2], 'standard'],
+  ])(
+    'keeps box brackets for the %s',
+    (_case, memberIndexes, repeatUnitNotation) => {
+      const { sgroup, restruct } = verticalChainFixture({
+        sgroupType: 'COP',
+        memberIndexes,
+        repeatUnitNotation,
+      });
+
+      expectBoxSegments(drawnBracketSegments(sgroup, restruct));
+    },
+  );
+
+  it('keeps the padded bracket box as the hover and hit area', () => {
+    const { sgroup, restruct } = verticalChainFixture({
+      sgroupType: 'COP',
+      memberIndexes: [1, 2],
+      repeatUnitNotation: 'standard',
+    });
+
+    new ReSGroup(sgroup).draw(restruct, sgroup);
+
+    expect(sgroup.areas).toEqual([sgroup.bracketBox]);
+    expect(sgroup.bracketBox?.p0.x).toBeCloseTo(-1.35);
+    expect(sgroup.bracketBox?.p0.y).toBeCloseTo(-0.35);
+    expect(sgroup.bracketBox?.p1.x).toBeCloseTo(1.35);
+    expect(sgroup.bracketBox?.p1.y).toBeCloseTo(3.35);
+  });
+
+  it.each([undefined, 'box' as const, 'standard' as const])(
+    'keeps the copolymer labels for the %s notation',
+    (repeatUnitNotation) => {
+      const { sgroup, restruct } = verticalChainFixture({
+        sgroupType: 'COP',
+        memberIndexes: [1, 2],
+        repeatUnitNotation,
+      });
+
+      expect(drawnLabels(sgroup, restruct)).toEqual(['ran', 'HT']);
+    },
+  );
+
+  describe('molfile brackets', () => {
+    const globalScope = window as unknown as Record<string, unknown>;
+    let savedKetcherGlobal: unknown;
+
+    beforeEach(() => {
+      savedKetcherGlobal = globalScope.ketcher;
+    });
+
+    afterEach(() => {
+      globalScope.ketcher = savedKetcherGlobal;
+    });
+
+    function molfileBracketLines(repeatUnitNotation: RepeatUnitNotation) {
+      const { struct, render } = verticalChainFixture({
+        sgroupType: 'COP',
+        memberIndexes: [1, 2],
+        repeatUnitNotation,
+      });
+      globalScope.ketcher = { editor: { render } };
+      return new MolSerializer()
+        .serialize(struct)
+        .split('\n')
+        .filter((line) => line.startsWith('M  SDI'));
+    }
+
+    it('writes the same crossing-bond brackets for each notation', () => {
+      const boxLines = molfileBracketLines('box');
+
+      expect(boxLines).toHaveLength(2);
+      expect(molfileBracketLines('standard')).toEqual(boxLines);
+    });
   });
 });
 
