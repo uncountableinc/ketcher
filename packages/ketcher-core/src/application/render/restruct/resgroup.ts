@@ -39,6 +39,12 @@ import type {
 import type { RenderOptions, RepeatUnitNotation } from '../render.types';
 import { uniteHoverPaths } from './hoverPath';
 export { paperPathFromSVGElement } from './hoverPath';
+
+const CROSS_BOND_REPEAT_UNIT_TYPES: ReadonlySet<string> = new Set([
+  SGroup.TYPES.SRU,
+  SGroup.TYPES.COP,
+]);
+
 interface SGroupdrawBracketsOptions {
   set: RaphaelSet;
   render: Render;
@@ -369,7 +375,7 @@ function getRepeatUnitCrossBondBrackets(
 ): BracketParams[] | null {
   if (
     render.options.repeatUnitNotation !== 'standard' ||
-    sgroup.type !== 'SRU'
+    !CROSS_BOND_REPEAT_UNIT_TYPES.has(sgroup.type)
   ) {
     return null;
   }
