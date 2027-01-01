@@ -496,22 +496,16 @@ class Editor implements KetcherEditor {
 
   // this is used by API addFragment method
   structToAddFragment(struct: Struct, x?: number, y?: number): Struct {
-    if (x == null || y == null) {
-      const superStruct = struct.mergeInto(this.render.ctab.molecule.clone());
-
-      this.renderAndRecoordinateStruct(superStruct);
-    } else {
-      const position = new Vec2(x, y);
-      const [action] = fromPaste(
-        this.render.ctab,
-        struct,
-        position,
-        0,
-        false,
-        true,
-      );
-      this.update(action, true);
-    }
+    const hasPosition = x != null && y != null;
+    const [action] = fromPaste(
+      this.render.ctab,
+      struct,
+      hasPosition ? new Vec2(x, y) : this.getViewportCenterInModel(),
+      0,
+      false,
+      hasPosition,
+    );
+    this.update(action);
 
     this.centerViewportAccordingToStruct();
 
@@ -620,6 +614,17 @@ class Editor implements KetcherEditor {
   centerStruct(viewportElement?: HTMLElement) {
     const structure = this.render.ctab;
 
+    const structCenter = getStructCenter(structure);
+    const shiftVector =
+      this.getViewportCenterInModel(viewportElement).sub(structCenter);
+
+    const structureToMove = getSelectionMap(structure);
+
+    const action = fromMultipleMove(structure, structureToMove, shiftVector);
+    this.update(action, true);
+  }
+
+  private getViewportCenterInModel(viewportElement?: HTMLElement): Vec2 {
     /*
      * While macromolecules mode is on, this canvas is hidden and its
      * ResizeObserver has collapsed the view box to 0x0. Entering the monomer
@@ -631,17 +636,10 @@ class Editor implements KetcherEditor {
       this.render.resizeViewBox();
     }
 
-    const structCenter = getStructCenter(structure);
-    const viewBoxCenterInProto = Scale.canvasToModel(
+    return Scale.canvasToModel(
       this.getViewportCenterInCanvas(viewportElement),
       this.render.options,
     );
-    const shiftVector = viewBoxCenterInProto.sub(structCenter);
-
-    const structureToMove = getSelectionMap(structure);
-
-    const action = fromMultipleMove(structure, structureToMove, shiftVector);
-    this.update(action, true);
   }
 
   private getViewportCenterInCanvas(viewportElement?: HTMLElement): Vec2 {
